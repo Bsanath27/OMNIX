@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%23226f92%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2211%22%20fill%3D%22none%22%20stroke%3D%22%23fff%22%20stroke-width%3D%223.5%22/%3E%3Cg%20fill%3D%22%23fff%22%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2212%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2252%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2232%22%20r%3D%223.5%22/%3E%3Ccircle%20cx%3D%2252%22%20cy%3D%2232%22%20r%3D%223.5%22/%3E%3C/g%3E%3Ctext%20x%3D%2232%22%20y%3D%2237%22%20text-anchor%3D%22middle%22%20font-family%3D%22sans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2214%22%20fill%3D%22%23fff%22%3EX%3C/text%3E%3C/svg%3E">
+<meta name="description" content="LewisLab: constructor interactivo de símbolos y estructuras de Lewis.">
+<title>LewisLab — Estructuras de Lewis</title><link rel="stylesheet" href="css/styles.css">
+<style>
+.atomLewis{display:grid;place-items:center;min-height:300px;font-size:4rem}.lewisSymbol{position:relative;width:170px;height:170px;display:grid;place-items:center;
+font-size:4.5rem;font-weight:800}.dot{position:absolute;width:12px;height:12px;background:var(--accent);border-radius:50%}
+.dot.t1{top:8px;left:68px}.dot.t2{top:8px;left:91px}.dot.r1{right:7px;top:68px}.dot.r2{right:7px;top:91px}
+.dot.b1{bottom:8px;left:68px}.dot.b2{bottom:8px;left:91px}.dot.l1{left:7px;top:68px}.dot.l2{left:7px;top:91px}
+.structure svg{width:100%;height:420px}.atomNode{fill:var(--panel);stroke:var(--text);stroke-width:2}.bond{stroke:var(--text);stroke-width:4;stroke-linecap:round}
+.lp{fill:var(--purple)}.charge{fill:var(--accent2);font-weight:800}.step{border-left:4px solid var(--border);padding:8px 12px;margin:8px 0}
+.step.active{border-color:var(--accent);background:var(--soft)}.moleculeBtns{display:flex;gap:7px;flex-wrap:wrap}.molbtn{padding:8px 10px;border-radius:10px;
+border:1px solid var(--border);background:var(--panel);color:var(--text);cursor:pointer}.molbtn.active{border-color:var(--accent);background:var(--soft)}
+.exception{padding:14px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}
+</style><link rel="stylesheet" href="../shared/suite.css">
+<script defer src="../../kit/langswitch.js?v=20261018a"></script>
+</head>
+<body data-module="lewislab" data-module-title="LewisLab">
+<header><div class="container head"><div><p class="eyebrow">Estructura y enlace químico</p><h1>LewisLab</h1>
+<p class="sub">Desde símbolos de Lewis atómicos hasta moléculas orgánicas e inorgánicas, resonancia, carga formal y excepciones a la regla del octeto.</p></div>
+<button id="theme" class="btn">Cambiar tema</button></div></header>
+<main class="container">
+<nav class="tabs">
+<button class="tab active" data-tab="atomos">Átomos</button><button class="tab" data-tab="moleculas">Moléculas</button>
+<button class="tab" data-tab="construir">Construir</button><button class="tab" data-tab="resonancia">Resonancia</button>
+<button class="tab" data-tab="excepciones">Excepciones</button><button class="tab" data-tab="desafio">Desafíos</button>
+</nav>
+
+<section id="atomos" class="panel active">
+<div class="grid2">
+<article class="card"><h2>Símbolos de Lewis de los átomos</h2>
+<div class="controls"><label><span>Elemento</span><select id="atomSelect"></select></label>
+<label><span>Mostrar electrones</span><input id="electronRange" type="range" min="0" max="8" value="4"></label></div>
+<div class="atomLewis"><div id="lewisSymbol" class="lewisSymbol"></div></div></article>
+<article class="card"><h2>¿Qué representa?</h2><div class="grid2">
+<div class="stat"><span class="muted">Grupo principal</span><strong id="aGroup"></strong></div>
+<div class="stat"><span class="muted">e⁻ de valencia</span><strong id="aValence"></strong></div></div>
+<p id="atomExplain"></p><div class="note">En un símbolo de Lewis se representan los electrones de valencia. Primero se coloca un electrón en cada lado del símbolo y luego se aparean.</div></article>
+</div></section>
+
+<section id="moleculas" class="panel">
+<div class="card"><h2>Construcción guiada</h2><div id="molButtons" class="moleculeBtns"></div></div>
+<div class="grid2" style="margin-top:16px">
+<article class="card structure"><div class="toolbar"><span id="molBadge" class="badge"></span><span id="classBadge" class="badge alt"></span><button id="fcToggle" class="btn" type="button" aria-pressed="false">Mostrar cargas formales</button><button id="polToggle" class="btn" type="button" aria-pressed="false">Mostrar polaridad de enlaces</button><button id="octetToggle" class="btn" type="button" aria-pressed="false">Mostrar desviaciones del octeto</button><a id="viewIn3D" class="btn" href="#" target="_blank" rel="noopener" hidden>Ver en 3D (GeoMol) →</a></div>
+<div class="vizbox"><svg id="molSvg" viewBox="0 0 720 420" role="img" aria-label="Estructura de Lewis"></svg></div></article>
+<article class="card"><h2 id="molTitle"></h2><div class="grid2"><div class="stat"><span class="muted">e⁻ de valencia totales</span><strong id="totalVE"></strong></div>
+<div class="stat"><span class="muted">Carga</span><strong id="molCharge"></strong></div></div>
+<div id="steps"></div><div class="toolbar"><button id="prevStep" class="btn">← Anterior</button><button id="nextStep" class="btn primary">Siguiente →</button></div>
+<p id="molNote" class="muted"></p></article></div></section>
+
+<section id="construir" class="panel">
+<div class="grid2"><article class="card"><h2>Constrúyela tú</h2><p class="muted">Selecciona un ejercicio y ajusta los órdenes de enlace. El verificador revisa el patrón de enlace del contribuyente mostrado.</p>
+<label><span>Ejercicio</span><select id="builderSelect"></select></label>
+<div id="builderControls" class="toolbar"></div><div class="note" id="builderHint"></div></article>
+<article class="card structure"><div class="vizbox"><svg id="builderSvg" viewBox="0 0 720 420"></svg></div>
+<div class="toolbar"><button id="checkBuilder" class="btn primary">Comprobar</button><button id="resetBuilder" class="btn">Reiniciar</button></div><p id="builderFeedback"></p></article></div></section>
+
+<section id="resonancia" class="panel">
+<div class="grid2"><article class="card"><h2>Resonancia</h2><label><span>Especie</span><select id="resSelect"></select></label>
+<div id="resButtons" class="toolbar"></div><div class="vizbox structure"><svg id="resSvg" viewBox="0 0 720 420"></svg></div></article>
+<article class="card"><h2>Qué debes interpretar</h2><p id="resExplain"></p>
+<div class="note">Las formas de resonancia no son moléculas distintas que estén alternando. Son contribuyentes de una estructura electrónica deslocalizada.</div></article></div></section>
+
+<section id="excepciones" class="panel">
+<div class="grid3" id="exceptionGrid"></div>
+<div class="note warn" style="margin-top:16px"><strong>Hipervalencia:</strong> las estructuras de Lewis son útiles para contabilidad electrónica, pero la explicación moderna de especies hipervalentes no requiere invocar una expansión simple del octeto mediante orbitales d híbridos.</div>
+</section>
+
+<section id="desafio" class="panel"><article class="card"><h2>Mini‑desafío</h2><div id="quiz"></div>
+<div class="toolbar"><button id="checkQuiz" class="btn primary">Revisar</button><button id="resetQuiz" class="btn">Nuevo intento</button><button id="printAnswers" class="btn" type="button">Clave de respuestas (docente)</button></div><p id="quizResult"></p><div id="answerKey" class="answer-key" hidden></div></article></section>
+</main>
+<footer><div class="container">LewisLab · Recurso educativo abierto para GitHub Pages.</div></footer>
+<script src="../shared/canvas-utils.js"></script><script src="../shared/embed.js"></script><script src="../shared/palette.js"></script><script src="js/app.js"></script>
+<script src="../../kit/simkit-lite.js?v=20261112b"></script><script src="../shared/suite-lite.js"></script>
+<script defer src="../../kit/aula.js?v=20261112c"></script>
+<script defer src="practica.js?v=20261112c"></script>
+</body></html>

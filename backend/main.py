@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pathlib import Path
 from backend.core.config import settings
-from backend.api import doctor, projects, tools, video
+from backend.api import doctor, projects, tools, video, jobs
 # Ensure tools are imported and registered
 import backend.tools.ingestion  # noqa
 import backend.tools.slides  # noqa
@@ -30,6 +30,7 @@ app.include_router(doctor.router)
 app.include_router(projects.router)
 app.include_router(tools.router)
 app.include_router(video.router)
+app.include_router(jobs.router)
 
 # Mount local image cache directory
 image_cache_dir = settings.ROOT_DIR / "output" / "image_cache"
@@ -91,20 +92,21 @@ async def get_template_details(template_id: str):
 
 
 @app.get("/api/images/resolve")
-async def resolve_image_endpoint(query: str, title: str = ""):
-    """Resolve educational diagram or image from cache, Wikimedia, or DuckDuckGo."""
+async def resolve_image_endpoint(query: str, title: str = "", role: str = "hero", prompt: str = ""):
+    """Resolve educational diagram or image from cache, neural diffusion, or Wikimedia with role awareness."""
     from backend.tools.slides.image_service import resolve_image_async
-    return await resolve_image_async(query, title)
+    return await resolve_image_async(query, title, role=role, prompt=prompt if prompt else None)
 
 
 @app.post("/api/images/generate")
 async def generate_image_endpoint(payload: dict):
-    """Generate style-tailored AI visual (scientific, 3d, vector, photorealistic)."""
+    """Generate style-tailored AI visual (scientific, 3d, vector, photorealistic) with placeholder role."""
     from backend.tools.slides.image_service import generate_ai_image_async
     prompt = payload.get("prompt", "")
     style = payload.get("style", "scientific")
     title = payload.get("title", "")
-    return await generate_ai_image_async(prompt, style, title)
+    role = payload.get("role")
+    return await generate_ai_image_async(prompt, style, title, role=role)
 
 
 @app.post("/v1/images/generations")
@@ -162,8 +164,14 @@ async def health_check():
     }
 
 
+# Mount interactive STEM simulations (prefer built dist/sims if present, else settings.SIMS_DIR)
+frontend_dist = settings.ROOT_DIR / "frontend" / "dist"
+dist_sims_dir = frontend_dist / "sims"
+sims_mount_dir = dist_sims_dir if dist_sims_dir.is_dir() else settings.SIMS_DIR
+if sims_mount_dir.is_dir():
+    app.mount("/sims", StaticFiles(directory=sims_mount_dir), name="sims")
+
 # Mount frontend distribution if built
-frontend_dist = Path(__file__).resolve().parent.parent / "frontend" / "dist"
 if frontend_dist.exists():
     app.mount("/assets", StaticFiles(directory=frontend_dist / "assets"), name="assets")
 

@@ -1,0 +1,1153 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interactive science simulations · MACEDONIA Laboratory</title>
+<meta name="description" content="Interactive 3D simulations of chemistry (organic, general and inorganic), cell biology and physics (Solar System) from the MACEDONIA Laboratory, UMCE.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232a9d9d'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23fff'/%3E%3Cellipse cx='32' cy='32' rx='24' ry='9' fill='none' stroke='%23fff' stroke-width='3'/%3E%3C/svg%3E">
+<style>
+:root{--bg:#f3f6f8;--card:#fff;--ink:#14232b;--muted:#566872;--line:#d8e2e6;--accent:#136a6a;--chip:#e3f3f3;--top:rgba(255,255,255,.86);--shadow:0 10px 30px rgba(20,35,43,.12);--ph:#e6eef1;
+--c-organica:#7a45c2;--c-general:#0f6e6d;--c-inorganica:#a24b14;--c-biologia:#23772f;--c-laboratorio:#2a62bf;--c-ciencias-tierra:#8b5e2e;--c-fisica:#c03168}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1317;--card:#132026;--ink:#e6f0f2;--muted:#93a9b0;--line:#25373e;--accent:#3ecfcf;--chip:#16363a;--top:rgba(11,19,23,.86);--shadow:0 10px 30px rgba(0,0,0,.45);--ph:#1a2a31;
+--c-organica:#b48cf2;--c-general:#3ecfcf;--c-inorganica:#f0a060;--c-biologia:#6fd07e;--c-laboratorio:#7fb0ff;--c-ciencias-tierra:#d8a46a;--c-fisica:#f27aa6}}
+:root[data-theme=dark]{--bg:#0b1317;--card:#132026;--ink:#e6f0f2;--muted:#93a9b0;--line:#25373e;--accent:#3ecfcf;--chip:#16363a;--top:rgba(11,19,23,.86);--shadow:0 10px 30px rgba(0,0,0,.45);--ph:#1a2a31;
+--c-organica:#b48cf2;--c-general:#3ecfcf;--c-inorganica:#f0a060;--c-biologia:#6fd07e;--c-laboratorio:#7fb0ff;--c-ciencias-tierra:#d8a46a;--c-fisica:#f27aa6}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:hidden}
+a{color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 16px}
+.skip{position:absolute;left:-999px;top:8px;z-index:100;background:var(--accent);color:#fff;padding:8px 14px;border-radius:8px}
+.skip:focus{left:8px}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+[hidden]{display:none!important}
+/* Barra superior */
+.topbar{position:sticky;top:0;z-index:50;background:var(--top);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:10px;height:60px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-size:.95rem;white-space:nowrap;margin-right:6px}
+.brand svg{width:32px;height:32px;flex:none}
+.brand b{letter-spacing:.04em}
+.menu{display:flex;gap:4px;flex:1}
+.dd{position:relative}
+.dd-btn,.icon-btn,.lang{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid transparent;border-radius:10px;background:none;color:var(--ink);font:inherit;font-size:.93rem;font-weight:600;cursor:pointer;text-decoration:none}
+.dd-btn:hover,.icon-btn:hover,.lang:hover,.dd-btn[aria-expanded=true]{background:var(--chip);color:var(--accent)}
+.dd-btn svg{width:14px;height:14px;transition:transform .2s}
+.dd-btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.icon-btn{width:40px;padding:0}
+.icon-btn svg{width:20px;height:20px}
+.lang{border-color:var(--line);min-width:44px;letter-spacing:.04em}
+.tools{display:flex;align-items:center;gap:4px;margin-left:auto}
+.dd-panel{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;background:var(--card);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow);padding:10px;z-index:60}
+.dd-panel>a{display:block;padding:9px 12px;border-radius:9px;text-decoration:none}
+.dd-panel>a:hover,.dd-panel>a:focus-visible{background:var(--chip)}
+.dd-panel small{display:block;color:var(--muted);font-size:.8rem}
+.mega{display:grid;grid-template-columns:repeat(3,minmax(200px,1fr));gap:4px 12px;width:min(820px,calc(100vw - 32px));padding:14px}
+.mega .col{padding:6px 8px 8px;border-radius:10px}
+.mega .col>a{display:flex;align-items:center;gap:8px;font-weight:700;text-decoration:none;padding:4px 0}
+.mega .col>a:hover{color:var(--accent)}
+.mega .col>a i,.chip i{width:10px;height:10px;border-radius:50%;background:var(--ac,var(--accent));flex:none;font-style:normal}
+.mega .col>a span{margin-left:auto;color:var(--muted);font-weight:600;font-size:.78rem}
+.mega ul{list-style:none;margin:2px 0 0;padding:0 0 0 18px}
+.mega li a{display:block;color:var(--muted);text-decoration:none;font-size:.86rem;padding:2px 0}
+.mega li a:hover{color:var(--ink);text-decoration:underline}
+.mega .extra{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;border-top:1px solid var(--line);margin-top:6px;padding-top:12px}
+.mega .extra a{font-size:.88rem;font-weight:600;color:var(--accent);text-decoration:none;padding:4px 10px;border-radius:8px;background:var(--chip)}
+#bMenu{display:none}
+/* Portada */
+.hero{position:relative;padding:48px 0 30px;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:-40% -10% auto auto;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--accent) 22%,transparent),transparent 70%);pointer-events:none}
+.hero-in{position:relative;display:grid;grid-template-columns:1.25fr 1fr;gap:32px;align-items:center}
+.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.78rem}
+h1{margin:6px 0 10px;font-size:clamp(1.8rem,4.4vw,2.9rem);line-height:1.1;letter-spacing:-.01em}
+.hero p{margin:0;color:var(--muted);max-width:60ch}
+.stats{display:flex;flex-wrap:wrap;gap:10px 26px;margin:22px 0 0;padding:0;list-style:none}
+.stats b{display:block;font-size:1.5rem;line-height:1.1;color:var(--ink)}
+.stats li{color:var(--muted);font-size:.84rem}
+.mosaic{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;transform:rotate(-3deg)}
+.mosaic a{display:block;aspect-ratio:16/10;border-radius:10px;overflow:hidden;background:var(--ph);box-shadow:var(--shadow);transition:transform .2s}
+.mosaic a:hover{transform:scale(1.05)}
+.mosaic img{width:100%;height:100%;object-fit:cover;display:block}
+/* Barra de filtros */
+.filters{position:sticky;top:60px;z-index:40;background:var(--bg);padding:10px 0 8px;border-bottom:1px solid var(--line)}
+.frow{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.search{position:relative;flex:1 1 260px;max-width:440px}
+.search svg{position:absolute;left:12px;top:50%;width:18px;height:18px;transform:translateY(-50%);color:var(--muted);pointer-events:none}
+.search input{width:100%;padding:10px 12px 10px 38px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+#qn{color:var(--muted);font-size:.86rem}
+.opts{display:flex;align-items:center;gap:8px;margin-left:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--card)}
+.seg button{border:0;background:none;color:var(--muted);font:inherit;font-size:.85rem;font-weight:600;padding:7px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.seg button svg{width:16px;height:16px}
+.seg button[aria-pressed=true]{background:var(--chip);color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;scrollbar-width:thin;padding-bottom:2px}
+.chip{flex:none;display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer;white-space:nowrap}
+.chip:hover{border-color:var(--ac,var(--accent))}
+.chip[aria-pressed=true]{background:var(--ac,var(--accent));border-color:var(--ac,var(--accent));color:#fff}
+.chip[aria-pressed=true] i{background:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true]{color:#0b1317}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{color:#0b1317}}
+.chip small{font-weight:600}
+/* Secciones */
+main{padding-bottom:20px}
+section{margin:38px 0;scroll-margin-top:calc(var(--stick,180px) + 12px)}
+section h2{display:flex;align-items:center;gap:10px;margin:0 0 4px;font-size:1.5rem}
+section h2::before{content:"";width:6px;height:1.1em;border-radius:3px;background:var(--ac,var(--accent))}
+section h2 .n{font-size:.85rem;font-weight:600;color:var(--muted);background:var(--chip);border-radius:999px;padding:1px 9px}
+section>p{margin:0 0 14px;color:var(--muted)}
+.sub{margin:24px 0 12px;font-size:1.02rem;color:var(--ac,var(--accent));font-weight:700;scroll-margin-top:calc(var(--stick,180px) + 12px)}
+#recientes{margin-top:28px}
+#recientes .grid{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+#recientes .card p,#recientes .card .tags{display:none}
+/* Tarjetas */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s,border-color .15s,box-shadow .15s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:var(--ac,var(--accent));box-shadow:var(--shadow);outline:none}
+.thumb{display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--ph);border-bottom:1px solid var(--line)}
+.noimg{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;background:linear-gradient(135deg,color-mix(in srgb,var(--ac,var(--accent)) 35%,var(--card)),var(--ph));color:var(--ac,var(--accent));font-size:2.4rem;font-weight:800;border-bottom:1px solid var(--line)}
+.card h3{margin:12px 14px 8px;font-size:1rem;line-height:1.3}
+.card p{position:absolute;left:0;right:0;top:0;aspect-ratio:16/10;margin:0;padding:14px;overflow:hidden;background:color-mix(in srgb,var(--card) 94%,transparent);color:var(--ink);font-size:.86rem;line-height:1.45;opacity:0;transition:opacity .2s;pointer-events:none}
+.card:hover p,.card:focus-visible p{opacity:1}
+.card:hover .badges,.card:focus-visible .badges{opacity:0}
+.list .card:hover .badges{opacity:1}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:auto 14px 14px}
+.tags span{background:var(--chip);color:var(--accent);border-radius:6px;padding:2px 8px;font-size:.74rem;font-weight:600}
+.tags .t-hide{display:none}
+.badges{position:absolute;top:8px;left:8px;display:flex;gap:6px;pointer-events:none}
+.badges span{background:rgba(10,20,25,.72);color:#fff;border-radius:6px;padding:2px 8px;font-size:.72rem;font-weight:700;letter-spacing:.03em}
+.badges .new{background:#b8124f}
+/* Vista de lista */
+.list .grid{grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:10px}
+.list .card{display:grid;grid-template-columns:150px 1fr;grid-template-rows:auto 1fr auto}
+.list .thumb,.list .noimg{grid-row:1/4;height:100%;aspect-ratio:auto;border-bottom:0;border-right:1px solid var(--line)}
+.list .card h3{margin:10px 14px 2px}
+.list .card p{position:static;opacity:1;aspect-ratio:auto;background:none;color:var(--muted);padding:0 14px;font-size:.85rem;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical}
+.list .tags{margin:8px 14px 10px}
+.list .badges{top:6px;left:6px}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+/* Pie */
+footer{border-top:1px solid var(--line);margin-top:40px;padding:26px 0 44px;color:var(--muted);font-size:.86rem}
+.fgrid{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:var(--accent)}
+footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
+#toTop{position:fixed;right:16px;bottom:16px;z-index:45;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);box-shadow:var(--shadow);cursor:pointer;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(10px);transition:opacity .2s,transform .2s;pointer-events:none}
+#toTop.on{opacity:1;transform:none;pointer-events:auto}
+#toTop svg{width:20px;height:20px}
+#organica,[data-area="organica"]{--ac:var(--c-organica)}
+#general,[data-area="general"]{--ac:var(--c-general)}
+#inorganica,[data-area="inorganica"]{--ac:var(--c-inorganica)}
+#biologia,[data-area="biologia"]{--ac:var(--c-biologia)}
+#laboratorio,[data-area="laboratorio"]{--ac:var(--c-laboratorio)}
+#ciencias-tierra,[data-area="ciencias-tierra"]{--ac:var(--c-ciencias-tierra)}
+#fisica,[data-area="fisica"]{--ac:var(--c-fisica)}
+/* Responsivo */
+@media (max-width:900px){
+ .hero-in{grid-template-columns:1fr}.mosaic{display:none}
+ .topbar{backdrop-filter:none;-webkit-backdrop-filter:none;background:var(--bg)}
+ #bMenu{display:inline-flex}
+ .chips{flex-wrap:nowrap;overflow-x:auto}
+ .menu{position:fixed;top:60px;left:0;right:0;bottom:0;flex-direction:column;gap:0;padding:12px 16px 30px;background:var(--bg);overflow-y:auto;display:none}
+ .menu.open{display:flex}
+ .dd-btn{width:100%;justify-content:space-between;font-size:1.05rem;min-height:48px}
+ .dd-panel{position:static;box-shadow:none;border:0;background:none;min-width:0;padding:0 0 8px;width:auto}
+ .mega{grid-template-columns:1fr}
+ .brand span{display:none}
+}
+@media (max-width:560px){
+ .hero{padding-top:28px}
+ .frow{flex-wrap:nowrap;gap:8px}
+ .search{flex:1 1 auto;min-width:0}
+ #qn,.seg .lbl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+ .seg button{padding:9px 10px}
+ .chips{margin-top:8px}
+ .stats{gap:10px 20px}.stats b{font-size:1.25rem}
+ .grid,#recientes .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .card h3{font-size:.9rem;margin:9px 10px 10px}
+ .tags{display:none}
+ .badges{top:6px;left:6px}.badges span{font-size:.66rem;padding:1px 6px}
+ .list .grid{grid-template-columns:1fr}
+ .list .tags{display:flex}
+ .list .card{grid-template-columns:110px 1fr}
+ .list .card p{-webkit-line-clamp:2}
+}
+@media (hover:none){.card p{display:none}.list .card p{display:-webkit-box}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.mosaic a,#toTop,.dd-btn svg,.card p{transition:none}}
+</style>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f6f6f">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the simulations</a>
+<header class="topbar">
+<div class="bar wrap">
+  <a class="brand" href="index.en.html" aria-label="MACEDONIA Laboratory · UMCE"><svg viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="14" fill="#1f8585"/><circle cx="32" cy="32" r="8" fill="#fff"/><ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#fff" stroke-width="3"/><ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#fff" stroke-width="3" opacity=".7" transform="rotate(60 32 32)"/><ellipse cx="32" cy="32" rx="24" ry="9" fill="none" stroke="#fff" stroke-width="3" opacity=".7" transform="rotate(-60 32 32)"/></svg><span><b>MACEDONIA</b> Laboratory</span></a>
+  <nav class="menu" id="menu" aria-label="Main">
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-areas">Areas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="dd-panel mega" id="dd-areas" hidden>
+        <div class="col" data-area="organica"><a href="#organica"><i></i>Organic chemistry</a></div>
+        <div class="col" data-area="general"><a href="#general"><i></i>General chemistry</a></div>
+        <div class="col" data-area="inorganica"><a href="#inorganica"><i></i>Inorganic chemistry</a></div>
+        <div class="col" data-area="biologia"><a href="#biologia"><i></i>Biology</a></div>
+        <div class="col" data-area="laboratorio"><a href="#laboratorio"><i></i>Laboratory techniques</a></div>
+        <div class="col" data-area="ciencias-tierra"><a href="#ciencias-tierra"><i></i>Earth sciences</a></div>
+        <div class="col" data-area="fisica"><a href="#fisica"><i></i>Physics</a></div>
+      </div>
+    </div>
+    <div class="dd">
+      <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-rec">Teacher resources <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button>
+      <div class="dd-panel" id="dd-rec" hidden>
+        <a href="guias/en/index.html"><b>Teacher guides</b><small>Teaching guide and question bank for each simulation</small></a>
+        <a href="curriculo.en.html"><b>Curriculum coverage</b><small>Chilean Ministry of Education learning objectives</small></a>
+        <a href="https://github.com/lab-macedonia/simulaciones-quimica"><b>Code on GitHub</b><small>Open project, MIT license</small></a>
+      </div>
+    </div>
+  </nav>
+  <div class="tools">
+    <button class="icon-btn" id="bTheme" type="button" aria-label="Switch between light and dark theme" title="Switch between light and dark theme"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+    <a class="lang lang-switch" href="index.html" hreflang="es" lang="es" aria-label="Ver en español" title="Ver en español">ES</a>
+    <button class="icon-btn" id="bMenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</div>
+</header>
+
+<div class="hero" role="region" aria-labelledby="hTitle">
+<div class="wrap hero-in">
+  <div>
+    <div class="eyebrow">MACEDONIA Laboratory · UMCE</div>
+    <h1 id="hTitle">Interactive science simulations</h1>
+    <p>3D tools for teaching and learning chemistry, biology, Earth sciences and physics. They run in the browser, on a computer or phone, with no internet connection. Each one includes a guided lesson, practice and image capture.</p>
+    <ul class="stats">
+      <li><b id="nSims">115</b>simulations</li>
+      <li><b>7</b>areas</li>
+      <li><b>ES · EN</b>Spanish and English</li>
+      <li><b>PWA</b>works offline</li>
+    </ul>
+  </div>
+  <div class="mosaic" aria-hidden="true" id="mosaic"></div>
+</div>
+</div>
+
+<div class="filters" role="search">
+<div class="wrap">
+  <div class="frow">
+    <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="q" type="search" placeholder="Search: titration, Grignard, PCR…" aria-label="Search simulations" autocomplete="off"></div>
+    <span id="qn" role="status" aria-live="polite"></span>
+    <div class="opts">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" id="vGrid" aria-pressed="true" title="Images"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span class="lbl">Images</span></button>
+        <button type="button" id="vList" aria-pressed="false" title="List"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="3" y="15" width="6" height="5" rx="1"/><path d="M13 6h8M13 9h5M13 17h8M13 20h5"/></svg><span class="lbl">List</span></button>
+      </div>
+    </div>
+  </div>
+  <div class="chips" role="group" aria-label="Filter by area" id="chips">
+    <button type="button" class="chip" data-f="" aria-pressed="true">All <small>115</small></button>
+    <button type="button" class="chip" data-f="organica" data-area="organica" aria-pressed="false"><i></i>Organic chemistry <small>27</small></button>
+    <button type="button" class="chip" data-f="general" data-area="general" aria-pressed="false"><i></i>General chemistry <small>33</small></button>
+    <button type="button" class="chip" data-f="inorganica" data-area="inorganica" aria-pressed="false"><i></i>Inorganic chemistry <small>10</small></button>
+    <button type="button" class="chip" data-f="biologia" data-area="biologia" aria-pressed="false"><i></i>Biology <small>19</small></button>
+    <button type="button" class="chip" data-f="laboratorio" data-area="laboratorio" aria-pressed="false"><i></i>Laboratory techniques <small>13</small></button>
+    <button type="button" class="chip" data-f="ciencias-tierra" data-area="ciencias-tierra" aria-pressed="false"><i></i>Earth sciences <small>4</small></button>
+    <button type="button" class="chip" data-f="fisica" data-area="fisica" aria-pressed="false"><i></i>Physics <small>10</small></button>
+    <button type="button" class="chip" data-f="nuevo" aria-pressed="false">★ New</button>
+  </div>
+</div>
+</div>
+
+<div class="wrap">
+<section id="recientes" hidden aria-labelledby="hRec"><h2 id="hRec">Recently viewed</h2><div class="grid"></div></section>
+
+<main id="main">
+<section id="organica">
+  <h2>Organic chemistry</h2>
+  <p>Structure, reaction mechanisms, compound families, synthesis and organic spectroscopy.</p>
+  <h3 class="sub">Structure and stereochemistry</h3>
+  <div class="grid">
+    <a class="card" href="quimica-organica/estereoquimica-rs/index.en.html">
+      <img class="thumb" src="quimica-organica/estereoquimica-rs/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>R/S stereochemistry (CIP) 3D</h3>
+      <p>Cahn–Ingold–Prelog priorities, R/S assignment viewing from the side opposite the lowest-priority group, mirror-image enantiomers and a configuration challenge.</p>
+      <div class="tags"><span>3D</span><span>Chirality</span><span>CIP</span></div>
+    </a>
+    <a class="card" href="quimica-organica/conformaciones/index.en.html">
+      <img class="thumb" src="quimica-organica/conformaciones/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Conformations: ethane, butane and cyclohexane 3D</h3>
+      <p>Newman projections with torsional energy, anti/gauche/eclipsed conformations, cyclohexane chair with ring flip, A values and 1,3-diaxial repulsion.</p>
+      <div class="tags"><span>3D</span><span>Newman</span><span>Cyclohexane</span></div>
+    </a>
+    <a class="card" href="quimica-organica/carbohidratos-fischer-haworth/index.en.html">
+      <img class="thumb" src="quimica-organica/carbohidratos-fischer-haworth/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Carbohydrates: Fischer → Haworth → chair</h3>
+      <p>From the Fischer projection to the Haworth projection: pyranoses and furanoses of aldoses and ketoses, anomeric carbon (α/β), chair or envelope conformation and 1,3-diaxial repulsions, with a guided lesson and challenge.</p>
+      <div class="tags"><span>3D</span><span>Stereochemistry</span><span>Carbohydrates</span></div>
+    </a>
+    <a class="card" href="quimica-organica/grupos-funcionales/index.en.html">
+      <img class="thumb" src="quimica-organica/grupos-funcionales/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Functional groups 3D</h3>
+      <p>Twenty molecules with fifteen highlighted functional groups, characteristic IR bands, nomenclature priority and an identification challenge.</p>
+      <div class="tags"><span>3D</span><span>Functional groups</span><span>IR</span></div>
+    </a>
+    <a class="card" href="quimica-organica/nomenclatura-iupac/index.en.html">
+      <img class="thumb" src="quimica-organica/nomenclatura-iupac/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>IUPAC Organic Nomenclature</h3>
+      <p>3D simulator for learning and practicing IUPAC organic nomenclature: main chain, numbering and locants, substituents in alphabetical order and functional-group priority, with 3D molecules and a practice mode.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/aromaticidad-huckel/index.en.html">
+      <img class="thumb" src="quimica-organica/aromaticidad-huckel/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Aromaticity and Hückel's rule</h3>
+      <p>3D aromaticity simulator: Hückel's 4n + 2 rule, π molecular orbitals and the Frost circle, antiaromaticity, aromatic ions and heterocycles (pyrrole, pyridine, furan).</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Mechanisms and reactivity</h3>
+  <div class="grid">
+    <a class="card" href="quimica-organica/mecanismos-sn-e/index.en.html">
+      <img class="thumb" src="quimica-organica/mecanismos-sn-e/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>SN1 · SN2 · E1 · E2 mechanisms</h3>
+      <p>3D geometries, electron-pushing arrows, orbitals, energy profiles and a mechanism predictor by substrate, nucleophile/base and solvent.</p>
+      <div class="tags"><span>3D</span><span>Mechanisms</span><span>Substitution and elimination</span></div>
+    </a>
+    <a class="card" href="quimica-organica/adicion-electrofila-sear/index.en.html">
+      <img class="thumb" src="quimica-organica/adicion-electrofila-sear/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Electrophilic addition and SEAr 3D</h3>
+      <p>Addition of HBr, HCl, H₂O and Br₂ to alkenes (Markovnikov, carbocation, bromonium ion) and electrophilic aromatic substitution with σ complex and substituent effects (o/m/p).</p>
+      <div class="tags"><span>3D</span><span>Alkenes</span><span>Aromatics</span></div>
+    </a>
+    <a class="card" href="quimica-organica/carbonilo/index.en.html">
+      <img class="thumb" src="quimica-organica/carbonilo/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Nucleophilic addition to the carbonyl 3D</h3>
+      <p>Aldehydes and ketones with different nucleophiles: Bürgi–Dunitz angle, tetrahedral intermediate, hemiacetal/acetal and nucleophilic acyl substitution.</p>
+      <div class="tags"><span>3D</span><span>Carbonyl</span><span>Mechanisms</span></div>
+    </a>
+    <a class="card" href="quimica-organica/acidez-pka/index.en.html">
+      <img class="thumb" src="quimica-organica/acidez-pka/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Organic Acidity and pKa</h3>
+      <p>3D simulator of organic acidity: pKa, conjugate base stability, hybridization, electronegativity, resonance and inductive effect, with acid–base equilibrium and ionization as a function of pH.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/radicales-halogenacion/index.en.html">
+      <img class="thumb" src="quimica-organica/radicales-halogenacion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Radicals and chain halogenation</h3>
+      <p>3D simulator of radical halogenation of alkanes: radical stability, initiation, propagation and termination, chlorination versus bromination selectivity (Hammond postulate) and product distribution for propane.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/enolatos-aldolica/index.en.html">
+      <img class="thumb" src="quimica-organica/enolatos-aldolica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Enolates and Aldol Condensation</h3>
+      <p>3D simulator of enolates and the aldol reaction: α-hydrogen acidity, enolate resonance, aldol addition, E1cB dehydration and Claisen–Schmidt crossed condensation, with electron arrows.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/derivados-acido/index.en.html">
+      <img class="thumb" src="quimica-organica/derivados-acido/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Carboxylic Acids and Derivatives</h3>
+      <p>3D simulator of carboxylic acid derivatives: reactivity (chloride, anhydride, ester, amide), resonance, nucleophilic acyl substitution by addition–elimination, hydrolysis and interconversion.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/diels-alder/index.en.html">
+      <img class="thumb" src="quimica-organica/diels-alder/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Diels–Alder reaction</h3>
+      <p>3D simulator of the Diels–Alder [4+2] reaction: s-cis conformation of the diene, concerted mechanism, frontier orbitals, substituent effect, endo rule and thermodynamics (ΔG versus T).</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/pericliclicas/index.en.html">
+      <img class="thumb" src="quimica-organica/pericliclicas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Electrocyclic and Sigmatropic Reactions</h3>
+      <p>Pericyclic reactions beyond Diels–Alder: 4-, 6- and 8-electron electrocyclizations (conrotatory and disrotatory), frontier orbitals, thermal and photochemical control, [1,5] H shifts and the [3,3] Cope rearrangement with Woodward–Hoffmann rules.</p>
+      <div class="tags"><span>3D</span><span>Woodward–Hoffmann</span><span>Orbitals</span></div>
+    </a>
+    <a class="card" href="quimica-organica/oxidacion-reduccion/index.en.html">
+      <img class="thumb" src="quimica-organica/oxidacion-reduccion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Oxidation and reduction in organic chemistry</h3>
+      <p>3D simulator of organic oxidation and reduction: carbon oxidation states, oxidation of primary, secondary and tertiary alcohols with PCC and Jones, reduction of carbonyls with NaBH₄ and LiAlH₄, hydride mechanism and reagent selectivity.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Compound families</h3>
+  <div class="grid">
+    <a class="card" href="quimica-organica/alcoholes-eteres-aminas/index.en.html">
+      <img class="thumb" src="quimica-organica/alcoholes-eteres-aminas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Alcohols, Ethers and Amines</h3>
+      <p>3D simulator of alcohols, ethers and amines: polarity, hydrogen bonds (dimers), boiling points, water solubility as a function of chain length, amine basicity (pKaH) and comparative reactivity.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/alquinos/index.en.html">
+      <img class="thumb" src="quimica-organica/alquinos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Alkynes: structure and reactions</h3>
+      <p>Linear sp geometry, acidity of the terminal alkyne and acetylides, selective hydrogenation (Lindlar cis, Na/NH₃ trans, H₂/Pd alkane), hydration to ketones or aldehydes and HBr addition with regiochemistry, with substrate and product in 3D.</p>
+      <div class="tags"><span>3D</span><span>Alkynes</span><span>Reactions</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/heterociclos/index.en.html">
+      <img class="thumb" src="quimica-organica/heterociclos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Aromatic Heterocycles</h3>
+      <p>Pyrrole, furan, thiophene, pyridine, imidazole and pyrimidine in 3D: lone pair in the π system or in the plane, basicity (pKa of the conjugate acid), reactivity and regioselectivity toward electrophiles and presence in biomolecules.</p>
+      <div class="tags"><span>3D</span><span>Heterocycles</span><span>Aromaticity</span></div>
+    </a>
+    <a class="card" href="quimica-organica/lipidos-jabon/index.en.html">
+      <img class="thumb" src="quimica-organica/lipidos-jabon/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Lipids, saponification and soaps</h3>
+      <p>Triglycerides with saturated and unsaturated fatty acids (melting point), saponification with NaOH and calculation of the saponification value, micelles that emulsify grease and the effect of hard water on soap.</p>
+      <div class="tags"><span>3D</span><span>Lipids</span><span>Saponification</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/polimeros/index.en.html">
+      <img class="thumb" src="quimica-organica/polimeros/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Polymers: addition and condensation</h3>
+      <p>Chains of polyethylene, polypropylene, polystyrene, PVC, nylon 6,6 and PET in 3D: addition polymerization (initiation, propagation, termination) and condensation polymerization, degree of polymerization, Carothers equation, average molar mass and dispersity.</p>
+      <div class="tags"><span>3D</span><span>Polymers</span><span>Materials</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/terpenos-esteroides/index.en.html">
+      <img class="thumb" src="quimica-organica/terpenos-esteroides/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Terpenes and Steroids</h3>
+      <p>The isoprene rule in 3D: linear monoterpenes, sesquiterpenes and diterpenes with their C₅ units, squalene cyclization and the steroid skeleton (rings A–D, numbering) with cholesterol, testosterone, estradiol and progesterone.</p>
+      <div class="tags"><span>3D</span><span>Biosynthesis</span><span>Steroids</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Synthesis</h3>
+  <div class="grid">
+    <a class="card" href="quimica-organica/grignard-organometalicos/index.en.html">
+      <img class="thumb" src="quimica-organica/grignard-organometalicos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Grignard and organometallic reagents</h3>
+      <p>3D simulator of Grignard reagents: RMgX formation, polarity inversion of carbon, addition to aldehydes, ketones, CO₂ and esters, incompatibility with acidic protons and comparison with organolithiums and cuprates.</p>
+      <div class="tags"><span>3D</span><span>Mechanisms</span><span>Organometallics</span></div>
+    </a>
+    <a class="card" href="quimica-organica/retrosintesis/index.en.html">
+      <img class="thumb" src="quimica-organica/retrosintesis/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Retrosynthesis and Multistep Synthesis</h3>
+      <p>Retrosynthetic analysis in 3D: disconnection of C–C bonds, synthons and synthetic equivalents (Grignard), functional group interconversion and overall yield in linear and convergent syntheses.</p>
+      <div class="tags"><span>3D</span><span>Synthesis</span><span>Retrosynthesis</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Spectroscopy</h3>
+  <div class="grid">
+    <a class="card" href="quimica-organica/espectroscopia/index.en.html">
+      <img class="thumb" src="quimica-organica/espectroscopia/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>IR and ¹H NMR spectroscopy 3D</h3>
+      <p>Animated bond vibrations and IR bands, chemical shift, integration and multiplicity (n+1 rule) with spectra assigned to atoms of the molecule.</p>
+      <div class="tags"><span>3D</span><span>IR</span><span>NMR</span></div>
+    </a>
+    <a class="card" href="quimica-organica/espectrometria-ms-rmn13c/index.en.html">
+      <img class="thumb" src="quimica-organica/espectrometria-ms-rmn13c/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Mass spectrometry and ¹³C NMR</h3>
+      <p>3D simulator of mass spectrometry (molecular ion, Cl and Br isotope pattern, α-cleavage, McLafferty) and ¹³C NMR (non-equivalent carbons, chemical shift) to solve organic structures.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/uv-vis-conjugacion/index.en.html">
+      <img class="thumb" src="quimica-organica/uv-vis-conjugacion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>UV-Vis spectroscopy and conjugation</h3>
+      <p>π → π* transition in polyenes: effect of conjugation on the HOMO–LUMO gap and the maximum wavelength, alkyl substituents, complementary color of the solution, absorption spectrum and the Beer–Lambert law, from ethene to β-carotene.</p>
+      <div class="tags"><span>3D</span><span>Spectroscopy</span><span>UV-Vis</span><span>New</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="general">
+  <h2>General chemistry</h2>
+  <p>Atomic structure, bonding, states of matter, reactions, equilibrium, thermodynamics and electrochemistry. Each simulation is independent.</p>
+  <h3 class="sub">Atomic structure and bonding</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/atomlab/index.en.html">
+      <img class="thumb" src="quimica-general/atomlab/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>AtomLab: atomic models</h3>
+      <p>3D atomic models from Dalton to Schrödinger, s, p and d orbitals with nodes and phase, and the experiments of Millikan, Davisson–Germer and the hydrogen spectrum.</p>
+      <div class="tags"><span>Atomic structure</span><span>3D orbitals</span><span>Experiments</span></div>
+    </a>
+    <a class="card" href="quimica-general/configuracion-electronica/index.en.html">
+      <img class="thumb" src="quimica-general/configuracion-electronica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Electron Configuration</h3>
+      <p>Orbitals, full and condensed notation, orbital diagrams and ions.</p>
+      <div class="tags"><span>Atomic structure</span><span>Orbitals</span></div>
+    </a>
+    <a class="card" href="quimica-general/propiedades-periodicas/index.en.html">
+      <img class="thumb" src="quimica-general/propiedades-periodicas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Periodic Properties</h3>
+      <p>Seven properties with reference data (Pauling, ionization, affinity, radii) and an interactive plot to compare trends.</p>
+      <div class="tags"><span>Periodic table</span><span>Data</span></div>
+    </a>
+    <a class="card" href="quimica-general/lewislab/index.en.html">
+      <img class="thumb" src="quimica-general/lewislab/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>LewisLab: Lewis structures</h3>
+      <p>Live formal charges, bond polarity, resonance, octet exceptions and a direct link to GeoMol.</p>
+      <div class="tags"><span>Bond</span><span>Resonance</span></div>
+    </a>
+    <a class="card" href="quimica-general/geomol/index.en.html">
+      <img class="thumb" src="quimica-general/geomol/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>GeoMol: molecular geometry</h3>
+      <p>3D VSEPR, angles, polarity and vector net dipole, with practice mode and export.</p>
+      <div class="tags"><span>3D</span><span>VSEPR</span><span>Polarity</span></div>
+    </a>
+    <a class="card" href="quimica-general/sigma-pi/index.en.html">
+      <img class="thumb" src="quimica-general/sigma-pi/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Sigma and pi bonds</h3>
+      <p>Hybridization and single, double and triple bonds in 3D; benzene with delocalized π.</p>
+      <div class="tags"><span>3D</span><span>Hybridization</span></div>
+    </a>
+    <a class="card" href="quimica-general/enlace-quimico/index.en.html">
+      <img class="thumb" src="quimica-general/enlace-quimico/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Chemical bonding 3D</h3>
+      <p>Ionic (NaCl, LiF, KBr, MgO), covalent (nonpolar and polar) and metallic (electron sea) bonding: transfer, overlap, crystal lattice, energy curves and a ΔEN predictor.</p>
+      <div class="tags"><span>3D</span><span>Bond</span><span>Electronegativity</span></div>
+    </a>
+    <a class="card" href="quimica-general/orbitales-moleculares/index.en.html">
+      <img class="thumb" src="quimica-general/orbitales-moleculares/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Molecular Orbitals in Diatomics</h3>
+      <p>3D simulator of molecular orbital theory (LCAO) in homonuclear diatomic molecules of period 1 and 2: energy diagrams, bond order, paramagnetism and shape of the σ, σ*, π and π* orbitals.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-general/radiacion-em/index.en.html">
+      <img class="thumb" src="quimica-general/radiacion-em/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Electromagnetic radiation 3D</h3>
+      <p>3D E–B wave, linear and circular polarization, Poynting vector, photon as a wave packet and the full spectrum from radio to γ rays with E = hf and effects on matter.</p>
+      <div class="tags"><span>3D</span><span>Spectrum</span><span>Photons</span></div>
+    </a>
+    <a class="card" href="quimica-general/transiciones-electronicas/index.en.html">
+      <img class="thumb" src="quimica-general/transiciones-electronicas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Electronic transitions and the Bohr atom 3D</h3>
+      <p>Levels of H, He⁺ and Li²⁺, photon absorption and emission, Lyman, Balmer and Paschen series, de Broglie waves, ionization and line spectrum.</p>
+      <div class="tags"><span>3D</span><span>Bohr</span><span>Spectra</span></div>
+    </a>
+    <a class="card" href="quimica-general/radiactividad/index.en.html">
+      <img class="thumb" src="quimica-general/radiactividad/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Radioactivity and Nuclear Chemistry</h3>
+      <p>3D simulator of radioactivity: nucleus and notation, N/Z stability band, alpha, beta and electron-capture decay, half-life, activity and carbon-14 dating.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">States of matter and forces</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/gases/index.en.html">
+      <img class="thumb" src="quimica-general/gases/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Ideal and real gases 3D</h3>
+      <p>Container with particles: laws of Boyle, Charles, Gay-Lussac and Avogadro, gas mixtures (Dalton), Maxwell–Boltzmann distribution and van der Waals deviations.</p>
+      <div class="tags"><span>3D</span><span>Gases</span><span>Maxwell–Boltzmann</span></div>
+    </a>
+    <a class="card" href="quimica-general/diagramas-de-fase/index.en.html">
+      <img class="thumb" src="quimica-general/diagramas-de-fase/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Phase diagrams 3D</h3>
+      <p>P–T diagrams of water and CO₂: phases, equilibrium curves, triple and critical points, supercritical fluid, heating curve and Clausius–Clapeyron.</p>
+      <div class="tags"><span>3D</span><span>Phases</span><span>Triple</span><span>Critical</span></div>
+    </a>
+    <a class="card" href="quimica-general/interacciones-intermoleculares/index.en.html">
+      <img class="thumb" src="quimica-general/interacciones-intermoleculares/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Intermolecular interactions 3D</h3>
+      <p>38 pairs of species: London, ion–ion, ion–dipole, dipole–dipole, quadrupole, H bond and halogen bond, with U(r) curve, thermal average and energy comparator.</p>
+      <div class="tags"><span>3D</span><span>Forces</span><span>Energy</span></div>
+    </a>
+    <a class="card" href="quimica-general/solidos-cristalinos/index.en.html">
+      <img class="thumb" src="quimica-general/solidos-cristalinos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Crystalline solids and unit cells</h3>
+      <p>3D simulator of crystalline solids: simple, body-centered and face-centered cubic cells, close packing hcp and ccp, ionic structures (NaCl, CsCl, ZnS, CaF₂), atoms per cell, coordination number, packing fraction and density.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-general/semiconductores-bandas/index.en.html">
+      <img class="thumb" src="quimica-general/semiconductores-bandas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Semiconductors and Band Theory</h3>
+      <p>Band theory in 3D: metals, insulators and semiconductors according to the width of the band gap, thermal population of electrons, n- and p-type doping, p–n junction and LED color from the gap energy.</p>
+      <div class="tags"><span>3D</span><span>Bands</span><span>Semiconductors</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Reactions and stoichiometry</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/mol-masa-molar/index.en.html">
+      <img class="thumb" src="quimica-general/mol-masa-molar/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>The mole and molar mass</h3>
+      <p>Molar mass from the periodic table, Avogadro's number, conversions among grams, moles and particles, molar volume of gases at STP and percent composition, with molecules and piles of particles in 3D.</p>
+      <div class="tags"><span>3D</span><span>Mole</span><span>Stoichiometry</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-general/estequiometria/index.en.html">
+      <img class="thumb" src="quimica-general/estequiometria/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Stoichiometry and limiting reactant 3D</h3>
+      <p>Balanced reactions in batches of molecules: limiting and excess reactant, theoretical product, leftover, conservation of mass, a gram calculator with % yield and a challenge.</p>
+      <div class="tags"><span>3D</span><span>Stoichiometry</span><span>Yield</span></div>
+    </a>
+    <a class="card" href="quimica-general/balanceo-redox/index.en.html">
+      <img class="thumb" src="quimica-general/balanceo-redox/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Redox balancing: the ion-electron method</h3>
+      <p>Balance redox reactions in acidic and basic media step by step: oxidation numbers, half-reactions, balancing of O, H and charge with electrons, and the final sum, with the electron flow in 3D.</p>
+      <div class="tags"><span>3D</span><span>Redox</span><span>Electrochemistry</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-general/nomenclatura-inorganica/index.en.html">
+      <img class="thumb" src="quimica-general/nomenclatura-inorganica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Inorganic Nomenclature</h3>
+      <p>Formulas and names of ionic compounds in 3D: charge balance, Stock, systematic and traditional nomenclature, halogen oxoanions, acids and oxoacids, with ion assembly.</p>
+      <div class="tags"><span>3D</span><span>Nomenclature</span><span>Stoichiometry</span></div>
+    </a>
+    <a class="card" href="quimica-general/quimica-ambiental-verde/index.en.html">
+      <img class="thumb" src="quimica-general/quimica-ambiental-verde/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Environmental chemistry and green chemistry</h3>
+      <p>Ozone layer and CFCs, greenhouse effect (radiative forcing of CO₂), acid rain and green chemistry in 3D: atom economy, E-factor and twelve principles with comparison of synthetic routes.</p>
+      <div class="tags"><span>3D</span><span>Environment</span><span>Green chemistry</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Solutions and equilibrium</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/coligativas/index.en.html">
+      <img class="thumb" src="quimica-general/coligativas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Solutions and colligative properties 3D</h3>
+      <p>Raoult's law, vapor-pressure lowering, boiling-point elevation, freezing-point depression and osmotic pressure with van 't Hoff factor, in beakers and a semipermeable membrane.</p>
+      <div class="tags"><span>3D</span><span>Solutions</span><span>Colligative</span></div>
+    </a>
+    <a class="card" href="quimica-general/equilibrio-quimico/index.en.html">
+      <img class="thumb" src="quimica-general/equilibrio-quimico/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Chemical equilibrium and Le Châtelier 3D</h3>
+      <p>Container with piston and molecules: quotient Q versus K, disturbances by concentration, volume, temperature (van 't Hoff), catalyst and inert gas, with ICE table, graphs and a challenge.</p>
+      <div class="tags"><span>3D</span><span>Equilibrium</span><span>Le Châtelier</span></div>
+    </a>
+    <a class="card" href="quimica-general/acido-base-titulacion/index.en.html">
+      <img class="thumb" src="quimica-general/acido-base-titulacion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Acid–base, pH and titration 3D</h3>
+      <p>Burette and beaker with indicator: strong, weak and polyprotic (H₃PO₄) acids and bases, titration curve, buffer region (Henderson–Hasselbalch), species distribution, equivalence point and indicator choice.</p>
+      <div class="tags"><span>3D</span><span>pH</span><span>Titration</span><span>Buffers</span></div>
+    </a>
+    <a class="card" href="quimica-general/solubilidad-kps/index.en.html">
+      <img class="thumb" src="quimica-general/solubilidad-kps/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Solubility and solubility product (Ksp)</h3>
+      <p>3D simulator of the solubility of sparingly soluble salts: Ksp, molar solubility, common-ion effect, pH effect, quotient Q versus Ksp and selective precipitation (AgI/AgCl).</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Thermodynamics and kinetics</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/termoquimica/index.en.html">
+      <img class="thumb" src="quimica-general/termoquimica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Thermochemistry and calorimetry 3D</h3>
+      <p>Calorimeter, specific heat, enthalpy of reaction, Hess's law and enthalpies of formation with energy-level diagrams.</p>
+      <div class="tags"><span>3D</span><span>Thermochemistry</span><span>Hess</span></div>
+    </a>
+    <a class="card" href="quimica-general/entropia-gibbs/index.en.html">
+      <img class="thumb" src="quimica-general/entropia-gibbs/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Entropy and Gibbs Free Energy</h3>
+      <p>3D simulator of entropy and Gibbs free energy: microstates and S = k·ln W, spontaneous expansion, entropy of the states of matter, ΔG = ΔH − TΔS, equilibrium temperature and relation to K.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-general/colisiones-estado-transicion/index.en.html">
+      <img class="thumb" src="quimica-general/colisiones-estado-transicion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Collisions and transition state 3D</h3>
+      <p>Collision theory (energy, orientation, temperature, catalyst) and transition state with reaction coordinate diagram, Hammond postulate and Arrhenius plot.</p>
+      <div class="tags"><span>3D</span><span>Kinetics</span><span>Arrhenius</span></div>
+    </a>
+    <a class="card" href="quimica-general/cinetica-ordenes/index.en.html">
+      <img class="thumb" src="quimica-general/cinetica-ordenes/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Kinetics: reaction orders 3D</h3>
+      <p>Integrated rate laws of order 0, 1 and 2, half-life, linearization ([A], ln[A], 1/[A]) and a mystery experiment to determine the order from initial rates.</p>
+      <div class="tags"><span>3D</span><span>Kinetics</span><span>Orders</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Electrochemistry</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/electrolisis-agua/index.en.html">
+      <img class="thumb" src="quimica-general/electrolisis-agua/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Water electrolysis 3D</h3>
+      <p>Electrolytic cell with voltage and electrolyte control, half-reactions at cathode and anode, and a molecular view of the process.</p>
+      <div class="tags"><span>3D</span><span>Electrochemistry</span><span>Redox</span></div>
+    </a>
+    <a class="card" href="quimica-general/pilas-galvanicas/index.en.html">
+      <img class="thumb" src="quimica-general/pilas-galvanicas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Galvanic cells and the Nernst equation 3D</h3>
+      <p>Cells with salt bridge and voltmeter: standard potentials, E°cell, Nernst equation, Q versus K, ΔG° = −nFE° and mass transferred as the cell discharges.</p>
+      <div class="tags"><span>3D</span><span>Electrochemistry</span><span>Nernst</span></div>
+    </a>
+    <a class="card" href="quimica-general/corrosion-pilas/index.en.html">
+      <img class="thumb" src="quimica-general/corrosion-pilas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Corrosion and protection of iron</h3>
+      <p>Corrosion of iron as a galvanic cell in a water drop: anodic and cathodic zones, effect of salt, oxygen and pH, Zn, Sn and Cu coatings, Mg sacrificial anode and a comparison of commercial cells.</p>
+      <div class="tags"><span>3D</span><span>Electrochemistry</span><span>Corrosion</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-general/oxidacion-reduccion/index.en.html">
+      <img class="thumb" src="quimica-general/oxidacion-reduccion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Oxidation and reduction: electron transfer</h3>
+      <p>3D simulator that explains what it means to be oxidized and reduced: electrons moving from the reducing to the oxidizing agent, changing oxidation number, size of cations and anions, half-reactions and oxidizing and reducing agents in six reactions.</p>
+      <div class="tags"><span>3D</span><span>Redox</span><span>Electrons</span><span>Oxidation number</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="inorganica">
+  <h2>Inorganic chemistry</h2>
+  <p>Coordination compounds, organometallic and bioinorganic chemistry, symmetry and reactivity.</p>
+  <h3 class="sub">Fundamentals</h3>
+  <div class="grid">
+    <a class="card" href="quimica-inorganica/quimica-descriptiva-grupos/index.en.html">
+      <img class="thumb" src="quimica-inorganica/quimica-descriptiva-grupos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Descriptive Chemistry of the Groups</h3>
+      <p>Trends and reactivity of alkali metals, alkaline earth metals, halogens and noble gases, and the acid–base character of period 3 oxides in 3D: radius, ionization energy, reaction with water and states of matter.</p>
+      <div class="tags"><span>3D</span><span>Groups</span><span>Trends</span></div>
+    </a>
+    <a class="card" href="quimica-inorganica/hsab-acidos-bases-duros-blandos/index.en.html">
+      <img class="thumb" src="quimica-inorganica/hsab-acidos-bases-duros-blandos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Hard and soft acids and bases (HSAB)</h3>
+      <p>Classification of cations and bases as hard, borderline or soft according to charge, radius and polarizability; qualitative pair-stability score, prediction of the direction of exchange reactions and mineral examples (Al₂O₃, HgS, Cu₂S).</p>
+      <div class="tags"><span>3D</span><span>HSAB</span><span>Bond</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-inorganica/simetria-grupos-puntuales/index.en.html">
+      <img class="thumb" src="quimica-inorganica/simetria-grupos-puntuales/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Molecular symmetry and point groups</h3>
+      <p>Symmetry elements and operations (E, Cn, σ, i, Sn) applied in 3D to H₂O, NH₃, CH₄, BF₃, SF₆, CO₂, HCl, trans-dichloroethene, benzene and a chiral molecule; point-group assignment with a decision diagram and relation to polarity and chirality.</p>
+      <div class="tags"><span>3D</span><span>Symmetry</span><span>Point groups</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Coordination compounds</h3>
+  <div class="grid">
+    <a class="card" href="quimica-inorganica/isomeria-complejos/index.en.html">
+      <img class="thumb" src="quimica-inorganica/isomeria-complejos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Isomerism · 3D Lab</h3>
+      <p>Same formula, different structure: cis/trans and fac/mer isomers in 3D models, and Werner's argument for deducing geometry by counting isomers.</p>
+      <div class="tags"><span>3D</span><span>Complexes</span><span>Isomerism</span></div>
+    </a>
+    <a class="card" href="quimica-inorganica/quiralidad-delta-lambda/index.en.html">
+      <img class="thumb" src="quimica-inorganica/quiralidad-delta-lambda/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Δ / Λ chirality in complexes</h3>
+      <p>Origin of chirality in coordination complexes and distinction between the Δ and Λ configurations in 3D models.</p>
+      <div class="tags"><span>3D</span><span>Complexes</span><span>Chirality</span></div>
+    </a>
+    <a class="card" href="quimica-inorganica/campo-cristalino/index.en.html">
+      <img class="thumb" src="quimica-inorganica/campo-cristalino/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Crystal field theory 3D</h3>
+      <p>d splitting in octahedral, tetrahedral and square-planar fields, spectrochemical series, high/low spin, CFSE and complex color from Δ.</p>
+      <div class="tags"><span>3D</span><span>Complexes</span><span>Spectrochemistry</span></div>
+    </a>
+    <a class="card" href="quimica-inorganica/nomenclatura-complejos/index.en.html">
+      <img class="thumb" src="quimica-inorganica/nomenclatura-complejos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Nomenclature and formulas of complexes</h3>
+      <p>3D simulator to name and write formulas of coordination compounds: central atom, monodentate ligands and chelates, coordination number, geometry, charge and oxidation number, alphabetical order, prefixes, anionic complexes (-ate) and salts.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-inorganica/om-complejos/index.en.html">
+      <img class="thumb" src="quimica-inorganica/om-complejos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Molecular orbitals in octahedral complexes</h3>
+      <p>3D simulator of molecular orbital theory in octahedral ML6 complexes: σ bonding, a1g, t1u, eg and t2g orbitals, Δo splitting, π effect (donor and acceptor), spectrochemical series, high and low spin, magnetism and color.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Organometallic and bioinorganic chemistry</h3>
+  <div class="grid">
+    <a class="card" href="quimica-inorganica/organometalica-18e/index.en.html">
+      <img class="thumb" src="quimica-inorganica/organometalica-18e/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Organometallics: the 18-electron rule</h3>
+      <p>3D simulator of organometallic chemistry: the 18-electron rule, electron counting by the neutral method, metal carbonyls, ferrocene, 16-electron square planar complexes and the Wilkinson catalytic cycle (oxidative addition, coordination, migratory insertion and reductive elimination).</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-inorganica/bioinorganica/index.en.html">
+      <img class="thumb" src="quimica-inorganica/bioinorganica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Bioinorganic chemistry: metals in life</h3>
+      <p>Active site of the heme group with Fe²⁺, histidine, O₂ and CO; cooperativity (Hill), the Bohr effect and CO poisoning; Zn in carbonic anhydrase, Mg in chlorophyll, Cu in azurin and Fe in cytochrome c; toxicity of Pb²⁺, Hg and Cd and chelation.</p>
+      <div class="tags"><span>3D</span><span>Bioinorganic</span><span>Hemoglobin</span><span>New</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="biologia">
+  <h2>Biology</h2>
+  <p>Cell and molecular biology: biomolecules, the cell, metabolism, genetics and signaling.</p>
+  <h3 class="sub">Biomolecules</h3>
+  <div class="grid">
+    <a class="card" href="biologia/aminoacidos-proteinas/index.en.html">
+      <img class="thumb" src="biologia/aminoacidos-proteinas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Amino acids and protein structure 3D</h3>
+      <p>Amino acids with charge by pH and pI, peptide bond, Ramachandran map by steric hindrance, α-helix and β-sheet with hydrogen bonds.</p>
+      <div class="tags"><span>3D</span><span>Peptides</span><span>Structure</span></div>
+    </a>
+    <a class="card" href="biologia/adn/index.en.html">
+      <img class="thumb" src="biologia/adn/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>DNA: structure, replication and transcription 3D</h3>
+      <p>B-DNA double helix with base pairs, replication fork, transcription and translation with codon table.</p>
+      <div class="tags"><span>3D</span><span>DNA</span><span>Genetic code</span></div>
+    </a>
+    <a class="card" href="biologia/lipidos-membrana/index.en.html">
+      <img class="thumb" src="biologia/lipidos-membrana/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Lipids and the cell membrane 3D</h3>
+      <p>Phospholipids, fluid bilayer, effect of temperature and cholesterol, passive and active transport with channels, GLUT and the Na⁺/K⁺ pump.</p>
+      <div class="tags"><span>3D</span><span>Membrane</span><span>Transport</span></div>
+    </a>
+    <a class="card" href="biologia/nucleotidos-coenzimas/index.en.html">
+      <img class="thumb" src="biologia/nucleotidos-coenzimas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Nucleotides and Coenzymes</h3>
+      <p>ATP, NAD⁺/NADH, FAD/FADH₂ and coenzyme A in 3D: modular structure (base, ribose, phosphates), precursor vitamins, ATP hydrolysis, hydride transfer and coupled energy.</p>
+      <div class="tags"><span>3D</span><span>Coenzymes</span><span>Biochemistry</span></div>
+    </a>
+  </div>
+  <h3 class="sub">The cell</h3>
+  <div class="grid">
+    <a class="card" href="biologia/celula-animal/index.en.html">
+      <img class="thumb" src="biologia/celula-animal/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Animal cell 3D</h3>
+      <p>Nucleus, reticula, Golgi, mitochondria, lysosomes, centrosome and cytoskeleton in a 3D model with cutaway, labels, functions by system and a challenge.</p>
+      <div class="tags"><span>3D</span><span>Organelles</span><span>Eukaryote</span></div>
+    </a>
+    <a class="card" href="biologia/celula-vegetal/index.en.html">
+      <img class="thumb" src="biologia/celula-vegetal/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Plant cell 3D</h3>
+      <p>Cell wall, central vacuole, chloroplasts, plasmodesmata and the remaining organelles, with animated photosynthesis and comparison with the animal cell.</p>
+      <div class="tags"><span>3D</span><span>Chloroplasts</span><span>Cell wall</span></div>
+    </a>
+    <a class="card" href="biologia/mitosis-meiosis/index.en.html">
+      <img class="thumb" src="biologia/mitosis-meiosis/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Mitosis and Meiosis</h3>
+      <p>3D simulator of cell division: cell cycle and interphase, phases of mitosis, meiosis I and II, synapsis and crossing over, independent assortment of homologous chromosomes, DNA content per cell and comparison of both processes.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Enzymes and metabolism</h3>
+  <div class="grid">
+    <a class="card" href="biologia/enzimas-cinetica/index.en.html">
+      <img class="thumb" src="biologia/enzimas-cinetica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Enzymes and enzyme kinetics 3D</h3>
+      <p>Lock-and-key and induced fit, catalytic cycle, Michaelis–Menten with an enzyme population, competitive and noncompetitive inhibition, Lineweaver–Burk, pH and temperature.</p>
+      <div class="tags"><span>3D</span><span>Enzymes</span><span>Kinetics</span></div>
+    </a>
+    <a class="card" href="biologia/metabolismo/index.en.html">
+      <img class="thumb" src="biologia/metabolismo/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Energy metabolism 3D</h3>
+      <p>Glycolysis, Krebs cycle, respiratory chain and ATP synthase, aerobic balance versus fermentation, and inhibitors (rotenone, cyanide, oligomycin, DNP).</p>
+      <div class="tags"><span>3D</span><span>ATP</span><span>Respiration</span></div>
+    </a>
+    <a class="card" href="biologia/fotosintesis/index.en.html">
+      <img class="thumb" src="biologia/fotosintesis/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Photosynthesis: light reactions and the Calvin cycle</h3>
+      <p>3D simulator of photosynthesis: chloroplast structure, light absorption, water photolysis, electron transport chain, H⁺ gradient and ATP synthase, NADPH production and the Calvin cycle with CO₂ fixation, reduction and regeneration.</p>
+      <div class="tags"><span>3D</span><span>New</span></div>
+    </a>
+    <a class="card" href="biologia/metabolismo-lipidos-aminoacidos/index.en.html">
+      <img class="thumb" src="biologia/metabolismo-lipidos-aminoacidos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Lipid and Amino Acid Metabolism</h3>
+      <p>β-oxidation of fatty acids in 3D (four reactions per cycle, FADH₂, NADH and acetyl-CoA), ATP balance by chain length, carnitine transport, transamination with PLP, the urea cycle and the fate of the carbon skeleton.</p>
+      <div class="tags"><span>3D</span><span>β-oxidation</span><span>Metabolism</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Genetics and gene expression</h3>
+  <div class="grid">
+    <a class="card" href="biologia/genetica-mendel/index.en.html">
+      <img class="thumb" src="biologia/genetica-mendel/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Mendelian genetics and Hardy–Weinberg</h3>
+      <p>Monohybrid and dihybrid Punnett squares with phenotypic ratios, χ² test against a simulated sample of offspring, and Hardy–Weinberg equilibrium with selection against the recessive and genetic drift.</p>
+      <div class="tags"><span>3D</span><span>Genetics</span><span>Populations</span><span>New</span></div>
+    </a>
+    <a class="card" href="biologia/operon-lac/index.en.html">
+      <img class="thumb" src="biologia/operon-lac/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>The lac operon and gene regulation</h3>
+      <p>Regulation of the E. coli lac operon: LacI repressor, operator, promoter and lacZYA genes, effect of lactose (allolactose) and glucose (cAMP–CAP), β-galactosidase expression level and lacI⁻ and lacOᶜ mutants in 3D.</p>
+      <div class="tags"><span>3D</span><span>Genetics</span><span>Gene regulation</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Physiology and signaling</h3>
+  <div class="grid">
+    <a class="card" href="biologia/potencial-accion/index.en.html">
+      <img class="thumb" src="biologia/potencial-accion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Membrane potential and action potential</h3>
+      <p>Nernst and Goldman equations for K⁺ and Na⁺, resting potential, Hodgkin–Huxley-type model with adjustable stimulus, threshold, refractory period and blockers (TTX, TEA), with a 3D axon where channels open and the impulse propagates.</p>
+      <div class="tags"><span>3D</span><span>Neurobiology</span><span>Electrophysiology</span><span>New</span></div>
+    </a>
+    <a class="card" href="biologia/senalizacion-celular/index.en.html">
+      <img class="thumb" src="biologia/senalizacion-celular/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Cell signaling: receptor → second messenger</h3>
+      <p>Cascade of a G protein-coupled receptor: ligand, receptor occupancy, G protein, adenylyl cyclase, cAMP, PKA and phosphodiesterase, with amplification, dose–response curves (Hill, EC50), partial agonists, antagonists, cholera toxin and comparison with a receptor tyrosine kinase.</p>
+      <div class="tags"><span>3D</span><span>Signaling</span><span>Cell biology</span><span>New</span></div>
+    </a>
+    <a class="card" href="biologia/farmacos-receptores/index.en.html">
+      <img class="thumb" src="biologia/farmacos-receptores/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Drugs and Receptors</h3>
+      <p>Drug–receptor interaction in 3D: occupancy according to Kd, agonists, partial agonists and antagonists, dose–response curves (EC₅₀), competitive antagonism with curve shift and Lipinski's rules for oral absorption.</p>
+      <div class="tags"><span>3D</span><span>Drugs</span><span>Lipinski</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Ecology, microorganisms and health</h3>
+  <div class="grid">
+    <a class="card" href="biologia/poblaciones-ecosistemas/index.en.html">
+      <img class="thumb" src="biologia/poblaciones-ecosistemas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Populations and ecosystems</h3>
+      <p>3D ecology simulator: levels of organisation, exponential and logistic growth, carrying capacity, the predator–prey cycle (culpeo fox and degu), competition with an invasive species and the effects of habitat loss and hunting.</p>
+      <div class="tags"><span>3D</span><span>Ecology</span><span>Populations</span><span>Chile</span></div>
+    </a>
+    <a class="card" href="biologia/epidemias-vacunas/index.en.html">
+      <img class="thumb" src="biologia/epidemias-vacunas/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Epidemics, the immune system and vaccines</h3>
+      <p>3D epidemic simulator: person-to-person transmission with the SIR model, the reproduction number R₀ and effective R, prevention measures, immune defences, vaccines and herd immunity.</p>
+      <div class="tags"><span>3D</span><span>SIR</span><span>Vaccines</span><span>Health</span></div>
+    </a>
+    <a class="card" href="biologia/microorganismos/index.en.html">
+      <img class="thumb" src="biologia/microorganismos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Microorganisms and biotechnology</h3>
+      <p>3D microorganism simulator: structure and size of bacteria, yeasts and viruses, the bacterial growth curve, a virus’s lytic cycle, fungi, antibiotic resistance and biotechnology: fermentation, yoghurt and copper biomining in Chile.</p>
+      <div class="tags"><span>3D</span><span>Bacteria</span><span>Viruses</span><span>Biotechnology</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="laboratorio">
+  <h2>Laboratory techniques</h2>
+  <p>Experimental techniques for separation, preparation, analysis and molecular biology, with the setup, theory and calculations involved.</p>
+  <h3 class="sub">Separation and purification</h3>
+  <div class="grid">
+    <a class="card" href="quimica-organica/destilacion/index.en.html">
+      <img class="thumb" src="quimica-organica/destilacion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Simple and Fractional Distillation</h3>
+      <p>3D setup for simple and fractional distillation of ideal binary mixtures (Raoult's law): temperature–composition diagram, theoretical plates, distillate composition and distillation curve.</p>
+      <div class="tags"><span>3D</span><span>Laboratory</span></div>
+    </a>
+    <a class="card" href="quimica-organica/extraccion-liquido-liquido/index.en.html">
+      <img class="thumb" src="quimica-organica/extraccion-liquido-liquido/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Liquid–liquid extraction</h3>
+      <p>3D separatory funnel: partition coefficient, phases by density, multiple extractions with small portions and acid–base extraction according to pH and pKa.</p>
+      <div class="tags"><span>3D</span><span>Laboratory</span></div>
+    </a>
+    <a class="card" href="quimica-organica/recristalizacion/index.en.html">
+      <img class="thumb" src="quimica-organica/recristalizacion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Recrystallization</h3>
+      <p>Purification of solids by recrystallization: solubility versus temperature curves, minimum volume of hot solvent, cooling rate, crystal formation and yield.</p>
+      <div class="tags"><span>3D</span><span>Laboratory</span></div>
+    </a>
+    <a class="card" href="quimica-organica/cromatografia/index.en.html">
+      <img class="thumb" src="quimica-organica/cromatografia/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Thin-layer and column chromatography</h3>
+      <p>TLC plate and silica column in 3D: polarity of compounds and eluent, retention factor Rf, resolution between spots and column elution chromatogram.</p>
+      <div class="tags"><span>3D</span><span>Laboratory</span></div>
+    </a>
+    <a class="card" href="quimica-organica/punto-fusion/index.en.html">
+      <img class="thumb" src="quimica-organica/punto-fusion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Melting Point and Purity</h3>
+      <p>Capillary and melting-point apparatus in 3D: melting range, depression by impurities (eutectic), heating rate and mixed melting point to identify compounds.</p>
+      <div class="tags"><span>3D</span><span>Laboratory</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Preparation and synthesis</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/disoluciones-diluciones/index.en.html">
+      <img class="thumb" src="quimica-general/disoluciones-diluciones/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Solutions and dilutions</h3>
+      <p>Molar, percent and molal concentration with a 3D volumetric flask, preparing solutions from a solid, dilution with C₁V₁ = C₂V₂ and mixing of solutions, with visible solute particles.</p>
+      <div class="tags"><span>3D</span><span>Solutions</span><span>Laboratory</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-organica/sintesis-aspirina/index.en.html">
+      <img class="thumb" src="quimica-organica/sintesis-aspirina/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Synthesis of aspirin</h3>
+      <p>Acetylation of salicylic acid with acetic anhydride: step-by-step mechanism, limiting and excess reagent, theoretical and percent yield, effect of temperature, time and catalyst, and a purity test with FeCl₃.</p>
+      <div class="tags"><span>3D</span><span>Laboratory</span><span>Synthesis</span><span>New</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Quantitative analysis</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/acido-base-titulacion/index.en.html">
+      <img class="thumb" src="quimica-general/acido-base-titulacion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Acid–base, pH and titration 3D</h3>
+      <p>Burette and beaker with indicator: strong, weak and polyprotic (H₃PO₄) acids and bases, titration curve, buffer region (Henderson–Hasselbalch), species distribution, equivalence point and indicator choice.</p>
+      <div class="tags"><span>3D</span><span>pH</span><span>Titration</span><span>Buffers</span></div>
+    </a>
+    <a class="card" href="quimica-general/gravimetria/index.en.html">
+      <img class="thumb" src="quimica-general/gravimetria/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Gravimetric analysis</h3>
+      <p>Gravimetric determination of chloride, sulfate, iron and nickel: precipitation with excess reagent, digestion, filtration and ignition to constant mass, gravimetric factor and the effect of coprecipitation and residual moisture.</p>
+      <div class="tags"><span>3D</span><span>Analysis</span><span>Laboratory</span><span>New</span></div>
+    </a>
+    <a class="card" href="quimica-general/espectrofotometria/index.en.html">
+      <img class="thumb" src="quimica-general/espectrofotometria/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Spectrophotometry and the Beer–Lambert law</h3>
+      <p>3D UV-Vis spectrophotometer: transmittance and absorbance, Beer–Lambert law, spectrum and λmax, calibration curve with linear regression and determination of an unknown sample.</p>
+      <div class="tags"><span>3D</span><span>Laboratory</span></div>
+    </a>
+    <a class="card" href="quimica-general/cifras-incertidumbre/index.en.html">
+      <img class="thumb" src="quimica-general/cifras-incertidumbre/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Significant Figures and Uncertainty</h3>
+      <p>Precision versus accuracy with a 3D target, random and systematic error, laboratory instruments with their uncertainty, significant figures in sums and products and propagation of uncertainties.</p>
+      <div class="tags"><span>3D</span><span>Laboratory</span></div>
+    </a>
+  </div>
+  <h3 class="sub">Qualitative analysis and molecular biology</h3>
+  <div class="grid">
+    <a class="card" href="quimica-general/ensayo-a-la-llama/index.en.html">
+      <img class="thumb" src="quimica-general/ensayo-a-la-llama/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Flame test and quantum transitions</h3>
+      <p>Relates the flame color of each element to the electronic transitions between energy levels.</p>
+      <div class="tags"><span>3D</span><span>Spectra</span><span>Atomic structure</span></div>
+    </a>
+    <a class="card" href="biologia/pcr-electroforesis/index.en.html">
+      <img class="thumb" src="biologia/pcr-electroforesis/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>PCR and gel electrophoresis</h3>
+      <p>Thermocycler with denaturation, primer annealing and extension, 2ⁿ exponential amplification, effect of annealing temperature (Tm) and reading of bands on an agarose gel with a molecular-weight ladder.</p>
+      <div class="tags"><span>3D</span><span>PCR</span><span>Molecular biology</span><span>New</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="ciencias-tierra">
+  <h2>Earth sciences</h2>
+  <p>Plate tectonics, earthquakes and volcanoes, rocks and fossils, and the climate system.</p>
+  <div class="grid">
+    <a class="card" href="ciencias-tierra/tectonica-sismos/index.en.html">
+      <img class="thumb" src="ciencias-tierra/tectonica-sismos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Plate tectonics and earthquakes</h3>
+      <p>3D plate tectonics simulator: convergent (Nazca subduction beneath Chile), divergent and transform boundaries, mantle convection, P and S seismic waves, seismogram, distance to the epicentre and magnitude.</p>
+      <div class="tags"><span>3D</span><span>Plates</span><span>Earthquakes</span><span>Chile</span></div>
+    </a>
+    <a class="card" href="ciencias-tierra/volcanes/index.en.html">
+      <img class="thumb" src="ciencias-tierra/volcanes/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Volcanoes and eruptions</h3>
+      <p>3D volcano simulator: magma chamber and vent, effusive and explosive eruptions depending on the magma’s silica and gas content, ash, lahars, technical alerts and Chile’s volcanoes, and benefits such as geothermal energy.</p>
+      <div class="tags"><span>3D</span><span>Volcanoes</span><span>Magma</span><span>Chile</span></div>
+    </a>
+    <a class="card" href="ciencias-tierra/rocas-fosiles/index.en.html">
+      <img class="thumb" src="ciencias-tierra/rocas-fosiles/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Rocks, strata and fossils</h3>
+      <p>3D geology simulator: igneous, sedimentary and metamorphic rocks, the rock cycle, formation of strata, fossilisation, the principle of superposition, intrusions, index fossils, uplift and erosion.</p>
+      <div class="tags"><span>3D</span><span>Rocks</span><span>Fossils</span><span>Strata</span></div>
+    </a>
+    <a class="card" href="ciencias-tierra/clima/index.en.html">
+      <img class="thumb" src="ciencias-tierra/clima/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Climate and climate change</h3>
+      <p>3D simulator of the climate system: Earth’s energy balance, albedo, the natural greenhouse effect, ice and water-vapour feedbacks, rising CO₂ with real data and future scenarios.</p>
+      <div class="tags"><span>3D</span><span>Climate</span><span>CO₂</span><span>Data</span></div>
+    </a>
+  </div>
+</section>
+
+<section id="fisica">
+  <h2>Physics</h2>
+  <p>Motion, forces and energy; electricity, waves and light; astronomy and cosmology.</p>
+  <div class="grid">
+    <a class="card" href="fisica/sistema-solar/index.en.html">
+      <img class="thumb" src="fisica/sistema-solar/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Solar System 3D</h3>
+      <p>The Sun, the eight planets, Pluto, moons and belts with fact sheets for each body, scale sizes, Kepler's laws, weight calculator and a challenge.</p>
+      <div class="tags"><span>3D</span><span>Planets</span><span>Kepler</span></div>
+    </a>
+    <a class="card" href="fisica/cinematica/index.en.html">
+      <img class="thumb" src="fisica/cinematica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Kinematics: uniform and accelerated motion</h3>
+      <p>3D kinematics simulator: position, displacement, uniform and uniformly accelerated linear motion, x–t and v–t graphs, braking distance and two objects meeting.</p>
+      <div class="tags"><span>3D</span><span>Uniform</span><span>Accelerated</span><span>Graphs</span></div>
+    </a>
+    <a class="card" href="fisica/fuerzas-newton/index.en.html">
+      <img class="thumb" src="fisica/fuerzas-newton/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Forces and Newton’s laws</h3>
+      <p>3D simulator of forces: weight and gravity on different bodies, elastic force and Hooke’s law, static and kinetic friction, and Newton’s three laws with a free-body diagram.</p>
+      <div class="tags"><span>3D</span><span>Newton</span><span>Friction</span><span>Hooke</span></div>
+    </a>
+    <a class="card" href="fisica/energia-mecanica/index.en.html">
+      <img class="thumb" src="fisica/energia-mecanica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Mechanical energy, work and power</h3>
+      <p>3D energy simulator: work done by a force, gravitational potential and kinetic energy on a track, conservation of mechanical energy, dissipation by friction and the power of a crane.</p>
+      <div class="tags"><span>3D</span><span>Energy</span><span>Work</span><span>Power</span></div>
+    </a>
+    <a class="card" href="fisica/momentum-choques/index.en.html">
+      <img class="thumb" src="fisica/momentum-choques/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Momentum and collisions</h3>
+      <p>3D momentum simulator: impulse and average force (airbag), elastic, inelastic and partially elastic collisions, different masses and recoil on an air track.</p>
+      <div class="tags"><span>3D</span><span>Momentum</span><span>Impulse</span><span>Collisions</span></div>
+    </a>
+    <a class="card" href="fisica/electrostatica/index.en.html">
+      <img class="thumb" src="fisica/electrostatica/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Electrostatics: charging and electric force</h3>
+      <p>3D electrostatics simulator: electric charge, charging by friction with the triboelectric series, by contact and by induction on an electroscope, grounding and Coulomb’s law.</p>
+      <div class="tags"><span>3D</span><span>Charge</span><span>Electroscope</span><span>Coulomb</span></div>
+    </a>
+    <a class="card" href="fisica/circuitos/index.en.html">
+      <img class="thumb" src="fisica/circuitos/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Series and parallel electric circuits</h3>
+      <p>3D circuit simulator: open and closed circuits, Ohm’s law, series and parallel connection of bulbs, equivalent resistance, a burnt-out bulb and electric power.</p>
+      <div class="tags"><span>3D</span><span>Ohm</span><span>Series</span><span>Parallel</span></div>
+    </a>
+    <a class="card" href="fisica/ondas-sonido/index.en.html">
+      <img class="thumb" src="fisica/ondas-sonido/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Waves and sound</h3>
+      <p>3D sound wave simulator: air particles forming compressions and rarefactions, amplitude and intensity, frequency and pitch, speed in different media, echoes and how the ear works, with an audible tone.</p>
+      <div class="tags"><span>3D</span><span>Sound</span><span>Frequency</span><span>Echo</span></div>
+    </a>
+    <a class="card" href="fisica/optica-ojo/index.en.html">
+      <img class="thumb" src="fisica/optica-ojo/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>Lenses and the human eye</h3>
+      <p>3D optics simulator: rays through a converging lens, real inverted images, the magnifying glass, the thin-lens equation, the eye and accommodation, myopia and hyperopia with their corrective lenses.</p>
+      <div class="tags"><span>3D</span><span>Lenses</span><span>Eye</span><span>Vision</span></div>
+    </a>
+    <a class="card" href="fisica/universo-expansion/index.en.html">
+      <img class="thumb" src="fisica/universo-expansion/miniatura.webp" alt="" loading="lazy" decoding="async" width="560" height="350">
+      <h3>The expanding universe</h3>
+      <p>3D simulator of the expanding universe: galaxy redshift, Hubble’s law, expansion without a centre, the age of the universe, its history since the Big Bang and astronomy at Chile’s observatories.</p>
+      <div class="tags"><span>3D</span><span>Hubble</span><span>Big Bang</span><span>Astronomy</span></div>
+    </a>
+  </div>
+</section>
+<p class="empty" id="empty" hidden>No simulations match your search.</p>
+</main>
+
+<footer>
+<div class="fgrid">
+  <p style="margin:0;max-width:70ch">Developed at the MACEDONIA Laboratory, Universidad Metropolitana de Ciencias de la Educación (UMCE), Chile. Initially created with Gemini and ChatGPT; optimized and improved with Claude. MIT license.</p>
+  <nav aria-label="Teacher resources"><a href="guias/en/index.html">Teacher guides</a><a href="curriculo.en.html">Curriculum coverage</a><a href="https://lab-macedonia.github.io/sitio-web/" target="_blank" rel="noopener">MACEDONIA Laboratory website</a><a href="https://github.com/lab-macedonia/simulaciones-quimica">Code on GitHub</a></nav>
+</div>
+</footer>
+</div>
+<button id="toTop" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button>
+<script>
+(function(){
+'use strict';
+var D=document,en=D.documentElement.lang==='en',$=function(s,r){return (r||D).querySelector(s)},$$=function(s,r){return [].slice.call((r||D).querySelectorAll(s))};
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+var slug=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')};
+var norm=function(s){return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'')};
+/* Tema */
+var root=D.documentElement,th=store.get('portada:tema',null);if(th)root.setAttribute('data-theme',th);
+$('#bTheme').addEventListener('click',function(){var dark=root.getAttribute('data-theme')?root.getAttribute('data-theme')==='dark':matchMedia('(prefers-color-scheme: dark)').matches;th=dark?'light':'dark';root.setAttribute('data-theme',th);store.set('portada:tema',th)});
+/* Tarjetas: miniatura de respaldo e insignias */
+var cards=$$('main section:not(#recientes) .card');
+function prep(c){
+  var img=$('.thumb',c),fail=function(){var d=D.createElement('div');d.className='noimg';d.setAttribute('aria-hidden','true');d.textContent=$('h3',c).textContent.trim().charAt(0);img.replaceWith(d)};
+  if(img){img.addEventListener('error',fail);if(img.complete&&!img.naturalWidth&&img.getAttribute('src'))fail()}
+  var b=D.createElement('div');b.className='badges';
+  $$('.tags span',c).forEach(function(s){var t=s.textContent.trim();if(t==='3D'){b.insertAdjacentHTML('beforeend','<span>3D</span>');s.className='t-hide'}else if(t==='Nuevo'||t==='New'){b.insertAdjacentHTML('afterbegin','<span class="new">'+t+'</span>');s.className='t-hide';c.dataset.nuevo='1'}});
+  if(b.children.length)c.appendChild(b);
+}
+cards.forEach(prep);
+/* Menú de áreas: subtemas generados desde las secciones */
+$$('main section[id]:not(#recientes)').forEach(function(s){
+  var col=$('#dd-areas .col[data-area="'+s.id+'"]');var n=$$('.card',s).length,h2=$('h2',s);
+  h2.insertAdjacentHTML('beforeend',' <span class="n">'+n+'</span>');
+  if(!col)return;var a=$('a',col);a.insertAdjacentHTML('beforeend','<span>'+n+'</span>');
+  var subs=$$('.sub',s);if(!subs.length)return;var ul=D.createElement('ul');
+  subs.forEach(function(h){h.id=h.id||s.id+'-'+slug(h.textContent);ul.insertAdjacentHTML('beforeend','<li><a href="#'+h.id+'">'+h.textContent+'</a></li>')});col.appendChild(ul);
+});
+var ex=D.createElement('div');ex.className='extra';$$('#dd-rec a').slice(0,2).forEach(function(a){var b=D.createElement('a');b.href=a.getAttribute('href');b.textContent=$('b',a).textContent;ex.appendChild(b)});$('#dd-areas').appendChild(ex);
+/* Desplegables */
+var btns=$$('.dd-btn'),menu=$('#menu'),bMenu=$('#bMenu');
+function close(except){btns.forEach(function(b){if(b===except)return;b.setAttribute('aria-expanded','false');$('#'+b.getAttribute('aria-controls')).hidden=true})}
+function closeAll(){close();menu.classList.remove('open');bMenu.setAttribute('aria-expanded','false')}
+btns.forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var o=b.getAttribute('aria-expanded')!=='true';close(b);b.setAttribute('aria-expanded',String(o));$('#'+b.getAttribute('aria-controls')).hidden=!o})});
+bMenu.addEventListener('click',function(e){e.stopPropagation();var o=!menu.classList.contains('open');menu.classList.toggle('open',o);bMenu.setAttribute('aria-expanded',String(o));if(o){var f=btns[0];f.setAttribute('aria-expanded','true');$('#dd-areas').hidden=false}else close()});
+D.addEventListener('click',function(e){if(!e.target.closest('.dd-panel')&&!e.target.closest('#menu.open'))closeAll()});
+$$('.dd-panel a, .menu a').forEach(function(a){a.addEventListener('click',function(){var h=a.getAttribute('href');if(h.charAt(0)==='#')setArea('');closeAll()})});
+D.addEventListener('keydown',function(e){if(e.key==='Escape'){var open=$('.dd-btn[aria-expanded=true]');closeAll();if(open)open.focus()}});
+/* Filtros: búsqueda, área y nuevas */
+var q=$('#q'),qn=$('#qn'),area='',idx=cards.map(function(c){return norm(c.textContent)});
+function apply(){
+  var t=norm(q.value.trim()),ws=t?t.split(/\s+/):[],k=0,seen={};
+  $$('main section[id]:not(#recientes)').forEach(function(s){
+    var inArea=!area||area==='nuevo'||s.id===area;
+    $$('.card',s).forEach(function(c){var i=cards.indexOf(c);var ok=inArea&&(area!=='nuevo'||c.dataset.nuevo)&&ws.every(function(w){return idx[i].indexOf(w)>-1});c.hidden=!ok;if(ok&&!seen[c.getAttribute('href')]){seen[c.getAttribute('href')]=1;k++}});
+    $$('.grid',s).forEach(function(g){var v=!!$('.card:not([hidden])',g);g.hidden=!v;var p=g.previousElementSibling;if(p&&p.classList.contains('sub'))p.hidden=!v});
+    s.hidden=!$('.card:not([hidden])',s);
+  });
+  var filt=!!(t||area);qn.textContent=filt?(k+(en?' result':' resultado')+(k===1?'':'s')):'';$('#empty').hidden=k>0;
+  $('#recientes').hidden=filt||!$('#recientes .card');
+}
+function setArea(a){area=a;$$('#chips .chip').forEach(function(c){c.setAttribute('aria-pressed',String(c.dataset.f===a))});apply()}
+q.addEventListener('input',apply);
+$$('#chips .chip').forEach(function(c){c.addEventListener('click',function(){setArea(c.dataset.f===area?'':c.dataset.f);var m=$('main');if(m.getBoundingClientRect().top<stick()||area)window.scrollTo({top:m.offsetTop-stick()-8,behavior:'smooth'})})});
+D.addEventListener('keydown',function(e){if(e.key==='/'&&!/input|textarea/i.test(D.activeElement.tagName)){e.preventDefault();q.focus()}});
+function stick(){return Math.round($(".filters").getBoundingClientRect().height+$(".topbar").getBoundingClientRect().height)}
+function setStick(){root.style.setProperty("--stick",stick()+"px")}setStick();addEventListener("resize",setStick);
+/* Vista imágenes / lista */
+var vG=$('#vGrid'),vL=$('#vList');function view(v){D.body.classList.toggle('list',v==='list');vG.setAttribute('aria-pressed',String(v!=='list'));vL.setAttribute('aria-pressed',String(v==='list'));store.set('portada:vista',v)}
+vG.addEventListener('click',function(){view('grid')});vL.addEventListener('click',function(){view('list')});view(store.get('portada:vista','grid'));
+/* Visto recientemente (solo en este navegador) */
+var rec=store.get('portada:recientes',[]);
+cards.forEach(function(c){c.addEventListener('click',function(){var h=c.getAttribute('href');rec=[h].concat(rec.filter(function(x){return x!==h})).slice(0,6);store.set('portada:recientes',rec)})});
+var rg=$('#recientes .grid');rec.forEach(function(h){var c=cards.filter(function(x){return x.getAttribute('href')===h})[0];if(c){var k=c.cloneNode(true);k.dataset.area=c.closest('section').id;rg.appendChild(k)}});
+$('#recientes').hidden=!rg.children.length;
+/* Mosaico de la portada */
+var pool=cards.filter(function(c){return $('img.thumb',c)}),m=$('#mosaic'),used={};
+for(var i=0;i<9&&pool.length;i++){var j=Math.floor(Math.random()*pool.length),c=pool.splice(j,1)[0];if(used[c.getAttribute('href')]){i--;continue}used[c.getAttribute('href')]=1;
+  var a=D.createElement('a');a.href=c.getAttribute('href');a.tabIndex=-1;a.title=$('h3',c).textContent;var im=D.createElement('img');im.alt='';im.src=$('img.thumb',c).getAttribute('src');im.onerror=function(){this.parentNode.remove()};a.appendChild(im);m.appendChild(a)}
+/* Volver arriba */
+var tt=$('#toTop');addEventListener('scroll',function(){tt.classList.toggle('on',scrollY>900)},{passive:true});tt.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'});q.focus({preventScroll:true})});
+/* Sin conexión (PWA) — disabled in vendored OMNIX bundle */
+})();
+</script>
+</body>
+</html>

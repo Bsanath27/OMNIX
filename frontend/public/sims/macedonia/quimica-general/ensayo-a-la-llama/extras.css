@@ -1,0 +1,36 @@
+/* Extras de Ensayo a la llama: reubica la barra y la lección del kit para no tapar paneles, y estiliza «Muestra problema». */
+html .sk-bar{bottom:104px;right:auto;left:50%;transform:translateX(-50%)}
+html .sk-dock{bottom:168px;width:min(600px,calc(100vw - 780px));min-width:340px}
+@media (max-width:1100px){html .sk-dock{width:calc(100vw - 16px);min-width:0;bottom:104px}html .sk-bar{left:auto;right:8px;transform:none;bottom:104px}}
+#mystery-card{position:absolute;z-index:12;left:50%;top:64px;transform:translateX(-50%);width:min(520px,calc(100vw - 24px));background:rgba(13,18,30,.94);border:1px solid rgba(129,140,248,.5);border-radius:14px;padding:14px 16px;box-shadow:0 14px 40px -8px rgba(0,0,0,.8);color:#e2e8f0}
+#mystery-card[hidden]{display:none}
+#mystery-card h3{margin:0 0 4px;font-size:.95rem;font-weight:700;color:#fff}
+#mystery-card p{margin:0 0 8px;font-size:.78rem;line-height:1.5;color:#cbd5e1}
+#mystery-card .opts{display:flex;flex-wrap:wrap;gap:6px}
+#mystery-card .opts button{padding:6px 11px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:.78rem;cursor:pointer}
+#mystery-card .opts button:hover:not(:disabled){border-color:#a5b4fc}
+#mystery-card .opts button.ok{background:#047857;border-color:#34d399;color:#fff}
+#mystery-card .opts button.no{background:#7f1d1d;border-color:#f87171;color:#fff}
+#mystery-card .row{display:flex;gap:8px;align-items:center;justify-content:space-between;margin-top:8px}
+#mystery-card .fb{font-size:.8rem;line-height:1.45;min-height:2.6em}
+#mystery-card .fb.ok{color:#6ee7b7}#mystery-card .fb.no{color:#fca5a5}
+#mystery-card .tools button{padding:5px 10px;border-radius:8px;border:1px solid #475569;background:#1e293b;color:#e2e8f0;font-size:.74rem;cursor:pointer}
+#btn-mystery{padding:6px 12px;border-radius:6px;border:1px solid rgba(251,191,36,.5);background:rgba(120,53,15,.5);color:#fde68a;font-size:.75rem;display:flex;align-items:center;gap:6px;cursor:pointer}
+#btn-mystery:hover{background:rgba(146,64,14,.7)}
+/* Paneles colapsables y vista despejada */
+.k-tab{flex:none;display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:7px 11px;border-radius:12px;border:1px solid rgba(71,85,105,.7);background:rgba(15,23,42,.85);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#cbd5e1;font-size:.7rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.k-tab:hover{color:#fff;border-color:rgba(129,140,248,.6)}
+.k-tab:focus-visible,#k-clean:focus-visible{outline:2px solid #818cf8;outline-offset:2px}
+.k-tab svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.k-tab[aria-expanded=false] svg{transform:rotate(-90deg)}
+.k-pan.k-col{bottom:auto;width:auto}
+.k-pan.k-col>:not(.k-tab){display:none!important}
+#k-clean[aria-pressed=true]{background:rgba(99,102,241,.35);color:#fff}
+body.k-clean .k-pan,body.k-clean .k-spec{display:none!important}
+@media (max-width:640px){
+  body>header{padding-left:8px;padding-right:8px}
+  body>header h1{display:none}
+  body>header .space-x-3>div:first-child{padding:4px}
+  #btn-cobalt>span:first-of-type{display:none}
+  #btn-audio,#btn-cobalt,#btn-clean,#btn-mystery{padding-left:7px;padding-right:7px}
+}

@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="es" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mecanismos SN1 · SN2 · E1 · E2 — Simulador 3D</title>
+  <meta name="description" content="Simulador 3D interactivo de los mecanismos de sustitución nucleofílica y eliminación: geometrías, flechas de electrones, orbitales, perfiles de energía y predictor de mecanismo.">
+  <meta name="color-scheme" content="dark light">
+  <link rel="stylesheet" href="style.css?v=20261028a">
+<script defer src="../../kit/langswitch.js?v=20261018a"></script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15l12.5-7.5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-restart" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.8-6.3M3.5 4v4.8h4.8"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M6 5v14M19 5.5v13L9 12z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M18 5v14M5 5.5v13L15 12z"/></symbol>
+    <symbol id="i-loop" viewBox="0 0 24 24"><path d="M17 3l3.5 3.5L17 10M4 11V9.5A3 3 0 0 1 7 6.5h13M7 21l-3.5-3.5L7 14M20 13v1.5a3 3 0 0 1-3 3H4"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M4 8h3l1.5-2h7L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM12 17a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM9.1 9a3 3 0 0 1 5.8 1c0 2-2.9 2.4-2.9 4.4M12 17.6h.01"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+    <symbol id="i-panel" viewBox="0 0 24 24"><path d="M3.5 5h17v14h-17zM14.5 5v14"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 12.5l9 5 9-5M3 16.5l9 5 9-5"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12zM12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></symbol>
+    <symbol id="i-eyeoff" viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.1M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6M9.9 9.9a3 3 0 0 0 4.2 4.2"/></symbol>
+  </defs>
+</svg>
+
+<div id="app">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true"></span>
+      <div class="brand-text">
+        <h1 class="brand-title">Mecanismos de sustitución y eliminación</h1>
+        <small>Simulador 3D · química orgánica</small>
+      </div>
+    </div>
+
+    <nav class="mech-tabs" role="tablist" aria-label="Mecanismo">
+      <button role="tab" class="mech-tab" data-mech="sn2" style="--mc:var(--c-sn2)"><b>SN2</b><span>bimolecular</span></button>
+      <button role="tab" class="mech-tab" data-mech="sn1" style="--mc:var(--c-sn1)"><b>SN1</b><span>unimolecular</span></button>
+      <button role="tab" class="mech-tab" data-mech="e2" style="--mc:var(--c-e2)"><b>E2</b><span>bimolecular</span></button>
+      <button role="tab" class="mech-tab" data-mech="e1" style="--mc:var(--c-e1)"><b>E1</b><span>unimolecular</span></button>
+    </nav>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="btnSnap" title="Capturar imagen (PNG)" aria-label="Capturar imagen"><svg class="ic"><use href="#i-camera"/></svg></button>
+      <button class="icon-btn" id="btnFull" title="Pantalla completa" aria-label="Pantalla completa"><svg class="ic"><use href="#i-expand"/></svg></button>
+      <button class="icon-btn" id="btnTheme" title="Cambiar tema claro/oscuro" aria-label="Cambiar tema"><svg class="ic"><use href="#i-sun"/></svg></button>
+      <button class="icon-btn" id="btnHelp" title="Ayuda y atajos (?)" aria-label="Ayuda"><svg class="ic"><use href="#i-help"/></svg></button>
+      <button class="icon-btn" id="btnPanel" title="Mostrar/ocultar panel (P)" aria-label="Panel" aria-controls="panel" aria-expanded="true"><svg class="ic"><use href="#i-panel"/></svg></button>
+    </div>
+  </header>
+
+  <main class="stage">
+    <div id="canvas-container" class="viewport" role="group" aria-roledescription="visor 3D" aria-label="Visor 3D de la reacción"></div>
+    <div class="vignette" aria-hidden="true"></div>
+
+    <!-- HUD: etapa actual -->
+    <div class="hud hud-phase" id="phaseBadge" aria-live="polite">
+      <span class="ph-step" id="phStep">Etapa 1 / 3</span>
+      <span class="ph-name" id="phName"></span>
+      <span class="ph-ts" id="phTs" hidden>[‡]</span>
+    </div>
+
+    <button class="icon-btn k-clean-btn" id="btnClean" title="Ocultar los paneles para ver toda la simulación (O)" aria-label="Ocultar los paneles" aria-pressed="false"><svg class="ic"><use href="#i-eyeoff"/></svg></button>
+    <div class="hud-col" id="hudCol">
+    <section class="hud hud-eq" id="eqBox" aria-label="Datos en vivo">
+      <div class="eq-head">
+        <span class="eq-chip" id="eqChip">SN2</span>
+        <span class="eq-name" id="eqName"></span>
+        <button class="hud-x" id="eqToggle" title="Contraer / expandir" aria-label="Datos en vivo" aria-controls="eqBody" aria-expanded="true"><svg class="ic hud-chev"><use href="#i-chev"/></svg></button>
+      </div>
+      <div class="eq-body" id="eqBody"></div>
+      <div class="seg" id="variantSeg" role="group" aria-label="Variante" hidden></div>
+    </section>
+
+    <section class="hud hud-layers" aria-label="Capas del visor">
+      <button class="layers-head" id="layersHead" aria-expanded="true"><svg class="ic"><use href="#i-layers"/></svg><span>Capas</span><svg class="ic hud-chev"><use href="#i-chev"/></svg></button>
+      <div class="layers-body" id="layersBody"></div>
+      <div class="views">
+        <span class="lbl">Vista</span>
+        <div class="seg" id="viewSeg" role="group" aria-label="Vista de cámara"></div>
+      </div>
+    </section>
+
+    </div>
+
+    <!-- HUD: leyenda dinámica -->
+    <section class="hud hud-legend" id="legend" aria-label="Leyenda" hidden><button class="layers-head" id="legendHead" aria-controls="legendBody" aria-expanded="true"><span>Leyenda</span><svg class="ic hud-chev"><use href="#i-chev"/></svg></button><div class="lg-body" id="legendBody"></div></section>
+
+    <!-- Panel lateral -->
+    <aside class="panel" id="panel">
+      <div class="panel-head">
+      <div class="panel-tabs" role="tablist">
+        <button role="tab" class="ptab is-on" data-tab="mec" aria-selected="true">Mecanismo</button>
+        <button role="tab" class="ptab" data-tab="ene" aria-selected="false">Energía</button>
+        <button role="tab" class="ptab" data-tab="pre" aria-selected="false">¿Cuál predomina?</button>
+      </div>
+      <button class="hud-x panel-x" id="btnPanelX" title="Ocultar panel (P)" aria-label="Ocultar panel" aria-controls="panel"><svg class="ic"><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="panel-body" tabindex="0">
+        <!-- ===== Mecanismo ===== -->
+        <div class="tabpane is-on" id="tab-mec" role="tabpanel">
+          <div class="card phase-card">
+            <div class="card-kicker" id="pcKicker">Etapa</div>
+            <h2 id="pcTitle"></h2>
+            <p id="pcText"></p>
+          </div>
+
+          <div class="stepper" id="stepper" aria-label="Etapas del mecanismo"></div>
+
+          <div class="card">
+            <div class="card-kicker">Medidas en vivo</div>
+            <table class="meas" id="measTable"><tbody></tbody></table>
+            <div class="extras" id="extras"></div>
+          </div>
+
+          <div class="card kin">
+            <div class="card-kicker">Cinética</div>
+            <div class="rate-law" id="rateLaw"></div>
+            <p class="muted" id="rateNote"></p>
+            <div class="sliders">
+              <label><span>[R–Br]</span><input type="range" id="kS" min="0" max="4" step="1" value="2"><output id="kSo">×1</output></label>
+              <label><span id="kNuLbl">[Nu⁻]</span><input type="range" id="kN" min="0" max="4" step="1" value="2"><output id="kNo">×1</output></label>
+            </div>
+            <div class="rate-meter">
+              <div class="rate-bar"><i id="rateFill"></i></div>
+              <div class="rate-val">v / v₀ = <b id="rateVal">1,0</b></div>
+            </div>
+            <p class="muted small" id="rateMsg"></p>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker">Ideas clave</div>
+            <ul class="ideas" id="ideas"></ul>
+          </div>
+        </div>
+
+        <!-- ===== Energía ===== -->
+        <div class="tabpane" id="tab-ene" role="tabpanel" hidden>
+          <div class="card">
+            <div class="card-kicker">Perfil de energía</div>
+            <canvas id="energyCanvas" class="energy"></canvas>
+            <p class="muted small">Haz clic o arrastra sobre la curva para recorrer la reacción. [‡] = estado de transición (máximo, no aislable); un valle intermedio = intermediario real.</p>
+          </div>
+          <div class="card">
+            <div class="card-kicker">Comparación rápida</div>
+            <div class="table-wrap" tabindex="0">
+              <table class="cmp">
+                <thead><tr><th><span class="sr-only">Propiedad</span></th><th>SN2</th><th>SN1</th><th>E2</th><th>E1</th></tr></thead>
+                <tbody>
+                  <tr><th>Pasos</th><td>1</td><td>2 (+ desprot.)</td><td>1</td><td>2</td></tr>
+                  <tr><th>Velocidad</th><td>k[RX][Nu]</td><td>k[RX]</td><td>k[RX][B]</td><td>k[RX]</td></tr>
+                  <tr><th>Intermediario</th><td>no</td><td>carbocatión</td><td>no</td><td>carbocatión</td></tr>
+                  <tr><th>Sustrato</th><td>CH₃ &gt; 1.º &gt; 2.º</td><td>3.º &gt; 2.º</td><td>3.º &gt; 2.º &gt; 1.º</td><td>3.º &gt; 2.º</td></tr>
+                  <tr><th>Reactivo</th><td>Nu fuerte</td><td>Nu débil</td><td>base fuerte</td><td>base débil</td></tr>
+                  <tr><th>Disolvente</th><td>aprótico</td><td>prótico</td><td>cualquiera</td><td>prótico</td></tr>
+                  <tr><th>Estereoquímica</th><td>inversión</td><td>racemización</td><td>anti-periplanar</td><td>Zaitsev</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== Predictor ===== -->
+        <div class="tabpane" id="tab-pre" role="tabpanel" hidden>
+          <div class="card">
+            <div class="card-kicker">Condiciones de reacción</div>
+            <div class="form" id="predForm"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-kicker">Tendencia relativa <span class="tag">cualitativa</span></div>
+            <div class="bars" id="predBars"></div>
+            <ul class="reasons" id="predReasons"></ul>
+            <p class="note" id="predNote" hidden></p>
+            <div class="row">
+              <button class="btn primary" id="predGo">Ver el mecanismo principal en 3D</button>
+            </div>
+            <p class="muted small">Guía heurística de libro de texto; no son rendimientos experimentales. Las proporciones reales dependen del sustrato concreto, del reactivo y de las condiciones.</p>
+          </div>
+
+          <div class="card challenge" id="challenge">
+            <div class="card-kicker">Modo desafío</div>
+            <div id="chBody">
+              <p>Te doy unas condiciones; tú eliges el mecanismo que predomina.</p>
+              <button class="btn" id="chStart">Empezar desafío</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Barra de control inferior -->
+    <section class="dock" id="dock" aria-label="Controles de reproducción">
+      <div class="dock-row">
+        <button class="icon-btn" id="bReset" title="Reiniciar (R)" aria-label="Reiniciar"><svg class="ic"><use href="#i-restart"/></svg></button>
+        <button class="icon-btn" id="bPrev" title="Etapa anterior (Mayús + ←)" aria-label="Etapa anterior"><svg class="ic"><use href="#i-prev"/></svg></button>
+        <button class="play-btn" id="bPlay" title="Reproducir / pausar (Espacio)" aria-label="Reproducir"><svg class="ic"><use href="#i-play"/></svg></button>
+        <button class="icon-btn" id="bNext" title="Etapa siguiente (Mayús + →)" aria-label="Etapa siguiente"><svg class="ic"><use href="#i-next"/></svg></button>
+        <button class="icon-btn toggle" id="bLoop" title="Repetir en bucle" aria-label="Repetir" aria-pressed="true"><svg class="ic"><use href="#i-loop"/></svg></button>
+
+        <div class="timeline" id="timeline">
+          <div class="segs" id="segs" aria-hidden="true"></div>
+          <div class="ticks" id="ticks" aria-hidden="true"></div>
+          <input type="range" id="slider" min="0" max="1" step="0.0005" value="0" aria-label="Progreso de la reacción">
+        </div>
+        <output class="pct" id="pct">0 %</output>
+
+        <div class="dock-opts">
+          <label class="mini-select" title="Velocidad de reproducción">
+            <select id="speed" aria-label="Velocidad">
+              <option value="0.25">0,25×</option>
+              <option value="0.5">0,5×</option>
+              <option value="1" selected>1×</option>
+              <option value="2">2×</option>
+            </select>
+          </label>
+          <button class="chip-btn toggle" id="bGuided" aria-pressed="false" title="Pausa al terminar cada etapa">Por etapas</button>
+        </div>
+        <button class="icon-btn dock-min" id="bDockMin" title="Minimizar / expandir la barra" aria-label="Barra de reproducción" aria-expanded="true"><svg class="ic hud-chev"><use href="#i-chev"/></svg></button>
+      </div>
+    </section>
+  </main>
+</div>
+
+<dialog id="helpDlg" aria-labelledby="helpTitle">
+  <form method="dialog" class="dlg">
+    <h2 id="helpTitle">Cómo usar el simulador</h2>
+    <p>Elige un mecanismo arriba, arrastra para girar la molécula, usa la rueda para acercarte y mueve la barra de progreso para ver cada instante de la reacción.</p>
+    <ul>
+      <li><b>Flechas</b>: movimiento de pares de electrones (flechas curvas).</li>
+      <li><b>Orbitales</b>: lóbulos de los orbitales que participan (colores = fase; dorado = par libre).</li>
+      <li><b>Cargas y nube</b>: δ⁻ / δ⁺ y color de potencial electrostático (rojo = negativo, azul = positivo).</li>
+      <li><b>Medidas</b>: distancias de enlace y ángulos en vivo.</li>
+      <li>La animación se ralentiza sola cerca de cada estado de transición [‡].</li>
+    </ul>
+    <table class="keys">
+      <tr><td><kbd>Espacio</kbd></td><td>Reproducir / pausar</td></tr>
+      <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Retroceder / avanzar 1 %</td></tr>
+      <tr><td><kbd>Mayús</kbd> + <kbd>←</kbd> <kbd>→</kbd></td><td>Etapa anterior / siguiente</td></tr>
+      <tr><td><kbd>1</kbd>–<kbd>4</kbd></td><td>SN2, SN1, E2, E1</td></tr>
+      <tr><td><kbd>R</kbd></td><td>Reiniciar</td></tr>
+      <tr><td><kbd>A</kbd> <kbd>O</kbd> <kbd>C</kbd> <kbd>M</kbd> <kbd>T</kbd></td><td>Flechas, orbitales, cargas, medidas, trayectorias</td></tr>
+      <tr><td><kbd>V</kbd></td><td>Cambiar vista de cámara</td></tr>
+    <tr><td><kbd>P</kbd></td><td>Mostrar / ocultar el panel</td></tr><tr><td><kbd>O</kbd></td><td>Vista despejada: ocultar / mostrar todos los paneles</td></tr><tr><td><kbd>Esc</kbd></td><td>Salir de la vista despejada</td></tr></table>
+    <menu><button class="btn primary" value="ok">Entendido</button></menu>
+  </form>
+</dialog>
+
+<noscript><p style="padding:2rem;color:#fff">Este simulador necesita JavaScript y WebGL.</p></noscript>
+
+<script src="../../kit/vendor/three.min.js"></script>
+<script src="../../kit/vendor/OrbitControls.js"></script>
+<script src="chem-core.js"></script>
+<script src="chem-sn2.js"></script>
+<script src="chem-unimolecular.js"></script>
+<script src="chem-e2.js"></script>
+<script src="chem-predictor.js"></script>
+<script src="viewer.js"></script>
+<script src="energy.js"></script>
+<script src="app.js?v=20261102c"></script>
+<script defer src="../../kit/aula.js?v=20261112c"></script>
+<script defer src="practica.js?v=20261112c"></script>
+</body>
+</html>

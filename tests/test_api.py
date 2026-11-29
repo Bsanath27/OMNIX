@@ -20,6 +20,12 @@ def test_doctor():
     assert "components" in data
     assert "ffmpeg" in data["components"]
     assert "manim" in data["components"]
+    assert "simulations" in data["components"]
+    sims_comp = data["components"]["simulations"]
+    assert sims_comp["status"] in ("ok", "warning", "missing", "info")
+    assert isinstance(sims_comp["message"], str) and sims_comp["message"]
+    assert isinstance(sims_comp["sources"], list)
+    assert isinstance(sims_comp["catalog_ready"], bool)
     print("Doctor test PASSED! System status:", data["status"])
 
 
@@ -89,6 +95,41 @@ def test_slides_edit_and_download():
     assert download_res.status_code == 200
     assert len(download_res.content) > 1000
     print("Slide edit and download API test PASSED!")
+
+
+def test_sims_static_mounts():
+    res_mac = client.get("/sims/macedonia/index.en.html")
+    assert res_mac.status_code == 200
+    assert "text/html" in res_mac.headers.get("content-type", "")
+    assert "MACEDONIA Laboratory" in res_mac.text
+    assert "<title>OMNIX" not in res_mac.text
+
+    res_lm = client.get("/sims/learn-math/index.html")
+    assert res_lm.status_code == 200
+    assert "text/html" in res_lm.headers.get("content-type", "")
+    assert "Learn Math" in res_lm.text
+
+    res_js = client.get("/sims/macedonia/kit/simkit.en.js")
+    assert res_js.status_code == 200
+
+    res_webp = client.get("/sims/macedonia/quimica-general/pilas-galvanicas/miniatura.webp")
+    assert res_webp.status_code == 200
+
+    res_missing = client.get("/sims/does-not-exist-check.html")
+    assert res_missing.status_code == 404
+
+
+def test_sims_settings_env_override(monkeypatch, tmp_path):
+    from backend.core.config import Settings
+
+    custom_sims = tmp_path / "custom_sims"
+    custom_catalog = tmp_path / "custom_catalog.json"
+    monkeypatch.setenv("SIMS_DIR", str(custom_sims))
+    monkeypatch.setenv("SIMS_CATALOG_PATH", str(custom_catalog))
+
+    custom_settings = Settings(_env_file=None)
+    assert custom_settings.SIMS_DIR == custom_sims
+    assert custom_settings.SIMS_CATALOG_PATH == custom_catalog
 
 
 if __name__ == "__main__":
