@@ -139,6 +139,30 @@ def test_simulation_entry_validation_rejects_bad_inputs(tmp_path):
     with pytest.raises(ValidationError):
         SimulationEntry(**{**base, "source": "../escape", "id": "../escape:wave"})
 
+    with pytest.raises(ValidationError):
+        SimulationEntry(**{**base, "source": ".", "id": ".:wave"})
+
+    with pytest.raises(ValidationError):
+        SimulationEntry(**{**base, "entry_point": "javascript:alert(1)"})
+
+    with pytest.raises(ValidationError):
+        SimulationEntry(**{**base, "entry_point": "."})
+
+    with pytest.raises(ValidationError):
+        SimulationEntry(**{**base, "entry_point": "./"})
+
+    with pytest.raises(ValidationError):
+        SimulationEntry(**{**base, "thumbnail": "javascript:alert(1)"})
+
+    with pytest.raises(ValidationError):
+        SimulationEntry(**{**base, "thumbnail": "data:text/html,hi"})
+
+    with pytest.raises(ValidationError):
+        SimulationEntry(**{**base, "thumbnail": "."})
+
+    with pytest.raises(ValidationError):
+        SimulationEntry(**{**base, "thumbnail": "./"})
+
     # Duplicate IDs in SimulationCatalog
     valid_entry = SimulationEntry(**base)
     with pytest.raises(ValidationError):

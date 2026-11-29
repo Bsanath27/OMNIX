@@ -9,6 +9,7 @@ from backend.api import doctor, projects, tools, video, jobs, simulations
 import backend.tools.ingestion  # noqa
 import backend.tools.slides  # noqa
 import backend.tools.quizzes  # noqa
+import backend.tools.simulations  # noqa
 
 app = FastAPI(
     title=settings.APP_NAME,

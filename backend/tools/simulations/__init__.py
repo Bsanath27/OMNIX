@@ -1,3 +1,9 @@
+from backend.tools.simulations.engine import (
+    SimulationBrief,
+    SimulationMatcher,
+    SimulationTool,
+    simulation_tool_instance,
+)
 from backend.tools.simulations.models import (
     SimulationCatalog,
     SimulationCatalogResponse,
@@ -8,6 +14,10 @@ from backend.tools.simulations.models import (
 )
 
 __all__ = [
+    "SimulationBrief",
+    "SimulationMatcher",
+    "SimulationTool",
+    "simulation_tool_instance",
     "SimulationEntry",
     "SimulationCatalog",
     "SimulationCatalogResponse",

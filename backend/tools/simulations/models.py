@@ -33,7 +33,7 @@ class SimulationEntry(BaseModel):
     @classmethod
     def validate_source(cls, v: str) -> str:
         s = v.strip()
-        if not s or "/" in s or "\\" in s or ".." in s or any(ch.isspace() for ch in s):
+        if not s or s == "." or "/" in s or "\\" in s or ".." in s or any(ch.isspace() for ch in s):
             raise ValueError(f"Invalid simulation source '{v}'")
         return s
 
@@ -54,9 +54,8 @@ class SimulationEntry(BaseModel):
             raise ValueError(f"Simulation id must have valid non-empty source and slug, got '{v}'")
         return s
 
-    @field_validator("entry_point")
-    @classmethod
-    def validate_entry_point(cls, v: str) -> str:
+    @staticmethod
+    def _validate_safe_relative_path(v: str, field_name: str) -> str:
         s = v.strip()
         path_part = s.split("#", 1)[0].split("?", 1)[0]
         if (
@@ -65,27 +64,25 @@ class SimulationEntry(BaseModel):
             or path_part.startswith("\\")
             or "\\" in path_part
             or "://" in path_part
+            or ":" in path_part
+            or path_part in {".", "./"}
+            or Path(path_part).parts == ()
             or ".." in Path(path_part).parts
         ):
-            raise ValueError(f"entry_point must be a safe relative path under source dir, got '{v}'")
+            raise ValueError(f"{field_name} must be a safe relative path under source dir, got '{v}'")
         return s
+
+    @field_validator("entry_point")
+    @classmethod
+    def validate_entry_point(cls, v: str) -> str:
+        return cls._validate_safe_relative_path(v, "entry_point")
 
     @field_validator("thumbnail")
     @classmethod
     def validate_thumbnail(cls, v: Optional[str]) -> Optional[str]:
         if v is None:
             return None
-        s = v.strip()
-        if (
-            not s
-            or s.startswith("/")
-            or s.startswith("\\")
-            or "\\" in s
-            or "://" in s
-            or ".." in Path(s).parts
-        ):
-            raise ValueError(f"thumbnail must be a safe relative path under source dir, got '{v}'")
-        return s
+        return cls._validate_safe_relative_path(v, "thumbnail")
 
     @field_validator("topics")
     @classmethod
