@@ -4,7 +4,7 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pathlib import Path
 from backend.core.config import settings
-from backend.api import doctor, projects, tools, video, jobs
+from backend.api import doctor, projects, tools, video, jobs, simulations
 # Ensure tools are imported and registered
 import backend.tools.ingestion  # noqa
 import backend.tools.slides  # noqa
@@ -31,6 +31,7 @@ app.include_router(projects.router)
 app.include_router(tools.router)
 app.include_router(video.router)
 app.include_router(jobs.router)
+app.include_router(simulations.router)
 
 # Mount local image cache directory
 image_cache_dir = settings.ROOT_DIR / "output" / "image_cache"
