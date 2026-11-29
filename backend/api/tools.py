@@ -22,11 +22,41 @@ class CapabilityRoutingRequest(BaseModel):
 
 
 class CapabilityRoutingResponse(BaseModel):
-    capability: str  # 'slides' | 'quizzes' | 'video' | 'diagrams'
+    capability: str  # 'slides' | 'quizzes' | 'video' | 'diagrams' | 'simulations'
     topic: str
     title: str
     explanation: str
     parameters: Dict[str, Any] = {}
+
+
+def _clean_simulation_topic(raw: str, fallback: str = "Interactive STEM Simulations") -> str:
+    """Extract a clean topic for simulation routing without stripping leading 'a'/'an' from words."""
+    if not raw or not raw.strip():
+        return fallback
+    cleaned = raw.strip()
+    cleaned = re.sub(
+        r"\b(simulations?|simulators?|simulat(?:e|es|ed|ing)|interactive\s+virtual\s+labs?|interactive\s+labs?|virtual\s+labs?|3d\s+models?|please|make|create|generate|build|launch|open|run|start|prepare|lesson|module|unit)\b",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    )
+    cleaned = re.sub(r"\s+", " ", cleaned).strip(" .,:;-")
+    cleaned = re.sub(
+        r"^(?:(?:a|an|the|on|about|for|of|in|with|to|regarding)\s+)+",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    ).strip(" .,:;-")
+    cleaned = re.sub(
+        r"\s+(?:(?:a|an|the|on|about|for|of|in|with|to)\s*)+$",
+        "",
+        cleaned,
+        flags=re.IGNORECASE,
+    ).strip(" .,:;-")
+    if len(cleaned) >= 2:
+        return cleaned.title()
+    fallback_clean = re.sub(r"\s+", " ", raw.strip())
+    return fallback_clean.title() if len(fallback_clean) >= 2 else fallback
 
 
 @router.post("/route", response_model=CapabilityRoutingResponse)
@@ -34,14 +64,19 @@ async def route_capability_prompt(req: CapabilityRoutingRequest):
     """
     Main LLM capability routing engine:
     Analyzes natural language teacher prompt and automatically decides whether
-    to invoke Slides, Quizzes, Video, or Diagrams, extracting clean topic and parameters.
+    to invoke Slides, Quizzes, Video, Diagrams, or Simulations, extracting clean topic and parameters.
     """
     raw_prompt = req.prompt.strip()
     preferred = (req.preferred_capability or "all").lower().strip()
 
     # If user explicitly locked onto a capability pill, respect it directly
-    if preferred in ["slides", "quizzes", "video", "diagrams"]:
-        topic = clean_topic_string(raw_prompt, fallback=raw_prompt or "Lesson Module")
+    if preferred in ["slides", "quizzes", "video", "diagrams", "simulations"]:
+        if preferred == "simulations":
+            topic = _clean_simulation_topic(
+                raw_prompt, fallback=raw_prompt or "Interactive STEM Simulations"
+            )
+        else:
+            topic = clean_topic_string(raw_prompt, fallback=raw_prompt or "Lesson Module")
         return CapabilityRoutingResponse(
             capability=preferred,
             topic=topic,
@@ -66,7 +101,7 @@ async def route_capability_prompt(req: CapabilityRoutingRequest):
         )
 
     # Check for Video / Animation keywords
-    if any(k in lower_prompt for k in ["video", "animation", "manim", "narrated", "simulate", "motion explainer"]):
+    if any(k in lower_prompt for k in ["video", "animation", "manim", "narrated", "motion explainer"]):
         topic = re.sub(r'\b(video|animation|manim|narrated|explainer|make|create|generate|a|an|the)\b', '', lower_prompt, flags=re.IGNORECASE).strip()
         topic = clean_topic_string(topic, fallback=raw_prompt)
         return CapabilityRoutingResponse(
@@ -89,6 +124,34 @@ async def route_capability_prompt(req: CapabilityRoutingRequest):
             parameters={}
         )
 
+    # Check for Interactive Simulation / Virtual Lab keywords
+    if any(
+        k in lower_prompt
+        for k in [
+            "simulation",
+            "simulations",
+            "simulator",
+            "simulate",
+            "interactive lab",
+            "virtual lab",
+            "3d model",
+            "experiment",
+            "titration",
+            "pendulum",
+            "circuit",
+        ]
+    ):
+        topic = _clean_simulation_topic(
+            raw_prompt, fallback=raw_prompt or "Interactive STEM Simulations"
+        )
+        return CapabilityRoutingResponse(
+            capability="simulations",
+            topic=topic,
+            title=f"Simulation: {topic}",
+            explanation="Detected interactive simulation/virtual lab keywords.",
+            parameters={},
+        )
+
     # If LLM is configured, call LLM to intelligently analyze nuances
     llm_provider = get_active_llm_provider()
     if llm_provider != "none" and raw_prompt:
@@ -99,13 +162,14 @@ async def route_capability_prompt(req: CapabilityRoutingRequest):
                 "- 'slides': For presentations, slide decks, lectures, visual overviews, pitch decks, talk outlines, or general topic explanations.\n"
                 "- 'quizzes': For assessments, tests, multiple-choice questions (MCQs), flashcards, practice questions.\n"
                 "- 'video': For explainer animations, video lessons, Manim animations, narrated STEM walkthroughs.\n"
-                "- 'diagrams': For mindmaps, conceptual flowcharts, visual relationship maps.\n\n"
+                "- 'diagrams': For mindmaps, conceptual flowcharts, visual relationship maps.\n"
+                "- 'simulations': For interactive STEM virtual labs, 3D models, physics/chemistry/biology/math experiments, titrations, pendulums, circuits, or hands-on simulations.\n\n"
                 "Rules:\n"
-                "1. Default to 'slides' if the prompt is a general educational topic without explicit quiz or video keywords.\n"
+                "1. Default to 'slides' if the prompt is a general educational topic without explicit quiz, video, diagram, or simulation keywords.\n"
                 "2. Extract a clean, concise topic title (strip imperative prefixes).\n"
                 "3. Return ONLY a valid JSON object matching:\n"
                 "{\n"
-                '  "capability": "slides" | "quizzes" | "video" | "diagrams",\n'
+                '  "capability": "slides" | "quizzes" | "video" | "diagrams" | "simulations",\n'
                 '  "topic": "Clean Concept Topic",\n'
                 '  "title": "Engaging Lesson Title",\n'
                 '  "explanation": "Brief reason for this choice",\n'
@@ -124,7 +188,7 @@ async def route_capability_prompt(req: CapabilityRoutingRequest):
             if response_str:
                 data = safe_json_loads(response_str)
                 cap = str(data.get("capability", "slides")).lower()
-                if cap not in ["slides", "quizzes", "video", "diagrams"]:
+                if cap not in ["slides", "quizzes", "video", "diagrams", "simulations"]:
                     cap = "slides"
                 topic = data.get("topic") or clean_topic_string(raw_prompt)
                 title = data.get("title") or topic
@@ -216,8 +280,10 @@ async def get_presenton_status():
         pass
 
     try:
-        subprocess.run(["docker", "start", "presenton"], capture_output=True, timeout=5)
-        return {"status": "starting", "url": "http://localhost:5001"}
+        proc = subprocess.run(["docker", "start", "presenton"], capture_output=True, text=True, timeout=5)
+        if proc.returncode == 0:
+            return {"status": "starting", "url": "http://localhost:5001"}
+        return {"status": "offline", "error": (proc.stderr or proc.stdout or "Docker unavailable").strip(), "url": "http://localhost:5001"}
     except Exception as e:
         return {"status": "offline", "error": str(e), "url": "http://localhost:5001"}
 
