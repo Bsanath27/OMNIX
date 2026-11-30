@@ -10,6 +10,7 @@ import {
   Network,
   ArrowRight,
   Sparkles,
+  FlaskConical,
 } from 'lucide-react';
 
 export const ToolsPage: React.FC = () => {
@@ -47,6 +48,14 @@ export const ToolsPage: React.FC = () => {
       icon: Network,
       description: 'Transforms chapter hierarchy into structured conceptual diagrams and flowcharts showing key relationships between terms.',
       benefit: 'Visual flowchart showing relationships between key terms.',
+      badge: 'Active',
+    },
+    {
+      id: 'simulations',
+      name: 'Interactive STEM Simulations',
+      icon: FlaskConical,
+      description: 'AI-matched interactive science and math simulations (Macedonia Lab + Learn Math) with adjustable parameters for hands-on classroom exploration and projection.',
+      benefit: '115+ physics, chemistry, biology & math simulations — MIT licensed, runs fully offline.',
       badge: 'Active',
     },
   ];
