@@ -185,7 +185,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
 
   return (
     <div
-      className={`fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 ${isDarkMode ? 'dark' : ''}`}
+      className={`fixed inset-0 z-[200] flex items-end sm:items-center justify-center p-0 sm:p-4 ${isDarkMode ? 'dark' : ''}`}
       role="dialog"
       aria-modal="true"
       aria-label="Simulations Library"
