@@ -10,6 +10,36 @@ export interface DoctorReport {
   components: Record<string, DoctorComponent>;
 }
 
+export interface LlmModeState {
+  active_provider: string;
+  google_configured: boolean;
+  google_model: string;
+  ollama_running: boolean;
+  ollama_models: string[];
+  ollama_model: string;
+  presenton_running: boolean;
+  presenton_synced?: boolean;
+}
+
+export async function getLlmMode(): Promise<LlmModeState> {
+  const res = await fetch('/api/doctor/llm-mode');
+  if (!res.ok) throw new Error('Failed to load LLM mode');
+  return res.json();
+}
+
+export async function setLlmMode(provider: 'google' | 'ollama', ollamaModel?: string): Promise<LlmModeState> {
+  const res = await fetch('/api/doctor/llm-mode', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ provider, ollama_model: ollamaModel }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to switch LLM provider' }));
+    throw new Error(err.detail || 'Failed to switch LLM provider');
+  }
+  return res.json();
+}
+
 export interface GroundingRef {
   passage_id: string;
   quote: string;
@@ -155,6 +185,22 @@ export async function updateProjectSlides(
     throw new Error(err.detail || 'Failed to update slides');
   }
   return res.json();
+}
+
+export async function exportProjectPptx(
+  projectId: string,
+  payload: { slides: any[]; theme?: string; project_title?: string }
+): Promise<Blob> {
+  const res = await fetch(`/api/projects/${projectId}/export-pptx`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to export PowerPoint presentation' }));
+    throw new Error(err.detail || 'Failed to export PowerPoint presentation');
+  }
+  return res.blob();
 }
 
 export interface SuggestEditsResponse {
@@ -354,9 +400,11 @@ export async function generateSlideScript(
 
 export async function resolveImage(
   query: string,
-  title: string = ''
-): Promise<{ url: string; file_path: string; source: string; query: string }> {
-  const params = new URLSearchParams({ query, title });
+  title: string = '',
+  role: string = 'hero',
+  prompt: string = ''
+): Promise<{ url: string; file_path: string; source: string; query: string; role?: string; prompt?: string }> {
+  const params = new URLSearchParams({ query, title, role, prompt });
   const res = await fetch(`/api/images/resolve?${params.toString()}`);
   if (!res.ok) {
     throw new Error('Failed to resolve image');
@@ -367,12 +415,13 @@ export async function resolveImage(
 export async function generateAIImage(
   prompt: string,
   style: 'scientific' | '3d_concept' | 'vector_art' | 'photorealistic' = 'scientific',
-  title: string = ''
-): Promise<{ url: string; file_path: string; source: string; prompt: string; style: string }> {
+  title: string = '',
+  role?: string
+): Promise<{ url: string; file_path: string; source: string; prompt: string; style: string; role?: string }> {
   const res = await fetch('/api/images/generate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ prompt, style, title }),
+    body: JSON.stringify({ prompt, style, title, role }),
   });
   if (!res.ok) {
     throw new Error('Failed to generate AI image');
@@ -381,7 +430,7 @@ export async function generateAIImage(
 }
 
 export interface CapabilityRouteResponse {
-  capability: 'slides' | 'quizzes' | 'video' | 'diagrams';
+  capability: 'slides' | 'quizzes' | 'video' | 'diagrams' | 'simulations';
   topic: string;
   title: string;
   explanation: string;
@@ -419,6 +468,8 @@ export interface SceneItem {
   animation_type: 'diffusion' | 'manim';
   duration_seconds: number;
   status: 'pending' | 'approved' | 'denied';
+  image_url?: string;
+  video_url?: string;
 }
 
 export interface PlanScriptResponse {
@@ -479,18 +530,105 @@ export async function regenerateVideoScene(
   return res.json();
 }
 
+export async function generateSceneImage(
+  sceneId: number,
+  prompt: string,
+  title?: string
+): Promise<{ scene_id: number; image_url: string; source: string }> {
+  const res = await fetch('/api/video/scene-image', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ scene_id: sceneId, prompt, title }),
+  });
+  if (!res.ok) {
+    throw new Error('Failed to generate shot image');
+  }
+  return res.json();
+}
+
+export async function renderSingleShot(
+  scene: SceneItem,
+  customImageUrl?: string
+): Promise<{ scene_id: number; video_url: string; duration: number; narration: string; title: string }> {
+  const res = await fetch('/api/video/render-single-shot', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ scene, custom_image_url: customImageUrl }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to render shot' }));
+    throw new Error(err.detail || 'Failed to render individual shot');
+  }
+  return res.json();
+}
+
 export async function startBatchVideoGeneration(
   title: string,
-  scenes: SceneItem[]
+  scenes: SceneItem[],
+  projectId?: string
 ): Promise<{ job_id: string; status: string }> {
   const res = await fetch('/api/video/batch-generate', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ title, scenes }),
+    body: JSON.stringify({ title, scenes, project_id: projectId }),
   });
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: 'Failed to start generation' }));
     throw new Error(err.detail || 'Failed to start batch generation');
+  }
+  return res.json();
+}
+
+export interface PipelineJobStatus {
+  job_id: string;
+  project_id: string;
+  pipeline_type: 'slides' | 'quizzes' | 'video' | 'diagrams';
+  title: string;
+  status: 'pending' | 'processing' | 'completed' | 'failed';
+  progress: number;
+  current_step: string;
+  created_at: string;
+  updated_at: string;
+  result?: any;
+  error?: string;
+}
+
+export async function launchBatchPipelines(
+  projectId: string,
+  topic: string,
+  pipelines: string[],
+  parameters?: Record<string, any>
+): Promise<PipelineJobStatus[]> {
+  const res = await fetch('/api/jobs/batch-run', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      project_id: projectId,
+      topic,
+      pipelines,
+      parameters,
+    }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to launch pipelines' }));
+    throw new Error(err.detail || 'Failed to launch pipelines');
+  }
+  return res.json();
+}
+
+export async function fetchProjectJobs(projectId?: string): Promise<PipelineJobStatus[]> {
+  const url = projectId ? `/api/jobs?project_id=${encodeURIComponent(projectId)}` : '/api/jobs';
+  const res = await fetch(url);
+  if (!res.ok) {
+    return [];
+  }
+  return res.json();
+}
+
+export async function fetchJob(jobId: string): Promise<PipelineJobStatus> {
+  const res = await fetch(`/api/jobs/${encodeURIComponent(jobId)}`);
+  if (!res.ok) {
+    throw new Error(`Job '${jobId}' not found`);
   }
   return res.json();
 }
@@ -538,6 +676,126 @@ export async function deleteGeneratedVideo(filename: string): Promise<boolean> {
     return false;
   }
 }
+
+// ---------------- Interactive Simulations APIs ----------------
+
+export type SimulationSubject = 'physics' | 'chemistry' | 'biology' | 'earth' | 'mathematics';
+
+export interface SimulationEntry {
+  id: string;
+  source: string;
+  title: string;
+  title_es?: string | null;
+  subject: SimulationSubject | string;
+  topics: string[];
+  grade_levels: string[];
+  entry_point: string;
+  thumbnail?: string | null;
+  has_teacher_guide: boolean;
+  has_quiz: boolean;
+  languages: string[];
+  tech: string;
+  license: string;
+}
+
+export interface SimulationCatalogResponse {
+  version: string;
+  simulations: SimulationEntry[];
+  total: number;
+}
+
+export interface SimulationArtifactData {
+  title: string;
+  simulations: SimulationEntry[];
+  match_scores: Record<string, number>;
+  matcher_mode: string;
+}
+
+export async function fetchSimulationsCatalog(params?: {
+  subject?: string;
+  source?: string;
+  q?: string;
+}): Promise<SimulationCatalogResponse> {
+  const searchParams = new URLSearchParams();
+  const subj = params?.subject?.trim() || '';
+  const src = params?.source?.trim() || '';
+  const query = params?.q?.trim() || '';
+
+  if (subj) searchParams.set('subject', subj);
+  if (src) searchParams.set('source', src);
+  if (query) searchParams.set('q', query);
+
+  const qs = searchParams.toString();
+  try {
+    const res = await fetch(`/api/simulations/catalog${qs ? `?${qs}` : ''}`);
+    if (res.ok) {
+      return res.json();
+    }
+  } catch {
+    // Fall back to static catalog when backend route is unavailable
+  }
+
+  const fallbackRes = await fetch('/sims/catalog.json');
+  if (!fallbackRes.ok) {
+    throw new Error('Failed to fetch simulations catalog');
+  }
+  const fallbackData = (await fallbackRes.json()) as Partial<SimulationCatalogResponse>;
+  const allSimulations = Array.isArray(fallbackData.simulations) ? fallbackData.simulations : [];
+
+  const subjLower = subj.toLowerCase();
+  const srcLower = src.toLowerCase();
+  const queryLower = query.toLowerCase();
+  const queryTokens = queryLower ? queryLower.split(/\s+/).filter(Boolean) : [];
+
+  const filtered = allSimulations.filter((entry) => {
+    if (subjLower && entry.subject.toLowerCase() !== subjLower) {
+      return false;
+    }
+    if (srcLower && entry.source.toLowerCase() !== srcLower) {
+      return false;
+    }
+    if (queryLower) {
+      const haystack = [
+        entry.id,
+        entry.title,
+        entry.title_es || '',
+        entry.subject,
+        ...(Array.isArray(entry.topics) ? entry.topics : []),
+      ]
+        .join(' ')
+        .toLowerCase();
+      const hasSubstring = haystack.includes(queryLower);
+      const hasAllTokens = queryTokens.length > 0 && queryTokens.every((tok) => haystack.includes(tok));
+      if (!hasSubstring && !hasAllTokens) {
+        return false;
+      }
+    }
+    return true;
+  });
+
+  return {
+    version: fallbackData.version || '1.0.0',
+    simulations: filtered,
+    total: filtered.length,
+  };
+}
+
+export async function updateProjectSimulations(
+  projectId: string,
+  payload: { artifact_id?: string; simulation_ids: string[] }
+): Promise<Artifact> {
+  const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/simulations`, {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to update project simulations' }));
+    throw new Error(err.detail || 'Failed to update project simulations');
+  }
+  return res.json();
+}
+
 
 
 

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Artifact, updateProjectSlides } from '../api';
+import { Artifact, SimulationArtifactData, SimulationEntry, updateProjectSlides } from '../api';
 import {
   Presentation,
   HelpCircle,
@@ -16,18 +16,81 @@ import {
   Trash2,
   Layout,
   Sparkles,
-  Loader2
+  Loader2,
+  Video,
+  FlaskConical,
+  Atom,
+  Dna,
+  Calculator,
+  Globe,
+  Library
 } from 'lucide-react';
 
-interface ArtifactCardProps {
+export interface ArtifactCardProps {
   artifact: Artifact;
   onArtifactUpdated?: (updated: Artifact) => void;
+  onOpenSimulationStudio?: (artifact: Artifact, simId?: string) => void;
+  onBrowseSimulations?: (artifact: Artifact) => void;
 }
 
-export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact: initialArtifact, onArtifactUpdated }) => {
+const SIMULATION_SUBJECT_THEMES: Record<
+  string,
+  {
+    bgClass: string;
+    textClass: string;
+    badgeClass: string;
+    Icon: React.ComponentType<{ className?: string }>;
+  }
+> = {
+  physics: {
+    bgClass: 'bg-gradient-to-br from-sky-50 to-blue-100 dark:from-sky-950/50 dark:to-blue-900/40',
+    textClass: 'text-sky-600 dark:text-sky-400',
+    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800',
+    Icon: Atom,
+  },
+  chemistry: {
+    bgClass: 'bg-gradient-to-br from-emerald-50 to-teal-100 dark:from-emerald-950/50 dark:to-teal-900/40',
+    textClass: 'text-emerald-600 dark:text-emerald-400',
+    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800',
+    Icon: FlaskConical,
+  },
+  biology: {
+    bgClass: 'bg-gradient-to-br from-green-50 to-lime-100 dark:from-green-950/50 dark:to-lime-900/40',
+    textClass: 'text-green-600 dark:text-green-400',
+    badgeClass: 'bg-green-50 text-green-700 border-green-200 dark:bg-green-950/60 dark:text-green-300 dark:border-green-800',
+    Icon: Dna,
+  },
+  earth: {
+    bgClass: 'bg-gradient-to-br from-amber-50 to-orange-100 dark:from-amber-950/50 dark:to-orange-900/40',
+    textClass: 'text-amber-600 dark:text-amber-400',
+    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800',
+    Icon: Globe,
+  },
+  mathematics: {
+    bgClass: 'bg-gradient-to-br from-indigo-50 to-violet-100 dark:from-indigo-950/50 dark:to-violet-900/40',
+    textClass: 'text-indigo-600 dark:text-indigo-400',
+    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800',
+    Icon: Calculator,
+  },
+};
+
+const DEFAULT_SIMULATION_THEME = {
+  bgClass: 'bg-gradient-to-br from-slate-100 to-slate-200 dark:from-slate-800 dark:to-slate-900',
+  textClass: 'text-slate-600 dark:text-slate-300',
+  badgeClass: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+  Icon: Atom,
+};
+
+export const ArtifactCard: React.FC<ArtifactCardProps> = ({
+  artifact: initialArtifact,
+  onArtifactUpdated,
+  onOpenSimulationStudio,
+  onBrowseSimulations,
+}) => {
   const [currentArtifact, setCurrentArtifact] = useState<Artifact>(initialArtifact);
   const [activeTab, setActiveTab] = useState<'preview' | 'grounding' | 'raw'>('preview');
   const [currentSlideIndex, setCurrentSlideIndex] = useState(0);
+  const [failedThumbnails, setFailedThumbnails] = useState<Record<string, boolean>>({});
 
   // Slide editing state
   const [isEditing, setIsEditing] = useState(false);
@@ -37,6 +100,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact: initialArt
 
   useEffect(() => {
     setCurrentArtifact(initialArtifact);
+    setFailedThumbnails({});
     if (initialArtifact.source_data?.slides) {
       setEditableSlides(JSON.parse(JSON.stringify(initialArtifact.source_data.slides)));
     }
@@ -44,12 +108,20 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact: initialArt
 
   const isSlide = currentArtifact.tool_name === 'slides';
   const isQuiz = currentArtifact.tool_name === 'quizzes';
+  const isVideo = currentArtifact.tool_name === 'video';
+  const isSimulation = currentArtifact.tool_name === 'simulations';
 
   const slidesData = isSlide && currentArtifact.source_data?.slides ? currentArtifact.source_data.slides : [];
   const quizItems = isQuiz && currentArtifact.source_data?.items ? currentArtifact.source_data.items : [];
+  const simData = isSimulation
+    ? (currentArtifact.source_data as Partial<SimulationArtifactData> | undefined)
+    : undefined;
+  const simulationsList: SimulationEntry[] = Array.isArray(simData?.simulations)
+    ? simData.simulations
+    : [];
 
   const pptxFile = currentArtifact.files.find((f) => f.endsWith('.pptx'));
-  const htmlPlayerFile = currentArtifact.files.find((f) => f.endsWith('.html'));
+  const htmlPlayerFile = !isSimulation ? currentArtifact.files.find((f) => f.endsWith('.html')) : undefined;
 
   const activeSlide = editableSlides[currentSlideIndex] || slidesData[currentSlideIndex];
 
@@ -133,19 +205,53 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact: initialArt
   return (
     <div className="bg-white border border-slate-200 rounded-2xl shadow-md overflow-hidden mb-6 transition-all">
       {/* Card Header */}
-      <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between">
+      <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
           <div className="p-2 rounded-xl bg-orange-100 text-[#FF5C00]">
-            {isSlide ? <Presentation className="w-5 h-5" /> : isQuiz ? <HelpCircle className="w-5 h-5" /> : <FileCode className="w-5 h-5" />}
+            {isSlide ? (
+              <Presentation className="w-5 h-5" />
+            ) : isQuiz ? (
+              <HelpCircle className="w-5 h-5" />
+            ) : isVideo ? (
+              <Video className="w-5 h-5" />
+            ) : isSimulation ? (
+              <FlaskConical className="w-5 h-5" />
+            ) : (
+              <FileCode className="w-5 h-5" />
+            )}
           </div>
           <div>
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
               <h3 className="font-semibold text-slate-800 text-sm">
-                {isSlide ? 'PowerPoint Slide Deck' : isQuiz ? 'Interactive Quiz & Flashcards' : currentArtifact.tool_name.toUpperCase()}
+                {isSlide
+                  ? 'PowerPoint Slide Deck'
+                  : isQuiz
+                    ? 'Interactive Quiz & Flashcards'
+                    : isVideo
+                      ? 'STEM Educational Animation'
+                      : isSimulation
+                        ? simData?.title || 'Interactive Simulations'
+                        : currentArtifact.tool_name.toUpperCase()}
               </h3>
-              <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-100 text-emerald-800 flex items-center gap-1 font-mono">
-                <CheckCircle className="w-3 h-3 text-emerald-600" /> Grounded
-              </span>
+              {isSimulation ? (
+                <>
+                  <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-orange-100 text-[#FF5C00] flex items-center gap-1">
+                    <Atom className="w-3 h-3" /> Interactive Simulations
+                  </span>
+                  <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-slate-200/80 text-slate-700 font-mono">
+                    {simulationsList.length} {simulationsList.length === 1 ? 'Simulation' : 'Simulations'}
+                  </span>
+                  {(currentArtifact.grounding_refs?.length ?? 0) > 0 && (
+                    <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-100 text-emerald-800 flex items-center gap-1 font-mono">
+                      <CheckCircle className="w-3 h-3 text-emerald-600" /> Grounded
+                    </span>
+                  )}
+                </>
+              ) : (
+                <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-100 text-emerald-800 flex items-center gap-1 font-mono">
+                  <CheckCircle className="w-3 h-3 text-emerald-600" /> Grounded
+                </span>
+              )}
               {saveSuccess && (
                 <span className="text-xs px-2 py-0.5 rounded-full font-medium bg-emerald-500 text-white animate-fade-in flex items-center gap-1">
                   ✓ Recompiled
@@ -158,6 +264,36 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact: initialArt
 
         {/* Action Buttons */}
         <div className="flex items-center gap-2">
+          {isSimulation && onBrowseSimulations && (
+            <button
+              type="button"
+              onClick={() => onBrowseSimulations(currentArtifact)}
+              className="bg-white hover:bg-slate-100 text-slate-700 border border-slate-200 shadow-sm text-xs px-3.5 py-1.5 rounded-full font-semibold flex items-center gap-1.5 transition-colors"
+            >
+              <Library className="w-3.5 h-3.5 text-[#FF5C00]" />
+              Browse Simulations
+            </button>
+          )}
+          {isSimulation && onOpenSimulationStudio && simulationsList.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onOpenSimulationStudio(currentArtifact, simulationsList[0].id)}
+              className="bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs px-3.5 py-1.5 rounded-full font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
+            >
+              <ExternalLink className="w-3.5 h-3.5" />
+              Open Studio
+            </button>
+          )}
+          {isVideo && currentArtifact.source_data?.video_url && (
+            <a
+              href={currentArtifact.source_data.video_url}
+              download
+              className="bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs px-3.5 py-1.5 rounded-full font-semibold flex items-center gap-1.5 transition-colors shadow-sm"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Download MP4
+            </a>
+          )}
           {isSlide && (
             <button
               onClick={() => {
@@ -290,7 +426,54 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact: initialArt
                     )}
 
                     {/* Visual Card Container Grid (Archetype Display) */}
-                    {activeSlide?.cards && activeSlide.cards.length > 0 ? (
+                    {activeSlide?.archetype === 'hero_visual_split' || (activeSlide?.image_url && activeSlide.cards?.length <= 2) ? (
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
+                        <div className="space-y-3 flex flex-col justify-between">
+                          {activeSlide.cards?.map((card: any, cIdx: number) => (
+                            <div
+                              key={cIdx}
+                              className="bg-slate-900/90 border border-slate-700/70 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-slate-600 transition-all backdrop-blur-sm"
+                            >
+                              <div>
+                                {card.badge && (
+                                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#FF5C00] bg-orange-950/80 border border-orange-800/50 px-2 py-0.5 rounded mb-2">
+                                    {card.badge}
+                                  </span>
+                                )}
+                                {card.stat && (
+                                  <div className="text-3xl font-extrabold text-[#FF5C00] font-mono my-1 tracking-tight">
+                                    {card.stat}
+                                  </div>
+                                )}
+                                <h5 className="text-sm font-bold text-slate-100 mb-1.5 leading-snug">
+                                  {card.title}
+                                </h5>
+                                <p className="text-xs text-slate-300 leading-relaxed">
+                                  {card.body}
+                                </p>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                        <div className="relative rounded-xl overflow-hidden border border-slate-700 aspect-video md:aspect-auto min-h-[220px] flex items-center justify-center bg-black/60 group">
+                          {activeSlide.image_url ? (
+                            <img
+                              src={activeSlide.image_url}
+                              alt={activeSlide.title}
+                              className="w-full h-full object-cover"
+                            />
+                          ) : (
+                            <div className="text-center p-4 text-xs text-slate-400 font-mono">
+                              Diffusion Visual Asset
+                            </div>
+                          )}
+                          <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur text-[10px] text-white font-mono border border-white/20 flex items-center gap-1.5">
+                            <Sparkles className="w-3 h-3 text-[#FF5C00]" />
+                            <span>Diffusion Concept Visual</span>
+                          </div>
+                        </div>
+                      </div>
+                    ) : activeSlide?.cards && activeSlide.cards.length > 0 ? (
                       <div
                         className={`grid gap-3.5 my-4 ${activeSlide.cards.length === 1
                           ? 'grid-cols-1'
@@ -569,6 +752,27 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact: initialArt
               </div>
             )}
 
+            {isVideo && (
+              <div className="space-y-4">
+                <div className="rounded-2xl overflow-hidden bg-black aspect-video max-w-2xl mx-auto shadow-xl border border-slate-800 flex items-center justify-center">
+                  {currentArtifact.source_data?.video_url ? (
+                    <video
+                      src={currentArtifact.source_data.video_url}
+                      controls
+                      className="w-full h-full object-contain"
+                    />
+                  ) : (
+                    <div className="text-slate-400 text-xs font-mono p-6">Video rendering in progress...</div>
+                  )}
+                </div>
+                <div className="flex items-center justify-between text-xs text-slate-500 font-mono px-2 max-w-2xl mx-auto">
+                  <span>Duration: {currentArtifact.source_data?.duration ? `${currentArtifact.source_data.duration.toFixed(1)}s` : '60s'}</span>
+                  <span>Resolution: 704x512 @ 25fps</span>
+                  <span>Shots: {currentArtifact.source_data?.shots_count || currentArtifact.source_data?.scenes?.length || 4} Cuts</span>
+                </div>
+              </div>
+            )}
+
             {isQuiz && quizItems.length > 0 && (
               <div className="space-y-3">
                 {quizItems.map((item: any, idx: number) => (
@@ -605,6 +809,108 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({ artifact: initialArt
                     )}
                   </div>
                 ))}
+              </div>
+            )}
+
+            {isSimulation && (
+              <div>
+                {simulationsList.length === 0 ? (
+                  <div className="rounded-xl border border-dashed border-slate-300 bg-slate-50/70 p-6 text-center space-y-3">
+                    <div className="mx-auto w-10 h-10 rounded-full bg-orange-100 text-[#FF5C00] flex items-center justify-center">
+                      <FlaskConical className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <p className="text-sm font-semibold text-slate-700">No interactive simulations matched yet</p>
+                      <p className="text-xs text-slate-500 mt-0.5">
+                        Browse the catalog to attach interactive STEM simulations to this chapter.
+                      </p>
+                    </div>
+                    {onBrowseSimulations && (
+                      <button
+                        type="button"
+                        onClick={() => onBrowseSimulations(currentArtifact)}
+                        className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs font-semibold transition-colors shadow-sm"
+                      >
+                        <Library className="w-3.5 h-3.5" />
+                        Browse Simulations
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                    {simulationsList.map((sim) => {
+                      const subjectKey = (sim.subject || '').toLowerCase();
+                      const theme = SIMULATION_SUBJECT_THEMES[subjectKey] || DEFAULT_SIMULATION_THEME;
+                      const SubjectIcon = theme.Icon;
+                      const showThumbnail = Boolean(sim.thumbnail) && !failedThumbnails[sim.id];
+
+                      return (
+                        <div
+                          key={sim.id}
+                          onClick={() => onOpenSimulationStudio?.(currentArtifact, sim.id)}
+                          className={`group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden flex flex-col justify-between transition-all hover:border-[#FF5C00]/60 hover:shadow-md ${onOpenSimulationStudio ? 'cursor-pointer' : ''}`}
+                        >
+                          <div>
+                            <div className="aspect-video w-full relative overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-slate-200/70 dark:border-slate-700/70">
+                              {showThumbnail ? (
+                                <img
+                                  src={`/sims/${sim.source}/${sim.thumbnail}`}
+                                  alt={sim.title}
+                                  loading="lazy"
+                                  onError={() =>
+                                    setFailedThumbnails((prev) => ({ ...prev, [sim.id]: true }))
+                                  }
+                                  className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-200"
+                                />
+                              ) : (
+                                <div
+                                  className={`w-full h-full flex flex-col items-center justify-center gap-1.5 px-3 text-center ${theme.bgClass}`}
+                                >
+                                  <SubjectIcon className={`w-8 h-8 ${theme.textClass}`} />
+                                  <span className="text-[10px] font-mono text-slate-600 dark:text-slate-300 truncate max-w-full">
+                                    {sim.tech || sim.subject}
+                                  </span>
+                                </div>
+                              )}
+                            </div>
+
+                            <div className="p-3.5 space-y-2.5">
+                              <h4 className="text-xs font-bold text-slate-800 dark:text-slate-100 line-clamp-2 leading-snug">
+                                {sim.title}
+                              </h4>
+                              <div className="flex flex-wrap items-center gap-1.5">
+                                <span
+                                  className={`capitalize text-[10px] font-semibold px-2 py-0.5 rounded-full border ${theme.badgeClass}`}
+                                >
+                                  {sim.subject}
+                                </span>
+                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                  {sim.license}
+                                </span>
+                              </div>
+                            </div>
+                          </div>
+
+                          <div className="px-3.5 pb-3 pt-2 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2">
+                            <span className="text-[10px] font-mono text-slate-400 truncate">
+                              {sim.source}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                onOpenSimulationStudio?.(currentArtifact, sim.id);
+                              }}
+                              className="px-2.5 py-1 rounded-lg bg-[#FF5C00] hover:bg-[#e05200] text-white text-[11px] font-semibold transition-colors shrink-0"
+                            >
+                              Launch →
+                            </button>
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                )}
               </div>
             )}
           </div>
