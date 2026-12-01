@@ -857,8 +857,15 @@ export interface Model3DPartMeta {
 export interface Generate3DResponse {
   id: string;
   model: string;
+  input_mode?: string;
+  views_used?: number;
   elapsed_seconds: number;
   simplify?: number;
+  texture_size?: number;
+  ss_steps?: number;
+  slat_steps?: number;
+  vertices?: number;
+  faces?: number;
   segmented: boolean;
   segmentation_mode?: string;
   parts_count: number;
@@ -872,6 +879,16 @@ export interface Generate3DResponse {
     free_vram_mb: number;
     gpu_util_pct: number;
   };
+}
+
+export interface Generate3DOptions {
+  seed?: number;
+  simplify?: number;
+  textureSize?: number;
+  ssSteps?: number;
+  slatSteps?: number;
+  segmentParts?: boolean;
+  numParts?: number;
 }
 
 export async function fetchGpuStatus(refresh = false): Promise<GpuStatusResponse> {
@@ -900,15 +917,20 @@ export async function unloadTrellisVram(): Promise<{ status: string; gpu_free_mb
 }
 
 export async function generate3DModel(
-  file: File,
-  opts?: { seed?: number; simplify?: number; textureSize?: number; segmentParts?: boolean; numParts?: number }
+  files: File | File[],
+  opts?: Generate3DOptions
 ): Promise<Generate3DResponse> {
+  const fileList = Array.isArray(files) ? files : [files];
   const form = new FormData();
-  form.append('file', file);
+  for (const f of fileList.slice(0, 4)) {
+    form.append('files', f);
+  }
   form.append('seed', String(opts?.seed ?? 42));
-  form.append('simplify', String(opts?.simplify ?? 0.75));
+  form.append('simplify', String(opts?.simplify ?? 0.7));
   form.append('texture_size', String(opts?.textureSize ?? 1024));
-  form.append('segment_parts', String(opts?.segmentParts ?? true));
+  form.append('ss_steps', String(opts?.ssSteps ?? 25));
+  form.append('slat_steps', String(opts?.slatSteps ?? 25));
+  form.append('segment_parts', String(opts?.segmentParts ?? false));
   form.append('num_parts', String(opts?.numParts ?? 4));
 
   const res = await fetch('/api/tools/3d/generate', {
@@ -921,6 +943,35 @@ export async function generate3DModel(
       typeof err.detail === 'string'
         ? err.detail
         : err.detail?.message || '3D generation failed';
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function generateTextTo3D(
+  prompt: string,
+  opts?: Generate3DOptions
+): Promise<Generate3DResponse> {
+  const res = await fetch('/api/tools/3d/text-to-3d', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      prompt,
+      seed: opts?.seed ?? 42,
+      simplify: opts?.simplify ?? 0.7,
+      texture_size: opts?.textureSize ?? 1024,
+      ss_steps: opts?.ssSteps ?? 25,
+      slat_steps: opts?.slatSteps ?? 25,
+      segment_parts: opts?.segmentParts ?? false,
+      num_parts: opts?.numParts ?? 4,
+    }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Text-to-3D failed' }));
+    const msg =
+      typeof err.detail === 'string'
+        ? err.detail
+        : err.detail?.message || 'Text-to-3D failed';
     throw new Error(msg);
   }
   return res.json();

@@ -2,13 +2,13 @@ import React, { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {
   ArrowLeft,
   Box,
   Upload,
   Sparkles,
   Download,
-  Layers,
   Scissors,
   Eye,
   RotateCcw,
@@ -19,10 +19,14 @@ import {
   Trash2,
   SlidersHorizontal,
   X,
+  Type,
+  Image as ImageIcon,
+  RefreshCw,
 } from 'lucide-react';
 import {
   fetchGpuStatus,
   generate3DModel,
+  generateTextTo3D,
   unloadTrellisVram,
   GpuStatusResponse,
   Generate3DResponse,
@@ -33,21 +37,30 @@ export interface Model3DStudioViewProps {
   onBack?: () => void;
 }
 
-interface PartEntry {
-  name: string;
-  mesh: THREE.Object3D;
-  basePos: THREE.Vector3;
-  explodeDir: THREE.Vector3;
+type ClipAxis = 'off' | 'x' | 'y' | 'z';
+type InputTab = 'image' | 'text';
+type QualityPreset = 'draft' | 'balanced' | 'ultra';
+
+const QUALITY_CONFIG: Record<
+  QualityPreset,
+  { label: string; desc: string; simplify: number; textureSize: number; ssSteps: number; slatSteps: number }
+> = {
+  draft: { label: 'Draft', desc: '12 steps · 1K', simplify: 0.88, textureSize: 1024, ssSteps: 12, slatSteps: 12 },
+  balanced: { label: 'Balanced', desc: '25 steps · 1K', simplify: 0.70, textureSize: 1024, ssSteps: 25, slatSteps: 25 },
+  ultra: { label: 'Ultra', desc: '30 steps · 2K', simplify: 0.50, textureSize: 2048, ssSteps: 30, slatSteps: 30 },
+};
+
+interface UploadedImageItem {
+  file: File;
+  url: string;
 }
 
-type ClipAxis = 'off' | 'x' | 'y' | 'z';
-
 /**
- * OMNIX 3D Model Studio with:
- * - On-demand A40 TRELLIS generation (pre-call VRAM check + idle unload)
- * - 3D Asset Part Segmentation & Exploded Split View (0% -> 100%)
- * - Real-time Cross-Section Cutaway Plane (X / Y / Z)
- * - Part Isolation / Highlighting + local .glb preview
+ * OMNIX 3D Studio (High-Fidelity PBR Studio Viewport):
+ * - Studio IBL (RoomEnvironment + PMREMGenerator) + ACESFilmicToneMapping + Soft Shadows
+ * - Multi-Image Drop (1–4 views for 360° TRELLIS accuracy) + Text-to-3D (Cloud FLUX -> A40 TRELLIS)
+ * - Draft / Balanced / Ultra quality presets (up to 30 steps & 2048px textures)
+ * - Cross-Section Cutaway Plane (X / Y / Z) + Auto-Rotate Turntable + Live A40 VRAM telemetry
  */
 export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   isDarkMode,
@@ -59,47 +72,26 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
   const controlsRef = useRef<OrbitControls | null>(null);
   const modelRootRef = useRef<THREE.Group | null>(null);
-  const partsRef = useRef<PartEntry[]>([]);
   const clipPlaneRef = useRef<THREE.Plane>(new THREE.Plane(new THREE.Vector3(-1, 0, 0), 2));
 
   // UI state
   const [gpu, setGpu] = useState<GpuStatusResponse | null>(null);
-  const [selectedFile, setSelectedFile] = useState<File | null>(null);
-  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [inputTab, setInputTab] = useState<InputTab>('image');
+  const [uploadedImages, setUploadedImages] = useState<UploadedImageItem[]>([]);
+  const [textPrompt, setTextPrompt] = useState('');
   const [isDragging, setIsDragging] = useState(false);
-  const [qualitySimplify, setQualitySimplify] = useState<number>(0.75);
-  const [segmentParts, setSegmentParts] = useState(true);
-  const [numParts, setNumParts] = useState(4);
+  const [quality, setQuality] = useState<QualityPreset>('balanced');
   const [generating, setGenerating] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<Generate3DResponse | null>(null);
-  const [activeModelLabel, setActiveModelLabel] = useState('Demo Segmented Cell (4 Parts)');
+  const [activeModelLabel, setActiveModelLabel] = useState('Studio Preview (Drop images or enter prompt)');
 
-  // Sync object URL preview whenever selectedFile changes
-  const handleSelectImageFile = useCallback((file: File | null) => {
-    setSelectedFile(file);
-    setErrorMsg(null);
-    setPreviewUrl((prev) => {
-      if (prev) URL.revokeObjectURL(prev);
-      return file ? URL.createObjectURL(file) : null;
-    });
-  }, []);
-
-  useEffect(() => {
-    return () => {
-      if (previewUrl) URL.revokeObjectURL(previewUrl);
-    };
-  }, [previewUrl]);
-
-  // Split view & cutaway controls
-  const [explodePct, setExplodePct] = useState(0);
+  // Viewport controls
   const [clipAxis, setClipAxis] = useState<ClipAxis>('off');
   const [clipPos, setClipPos] = useState(0);
   const [wireframe, setWireframe] = useState(false);
-  const [partNames, setPartNames] = useState<string[]>([]);
-  const [isolatedPart, setIsolatedPart] = useState<string | null>(null);
+  const [autoRotate, setAutoRotate] = useState(false);
 
-  // Poll live GPU status
   const refreshGpu = useCallback((force = false) => {
     fetchGpuStatus(force).then(setGpu).catch(() => null);
   }, []);
@@ -110,8 +102,48 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     return () => clearInterval(id);
   }, [refreshGpu]);
 
-  // Register a Three.js group's child meshes as explodable parts
-  const registerModelGroup = useCallback((group: THREE.Group) => {
+  // Add 1..4 images safely with object URL previews
+  const addImageFiles = useCallback((incoming: FileList | File[]) => {
+    const valid = Array.from(incoming).filter((f) => f.type.startsWith('image/'));
+    if (valid.length === 0) {
+      setErrorMsg('Please drop PNG, JPG, or WEBP images.');
+      return;
+    }
+    setErrorMsg(null);
+    setUploadedImages((prev) => {
+      const slotsLeft = Math.max(0, 4 - prev.length);
+      const next = valid.slice(0, slotsLeft).map((file) => ({
+        file,
+        url: URL.createObjectURL(file),
+      }));
+      return [...prev, ...next];
+    });
+  }, []);
+
+  const removeImageAt = useCallback((idx: number) => {
+    setUploadedImages((prev) => {
+      const target = prev[idx];
+      if (target) URL.revokeObjectURL(target.url);
+      return prev.filter((_, i) => i !== idx);
+    });
+  }, []);
+
+  const clearAllImages = useCallback(() => {
+    setUploadedImages((prev) => {
+      prev.forEach((item) => URL.revokeObjectURL(item.url));
+      return [];
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      uploadedImages.forEach((item) => URL.revokeObjectURL(item.url));
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Normalize scale, ground cleanly onto y = 0 floor, and enable cast/receive shadows
+  const mountModelGroup = useCallback((group: THREE.Group) => {
     const scene = sceneRef.current;
     if (!scene) return;
 
@@ -119,82 +151,52 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
       scene.remove(modelRootRef.current);
     }
 
-    // Normalize scale & center at origin
     const box = new THREE.Box3().setFromObject(group);
     const center = box.getCenter(new THREE.Vector3());
     const size = box.getSize(new THREE.Vector3());
     const maxDim = Math.max(size.x, size.y, size.z, 0.001);
     const scale = 2.2 / maxDim;
+
     group.scale.setScalar(scale);
-    group.position.sub(center.multiplyScalar(scale));
+    group.position.set(
+      -center.x * scale,
+      -box.min.y * scale - 0.9, // ground onto studio floor at y = -0.9
+      -center.z * scale
+    );
+
+    group.traverse((obj) => {
+      const mesh = obj as THREE.Mesh;
+      if (mesh.isMesh) {
+        mesh.castShadow = true;
+        mesh.receiveShadow = true;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const m of mats) {
+          const std = m as THREE.MeshStandardMaterial;
+          std.side = THREE.DoubleSide;
+          if (std.envMapIntensity !== undefined) std.envMapIntensity = 1.15;
+          std.needsUpdate = true;
+        }
+      }
+    });
 
     const wrapper = new THREE.Group();
     wrapper.add(group);
     scene.add(wrapper);
     modelRootRef.current = wrapper;
-
-    // Collect mesh children for exploded split view
-    const meshes: THREE.Mesh[] = [];
-    group.traverse((obj) => {
-      if ((obj as THREE.Mesh).isMesh) {
-        meshes.push(obj as THREE.Mesh);
-      }
-    });
-
-    const overallCenter = new THREE.Vector3();
-    const parts: PartEntry[] = meshes.map((m, idx) => {
-      const mBox = new THREE.Box3().setFromObject(m);
-      const mCenter = mBox.getCenter(new THREE.Vector3());
-      const dir = mCenter.clone().sub(overallCenter);
-      if (dir.lengthSq() < 1e-4) {
-        // Fallback radial direction if centered at origin
-        const angle = (idx / Math.max(1, meshes.length)) * Math.PI * 2;
-        dir.set(Math.cos(angle), 0.35 * (idx % 2 === 0 ? 1 : -1), Math.sin(angle));
-      }
-      dir.normalize();
-      return {
-        name: m.name || `Part_${idx + 1}`,
-        mesh: m,
-        basePos: m.position.clone(),
-        explodeDir: dir,
-      };
-    });
-
-    partsRef.current = parts;
-    setPartNames(parts.map((p) => p.name));
-    setIsolatedPart(null);
-    setExplodePct(0);
   }, []);
 
-  // Build an interactive 4-part procedural demo model so Split View works immediately
-  const loadDemoSegmentedModel = useCallback(() => {
+  const loadDemoModel = useCallback(() => {
     const group = new THREE.Group();
-    const partSpecs = [
-      { name: 'Core_Nucleus', geo: new THREE.SphereGeometry(0.42, 32, 32), color: 0xff5c00, pos: [0, 0, 0] },
-      { name: 'Upper_Shell', geo: new THREE.SphereGeometry(0.95, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.48), color: 0x2563eb, pos: [0, 0.05, 0] },
-      { name: 'Lower_Shell', geo: new THREE.SphereGeometry(0.95, 32, 20, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48), color: 0x10b981, pos: [0, -0.05, 0] },
-      { name: 'Orbital_Ring', geo: new THREE.TorusGeometry(1.18, 0.07, 16, 64), color: 0xf59e0b, pos: [0, 0, 0] },
-    ];
-    for (const spec of partSpecs) {
-      const mat = new THREE.MeshStandardMaterial({
-        color: spec.color,
-        roughness: 0.35,
-        metalness: 0.15,
-        side: THREE.DoubleSide,
-      });
-      const mesh = new THREE.Mesh(spec.geo, mat);
-      mesh.name = spec.name;
-      mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
-      if (spec.name === 'Orbital_Ring') {
-        mesh.rotation.x = Math.PI / 2.6;
-      }
-      group.add(mesh);
-    }
-    setActiveModelLabel('Demo Segmented Cell (4 Parts)');
-    registerModelGroup(group);
-  }, [registerModelGroup]);
+    const core = new THREE.Mesh(
+      new THREE.TorusKnotGeometry(0.65, 0.22, 160, 32),
+      new THREE.MeshStandardMaterial({ color: 0xff5c00, roughness: 0.25, metalness: 0.45 })
+    );
+    core.position.y = 0.85;
+    group.add(core);
+    setActiveModelLabel('Studio Lighting Preview (Ready for 3D Generation)');
+    mountModelGroup(group);
+  }, [mountModelGroup]);
 
-  // Load any .glb URL into Three.js
   const loadGlbUrl = useCallback(
     (url: string, label: string) => {
       const loader = new GLTFLoader();
@@ -202,18 +204,16 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
         url,
         (gltf) => {
           setActiveModelLabel(label);
-          registerModelGroup(gltf.scene);
+          mountModelGroup(gltf.scene);
         },
         undefined,
-        (err) => {
-          setErrorMsg(`Failed to render GLB: ${String(err)}`);
-        }
+        (err) => setErrorMsg(`Failed to render GLB: ${String(err)}`)
       );
     },
-    [registerModelGroup]
+    [mountModelGroup]
   );
 
-  // Initialize Three.js scene
+  // Initialize Three.js Studio Scene with RoomEnvironment IBL + ACESFilmicToneMapping + Soft Shadows
   useEffect(() => {
     const container = mountRef.current;
     if (!container) return;
@@ -221,39 +221,68 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     const scene = new THREE.Scene();
     sceneRef.current = scene;
 
-    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / Math.max(container.clientHeight, 1), 0.1, 100);
-    camera.position.set(2.8, 2.1, 3.2);
+    const camera = new THREE.PerspectiveCamera(
+      42,
+      container.clientWidth / Math.max(container.clientHeight, 1),
+      0.1,
+      100
+    );
+    camera.position.set(2.8, 1.8, 3.2);
     cameraRef.current = camera;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.08;
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
     renderer.localClippingEnabled = true;
+
     container.innerHTML = '';
     container.appendChild(renderer.domElement);
     rendererRef.current = renderer;
 
+    // Studio IBL environment reflections
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    const envTex = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+    scene.environment = envTex;
+
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.08;
+    controls.target.set(0, 0.1, 0);
     controlsRef.current = controls;
 
-    // Studio lighting
-    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
-    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
-    dirLight.position.set(5, 8, 5);
-    scene.add(dirLight);
-    const rimLight = new THREE.DirectionalLight(0xff5c00, 0.4);
-    rimLight.position.set(-5, -2, -5);
-    scene.add(rimLight);
+    // 3-point studio lighting + soft contact shadow floor
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.8);
+    keyLight.position.set(4, 7, 5);
+    keyLight.castShadow = true;
+    keyLight.shadow.mapSize.set(1024, 1024);
+    keyLight.shadow.bias = -0.0005;
+    scene.add(keyLight);
 
-    const grid = new THREE.GridHelper(8, 16, 0x888888, 0x444444);
-    grid.position.y = -1.35;
+    const fillLight = new THREE.DirectionalLight(0xdbeafe, 0.7);
+    fillLight.position.set(-5, 3, -3);
+    scene.add(fillLight);
+
+    const floor = new THREE.Mesh(
+      new THREE.PlaneGeometry(12, 12),
+      new THREE.ShadowMaterial({ opacity: 0.22 })
+    );
+    floor.rotation.x = -Math.PI / 2;
+    floor.position.y = -0.9;
+    floor.receiveShadow = true;
+    scene.add(floor);
+
+    const grid = new THREE.GridHelper(8, 16, 0x999999, 0x555555);
+    grid.position.y = -0.902;
     (grid.material as THREE.Material).transparent = true;
-    (grid.material as THREE.Material).opacity = 0.2;
+    (grid.material as THREE.Material).opacity = 0.14;
     scene.add(grid);
 
-    loadDemoSegmentedModel();
+    loadDemoModel();
 
     let animId = 0;
     const animate = () => {
@@ -274,59 +303,82 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
+      envTex.dispose();
+      pmrem.dispose();
       controls.dispose();
       renderer.dispose();
     };
-  }, [loadDemoSegmentedModel]);
+  }, [loadDemoModel]);
 
-  // Apply Explode Split View, Cutaway Plane, Wireframe, and Part Isolation
+  // Apply Auto-Rotate, Wireframe, and Cutaway Plane
   useEffect(() => {
+    if (controlsRef.current) {
+      controlsRef.current.autoRotate = autoRotate;
+      controlsRef.current.autoRotateSpeed = 2.0;
+    }
+
     const plane = clipPlaneRef.current;
     if (clipAxis === 'x') plane.set(new THREE.Vector3(-1, 0, 0), clipPos);
     else if (clipAxis === 'y') plane.set(new THREE.Vector3(0, -1, 0), clipPos);
     else if (clipAxis === 'z') plane.set(new THREE.Vector3(0, 0, -1), clipPos);
-
     const activePlanes = clipAxis === 'off' ? [] : [plane];
-    const explodeDistance = (explodePct / 100) * 1.4;
 
-    for (const part of partsRef.current) {
-      part.mesh.position
-        .copy(part.basePos)
-        .addScaledVector(part.explodeDir, explodeDistance);
+    modelRootRef.current?.traverse((child) => {
+      const mesh = child as THREE.Mesh;
+      if (!mesh.isMesh) return;
+      const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+      for (const m of mats) {
+        const std = m as THREE.MeshStandardMaterial;
+        std.wireframe = wireframe;
+        std.clippingPlanes = activePlanes;
+        std.needsUpdate = true;
+      }
+    });
+  }, [autoRotate, wireframe, clipAxis, clipPos]);
 
-      const isDimmed = isolatedPart !== null && part.name !== isolatedPart;
-      part.mesh.traverse((child) => {
-        const mesh = child as THREE.Mesh;
-        if (!mesh.isMesh) return;
-        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
-        for (const m of mats) {
-          const std = m as THREE.MeshStandardMaterial;
-          std.wireframe = wireframe;
-          std.clippingPlanes = activePlanes;
-          std.transparent = isDimmed;
-          std.opacity = isDimmed ? 0.16 : 1.0;
-          std.needsUpdate = true;
-        }
-      });
-    }
-  }, [explodePct, clipAxis, clipPos, wireframe, isolatedPart]);
-
-  // Trigger A40 TRELLIS generation
   const handleGenerate = async () => {
-    if (!selectedFile) {
-      setErrorMsg('Upload a reference image (PNG/JPG) first.');
-      return;
-    }
+    const cfg = QUALITY_CONFIG[quality];
     setGenerating(true);
     setErrorMsg(null);
     try {
-      const res = await generate3DModel(selectedFile, {
-        simplify: qualitySimplify,
-        segmentParts,
-        numParts,
-      });
+      let res: Generate3DResponse;
+      if (inputTab === 'text') {
+        if (!textPrompt.trim()) {
+          setErrorMsg('Enter a description of the 3D object you want to generate.');
+          setGenerating(false);
+          return;
+        }
+        res = await generateTextTo3D(textPrompt.trim(), {
+          simplify: cfg.simplify,
+          textureSize: cfg.textureSize,
+          ssSteps: cfg.ssSteps,
+          slatSteps: cfg.slatSteps,
+          segmentParts: false,
+        });
+        loadGlbUrl(res.download_url, `${textPrompt.trim().slice(0, 36)} (${cfg.label})`);
+      } else {
+        if (uploadedImages.length === 0) {
+          setErrorMsg('Drop or upload 1–4 reference images first.');
+          setGenerating(false);
+          return;
+        }
+        res = await generate3DModel(
+          uploadedImages.map((u) => u.file),
+          {
+            simplify: cfg.simplify,
+            textureSize: cfg.textureSize,
+            ssSteps: cfg.ssSteps,
+            slatSteps: cfg.slatSteps,
+            segmentParts: false,
+          }
+        );
+        const label =
+          uploadedImages.length > 1
+            ? `${uploadedImages[0].file.name} (+${uploadedImages.length - 1} views · ${cfg.label})`
+            : `${uploadedImages[0].file.name} (${cfg.label})`;
+        loadGlbUrl(res.download_url, label);
+      }
       setLastResult(res);
-      loadGlbUrl(res.download_url, `${selectedFile.name} (${res.parts_count} parts)`);
       refreshGpu(true);
     } catch (err: any) {
       setErrorMsg(err?.message || '3D generation failed');
@@ -336,18 +388,16 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     }
   };
 
-  // Preview any local .glb file directly in Split View
   const handleLocalGlbPick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const url = URL.createObjectURL(file);
     setErrorMsg(null);
-    loadGlbUrl(url, file.name);
+    loadGlbUrl(URL.createObjectURL(file), file.name);
   };
 
   const resetCamera = () => {
-    cameraRef.current?.position.set(2.8, 2.1, 3.2);
-    controlsRef.current?.target.set(0, 0, 0);
+    cameraRef.current?.position.set(2.8, 1.8, 3.2);
+    controlsRef.current?.target.set(0, 0.1, 0);
     controlsRef.current?.update();
   };
 
@@ -375,8 +425,10 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               <Box className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-base font-bold leading-tight">OMNIX 3D Studio · Split & Cutaway View</h1>
-              <p className="text-xs text-slate-500">On-demand A40 TRELLIS · Auto VRAM Unload · Interactive Part Segmentation</p>
+              <h1 className="text-base font-bold leading-tight">OMNIX 3D Studio · High-Fidelity PBR</h1>
+              <p className="text-xs text-slate-500">
+                Multi-View TRELLIS (25–30 steps · 2K textures) · Text-to-3D · Studio IBL Viewport
+              </p>
             </div>
           </div>
 
@@ -389,14 +441,13 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             ) : (
               <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">
                 <Cloud className="w-3.5 h-3.5" />
-                A40 Tunnel Offline (Demo / Local GLB Ready)
+                A40 Tunnel Offline
               </span>
             )}
             {trellisWorker?.model_loaded && (
               <button
                 onClick={() => unloadTrellisVram().then(() => refreshGpu(true)).catch(() => null)}
                 className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 font-medium"
-                title="Unload TRELLIS from A40 VRAM immediately"
               >
                 <Trash2 className="w-3 h-3" />
                 Unload VRAM
@@ -409,157 +460,161 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
           {/* Left Controls Column */}
           <aside className="lg:col-span-4 space-y-4">
-            {/* Generate on A40 Card */}
+            {/* Generator Card */}
             <div className="rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] p-4 space-y-3">
-              <div className="flex items-center justify-between">
-                <h2 className="text-sm font-bold flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-[#FF5C00]" />
-                  Generate 3D (A40 TRELLIS)
-                </h2>
-                <span className="text-[10px] font-mono text-slate-400">Lazy-load</span>
+              {/* Mode Tabs: Image(s) vs Text-to-3D */}
+              <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900">
+                <button
+                  onClick={() => setInputTab('image')}
+                  className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                    inputTab === 'image'
+                      ? 'bg-white dark:bg-[#1E1D1B] text-[#FF5C00] shadow-sm'
+                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <ImageIcon className="w-3.5 h-3.5" /> Image(s) → 3D
+                </button>
+                <button
+                  onClick={() => setInputTab('text')}
+                  className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
+                    inputTab === 'text'
+                      ? 'bg-white dark:bg-[#1E1D1B] text-[#FF5C00] shadow-sm'
+                      : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
+                  }`}
+                >
+                  <Type className="w-3.5 h-3.5" /> Text → 3D
+                </button>
               </div>
 
-              {/* Drag & Drop + Live Image Preview */}
-              <div
-                onDragOver={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setIsDragging(true);
-                }}
-                onDragLeave={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setIsDragging(false);
-                }}
-                onDrop={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  setIsDragging(false);
-                  const dropped = e.dataTransfer.files?.[0];
-                  if (dropped && dropped.type.startsWith('image/')) {
-                    handleSelectImageFile(dropped);
-                  } else if (dropped) {
-                    setErrorMsg('Please drop a PNG, JPG, or WEBP image.');
-                  }
-                }}
-                className={`relative rounded-xl border-2 border-dashed transition-colors ${
-                  isDragging
-                    ? 'border-[#FF5C00] bg-[#FF5C00]/10'
-                    : 'border-slate-300 dark:border-slate-700 hover:border-[#FF5C00]/70'
-                }`}
-              >
-                {previewUrl && selectedFile ? (
-                  <div className="p-2.5 flex items-center gap-3">
-                    <img
-                      src={previewUrl}
-                      alt={selectedFile.name}
-                      className="w-16 h-16 rounded-lg object-contain bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0"
-                    />
-                    <div className="min-w-0 flex-1">
-                      <p className="text-xs font-semibold truncate">{selectedFile.name}</p>
-                      <p className="text-[10px] text-slate-500">
-                        {(selectedFile.size / 1024).toFixed(1)} KB · Ready for A40 TRELLIS
-                      </p>
-                      <label className="text-[10px] text-[#FF5C00] hover:underline cursor-pointer font-medium">
-                        Replace image
-                        <input
-                          type="file"
-                          accept="image/*"
-                          className="hidden"
-                          onChange={(e) => handleSelectImageFile(e.target.files?.[0] || null)}
-                        />
-                      </label>
+              {inputTab === 'image' ? (
+                <div className="space-y-2">
+                  {/* Multi-View Drag & Drop Zone (1-4 images) */}
+                  <div
+                    onDragOver={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setIsDragging(true);
+                    }}
+                    onDragLeave={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setIsDragging(false);
+                    }}
+                    onDrop={(e) => {
+                      e.preventDefault();
+                      e.stopPropagation();
+                      setIsDragging(false);
+                      if (e.dataTransfer.files?.length) addImageFiles(e.dataTransfer.files);
+                    }}
+                    className={`rounded-xl border-2 border-dashed transition-colors ${
+                      isDragging
+                        ? 'border-[#FF5C00] bg-[#FF5C00]/10'
+                        : 'border-slate-300 dark:border-slate-700 hover:border-[#FF5C00]/70'
+                    }`}
+                  >
+                    <label className="flex flex-col items-center justify-center gap-1 p-4 cursor-pointer text-center">
+                      <Upload className={`w-5 h-5 ${isDragging ? 'text-[#FF5C00]' : 'text-slate-400'}`} />
+                      <span className="text-xs font-semibold">
+                        {isDragging
+                          ? 'Drop image(s) here'
+                          : uploadedImages.length > 0
+                            ? `Add more angles (${uploadedImages.length}/4 views)`
+                            : 'Drag & drop 1–4 images (front, side, back)'}
+                      </span>
+                      <span className="text-[10px] text-slate-400">
+                        Tip: 2–4 angles give much sharper 360° backs & sides
+                      </span>
+                      <input
+                        type="file"
+                        accept="image/*"
+                        multiple
+                        className="hidden"
+                        onChange={(e) => {
+                          if (e.target.files?.length) addImageFiles(e.target.files);
+                          e.target.value = '';
+                        }}
+                      />
+                    </label>
+                  </div>
+
+                  {/* Thumbnail Strip */}
+                  {uploadedImages.length > 0 && (
+                    <div className="space-y-1.5">
+                      <div className="flex items-center justify-between text-[11px]">
+                        <span className="font-semibold text-slate-600 dark:text-slate-300">
+                          {uploadedImages.length > 1
+                            ? `Multi-View 360° (${uploadedImages.length} images)`
+                            : 'Single View (1 image)'}
+                        </span>
+                        <button
+                          onClick={clearAllImages}
+                          className="text-rose-500 hover:underline text-[10px]"
+                        >
+                          Clear all
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-4 gap-2">
+                        {uploadedImages.map((item, idx) => (
+                          <div
+                            key={item.url}
+                            className="relative group rounded-lg overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 aspect-square"
+                          >
+                            <img
+                              src={item.url}
+                              alt={item.file.name}
+                              className="w-full h-full object-contain"
+                            />
+                            <button
+                              onClick={() => removeImageAt(idx)}
+                              className="absolute top-1 right-1 p-0.5 rounded-full bg-black/70 text-white opacity-90 hover:bg-rose-600"
+                              title="Remove image"
+                            >
+                              <X className="w-3 h-3" />
+                            </button>
+                          </div>
+                        ))}
+                      </div>
                     </div>
-                    <button
-                      onClick={() => handleSelectImageFile(null)}
-                      className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-rose-500"
-                      title="Clear image"
-                    >
-                      <X className="w-4 h-4" />
-                    </button>
-                  </div>
-                ) : (
-                  <label className="flex flex-col items-center justify-center gap-1.5 p-5 cursor-pointer text-center">
-                    <Upload className={`w-5 h-5 ${isDragging ? 'text-[#FF5C00]' : 'text-slate-400'}`} />
-                    <span className="text-xs font-medium">
-                      {isDragging ? 'Drop image here' : 'Drag & drop image here, or click to upload'}
-                    </span>
-                    <span className="text-[10px] text-slate-400">PNG / JPG / WEBP · Auto background removal</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => handleSelectImageFile(e.target.files?.[0] || null)}
-                    />
-                  </label>
-                )}
-              </div>
-
-              {/* Mesh Quality Preset */}
-              <div className="flex items-center justify-between text-xs pt-0.5">
-                <span className="text-slate-500 font-medium">Mesh Detail</span>
-                <div className="flex gap-1">
-                  {[
-                    { label: 'Draft', val: 0.9 },
-                    { label: 'Balanced', val: 0.75 },
-                    { label: 'High', val: 0.5 },
-                  ].map((q) => (
-                    <button
-                      key={q.label}
-                      onClick={() => setQualitySimplify(q.val)}
-                      className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
-                        qualitySimplify === q.val
-                          ? 'bg-[#FF5C00] text-white'
-                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800'
-                      }`}
-                    >
-                      {q.label}
-                    </button>
-                  ))}
+                  )}
                 </div>
-              </div>
-
-              {/* Post-Gen Cutout Verification */}
-              {lastResult?.cutout_url && (
-                <div className="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px]">
-                  <img
-                    src={lastResult.cutout_url}
-                    alt="Preprocessed Cutout"
-                    className="w-11 h-11 rounded-lg object-contain bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] [background-size:8px_8px] border border-slate-200 dark:border-slate-700"
+              ) : (
+                <div className="space-y-1.5">
+                  <textarea
+                    rows={3}
+                    value={textPrompt}
+                    onChange={(e) => setTextPrompt(e.target.value)}
+                    placeholder="e.g. Detailed anatomical human heart, 3D educational textbook model..."
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-2.5 text-xs focus:outline-none focus:border-[#FF5C00]"
                   />
-                  <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-slate-700 dark:text-slate-200">TRELLIS Cutout Input</p>
-                    <p className="text-[10px] text-slate-500 truncate">
-                      {lastResult.parts_count} parts · {lastResult.segmentation_mode || 'mesh'} · {lastResult.elapsed_seconds}s
-                    </p>
-                  </div>
+                  <p className="text-[10px] text-slate-400">
+                    Generates a clean 3/4 white-background studio render first, then converts it to 3D on A40 TRELLIS.
+                  </p>
                 </div>
               )}
 
-              {/* Segmentation Controls */}
-              <div className="space-y-2 pt-1">
-                <label className="flex items-center justify-between text-xs">
-                  <span className="font-medium">Segment into Split Parts</span>
-                  <input
-                    type="checkbox"
-                    checked={segmentParts}
-                    onChange={(e) => setSegmentParts(e.target.checked)}
-                    className="accent-[#FF5C00]"
-                  />
-                </label>
-                {segmentParts && (
-                  <div className="flex items-center justify-between gap-3 text-xs">
-                    <span className="text-slate-500">Target parts: <strong>{numParts}</strong></span>
-                    <input
-                      type="range"
-                      min={2}
-                      max={8}
-                      value={numParts}
-                      onChange={(e) => setNumParts(Number(e.target.value))}
-                      className="flex-1 accent-[#FF5C00]"
-                    />
-                  </div>
-                )}
+              {/* Quality Presets */}
+              <div className="space-y-1.5 pt-1">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Quality Preset</span>
+                <div className="grid grid-cols-3 gap-1.5">
+                  {(['draft', 'balanced', 'ultra'] as QualityPreset[]).map((preset) => {
+                    const c = QUALITY_CONFIG[preset];
+                    const active = quality === preset;
+                    return (
+                      <button
+                        key={preset}
+                        onClick={() => setQuality(preset)}
+                        className={`p-2 rounded-xl border text-left transition-colors ${
+                          active
+                            ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
+                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#FF5C00]/60'
+                        }`}
+                      >
+                        <p className="text-xs font-bold leading-tight">{c.label}</p>
+                        <p className={`text-[10px] ${active ? 'text-white/85' : 'text-slate-400'}`}>{c.desc}</p>
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
               <button
@@ -568,7 +623,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 className="w-full py-2.5 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                {generating ? 'Checking A40 VRAM & Generating…' : 'Generate Segmented 3D Asset'}
+                {generating ? 'Running on A40 GPU…' : 'Generate High-Fidelity 3D'}
               </button>
 
               {errorMsg && (
@@ -578,47 +633,51 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 </div>
               )}
 
+              {/* Post-Gen Cutout + Mesh Quality Telemetry */}
+              {lastResult && (
+                <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px]">
+                  {lastResult.cutout_url && (
+                    <img
+                      src={lastResult.cutout_url}
+                      alt="TRELLIS Cutout"
+                      className="w-12 h-12 rounded-lg object-contain bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] [background-size:8px_8px] border border-slate-200 dark:border-slate-700 shrink-0"
+                    />
+                  )}
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <p className="font-semibold text-slate-700 dark:text-slate-200 truncate">
+                      {lastResult.input_mode || '3D Asset Ready'} · {lastResult.elapsed_seconds}s
+                    </p>
+                    <p className="text-[10px] text-slate-500">
+                      {lastResult.faces ? `${lastResult.faces.toLocaleString()} faces` : ''}{' '}
+                      {lastResult.texture_size ? `· ${lastResult.texture_size}px tex` : ''}{' '}
+                      {lastResult.ss_steps ? `· ${lastResult.ss_steps} steps` : ''}
+                    </p>
+                  </div>
+                </div>
+              )}
+
               <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
                 <label className="text-[#FF5C00] hover:underline cursor-pointer font-medium">
                   Load local .glb file
                   <input type="file" accept=".glb,.gltf" className="hidden" onChange={handleLocalGlbPick} />
                 </label>
                 <button
-                  onClick={loadDemoSegmentedModel}
+                  onClick={loadDemoModel}
                   className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
                 >
-                  Reset to Demo Cell
+                  Reset Preview
                 </button>
               </div>
             </div>
 
-            {/* Split View & Cutaway Controls */}
+            {/* Viewport Inspection Controls */}
             <div className="rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] p-4 space-y-3">
               <h2 className="text-sm font-bold flex items-center gap-1.5">
                 <SlidersHorizontal className="w-4 h-4 text-[#FF5C00]" />
-                Split & Cutaway Controls
+                Inspection & Cutaway
               </h2>
 
-              {/* Explode Slider */}
-              <div className="space-y-1">
-                <div className="flex justify-between text-xs">
-                  <span className="font-medium flex items-center gap-1">
-                    <Layers className="w-3.5 h-3.5 text-[#FF5C00]" /> Exploded Split View
-                  </span>
-                  <span className="font-mono text-slate-500">{explodePct}%</span>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={explodePct}
-                  onChange={(e) => setExplodePct(Number(e.target.value))}
-                  className="w-full accent-[#FF5C00]"
-                />
-              </div>
-
-              {/* Cross-Section Cutaway Plane */}
-              <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium flex items-center gap-1">
                     <Scissors className="w-3.5 h-3.5 text-[#FF5C00]" /> Cross-Section Cutaway
@@ -651,47 +710,24 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   />
                 )}
               </div>
-
-              {/* Segmented Parts Inspector */}
-              <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
-                <div className="flex items-center justify-between text-xs">
-                  <span className="font-semibold">Segmented Parts ({partNames.length})</span>
-                  {isolatedPart && (
-                    <button
-                      onClick={() => setIsolatedPart(null)}
-                      className="text-[11px] text-[#FF5C00] hover:underline"
-                    >
-                      Show All
-                    </button>
-                  )}
-                </div>
-                <div className="flex flex-wrap gap-1.5">
-                  {partNames.map((name) => {
-                    const isSelected = isolatedPart === name;
-                    return (
-                      <button
-                        key={name}
-                        onClick={() => setIsolatedPart(isSelected ? null : name)}
-                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
-                          isSelected
-                            ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
-                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#FF5C00]/60'
-                        }`}
-                      >
-                        {name}
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
             </div>
           </aside>
 
-          {/* Right Three.js Interactive Viewport */}
-          <section className="lg:col-span-8 rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-gradient-to-b from-slate-100 to-slate-200/70 dark:from-[#1C1A18] dark:to-[#111010] flex flex-col overflow-hidden min-h-[520px]">
-            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1E1D1B]/80 text-xs">
+          {/* Right Three.js Studio Viewport */}
+          <section className="lg:col-span-8 rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-gradient-to-b from-[#f3efe8] via-[#eae4da] to-[#dcd4c7] dark:from-[#22201d] dark:via-[#191816] dark:to-[#111010] flex flex-col overflow-hidden min-h-[540px]">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1E1D1B]/80 text-xs">
               <span className="font-semibold truncate">{activeModelLabel}</span>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
+                <button
+                  onClick={() => setAutoRotate((v) => !v)}
+                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium flex items-center gap-1 ${
+                    autoRotate
+                      ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
+                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  <RefreshCw className="w-3 h-3" /> Turntable
+                </button>
                 <button
                   onClick={() => setWireframe((v) => !v)}
                   className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium flex items-center gap-1 ${
@@ -706,7 +742,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   onClick={resetCamera}
                   className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium flex items-center gap-1 text-slate-600 dark:text-slate-300"
                 >
-                  <RotateCcw className="w-3 h-3" /> Reset View
+                  <RotateCcw className="w-3 h-3" /> Reset
                 </button>
                 {lastResult?.download_url && (
                   <a
@@ -720,7 +756,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               </div>
             </div>
 
-            <div ref={mountRef} className="flex-1 w-full min-h-[460px] cursor-grab active:cursor-grabbing" />
+            <div ref={mountRef} className="flex-1 w-full min-h-[480px] cursor-grab active:cursor-grabbing" />
           </section>
         </div>
       </div>

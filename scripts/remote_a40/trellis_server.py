@@ -21,7 +21,7 @@ import threading
 import time
 import uuid
 from pathlib import Path
-from typing import Any, Dict, Optional
+from typing import Any, Dict, List, Optional
 
 # Must be set BEFORE importing torch / trellis so xformers + local caches are used
 os.environ.setdefault("HF_HOME", "/mnt/storage/omnix/cache/huggingface")
@@ -156,29 +156,70 @@ async def force_unload() -> Dict[str, Any]:
     return {"status": "unloaded", "gpu_free_mb": _query_gpu_free_mb()}
 
 
+def _ground_and_normalize_glb(glb_path: Path) -> Dict[str, int]:
+    """Ensure clean floor grounding (min_y = 0, centered X/Z) for Godot/WebXR/Studio readiness."""
+    import trimesh
+
+    loaded = trimesh.load(str(glb_path), force="scene")
+    bounds = loaded.bounds
+    if bounds is not None and bounds.shape == (2, 3):
+        cx = float((bounds[0][0] + bounds[1][0]) * 0.5)
+        min_y = float(bounds[0][1])
+        cz = float((bounds[0][2] + bounds[1][2]) * 0.5)
+        loaded.apply_translation([-cx, -min_y, -cz])
+        loaded.export(str(glb_path), file_type="glb")
+
+    geoms = list(loaded.geometry.values()) if isinstance(loaded, trimesh.Scene) else [loaded]
+    verts = sum(int(len(g.vertices)) for g in geoms if hasattr(g, "vertices"))
+    faces = sum(int(len(g.faces)) for g in geoms if hasattr(g, "faces"))
+    return {"vertices": verts, "faces": faces}
+
+
 @app.post("/generate-3d")
 def generate_3d(
-    file: UploadFile = File(...),
+    files: Optional[List[UploadFile]] = File(default=None),
+    file: Optional[UploadFile] = File(default=None),
     seed: int = Form(42),
-    simplify: float = Form(0.75),
+    simplify: float = Form(0.70),
     texture_size: int = Form(1024),
-    segment_parts: bool = Form(True),
+    ss_steps: int = Form(25),
+    slat_steps: int = Form(25),
+    ss_cfg: float = Form(7.5),
+    slat_cfg: float = Form(3.5),
+    segment_parts: bool = Form(False),
     num_parts: int = Form(4),
 ) -> Dict[str, Any]:
     global _is_generating, _last_used_at
     from PIL import Image
     from trellis.utils import postprocessing_utils  # type: ignore
 
-    raw_bytes = file.file.read()
-    image = Image.open(io.BytesIO(raw_bytes))
-    if image.mode not in ("RGB", "RGBA"):
-        image = image.convert("RGB")
+    upload_list: List[UploadFile] = []
+    if files:
+        upload_list.extend(files)
+    if file is not None:
+        upload_list.append(file)
+    if not upload_list:
+        raise HTTPException(400, "At least one reference image is required.")
+    upload_list = upload_list[:4]  # TRELLIS multi-image supports up to 4 views cleanly
+
+    images = []
+    for up in upload_list:
+        raw_bytes = up.file.read()
+        img = Image.open(io.BytesIO(raw_bytes))
+        if img.mode not in ("RGB", "RGBA"):
+            img = img.convert("RGB")
+        images.append(img)
+
     model_id = uuid.uuid4().hex[:12]
     input_png = OUTPUT_DIR / f"{model_id}_input.png"
     cutout_png = OUTPUT_DIR / f"{model_id}_cutout.png"
     raw_glb = OUTPUT_DIR / f"{model_id}_raw.glb"
     final_glb = OUTPUT_DIR / f"{model_id}.glb"
-    image.save(str(input_png))
+    images[0].save(str(input_png))
+
+    ss_params = {"steps": max(8, min(int(ss_steps), 50)), "cfg_strength": float(ss_cfg)}
+    slat_params = {"steps": max(8, min(int(slat_steps), 50)), "cfg_strength": float(slat_cfg)}
+    tex_size = 2048 if int(texture_size) >= 2048 else 1024
 
     t0 = time.time()
     parts_info: Optional[Dict[str, Any]] = None
@@ -186,20 +227,37 @@ def generate_3d(
         _is_generating = True
         try:
             pipe = _ensure_pipeline_loaded()
-            # Run TRELLIS background removal + centering once and save cutout for UI verification
-            cutout = pipe.preprocess_image(image)
-            cutout.save(str(cutout_png))
-            outputs = pipe.run(cutout, seed=seed, preprocess_image=False)
+            cutouts = [pipe.preprocess_image(im) for im in images]
+            cutouts[0].save(str(cutout_png))
+
+            if len(cutouts) > 1 and hasattr(pipe, "run_multi_image"):
+                outputs = pipe.run_multi_image(
+                    cutouts,
+                    seed=seed,
+                    preprocess_image=False,
+                    sparse_structure_sampler_params=ss_params,
+                    slat_sampler_params=slat_params,
+                )
+                input_mode = f"multi_image ({len(cutouts)} views)"
+            else:
+                outputs = pipe.run(
+                    cutouts[0],
+                    seed=seed,
+                    preprocess_image=False,
+                    sparse_structure_sampler_params=ss_params,
+                    slat_sampler_params=slat_params,
+                )
+                input_mode = "single_image"
+
             glb = postprocessing_utils.to_glb(
                 outputs["gaussian"][0],
                 outputs["mesh"][0],
-                simplify=simplify,
-                texture_size=texture_size,
+                simplify=float(simplify),
+                texture_size=tex_size,
             )
             glb.export(str(raw_glb))
 
             if segment_parts:
-                # Reuse TRELLIS's already-loaded Apache-2.0 DINOv2 encoder for semantic part lifting
                 dinov2 = pipe.models.get("image_cond_model") if hasattr(pipe, "models") else None
                 parts_info = segment_glb_to_parts(
                     raw_glb,
@@ -215,11 +273,20 @@ def generate_3d(
         finally:
             _is_generating = False
 
+    mesh_stats = _ground_and_normalize_glb(final_glb)
+
     return {
         "id": model_id,
         "model": "TRELLIS-image-large",
+        "input_mode": input_mode,
+        "views_used": len(images),
         "elapsed_seconds": round(time.time() - t0, 2),
         "simplify": simplify,
+        "texture_size": tex_size,
+        "ss_steps": ss_params["steps"],
+        "slat_steps": slat_params["steps"],
+        "vertices": mesh_stats["vertices"],
+        "faces": mesh_stats["faces"],
         "segmented": bool(segment_parts),
         "segmentation_mode": parts_info.get("mode", "none") if parts_info else "none",
         "parts_count": parts_info["parts_count"] if parts_info else 1,
