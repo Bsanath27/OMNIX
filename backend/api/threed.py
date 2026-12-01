@@ -1,15 +1,19 @@
-"""TRELLIS 3D generation API endpoint with VRAM-aware GPU smart routing, multi-view input, and Text-to-3D."""
+"""TRELLIS 3D generation API endpoint with VRAM-aware GPU smart routing, multi-view input, Text-to-3D, and iterative 3D editing."""
 import asyncio
-from typing import List, Optional
+import base64
+import logging
+from typing import Any, Dict, List, Optional
 import httpx
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel
 
 from backend.core.config import settings
+from backend.core.llm import call_llm
 from backend.services.gpu_router import decide_route, track_execution
 from backend.tools.slides.image_service import fetch_from_ai_diffusion
 
+logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/tools/3d", tags=["3D Generation"])
 
 
@@ -22,6 +26,94 @@ class TextTo3DRequest(BaseModel):
     slat_steps: int = 25
     segment_parts: bool = False
     num_parts: int = 4
+
+
+class Edit3DRequest(BaseModel):
+    edit_instruction: str
+    previous_model_id: Optional[str] = None
+    previous_prompt: Optional[str] = None
+    seed: int = 42
+    simplify: float = 0.70
+    texture_size: int = 1024
+    ss_steps: int = 25
+    slat_steps: int = 25
+    segment_parts: bool = False
+    num_parts: int = 4
+
+
+async def _edit_image_with_gemini(image_bytes: bytes, edit_instruction: str) -> Optional[bytes]:
+    """Edit the previous 3D studio reference image in-place using Gemini Image Edit."""
+    api_key = (settings.GOOGLE_API_KEY or "").strip()
+    if not api_key:
+        return None
+
+    b64_img = base64.b64encode(image_bytes).decode("ascii")
+    prompt = (
+        f"Edit this 3D studio object render according to the instruction: '{edit_instruction}'. "
+        f"Keep the exact same camera angle, proportions, centered single-object composition, "
+        f"and pure solid white studio background with soft even lighting. No text or labels."
+    )
+    payload = {
+        "contents": [
+            {
+                "parts": [
+                    {"text": prompt},
+                    {"inline_data": {"mime_type": "image/png", "data": b64_img}},
+                ]
+            }
+        ],
+        "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]},
+    }
+
+    # Try Gemini image-generation models cleanly
+    for model_id in ("gemini-2.5-flash-image-preview", "gemini-2.0-flash-exp-image-generation"):
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
+        try:
+            async with httpx.AsyncClient(timeout=45.0) as client:
+                resp = await client.post(url, json=payload)
+            if resp.status_code != 200:
+                continue
+            body = resp.json()
+            for cand in body.get("candidates", []):
+                for part in cand.get("content", {}).get("parts", []):
+                    inline = part.get("inlineData") or part.get("inline_data")
+                    if inline and inline.get("data"):
+                        return base64.b64decode(inline["data"])
+        except Exception as exc:
+            logger.warning(f"[3D Edit] Gemini image edit ({model_id}) failed: {exc}")
+    return None
+
+
+async def _merge_3d_prompt(previous_prompt: str, edit_instruction: str) -> str:
+    """Merge previous 3D asset description + new edit instruction into one clean studio prompt."""
+    prev = (previous_prompt or "").strip()
+    edit = edit_instruction.strip()
+    if not prev:
+        return edit
+    try:
+        merged = await call_llm(
+            messages=[
+                {
+                    "role": "system",
+                    "content": (
+                        "Merge the previous 3D object description with the user's requested edit into ONE concise, "
+                        "vivid 3D object description (max 25 words). Preserve unchanged traits from the previous object "
+                        "and apply only the requested changes. Return ONLY the merged description."
+                    ),
+                },
+                {
+                    "role": "user",
+                    "content": f"Previous 3D object: {prev}\nRequested edit: {edit}",
+                },
+            ],
+            temperature=0.2,
+            max_tokens=80,
+        )
+        if merged and merged.strip():
+            return merged.strip().strip('"').strip("'")
+    except Exception:
+        pass
+    return f"{prev}, {edit}"
 
 
 async def _dispatch_to_trellis(
@@ -172,6 +264,88 @@ async def preview_3d_cutout(model_id: str):
     except httpx.ConnectError:
         raise HTTPException(503, "TRELLIS GPU worker not reachable.")
     return StreamingResponse(iter([resp.content]), media_type="image/png")
+
+
+@router.post("/edit")
+async def edit_3d_model(req: Edit3DRequest):
+    """Iteratively edit a previously generated 3D asset.
+    Path 1: Fetch previous studio reference image + edit via Gemini Image Edit -> A40 TRELLIS.
+    Path 2 (Fallback): LLM merges previous_prompt + edit_instruction -> Cloud FLUX -> A40 TRELLIS (same seed).
+    """
+    edit_text = req.edit_instruction.strip()
+    if not edit_text:
+        raise HTTPException(400, "edit_instruction cannot be empty.")
+
+    merged_prompt = await _merge_3d_prompt(req.previous_prompt or "", edit_text)
+    edited_bytes: Optional[bytes] = None
+    edit_mode = "merged_prompt"
+
+    # Path 1: Try visual continuity edit on previous asset's reference image via Gemini Image Edit
+    if req.previous_model_id:
+        trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
+        try:
+            async with httpx.AsyncClient(timeout=20.0) as client:
+                prev_resp = await client.get(f"{trellis_url}/preview/{req.previous_model_id}/input")
+                if prev_resp.status_code != 200:
+                    prev_resp = await client.get(f"{trellis_url}/preview/{req.previous_model_id}/cutout")
+                if prev_resp.status_code == 200 and len(prev_resp.content) > 1000:
+                    edited_bytes = await _edit_image_with_gemini(prev_resp.content, edit_text)
+                    if edited_bytes:
+                        edit_mode = "image_edit"
+        except Exception as exc:
+            logger.warning(f"[3D Edit] Could not fetch/edit previous image ({req.previous_model_id}): {exc}")
+
+    # Path 2: Fallback to cumulative merged prompt with same seed for structural continuity
+    if not edited_bytes:
+        studio_prompt = (
+            f"3D studio product render of {merged_prompt}, single isolated centered object, "
+            f"clean three-quarter front view, solid pure white background, soft even studio lighting, "
+            f"sharp geometric detail, no text, no labels, no shadows on background, full object in frame"
+        )
+        edited_bytes = await asyncio.to_thread(fetch_from_ai_diffusion, studio_prompt, 1024, 1024)
+        if not edited_bytes:
+            raise HTTPException(
+                503,
+                "Could not synthesize edited reference image (check GOOGLE_API_KEY / HF_TOKEN / TOGETHER_API_KEY).",
+            )
+
+    result = await _dispatch_to_trellis(
+        image_tuples=[("files", ("edited_ref.png", edited_bytes, "image/png"))],
+        form_data={
+            "seed": req.seed,
+            "simplify": req.simplify,
+            "texture_size": req.texture_size,
+            "ss_steps": req.ss_steps,
+            "slat_steps": req.slat_steps,
+            "segment_parts": str(req.segment_parts).lower(),
+            "num_parts": req.num_parts,
+        },
+        model_label=f"3D Edit ({edit_mode}) -> TRELLIS (A40)",
+    )
+    result["edit_mode"] = edit_mode
+    result["merged_prompt"] = merged_prompt
+    return result
+
+
+@router.get("/recent", response_model=List[Dict[str, Any]])
+async def list_recent_3d_models(limit: int = 8) -> List[Dict[str, Any]]:
+    """Return recently generated 3D assets on A40 for the Home Visual Asset Gallery."""
+    trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
+    try:
+        async with httpx.AsyncClient(timeout=3.0) as client:
+            resp = await client.get(f"{trellis_url}/list", params={"limit": limit})
+            if resp.status_code != 200:
+                return []
+            models = resp.json().get("models", [])
+            for m in models:
+                mid = m["id"]
+                m["download_url"] = f"/api/tools/3d/download/{mid}"
+                m["thumbnail_url"] = (
+                    f"/api/tools/3d/preview/{mid}/cutout" if m.get("has_cutout") else None
+                )
+            return models
+    except Exception:
+        return []
 
 
 @router.get("/health")

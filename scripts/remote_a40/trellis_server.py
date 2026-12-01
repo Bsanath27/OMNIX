@@ -302,6 +302,38 @@ async def preview_cutout(model_id: str):
     return FileResponse(str(path), media_type="image/png")
 
 
+@app.get("/preview/{model_id}/input")
+async def preview_input(model_id: str):
+    path = OUTPUT_DIR / f"{model_id}_input.png"
+    if not path.is_file():
+        raise HTTPException(404, "Input reference image not found")
+    return FileResponse(str(path), media_type="image/png")
+
+
+@app.get("/list")
+async def list_recent_models(limit: int = 12) -> Dict[str, Any]:
+    """List recently generated .glb assets on A40 for the OMNIX Home Asset Gallery."""
+    glbs = sorted(
+        [p for p in OUTPUT_DIR.glob("*.glb") if not p.name.endswith("_raw.glb")],
+        key=lambda p: p.stat().st_mtime,
+        reverse=True,
+    )[: max(1, min(limit, 30))]
+    items = []
+    for p in glbs:
+        mid = p.stem
+        items.append(
+            {
+                "id": mid,
+                "filename": p.name,
+                "size_kb": round(p.stat().st_size / 1024, 1),
+                "updated_at": int(p.stat().st_mtime),
+                "has_cutout": (OUTPUT_DIR / f"{mid}_cutout.png").is_file(),
+                "has_input": (OUTPUT_DIR / f"{mid}_input.png").is_file(),
+            }
+        )
+    return {"models": items}
+
+
 @app.get("/download/{model_id}")
 async def download_model(model_id: str):
     path = OUTPUT_DIR / f"{model_id}.glb"

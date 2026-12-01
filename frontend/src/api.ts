@@ -889,6 +889,8 @@ export interface Generate3DResponse {
   parts: Model3DPartMeta[];
   download_url: string;
   cutout_url?: string;
+  edit_mode?: 'image_edit' | 'merged_prompt';
+  merged_prompt?: string;
   route?: {
     target: string;
     model: string;
@@ -1024,6 +1026,60 @@ export async function appendProjectChat(
 
 export async function clearProjectChat(projectId: string): Promise<void> {
   await fetch(`/api/projects/${encodeURIComponent(projectId)}/chat`, { method: 'DELETE' });
+}
+
+export interface Recent3DModelItem {
+  id: string;
+  filename: string;
+  size_kb: number;
+  updated_at: number;
+  has_cutout: boolean;
+  has_input: boolean;
+  download_url: string;
+  thumbnail_url?: string | null;
+}
+
+export async function edit3DModel(params: {
+  editInstruction: string;
+  previousModelId?: string;
+  previousPrompt?: string;
+  opts?: Generate3DOptions;
+}): Promise<Generate3DResponse> {
+  const res = await fetch('/api/tools/3d/edit', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      edit_instruction: params.editInstruction,
+      previous_model_id: params.previousModelId || null,
+      previous_prompt: params.previousPrompt || null,
+      seed: params.opts?.seed ?? 42,
+      simplify: params.opts?.simplify ?? 0.7,
+      texture_size: params.opts?.textureSize ?? 1024,
+      ss_steps: params.opts?.ssSteps ?? 25,
+      slat_steps: params.opts?.slatSteps ?? 25,
+      segment_parts: params.opts?.segmentParts ?? false,
+      num_parts: params.opts?.numParts ?? 4,
+    }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: '3D edit failed' }));
+    const msg =
+      typeof err.detail === 'string'
+        ? err.detail
+        : err.detail?.message || '3D edit failed';
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
+export async function fetchRecent3DModels(limit = 8): Promise<Recent3DModelItem[]> {
+  try {
+    const res = await fetch(`/api/tools/3d/recent?limit=${limit}`);
+    if (!res.ok) return [];
+    return res.json();
+  } catch {
+    return [];
+  }
 }
 
 

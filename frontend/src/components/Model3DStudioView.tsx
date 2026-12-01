@@ -27,6 +27,7 @@ import {
   fetchGpuStatus,
   generate3DModel,
   generateTextTo3D,
+  edit3DModel,
   unloadTrellisVram,
   GpuStatusResponse,
   Generate3DResponse,
@@ -37,6 +38,8 @@ export interface Model3DStudioViewProps {
   onBack?: () => void;
   externalPrompt?: string;
   externalPromptSeq?: number;
+  initialGlbUrl?: string;
+  initialGlbLabel?: string;
   onAssistantReply?: (reply: string) => void;
 }
 
@@ -70,6 +73,8 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   onBack,
   externalPrompt = '',
   externalPromptSeq = 0,
+  initialGlbUrl,
+  initialGlbLabel,
   onAssistantReply,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
@@ -98,6 +103,15 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   const [wireframe, setWireframe] = useState(false);
   const [autoRotate, setAutoRotate] = useState(false);
   const lastExtSeqRef = useRef<number>(0);
+  const activePromptRef = useRef<string>('');
+
+  // Load initialGlbUrl if user clicked a 3D asset card from Home Showcase
+  useEffect(() => {
+    if (initialGlbUrl) {
+      loadGlbUrl(initialGlbUrl, initialGlbLabel || '3D Asset');
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialGlbUrl]);
 
   const refreshGpu = useCallback((force = false) => {
     fetchGpuStatus(force).then(setGpu).catch(() => null);
@@ -365,6 +379,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
           slatSteps: cfg.slatSteps,
           segmentParts: false,
         });
+        activePromptRef.current = textPrompt.trim();
         loadGlbUrl(res.download_url, `${textPrompt.trim().slice(0, 36)} (${cfg.label})`);
       } else {
         if (uploadedImages.length === 0) {
@@ -466,9 +481,30 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             }
           );
           loadGlbUrl(res.download_url, `${uploadedImages[0].file.name} (${cfg.label})`);
+        } else if (lastResult?.id || activePromptRef.current) {
+          // Iterative edit grounded in the previously generated 3D asset (Image Edit -> TRELLIS, with merged prompt fallback)
+          setInputTab('text');
+          res = await edit3DModel({
+            editInstruction: raw,
+            previousModelId: lastResult?.id,
+            previousPrompt: activePromptRef.current || textPrompt.trim(),
+            opts: {
+              seed: 42,
+              simplify: cfg.simplify,
+              textureSize: cfg.textureSize,
+              ssSteps: cfg.ssSteps,
+              slatSteps: cfg.slatSteps,
+              segmentParts: false,
+            },
+          });
+          const updatedDesc = res.merged_prompt || raw;
+          activePromptRef.current = updatedDesc;
+          setTextPrompt(updatedDesc);
+          loadGlbUrl(res.download_url, `${updatedDesc.slice(0, 36)} (${cfg.label})`);
         } else {
           setInputTab('text');
           setTextPrompt(raw);
+          activePromptRef.current = raw;
           res = await generateTextTo3D(raw, {
             simplify: cfg.simplify,
             textureSize: cfg.textureSize,
@@ -480,8 +516,14 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
         }
         setLastResult(res);
         refreshGpu(true);
+        const modeTag =
+          res.edit_mode === 'image_edit'
+            ? 'via Gemini Image Edit on previous asset'
+            : res.edit_mode === 'merged_prompt'
+              ? `via merged prompt ("${res.merged_prompt}")`
+              : '';
         onAssistantReply?.(
-          `Generated 3D asset (${cfg.label}: ${res.faces?.toLocaleString() || '?'} faces, ${res.texture_size || cfg.textureSize}px texture) in ${res.elapsed_seconds}s.`
+          `Updated 3D asset ${modeTag} (${cfg.label}: ${res.faces?.toLocaleString() || '?'} faces, ${res.texture_size || cfg.textureSize}px texture) in ${res.elapsed_seconds}s.`
         );
       } catch (err: any) {
         const msg = err?.message || '3D generation failed';
