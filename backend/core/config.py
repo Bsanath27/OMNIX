@@ -31,6 +31,7 @@ class Settings(BaseSettings):
     LLM: str = "google"
     GOOGLE_API_KEY: str = ""
     GOOGLE_MODEL: str = "gemini-3.1-flash-lite-preview"
+    GEMINI_IMAGE_MODEL: str = "gemini-2.5-flash-image"
     OPENAI_API_KEY: str = ""
     OPENAI_MODEL: str = "gpt-4o"
     ANTHROPIC_API_KEY: str = ""

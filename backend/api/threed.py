@@ -65,23 +65,72 @@ async def _edit_image_with_gemini(image_bytes: bytes, edit_instruction: str) -> 
         "generationConfig": {"responseModalities": ["IMAGE", "TEXT"]},
     }
 
-    # Try Gemini image-generation models cleanly
-    for model_id in ("gemini-2.5-flash-image-preview", "gemini-2.0-flash-exp-image-generation"):
+    # Use configured live Gemini Image Edit models (avoiding deprecated preview IDs)
+    candidates = []
+    for m in (
+        (getattr(settings, "GEMINI_IMAGE_MODEL", "") or "").replace("models/", "").strip(),
+        "gemini-2.5-flash-image",
+        "gemini-3.1-flash-image",
+        "gemini-3.1-flash-lite-image",
+    ):
+        if m and m not in candidates:
+            candidates.append(m)
+
+    for model_id in candidates:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
         try:
-            async with httpx.AsyncClient(timeout=45.0) as client:
+            async with httpx.AsyncClient(timeout=60.0) as client:
                 resp = await client.post(url, json=payload)
             if resp.status_code != 200:
+                logger.warning(f"[3D Edit] Gemini image edit ({model_id}) HTTP {resp.status_code}: {resp.text[:200]}")
                 continue
             body = resp.json()
             for cand in body.get("candidates", []):
                 for part in cand.get("content", {}).get("parts", []):
                     inline = part.get("inlineData") or part.get("inline_data")
                     if inline and inline.get("data"):
+                        logger.info(f"[3D Edit] Gemini image edit succeeded via {model_id}")
                         return base64.b64decode(inline["data"])
         except Exception as exc:
             logger.warning(f"[3D Edit] Gemini image edit ({model_id}) failed: {exc}")
     return None
+
+
+async def _describe_image_with_gemini(image_bytes: bytes) -> str:
+    """Describe an uploaded 3D reference image via Gemini Vision so prompt-merge fallback never loses the subject."""
+    api_key = (settings.GOOGLE_API_KEY or "").strip()
+    if not api_key:
+        return ""
+    model_id = (settings.GOOGLE_MODEL or "gemini-2.5-flash-lite").replace("models/", "").strip()
+    b64_img = base64.b64encode(image_bytes).decode("ascii")
+    payload = {
+        "contents": [
+            {
+                "parts": [
+                    {
+                        "text": (
+                            "Describe the single main 3D object in this image in 10-18 words "
+                            "(object type, shape, parts, color, material). Return ONLY the concise object description."
+                        )
+                    },
+                    {"inline_data": {"mime_type": "image/png", "data": b64_img}},
+                ]
+            }
+        ]
+    }
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{model_id}:generateContent?key={api_key}"
+    try:
+        async with httpx.AsyncClient(timeout=25.0) as client:
+            resp = await client.post(url, json=payload)
+        if resp.status_code == 200:
+            parts = resp.json().get("candidates", [{}])[0].get("content", {}).get("parts", [])
+            txt = "".join(p.get("text", "") for p in parts).strip()
+            if txt:
+                logger.info(f"[3D Edit] Vision described uploaded object: {txt}")
+                return txt
+    except Exception as exc:
+        logger.warning(f"[3D Edit] Vision description failed: {exc}")
+    return ""
 
 
 async def _merge_3d_prompt(previous_prompt: str, edit_instruction: str) -> str:
@@ -276,11 +325,11 @@ async def edit_3d_model(req: Edit3DRequest):
     if not edit_text:
         raise HTTPException(400, "edit_instruction cannot be empty.")
 
-    merged_prompt = await _merge_3d_prompt(req.previous_prompt or "", edit_text)
+    prev_image_bytes: Optional[bytes] = None
     edited_bytes: Optional[bytes] = None
     edit_mode = "merged_prompt"
 
-    # Path 1: Try visual continuity edit on previous asset's reference image via Gemini Image Edit
+    # Path 1: Fetch previous studio reference image + edit in-place via Gemini Image Edit
     if req.previous_model_id:
         trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
         try:
@@ -289,11 +338,18 @@ async def edit_3d_model(req: Edit3DRequest):
                 if prev_resp.status_code != 200:
                     prev_resp = await client.get(f"{trellis_url}/preview/{req.previous_model_id}/cutout")
                 if prev_resp.status_code == 200 and len(prev_resp.content) > 1000:
-                    edited_bytes = await _edit_image_with_gemini(prev_resp.content, edit_text)
+                    prev_image_bytes = prev_resp.content
+                    edited_bytes = await _edit_image_with_gemini(prev_image_bytes, edit_text)
                     if edited_bytes:
                         edit_mode = "image_edit"
         except Exception as exc:
             logger.warning(f"[3D Edit] Could not fetch/edit previous image ({req.previous_model_id}): {exc}")
+
+    # Ensure we always know what the previous object is (via Vision if user uploaded an image without text)
+    base_prompt = (req.previous_prompt or "").strip()
+    if not base_prompt and prev_image_bytes:
+        base_prompt = await _describe_image_with_gemini(prev_image_bytes)
+    merged_prompt = await _merge_3d_prompt(base_prompt, edit_text)
 
     # Path 2: Fallback to cumulative merged prompt with same seed for structural continuity
     if not edited_bytes:
