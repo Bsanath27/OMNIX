@@ -171,7 +171,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
   // ── Main Studio ───────────────────────────────────────────────────────────
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] transition-colors ${isDarkMode ? 'dark' : ''}`}
+      className={`h-screen flex flex-col bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] transition-colors overflow-hidden ${isDarkMode ? 'dark' : ''}`}
     >
       {/* ── Header ── */}
       <header className="shrink-0 flex items-center justify-between gap-3 px-4 md:px-6 py-3 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1C1A18]/80 backdrop-blur-sm">
@@ -226,7 +226,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
       {/* ── Body: sidebar + viewport ── */}
       <div className="flex flex-1 overflow-hidden">
         {/* Left sidebar */}
-        <aside className="w-56 md:w-64 shrink-0 border-r border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1C1A18] flex flex-col overflow-hidden">
+        <aside className="w-56 md:w-64 xl:w-72 2xl:w-80 shrink-0 border-r border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1C1A18] flex flex-col overflow-hidden">
           <div className="px-3 py-2 border-b border-[#E8E2D8] dark:border-[#32302C]">
             <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide">
               {allSims.length} Simulation{allSims.length !== 1 ? 's' : ''}

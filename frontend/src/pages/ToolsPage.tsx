@@ -70,7 +70,7 @@ export const ToolsPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-canvas-light dark:bg-canvas-dark text-content-light dark:text-content-dark p-6 sm:p-10 transition-colors">
-      <div className="max-w-5xl mx-auto space-y-8">
+      <div className="max-w-7xl 2xl:max-w-[1600px] mx-auto space-y-8">
         <div>
           <div className="flex items-center gap-2">
             <span className="p-2 rounded-xl bg-brand/10 text-brand">
@@ -85,7 +85,7 @@ export const ToolsPage: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {tools.map((t) => {
             const Icon = t.icon;
             return (

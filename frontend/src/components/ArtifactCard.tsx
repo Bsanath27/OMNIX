@@ -754,7 +754,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
 
             {isVideo && (
               <div className="space-y-4">
-                <div className="rounded-2xl overflow-hidden bg-black aspect-video max-w-2xl mx-auto shadow-xl border border-slate-800 flex items-center justify-center">
+                <div className="rounded-2xl overflow-hidden bg-black aspect-video max-w-4xl 2xl:max-w-5xl mx-auto shadow-xl border border-slate-800 flex items-center justify-center">
                   {currentArtifact.source_data?.video_url ? (
                     <video
                       src={currentArtifact.source_data.video_url}
@@ -837,7 +837,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                     )}
                   </div>
                 ) : (
-                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-3.5">
                     {simulationsList.map((sim) => {
                       const subjectKey = (sim.subject || '').toLowerCase();
                       const theme = SIMULATION_SUBJECT_THEMES[subjectKey] || DEFAULT_SIMULATION_THEME;

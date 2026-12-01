@@ -198,7 +198,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
       />
 
       {/* Panel */}
-      <div className="relative w-full sm:max-w-5xl h-[92dvh] sm:h-[85vh] bg-white dark:bg-[#1C1A18] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-[#E8E2D8] dark:border-[#32302C]">
+      <div className="relative w-full sm:max-w-[94vw] xl:max-w-[1520px] h-[92dvh] sm:h-[88vh] bg-white dark:bg-[#1C1A18] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-[#E8E2D8] dark:border-[#32302C]">
         {/* Header */}
         <div className="shrink-0 flex items-center gap-3 px-4 md:px-6 py-4 border-b border-[#E8E2D8] dark:border-[#32302C]">
           <div className="w-9 h-9 rounded-xl bg-[#FF5C00] text-white flex items-center justify-center">
@@ -307,7 +307,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                 <p className="text-xs text-slate-400 mb-3">
                   Showing {filtered.length} simulation{filtered.length !== 1 ? 's' : ''}
                 </p>
-                <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
+                <div className={`grid gap-3.5 ${previewSim ? 'grid-cols-2 xl:grid-cols-3' : 'grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5'}`}>
                   {filtered.map((sim) => {
                     const isAttached = attachedIds.has(sim.id);
                     const isPreviewActive = previewSim?.id === sim.id;

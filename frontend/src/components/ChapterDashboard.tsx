@@ -480,7 +480,7 @@ export const ChapterDashboard: React.FC = () => {
         </header>
 
         {/* Centered Bolt / Lovable Hero Stage */}
-        <main className="max-w-3xl w-full mx-auto px-6 py-12 sm:py-16 text-center space-y-8 my-auto z-10">
+        <main className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl w-full mx-auto px-6 lg:px-10 py-10 sm:py-14 text-center space-y-8 my-auto z-10">
           {/* Hero Header (Sub-badge removed, better high-impact title and subtitle per feedback) */}
           <div className="space-y-3.5">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.12]">
@@ -495,7 +495,7 @@ export const ChapterDashboard: React.FC = () => {
           </div>
 
           {/* The Iconic Bolt / Lovable Floating Prompt Capsule */}
-          <div className="relative max-w-2xl mx-auto group">
+          <div className="relative max-w-3xl xl:max-w-4xl mx-auto group">
             {/* Ambient Backlight Glow behind Capsule */}
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-[#FF5C00]/20 via-amber-500/15 to-orange-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10" />
 
@@ -772,7 +772,7 @@ export const ChapterDashboard: React.FC = () => {
                 <span className="text-xs text-slate-400 font-mono">Ready for classroom projection</span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3.5">
                 {artifacts.slice(0, 4).map((art) => {
                   const isSlide = art.tool_name === "slides";
                   const isSimulation = art.tool_name === "simulations";
@@ -923,7 +923,7 @@ export const ChapterDashboard: React.FC = () => {
     ];
 
     return (
-      <div className="max-w-5xl w-full mx-auto px-6 py-8 sm:py-12 space-y-8 flex-1">
+      <div className="max-w-7xl 2xl:max-w-[1600px] w-full mx-auto px-6 lg:px-10 py-8 sm:py-12 space-y-8 flex-1">
         <div>
           <div className="flex items-center gap-2.5">
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
@@ -940,7 +940,7 @@ export const ChapterDashboard: React.FC = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
           {coreTools.map((tool) => {
             const Icon = tool.icon;
             return (
@@ -1056,7 +1056,7 @@ export const ChapterDashboard: React.FC = () => {
     );
 
     return (
-      <div className="max-w-7xl w-full mx-auto px-4 sm:px-8 py-6 sm:py-10 space-y-6 flex-1 flex flex-col">
+      <div className="max-w-[1680px] w-full mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-10 space-y-6 flex-1 flex flex-col">
         {/* Header bar */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b" style={{ borderColor: isDarkMode ? '#32302C' : '#E8E2D8' }}>
           <div>
@@ -1440,7 +1440,7 @@ export const ChapterDashboard: React.FC = () => {
 
   // Render Settings View
   const renderSettingsView = () => (
-    <div className="max-w-4xl w-full mx-auto px-6 py-8 sm:py-12 space-y-8 flex-1">
+    <div className="max-w-5xl xl:max-w-6xl 2xl:max-w-7xl w-full mx-auto px-6 lg:px-10 py-8 sm:py-12 space-y-8 flex-1">
       <div>
         <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
           Settings & <span className="text-[#FF5C00]">Diagnostics</span>

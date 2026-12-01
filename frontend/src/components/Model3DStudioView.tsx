@@ -299,10 +299,13 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
       renderer.setSize(container.clientWidth, container.clientHeight);
     };
     window.addEventListener('resize', onResize);
+    const resizeObs = new ResizeObserver(onResize);
+    resizeObs.observe(container);
 
     return () => {
       cancelAnimationFrame(animId);
       window.removeEventListener('resize', onResize);
+      resizeObs.disconnect();
       envTex.dispose();
       pmrem.dispose();
       controls.dispose();
@@ -408,7 +411,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     <div
       className={`min-h-screen flex flex-col bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] p-4 md:p-6 transition-colors ${isDarkMode ? 'dark' : ''}`}
     >
-      <div className="max-w-7xl w-full mx-auto space-y-4 flex-1 flex flex-col">
+      <div className="max-w-[1800px] w-full mx-auto space-y-4 flex-1 flex flex-col">
         {/* Header + Live A40 VRAM Bar */}
         <header className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E8E2D8] dark:border-[#32302C]">
           <div className="flex items-center gap-3">
@@ -457,9 +460,9 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
         </header>
 
         {/* Main 2-column studio */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 flex-1">
           {/* Left Controls Column */}
-          <aside className="lg:col-span-4 space-y-4">
+          <aside className="lg:col-span-4 xl:col-span-3 space-y-4">
             {/* Generator Card */}
             <div className="rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] p-4 space-y-3">
               {/* Mode Tabs: Image(s) vs Text-to-3D */}
@@ -714,7 +717,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
           </aside>
 
           {/* Right Three.js Studio Viewport */}
-          <section className="lg:col-span-8 rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-gradient-to-b from-[#f3efe8] via-[#eae4da] to-[#dcd4c7] dark:from-[#22201d] dark:via-[#191816] dark:to-[#111010] flex flex-col overflow-hidden min-h-[540px]">
+          <section className="lg:col-span-8 xl:col-span-9 rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-gradient-to-b from-[#f3efe8] via-[#eae4da] to-[#dcd4c7] dark:from-[#22201d] dark:via-[#191816] dark:to-[#111010] flex flex-col overflow-hidden min-h-[60vh] lg:min-h-[calc(100vh-140px)]">
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1E1D1B]/80 text-xs">
               <span className="font-semibold truncate">{activeModelLabel}</span>
               <div className="flex items-center gap-1.5">
