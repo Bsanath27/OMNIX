@@ -43,7 +43,7 @@ async def _call_a40_flux_txt2img(prompt: str, seed: int = 42) -> Optional[bytes]
 
 
 async def _call_a40_flux_img2img(
-    image_bytes: bytes, prompt: str, strength: float = 0.62, seed: int = 42
+    image_bytes: bytes, prompt: str, strength: float = 0.88, seed: int = 42
 ) -> Optional[bytes]:
     """Edit an existing reference image on A40 FLUX.1-schnell (:9005) while preserving silhouette & pose."""
     url = (getattr(settings, "GPU_FLUX_ENDPOINT_URL", "") or "").rstrip("/")
@@ -55,7 +55,7 @@ async def _call_a40_flux_img2img(
                 resp = await client.post(
                     f"{url}/img2img",
                     files={"file": ("source.png", image_bytes, "image/png")},
-                    data={"prompt": prompt, "strength": strength, "steps": 6, "seed": seed},
+                    data={"prompt": prompt, "strength": strength, "steps": 8, "seed": seed},
                 )
             if resp.status_code == 200 and len(resp.content) > 5000:
                 return resp.content
@@ -368,7 +368,7 @@ class PreviewReferenceRequest(BaseModel):
     previous_model_id: Optional[str] = None
     previous_preview_id: Optional[str] = None
     previous_prompt: Optional[str] = None
-    strength: float = 0.62
+    strength: float = 0.88
     seed: int = 42
 
 

@@ -163,23 +163,47 @@ def txt2img(
     return Response(content=buf.getvalue(), media_type="image/png")
 
 
+def _prepare_studio_canvas(init_img: Image.Image) -> Image.Image:
+    """Tight-crop non-white foreground so objects never shrink across iterative edits,
+    then center cleanly at ~80% of a 1024x1024 pure white studio canvas."""
+    rgb = init_img.convert("RGB")
+    # Build mask of non-near-white pixels (any channel < 242)
+    gray = rgb.convert("L")
+    mask = gray.point(lambda p: 255 if p < 242 else 0)
+    bbox = mask.getbbox()
+    if bbox:
+        x0, y0, x1, y1 = bbox
+        bw, bh = x1 - x0, y1 - y0
+        if bw > 16 and bh > 16:
+            pad = max(12, int(max(bw, bh) * 0.08))
+            rgb = rgb.crop((
+                max(0, x0 - pad),
+                max(0, y0 - pad),
+                min(rgb.width, x1 + pad),
+                min(rgb.height, y1 + pad),
+            ))
+    # Scale up or down so longest side is 820px inside 1024x1024 white studio frame
+    scale = 820.0 / max(rgb.width, rgb.height, 1)
+    new_w = max(1, int(round(rgb.width * scale)))
+    new_h = max(1, int(round(rgb.height * scale)))
+    resized = rgb.resize((new_w, new_h), Image.Resampling.LANCZOS)
+    canvas = Image.new("RGB", (1024, 1024), (255, 255, 255))
+    canvas.paste(resized, ((1024 - new_w) // 2, (1024 - new_h) // 2))
+    return canvas
+
+
 @app.post("/img2img")
 def img2img(
     file: UploadFile = File(...),
     prompt: str = Form(...),
-    strength: float = Form(0.62),
-    steps: int = Form(6),
+    strength: float = Form(0.88),
+    steps: int = Form(8),
     seed: int = Form(42),
 ):
     global _is_generating, _last_used_at
     raw = file.file.read()
     init_img = Image.open(io.BytesIO(raw)).convert("RGB")
-    # Preserve aspect ratio inside 1024x1024 white studio canvas so silhouette never stretches
-    init_img.thumbnail((896, 896), Image.Resampling.LANCZOS)
-    canvas = Image.new("RGB", (1024, 1024), (255, 255, 255))
-    ox = (1024 - init_img.width) // 2
-    oy = (1024 - init_img.height) // 2
-    canvas.paste(init_img, (ox, oy))
+    canvas = _prepare_studio_canvas(init_img)
 
     s = max(0.25, min(float(strength), 0.92))
     n_steps = max(4, min(int(steps), 10))

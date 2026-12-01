@@ -481,9 +481,15 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     const runFromChat = async () => {
       try {
         let res: Generate3DResponse;
+        // Only bypass FLUX preview if the prompt is purely a quality/retry command (no color/shape/material edits)
+        const hasQualityKeyword =
+          lower.includes('higher') || lower.includes('ultra') || lower.includes('2k') || lower.includes('retry') || lower.includes('regenerate');
+        const strippedForEditCheck = lower
+          .replace(/\b(make|it|in|to|at|the|a|an|quality|higher|ultra|2k|1k|draft|fast|balanced|retry|regenerate|rebuild|resolution|texture|mesh|please|more|detailed|detail|better|and|with)\b/g, ' ')
+          .replace(/[^a-z0-9]+/g, ' ')
+          .trim();
         const wantsRegenUploaded =
-          uploadedImages.length > 0 &&
-          (lower.includes('higher') || lower.includes('ultra') || lower.includes('2k') || lower.includes('retry') || lower.includes('regenerate'));
+          uploadedImages.length > 0 && hasQualityKeyword && strippedForEditCheck.length === 0;
 
         if (wantsRegenUploaded) {
           res = await generate3DModel(
@@ -499,7 +505,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
           );
           loadGlbUrl(res.download_url, `${uploadedImages[0].file.name} (${cfg.label})`);
         } else if (lastResult?.id || stagedPreview?.preview_id || activePromptRef.current) {
-          // 2-Step Preview-First Editing: run A40 FLUX img2img in ~3s so user inspects image BEFORE TRELLIS!
+          // 2-Step Preview-First Editing: run A40 FLUX img2img so user inspects image BEFORE TRELLIS!
           setPreviewingImg(true);
           setGenerating(false);
           const preview = await preview3DReference({
@@ -507,7 +513,8 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             previousModelId: lastResult?.id,
             previousPreviewId: stagedPreview?.preview_id,
             previousPrompt: activePromptRef.current || textPrompt.trim(),
-            strength: 0.62,
+            strength: 0.88,
+            seed: Math.floor(Math.random() * 100000),
           });
           setStagedPreview(preview);
           activePromptRef.current = preview.prompt;
