@@ -23,6 +23,27 @@ import uuid
 from pathlib import Path
 from typing import Any, Dict, Optional
 
+# Must be set BEFORE importing torch / trellis so xformers + local caches are used
+os.environ.setdefault("HF_HOME", "/mnt/storage/omnix/cache/huggingface")
+os.environ.setdefault("TORCH_HOME", "/mnt/storage/omnix/cache/torch")
+os.environ.setdefault("ATTN_BACKEND", "xformers")
+os.environ.setdefault("SPCONV_ALGO", "native")
+
+import torch
+
+# Bypass GitHub / offline errors by loading DINOv2 from local torch hub cache
+_DINOV2_LOCAL_DIR = "/mnt/storage/omnix/cache/torch/hub/facebookresearch_dinov2_main"
+_orig_hub_load = torch.hub.load
+
+
+def _local_first_hub_load(repo_or_dir, model, *args, **kwargs):
+    if repo_or_dir == "facebookresearch/dinov2" and os.path.isdir(_DINOV2_LOCAL_DIR):
+        return _orig_hub_load(_DINOV2_LOCAL_DIR, model, source="local", *args, **kwargs)
+    return _orig_hub_load(repo_or_dir, model, *args, **kwargs)
+
+
+torch.hub.load = _local_first_hub_load
+
 from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.responses import FileResponse
 
@@ -136,7 +157,7 @@ async def force_unload() -> Dict[str, Any]:
 
 
 @app.post("/generate-3d")
-async def generate_3d(
+def generate_3d(
     file: UploadFile = File(...),
     seed: int = Form(42),
     simplify: float = Form(0.95),
@@ -148,7 +169,7 @@ async def generate_3d(
     from PIL import Image
     from trellis.utils import postprocessing_utils  # type: ignore
 
-    raw_bytes = await file.read()
+    raw_bytes = file.file.read()
     image = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
     model_id = uuid.uuid4().hex[:12]
     raw_glb = OUTPUT_DIR / f"{model_id}_raw.glb"
