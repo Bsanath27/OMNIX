@@ -43,6 +43,7 @@ export interface Model3DStudioViewProps {
   initialGlbUrl?: string;
   initialGlbLabel?: string;
   onAssistantReply?: (reply: string) => void;
+  onBusyChange?: (busy: boolean, label?: string) => void;
 }
 
 type ClipAxis = 'off' | 'x' | 'y' | 'z';
@@ -78,6 +79,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   initialGlbUrl,
   initialGlbLabel,
   onAssistantReply,
+  onBusyChange,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
@@ -108,6 +110,17 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   const [autoRotate, setAutoRotate] = useState(false);
   const lastExtSeqRef = useRef<number>(0);
   const activePromptRef = useRef<string>('');
+
+  // Sync live busy status up to the 3D Co-Pilot drawer
+  useEffect(() => {
+    if (previewingImg) {
+      onBusyChange?.(true, 'Generating 2D reference image preview…');
+    } else if (generating) {
+      onBusyChange?.(true, 'Building 3D mesh on A40 TRELLIS…');
+    } else {
+      onBusyChange?.(false);
+    }
+  }, [previewingImg, generating, onBusyChange]);
 
   // Load initialGlbUrl if user clicked a 3D asset card from Home Showcase
   useEffect(() => {
@@ -986,7 +999,28 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               </div>
             </div>
 
-            <div ref={mountRef} className="flex-1 w-full min-h-[480px] cursor-grab active:cursor-grabbing" />
+            <div className="relative flex-1 w-full min-h-[480px]">
+              <div ref={mountRef} className="w-full h-full min-h-[480px] cursor-grab active:cursor-grabbing" />
+              {(previewingImg || generating) && (
+                <div className="absolute inset-0 bg-black/35 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 z-20 text-white">
+                  <div className="bg-[#18181B]/90 border border-[#FF5C00]/50 rounded-2xl px-5 py-4 flex items-center gap-3 shadow-2xl">
+                    <Loader2 className="w-5 h-5 text-[#FF5C00] animate-spin shrink-0" />
+                    <div className="text-left">
+                      <p className="text-xs font-bold">
+                        {previewingImg
+                          ? 'Step 1/2: Generating 2D Studio Reference Image…'
+                          : 'Step 2/2: Building 3D Mesh on A40 TRELLIS…'}
+                      </p>
+                      <p className="text-[10px] text-slate-300">
+                        {previewingImg
+                          ? 'You will be able to preview & approve the 2D image before 3D builds'
+                          : 'Running 25–30 sampling steps & UV texture baking on A40 GPU 0'}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+            </div>
           </section>
         </div>
       </div>

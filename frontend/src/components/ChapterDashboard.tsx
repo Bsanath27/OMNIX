@@ -173,6 +173,7 @@ export const ChapterDashboard: React.FC = () => {
     }
   });
   const [sideChatBusy, setSideChatBusy] = useState(false);
+  const [sideChatBusyLabel, setSideChatBusyLabel] = useState('Refining with full context…');
   const [copilotPrompt, setCopilotPrompt] = useState('');
   const [copilotSeq, setCopilotSeq] = useState(0);
   const [studio3DPrompt, setStudio3DPrompt] = useState('');
@@ -2361,6 +2362,10 @@ export const ChapterDashboard: React.FC = () => {
                 initialGlbUrl={initial3DGlbUrl}
                 initialGlbLabel={initial3DGlbLabel}
                 onAssistantReply={(reply) => appendChat('assistant', reply, '3d')}
+                onBusyChange={(busy, label) => {
+                  setSideChatBusy(busy);
+                  if (label) setSideChatBusyLabel(label);
+                }}
               />
             </div>
             <StudioSideChat
@@ -2379,6 +2384,7 @@ export const ChapterDashboard: React.FC = () => {
                 { id: 'rail_wire', label: 'Toggle Wireframe Mode', icon: Eye, onClick: () => handleSideChatSend('toggle wireframe') },
               ]}
               isBusy={sideChatBusy}
+              busyLabel={sideChatBusyLabel}
               isDarkMode={isDarkMode}
               onSendMessage={handleSideChatSend}
               onClearHistory={handleClearChat}

@@ -39,6 +39,7 @@ export interface StudioSideChatProps {
   quickActions?: StudioQuickAction[];
   railTools?: StudioRailTool[];
   isBusy?: boolean;
+  busyLabel?: string;
   isDarkMode?: boolean;
   onSendMessage: (text: string) => void;
   onClearHistory?: () => void;
@@ -57,6 +58,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
   quickActions = [],
   railTools = [],
   isBusy = false,
+  busyLabel = 'Refining with full context…',
   isDarkMode = false,
   onSendMessage,
   onClearHistory,
@@ -243,9 +245,9 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
               )}
 
               {isBusy && (
-                <div className="flex items-center gap-1.5 text-[11px] text-[#FF5C00] px-1">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Refining with full context…</span>
+                <div className="flex items-center gap-2 text-[11px] font-semibold text-[#FF5C00] bg-[#FF5C00]/10 border border-[#FF5C00]/30 rounded-xl px-2.5 py-2 animate-pulse">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                  <span>{busyLabel}</span>
                 </div>
               )}
               <div ref={endRef} />
