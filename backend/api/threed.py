@@ -51,7 +51,7 @@ async def _call_a40_flux_img2img(
         return None
     try:
         async with track_execution("image", "FLUX.1-schnell img2img (A40)", "gpu", "On-demand A40 FLUX image-to-image edit"):
-            async with httpx.AsyncClient(timeout=120.0) as client:
+            async with httpx.AsyncClient(timeout=240.0) as client:
                 resp = await client.post(
                     f"{url}/img2img",
                     files={"file": ("source.png", image_bytes, "image/png")},

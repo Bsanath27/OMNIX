@@ -26,7 +26,7 @@ from PIL import Image
 
 app = FastAPI(title="OMNIX On-Demand A40 FLUX.1-schnell Worker", version="1.0.0")
 
-MODEL_DIR = os.getenv("FLUX_MODEL_DIR", "/mnt/storage/omnix/models/flux-schnell")
+MODEL_DIR = os.getenv("FLUX_MODEL_DIR", "/mnt/storage/omnix/models/flux-schnell-omnix")
 MIN_FREE_VRAM_MB = int(os.getenv("GPU_MIN_VRAM_FLUX_MB", "24000"))
 IDLE_UNLOAD_SECONDS = int(os.getenv("GPU_IDLE_UNLOAD_SECONDS", "300"))
 

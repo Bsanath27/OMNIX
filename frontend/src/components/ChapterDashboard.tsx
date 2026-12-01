@@ -1120,55 +1120,129 @@ export const ChapterDashboard: React.FC = () => {
                   </div>
                 </div>
 
-                {/* 4-Column Visual Preview Grid */}
+                {/* 4-Column Replit-Style Visual Card Grid (16:9 unobstructed thumbnail + hover CTA + clean body + hairline footer) */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                  {visibleCards.map((card) => (
-                    <button
-                      key={card.id}
-                      onClick={card.onClick}
-                      className={`group relative aspect-[16/10] rounded-2xl overflow-hidden border text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
-                        isDarkMode
-                          ? 'bg-[#1E1D1B] border-[#32302C] hover:border-[#FF5C00]/60'
-                          : 'bg-white border-[#E8E2D8] hover:border-[#FF5C00]/60 shadow-sm'
-                      }`}
-                    >
-                      {card.imageUrl ? (
-                        <img
-                          src={card.imageUrl}
-                          alt={card.title}
-                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
-                          loading="lazy"
-                        />
-                      ) : (
-                        <div className={`w-full h-full bg-gradient-to-br ${card.accentBg} p-4 flex flex-col justify-between`}>
-                          <span className="self-start text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full bg-black/25 text-white backdrop-blur-sm">
-                            {card.badge}
-                          </span>
-                          <div>
-                            <p className="text-sm font-extrabold leading-snug text-white drop-shadow-sm line-clamp-2">
-                              {card.title}
-                            </p>
-                            <p className="text-[10px] text-white/80 mt-0.5 truncate">{card.subtitle}</p>
+                  {visibleCards.map((card) => {
+                    const sourceLabel =
+                      card.category === 'simulations'
+                        ? 'Macedonia Lab'
+                        : card.category === '3d'
+                          ? 'A40 TRELLIS'
+                          : card.category === 'slides'
+                            ? 'Presenton'
+                            : card.category === 'video'
+                              ? 'Manim + Kokoro'
+                              : 'H5P Offline';
+                    const ctaLabel =
+                      card.category === 'simulations'
+                        ? 'Launch Lab'
+                        : card.category === '3d'
+                          ? 'Open 3D View'
+                          : 'Use Template';
+                    return (
+                      <div
+                        key={card.id}
+                        onClick={card.onClick}
+                        role="button"
+                        tabIndex={0}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            card.onClick();
+                          }
+                        }}
+                        className={`group rounded-2xl border overflow-hidden text-left flex flex-col cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+                          isDarkMode
+                            ? 'bg-[#1E1D1B] border-[#32302C] hover:border-[#FF5C00]/60'
+                            : 'bg-white border-[#E8E2D8] hover:border-[#FF5C00]/60 shadow-sm'
+                        }`}
+                      >
+                        {/* Zone 1: Clean 16:9 Upper Preview Container with Hover Action Overlay */}
+                        <div
+                          className={`relative aspect-video w-full overflow-hidden ${
+                            isDarkMode ? 'bg-[#151413]' : 'bg-[#FAF7F2]'
+                          }`}
+                        >
+                          {card.imageUrl ? (
+                            <img
+                              src={card.imageUrl}
+                              alt={card.title}
+                              className={`w-full h-full transition-transform duration-300 group-hover:scale-105 ${
+                                card.category === '3d' ? 'object-contain p-3' : 'object-cover'
+                              }`}
+                              loading="lazy"
+                            />
+                          ) : (
+                            /* Crisp Miniature App-Frame Preview for Slides / Video / Quiz */
+                            <div className={`w-full h-full bg-gradient-to-br ${card.accentBg} p-3.5 flex flex-col justify-between transition-transform duration-300 group-hover:scale-105`}>
+                              <div className="flex items-center gap-1">
+                                <span className="w-2 h-2 rounded-full bg-white/40" />
+                                <span className="w-2 h-2 rounded-full bg-white/30" />
+                                <span className="w-2 h-2 rounded-full bg-white/20" />
+                              </div>
+                              <div className="rounded-lg bg-white/15 backdrop-blur-sm border border-white/20 p-2.5 space-y-1.5">
+                                <div className="h-1.5 w-1/3 rounded bg-[#FF5C00]" />
+                                <div className="h-2 w-4/5 rounded bg-white/80" />
+                                <div className="h-1.5 w-3/5 rounded bg-white/45" />
+                              </div>
+                            </div>
+                          )}
+
+                          {/* Replit-style Hover Scrim + Centered Orange CTA Pill */}
+                          <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <span className="px-3.5 py-1.5 rounded-xl bg-[#FF5C00] text-white text-xs font-bold shadow-lg flex items-center gap-1.5">
+                              <span>{ctaLabel}</span>
+                              <ArrowRight className="w-3.5 h-3.5" />
+                            </span>
                           </div>
                         </div>
-                      )}
 
-                      {/* Overlay caption for image-backed cards */}
-                      {card.imageUrl && (
-                        <>
-                          <span className="absolute top-2.5 left-2.5 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#18181B]/75 text-white backdrop-blur-sm">
-                            {card.badge}
-                          </span>
-                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-3 pt-7">
-                            <p className="text-xs font-bold text-white leading-tight truncate">
+                        {/* Zone 2: Clean Card Body Below Thumbnail */}
+                        <div className="p-3.5 flex-1 flex flex-col gap-1">
+                          <div className="flex items-start justify-between gap-2">
+                            <h4 className="font-semibold text-xs sm:text-sm tracking-tight leading-snug text-[#18181B] dark:text-[#F5F2EB] line-clamp-1">
                               {card.title}
-                            </p>
-                            <p className="text-[10px] text-white/75 truncate">{card.subtitle}</p>
+                            </h4>
+                            <span
+                              className={`shrink-0 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+                                isDarkMode
+                                  ? 'bg-[#2B2926] text-slate-300'
+                                  : 'bg-[#FAF7F2] text-[#716D64] border border-[#E8E2D8]'
+                              }`}
+                            >
+                              {card.badge}
+                            </span>
                           </div>
-                        </>
-                      )}
-                    </button>
-                  ))}
+                          <p className="text-[11px] text-[#716D64] dark:text-[#9CA3AF] line-clamp-1">
+                            {card.subtitle}
+                          </p>
+                        </div>
+
+                        {/* Zone 3: Hairline Footer Attribution Bar */}
+                        <div
+                          className={`px-3.5 py-2.5 border-t flex items-center justify-between text-[11px] ${
+                            isDarkMode
+                              ? 'border-[#2B2926] text-slate-400'
+                              : 'border-[#E8E2D8]/80 text-[#716D64]'
+                          }`}
+                        >
+                          <div className="flex items-center gap-1.5 min-w-0">
+                            <span className="w-5 h-5 rounded-full bg-[#FF5C00]/15 text-[#FF5C00] flex items-center justify-center shrink-0">
+                              {card.category === 'simulations' && <FlaskConical className="w-3 h-3" />}
+                              {card.category === '3d' && <Box className="w-3 h-3" />}
+                              {card.category === 'slides' && <Presentation className="w-3 h-3" />}
+                              {card.category === 'video' && <Video className="w-3 h-3" />}
+                              {card.category === 'quizzes' && <FileQuestion className="w-3 h-3" />}
+                            </span>
+                            <span className="font-medium truncate">{sourceLabel}</span>
+                          </div>
+                          <span className="text-[10px] font-mono text-slate-400 group-hover:text-[#FF5C00] transition-colors shrink-0">
+                            Open →
+                          </span>
+                        </div>
+                      </div>
+                    );
+                  })}
                 </div>
 
                 {/* Subtle bottom fade peek + centered Browse all CTA */}
