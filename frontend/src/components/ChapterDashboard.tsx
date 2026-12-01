@@ -54,6 +54,7 @@ import { VideoStudioView } from './video/VideoStudioView';
 import { SimulationStudioView } from './SimulationStudioView';
 import { SimulationsLibraryModal } from './SimulationsLibraryModal';
 import { Model3DStudioView } from './Model3DStudioView';
+import { StudioSideChat, StudioChatMessage } from './StudioSideChat';
 import { FlaskConical, Box } from 'lucide-react';
 
 type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations' | 'model3d';
@@ -133,6 +134,93 @@ export const ChapterDashboard: React.FC = () => {
   const [simArtifact, setSimArtifact] = useState<Artifact | undefined>(undefined);
   const [simInitialId, setSimInitialId] = useState<string | undefined>(undefined);
   const [showSimLibrary, setShowSimLibrary] = useState(false);
+
+  // Persistent Conversation Thread carried across ALL studios (Presenton, 3D, Video, Simulations)
+  const [chatMessages, setChatMessages] = useState<StudioChatMessage[]>(() => {
+    try {
+      const saved = localStorage.getItem('omnix_chat_history_v1');
+      return saved ? (JSON.parse(saved) as StudioChatMessage[]) : [];
+    } catch {
+      return [];
+    }
+  });
+  const [sideChatBusy, setSideChatBusy] = useState(false);
+  const [copilotPrompt, setCopilotPrompt] = useState('');
+  const [copilotSeq, setCopilotSeq] = useState(0);
+  const [studio3DPrompt, setStudio3DPrompt] = useState('');
+  const [studio3DSeq, setStudio3DSeq] = useState(0);
+  const [videoTopic, setVideoTopic] = useState('');
+
+  useEffect(() => {
+    try {
+      localStorage.setItem('omnix_chat_history_v1', JSON.stringify(chatMessages.slice(-40)));
+    } catch {
+      // ignore storage quota
+    }
+  }, [chatMessages]);
+
+  const appendChat = (role: 'user' | 'assistant', content: string, capability?: string) => {
+    const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    setChatMessages((prev) => [
+      ...prev.slice(-39),
+      {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        role,
+        content,
+        capability,
+        timestamp: now,
+      },
+    ]);
+  };
+
+  const buildChatContext = () =>
+    chatMessages
+      .slice(-8)
+      .map((m) => `${m.role === 'user' ? 'Teacher' : 'OMNIX'}: ${m.content}`)
+      .join('\n');
+
+  const handleSideChatSend = async (text: string) => {
+    appendChat('user', text, activeView);
+    if (activeView === 'studio') {
+      setCopilotPrompt(text);
+      setCopilotSeq((s) => s + 1);
+      appendChat('assistant', `Sent to OMNIX Slide Studio (Presenton) with full chat context: "${text}"`, 'slides');
+      return;
+    }
+    if (activeView === 'model3d') {
+      setStudio3DPrompt(text);
+      setStudio3DSeq((s) => s + 1);
+      return;
+    }
+    if (activeView === 'video') {
+      setVideoTopic(text);
+      appendChat('assistant', `Updated Video Studio topic with context: "${text}"`, 'video');
+      return;
+    }
+    if (activeView === 'simulations') {
+      setSideChatBusy(true);
+      try {
+        let proj = selectedProject;
+        if (!proj) proj = await handleCreateProject(text.slice(0, 40));
+        if (proj) {
+          const updatedArt = await runTool('simulations', proj.project_id, {
+            topic: text,
+            subject: proj.outline?.subject || 'General Science',
+            grade_level: proj.outline?.grade_level || 'Grade 10',
+          });
+          setSimArtifact(updatedArt);
+          setSimInitialId(undefined);
+          setArtifacts((prev) => [updatedArt, ...prev]);
+          const count = (updatedArt.source_data?.simulations as any[])?.length ?? 0;
+          appendChat('assistant', `Matched ${count} interactive simulation(s) for "${text}".`, 'simulations');
+        }
+      } catch (err: any) {
+        appendChat('assistant', `Simulation update failed: ${err?.message || 'error'}`, 'simulations');
+      } finally {
+        setSideChatBusy(false);
+      }
+    }
+  };
 
   // Cycle placeholder text every 3.5s when textarea is empty
   useEffect(() => {
@@ -330,10 +418,13 @@ export const ChapterDashboard: React.FC = () => {
         setAttachedFile(null);
       }
 
-      // 3. Intelligently route to the target capability engine
+      // 3. Intelligently route to the target capability engine (and carry main chat forward!)
+      appendChat('user', inputToRoute, decision.capability);
+
       if (decision.capability === 'slides') {
         setSelectedProject(currentProj);
         setPromptText(topicToUse);
+        appendChat('assistant', `Opening Slide Studio (Presenton) for "${topicToUse}". Use this side chat to request slide edits anytime.`, 'slides');
         setActiveView('studio');
         return;
       }
@@ -341,6 +432,8 @@ export const ChapterDashboard: React.FC = () => {
       if (decision.capability === 'video') {
         setSelectedProject(currentProj);
         setPromptText(topicToUse);
+        setVideoTopic(topicToUse);
+        appendChat('assistant', `Opening Video Studio for "${topicToUse}".`, 'video');
         setActiveView('video');
         return;
       }
@@ -355,6 +448,7 @@ export const ChapterDashboard: React.FC = () => {
         });
         setSimArtifact(newArtifact);
         setSimInitialId(undefined);
+        appendChat('assistant', `Matched interactive STEM simulations for "${topicToUse}".`, 'simulations');
         setActiveView('simulations');
         setArtifacts((prev) => [newArtifact, ...prev]);
         setPromptText('');
@@ -480,7 +574,7 @@ export const ChapterDashboard: React.FC = () => {
         </header>
 
         {/* Centered Bolt / Lovable Hero Stage */}
-        <main className="max-w-4xl xl:max-w-5xl 2xl:max-w-6xl w-full mx-auto px-6 lg:px-10 py-10 sm:py-14 text-center space-y-8 my-auto z-10">
+        <main className="w-full max-w-[min(92vw,1180px)] mx-auto px-6 lg:px-10 py-10 sm:py-14 text-center space-y-8 my-auto z-10">
           {/* Hero Header (Sub-badge removed, better high-impact title and subtitle per feedback) */}
           <div className="space-y-3.5">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.12]">
@@ -495,7 +589,7 @@ export const ChapterDashboard: React.FC = () => {
           </div>
 
           {/* The Iconic Bolt / Lovable Floating Prompt Capsule */}
-          <div className="relative max-w-3xl xl:max-w-4xl mx-auto group">
+          <div className="relative w-full max-w-[min(90vw,920px)] mx-auto group">
             {/* Ambient Backlight Glow behind Capsule */}
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-[#FF5C00]/20 via-amber-500/15 to-orange-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10" />
 
@@ -1633,31 +1727,58 @@ export const ChapterDashboard: React.FC = () => {
     </div>
   );
 
-  // Seamless Full-App Presenton Integration (Themes -> Outline -> Studio)
+  // Seamless Full-App Presenton Integration + Persistent Side Chat Copilot
   if (activeView === 'studio') {
     return (
-      <PresentonNativeEmbed
-        project={selectedProject}
-        initialPrompt={promptText}
-        isDarkMode={isDarkMode}
-        onBack={() => setActiveView('home')}
-      />
+      <div className={`h-screen w-screen flex overflow-hidden ${isDarkMode ? 'dark' : ''}`}>
+        <StudioSideChat
+          messages={chatMessages}
+          activeCapabilityLabel="Slide Studio · Presenton Copilot"
+          placeholder="Ask Presenton to refine slides, change tone, or add examples..."
+          isBusy={sideChatBusy}
+          isDarkMode={isDarkMode}
+          onSendMessage={handleSideChatSend}
+          onClearHistory={() => setChatMessages([])}
+        />
+        <div className="flex-1 min-w-0 h-full">
+          <PresentonNativeEmbed
+            project={selectedProject}
+            initialPrompt={promptText}
+            copilotPrompt={copilotPrompt}
+            copilotSeq={copilotSeq}
+            chatContext={buildChatContext()}
+            isDarkMode={isDarkMode}
+            onBack={() => setActiveView('home')}
+          />
+        </div>
+      </div>
     );
   }
 
-  // Interactive Simulation Studio
+  // Interactive Simulation Studio + Persistent Side Chat
   if (activeView === 'simulations' && simArtifact) {
     return (
-      <>
-        <SimulationStudioView
-          artifact={simArtifact}
-          initialSimId={simInitialId}
-          projectId={selectedProject?.project_id}
+      <div className={`h-screen w-screen flex overflow-hidden ${isDarkMode ? 'dark' : ''}`}>
+        <StudioSideChat
+          messages={chatMessages}
+          activeCapabilityLabel="Simulations Studio"
+          placeholder="Ask for another topic or simulation (e.g. projectile motion, acid-base)..."
+          isBusy={sideChatBusy}
           isDarkMode={isDarkMode}
-          onBack={() => setActiveView('home')}
-          onOpenLibrary={() => setShowSimLibrary(true)}
-          onArtifactUpdated={(updated) => setSimArtifact(updated)}
+          onSendMessage={handleSideChatSend}
+          onClearHistory={() => setChatMessages([])}
         />
+        <div className="flex-1 min-w-0 h-full overflow-hidden">
+          <SimulationStudioView
+            artifact={simArtifact}
+            initialSimId={simInitialId}
+            projectId={selectedProject?.project_id}
+            isDarkMode={isDarkMode}
+            onBack={() => setActiveView('home')}
+            onOpenLibrary={() => setShowSimLibrary(true)}
+            onArtifactUpdated={(updated) => setSimArtifact(updated)}
+          />
+        </div>
         <SimulationsLibraryModal
           isOpen={showSimLibrary}
           onClose={() => setShowSimLibrary(false)}
@@ -1671,7 +1792,7 @@ export const ChapterDashboard: React.FC = () => {
           }}
           onArtifactUpdated={(updated) => setSimArtifact(updated)}
         />
-      </>
+      </div>
     );
   }
 
@@ -1873,17 +1994,46 @@ export const ChapterDashboard: React.FC = () => {
         {/* View Switcher Routing */}
         {activeView === 'home' && renderHomeView()}
         {activeView === 'video' && (
-          <VideoStudioView
-            initialTopic={promptText}
-            isDarkMode={isDarkMode}
-            onBack={() => setActiveView('home')}
-          />
+          <div className="flex flex-1 min-h-screen overflow-hidden">
+            <StudioSideChat
+              messages={chatMessages}
+              activeCapabilityLabel="Video Studio"
+              placeholder="Ask to adjust scenes, narration, or topic..."
+              isBusy={sideChatBusy}
+              isDarkMode={isDarkMode}
+              onSendMessage={handleSideChatSend}
+              onClearHistory={() => setChatMessages([])}
+            />
+            <div className="flex-1 min-w-0 overflow-y-auto">
+              <VideoStudioView
+                initialTopic={videoTopic || promptText}
+                isDarkMode={isDarkMode}
+                onBack={() => setActiveView('home')}
+              />
+            </div>
+          </div>
         )}
         {activeView === 'model3d' && (
-          <Model3DStudioView
-            isDarkMode={isDarkMode}
-            onBack={() => setActiveView('home')}
-          />
+          <div className="flex flex-1 min-h-screen overflow-hidden">
+            <StudioSideChat
+              messages={chatMessages}
+              activeCapabilityLabel="3D Studio · A40 TRELLIS"
+              placeholder="Prompt a 3D model, 'switch to ultra 2K', 'toggle cutaway'..."
+              isBusy={sideChatBusy}
+              isDarkMode={isDarkMode}
+              onSendMessage={handleSideChatSend}
+              onClearHistory={() => setChatMessages([])}
+            />
+            <div className="flex-1 min-w-0 overflow-y-auto">
+              <Model3DStudioView
+                isDarkMode={isDarkMode}
+                onBack={() => setActiveView('home')}
+                externalPrompt={studio3DPrompt}
+                externalPromptSeq={studio3DSeq}
+                onAssistantReply={(reply) => appendChat('assistant', reply, '3d')}
+              />
+            </div>
+          </div>
         )}
         {activeView === 'tools' && renderToolsView()}
         {activeView === 'library' && renderLibraryView()}

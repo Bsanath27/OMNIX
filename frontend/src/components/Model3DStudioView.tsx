@@ -35,6 +35,9 @@ import {
 export interface Model3DStudioViewProps {
   isDarkMode?: boolean;
   onBack?: () => void;
+  externalPrompt?: string;
+  externalPromptSeq?: number;
+  onAssistantReply?: (reply: string) => void;
 }
 
 type ClipAxis = 'off' | 'x' | 'y' | 'z';
@@ -65,6 +68,9 @@ interface UploadedImageItem {
 export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   isDarkMode,
   onBack,
+  externalPrompt = '',
+  externalPromptSeq = 0,
+  onAssistantReply,
 }) => {
   const mountRef = useRef<HTMLDivElement>(null);
   const sceneRef = useRef<THREE.Scene | null>(null);
@@ -91,6 +97,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   const [clipPos, setClipPos] = useState(0);
   const [wireframe, setWireframe] = useState(false);
   const [autoRotate, setAutoRotate] = useState(false);
+  const lastExtSeqRef = useRef<number>(0);
 
   const refreshGpu = useCallback((force = false) => {
     fetchGpuStatus(force).then(setGpu).catch(() => null);
@@ -403,6 +410,91 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     controlsRef.current?.target.set(0, 0.1, 0);
     controlsRef.current?.update();
   };
+
+  // Respond to follow-up prompts coming from the persistent OMNIX Side Chat
+  useEffect(() => {
+    if (!externalPromptSeq || externalPromptSeq === lastExtSeqRef.current || !externalPrompt.trim()) return;
+    lastExtSeqRef.current = externalPromptSeq;
+    const raw = externalPrompt.trim();
+    const lower = raw.toLowerCase();
+
+    // Detect quality preset hints in chat
+    let targetQuality: QualityPreset = quality;
+    if (lower.includes('ultra') || lower.includes('2k') || lower.includes('high')) targetQuality = 'ultra';
+    else if (lower.includes('draft') || lower.includes('fast')) targetQuality = 'draft';
+    else if (lower.includes('balanced')) targetQuality = 'balanced';
+    setQuality(targetQuality);
+
+    // Quick viewport toggles from chat
+    if (lower.includes('wireframe')) {
+      setWireframe((v) => !v);
+      onAssistantReply?.('Toggled wireframe inspection mode in the 3D Studio viewport.');
+      return;
+    }
+    if (lower.includes('rotate') || lower.includes('turntable')) {
+      setAutoRotate((v) => !v);
+      onAssistantReply?.('Toggled turntable auto-rotate in the 3D Studio viewport.');
+      return;
+    }
+    if (lower.includes('cutaway') || lower.includes('cross-section') || lower.includes('slice')) {
+      setClipAxis((prev) => (prev === 'off' ? 'x' : 'off'));
+      onAssistantReply?.('Toggled X-axis cross-section cutaway plane. Use the slider to slice through the mesh.');
+      return;
+    }
+
+    const cfg = QUALITY_CONFIG[targetQuality];
+    setGenerating(true);
+    setErrorMsg(null);
+
+    const runFromChat = async () => {
+      try {
+        let res: Generate3DResponse;
+        const wantsRegenUploaded =
+          uploadedImages.length > 0 &&
+          (lower.includes('higher') || lower.includes('ultra') || lower.includes('2k') || lower.includes('retry') || lower.includes('regenerate'));
+
+        if (wantsRegenUploaded) {
+          res = await generate3DModel(
+            uploadedImages.map((u) => u.file),
+            {
+              seed: Math.floor(Math.random() * 10000),
+              simplify: cfg.simplify,
+              textureSize: cfg.textureSize,
+              ssSteps: cfg.ssSteps,
+              slatSteps: cfg.slatSteps,
+              segmentParts: false,
+            }
+          );
+          loadGlbUrl(res.download_url, `${uploadedImages[0].file.name} (${cfg.label})`);
+        } else {
+          setInputTab('text');
+          setTextPrompt(raw);
+          res = await generateTextTo3D(raw, {
+            simplify: cfg.simplify,
+            textureSize: cfg.textureSize,
+            ssSteps: cfg.ssSteps,
+            slatSteps: cfg.slatSteps,
+            segmentParts: false,
+          });
+          loadGlbUrl(res.download_url, `${raw.slice(0, 36)} (${cfg.label})`);
+        }
+        setLastResult(res);
+        refreshGpu(true);
+        onAssistantReply?.(
+          `Generated 3D asset (${cfg.label}: ${res.faces?.toLocaleString() || '?'} faces, ${res.texture_size || cfg.textureSize}px texture) in ${res.elapsed_seconds}s.`
+        );
+      } catch (err: any) {
+        const msg = err?.message || '3D generation failed';
+        setErrorMsg(msg);
+        onAssistantReply?.(`Could not update 3D model: ${msg}`);
+      } finally {
+        setGenerating(false);
+      }
+    };
+
+    runFromChat();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [externalPromptSeq, externalPrompt]);
 
   const primaryGpu = gpu?.gpus?.[0];
   const trellisWorker = gpu?.workers?.trellis_3d;
