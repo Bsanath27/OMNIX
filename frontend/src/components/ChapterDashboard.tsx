@@ -1,4 +1,5 @@
 import React, { useEffect, useState, useRef } from 'react';
+import { flushSync } from 'react-dom';
 import {
   fetchProjects,
   fetchProject,
@@ -85,13 +86,33 @@ export const ChapterDashboard: React.FC = () => {
   });
 
   // Global Navigation & View state
-  const [activeView, setActiveView] = useState<NavView>(() => {
+  const [activeView, setActiveViewRaw] = useState<NavView>(() => {
     if (typeof window !== 'undefined') {
       const p = new URLSearchParams(window.location.search);
       if (p.get('view') === 'studio') return 'studio';
     }
     return 'home';
   });
+
+  // Seamless View Transition: morphs Home prompt box into StudioSideChat composer
+  const setActiveView = (next: NavView) => {
+    const reduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    const startVT =
+      typeof document !== 'undefined'
+        ? (document as any).startViewTransition?.bind(document)
+        : null;
+    if (startVT && !reduced && next !== activeView) {
+      startVT(() => {
+        flushSync(() => {
+          setActiveViewRaw(next);
+        });
+      });
+    } else {
+      setActiveViewRaw(next);
+    }
+  };
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
   const [_selectedSlideArtifact, setSelectedSlideArtifact] = useState<Artifact | null>(null);
 
@@ -589,7 +610,11 @@ export const ChapterDashboard: React.FC = () => {
           </div>
 
           {/* The Iconic Bolt / Lovable Floating Prompt Capsule */}
-          <div className="relative w-full max-w-[min(90vw,920px)] mx-auto group">
+          {/* Floating Prompt Capsule (morphs seamlessly into StudioSideChat composer via View Transitions) */}
+          <div
+            style={{ viewTransitionName: 'omnix-chat-box' } as React.CSSProperties}
+            className="relative w-full max-w-[min(90vw,920px)] mx-auto group"
+          >
             {/* Ambient Backlight Glow behind Capsule */}
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-[#FF5C00]/20 via-amber-500/15 to-orange-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10" />
 

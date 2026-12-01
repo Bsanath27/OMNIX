@@ -86,7 +86,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
 
   return (
     <aside
-      className={`w-80 xl:w-96 shrink-0 border-r flex flex-col h-full overflow-hidden z-20 ${
+      className={`omnix-sidechat-enter w-80 xl:w-96 shrink-0 border-r flex flex-col h-full overflow-hidden z-20 ${
         isDarkMode
           ? 'bg-[#181715] border-[#32302C] text-[#F5F2EB]'
           : 'bg-white border-[#E8E2D8] text-[#18181B]'
@@ -176,13 +176,14 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
         <div ref={endRef} />
       </div>
 
-      {/* Composer */}
+      {/* Composer (shared view-transition target with Home main prompt box) */}
       <div
         className={`p-2.5 border-t shrink-0 ${
           isDarkMode ? 'border-[#32302C] bg-[#151413]' : 'border-[#E8E2D8] bg-[#FAF7F2]/70'
         }`}
       >
         <div
+          style={{ viewTransitionName: 'omnix-chat-box' } as React.CSSProperties}
           className={`flex items-end gap-1.5 rounded-xl border p-1.5 ${
             isDarkMode
               ? 'bg-[#1E1D1B] border-[#32302C] focus-within:border-[#FF5C00]'
