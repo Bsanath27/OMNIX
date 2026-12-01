@@ -185,7 +185,10 @@ if frontend_dist.exists():
         if full_path.startswith("api/"):
             return None
         index_file = frontend_dist / "index.html"
-        return FileResponse(index_file)
+        return FileResponse(
+            index_file,
+            headers={"Cache-Control": "no-cache, no-store, must-revalidate"},
+        )
 
 
 if __name__ == "__main__":

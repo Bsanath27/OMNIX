@@ -1,15 +1,19 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  AlertCircle,
   Loader2,
   ArrowLeft,
   RotateCcw,
+  Presentation,
+  RefreshCw,
 } from 'lucide-react';
 import { ProjectManifest } from '../api';
 
-interface PresentonNativeEmbedProps {
+export interface PresentonNativeEmbedProps {
   project?: ProjectManifest | null;
   initialPrompt?: string;
+  copilotPrompt?: string;
+  copilotSeq?: number;
+  chatContext?: string;
   isDarkMode?: boolean;
   onBack: () => void;
 }
@@ -17,6 +21,9 @@ interface PresentonNativeEmbedProps {
 export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
   project,
   initialPrompt = '',
+  copilotPrompt = '',
+  copilotSeq = 0,
+  chatContext = '',
   isDarkMode: _isDarkMode = true,
   onBack,
 }) => {
@@ -25,44 +32,92 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
   const [serviceStatus, setServiceStatus] = useState<'checking' | 'running' | 'offline'>('checking');
   const iframeRef = useRef<HTMLIFrameElement>(null);
   const lastPromptRef = useRef<string>('');
+  const lastCopilotSeqRef = useRef<number>(0);
 
-  const topicTitle = initialPrompt || project?.name || 'Presentation';
+  const topicTitle = copilotPrompt || initialPrompt || project?.name || 'Presentation';
 
-  // Create presentation with prompt and redirect to Theme selection stage
-  const createAndLaunchDeck = async (promptToUse: string) => {
-    setIsLoading(true);
+  const withCacheBust = (url: string) => {
+    const sep = url.includes('?') ? '&' : '?';
+    return `${url}${sep}_omnix=${Date.now()}`;
+  };
+
+  // Create presentation with prompt + carried conversation context in Presenton
+  const createAndLaunchDeck = useCallback(
+    async (promptToUse: string) => {
+      setIsLoading(true);
+      setServiceStatus('checking');
+      try {
+        const enrichedContent = chatContext
+          ? `${promptToUse}\n\nConversation context:\n${chatContext}`
+          : promptToUse;
+        const res = await fetch('/api/tools/slides/create', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            content: enrichedContent,
+            n_slides: 7,
+            language: 'en-US',
+            generation_mode: 'standard',
+            project_id: project?.project_id || undefined,
+          }),
+        });
+
+        const data = await res.json();
+        if (data.success && data.presentation_id) {
+          setIframeUrl(withCacheBust(data.url));
+          setServiceStatus('running');
+        } else {
+          setIframeUrl(withCacheBust('http://localhost:5001/templates'));
+          setServiceStatus('running');
+        }
+      } catch {
+        setServiceStatus('offline');
+        setIsLoading(false);
+      }
+    },
+    [chatContext, project?.project_id]
+  );
+
+  const initStudio = useCallback(async () => {
     setServiceStatus('checking');
+    setIsLoading(true);
     try {
-      const res = await fetch('/api/tools/slides/create', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          content: promptToUse,
-          n_slides: 7,
-          language: 'en-US',
-          generation_mode: 'standard',
-          project_id: project?.project_id || undefined,
-        }),
-      });
-
-      const withCacheBust = (url: string) => {
-        const sep = url.includes('?') ? '&' : '?';
-        return `${url}${sep}_omnix=${Date.now()}`;
-      };
-
-      const data = await res.json();
-      if (data.success && data.presentation_id) {
-        setIframeUrl(withCacheBust(data.url));
-        setServiceStatus('running');
-      } else {
-        setIframeUrl(withCacheBust('http://localhost:5001/templates'));
-        setServiceStatus('running');
+      const statusRes = await fetch('/api/tools/presenton/status');
+      const statusData = await statusRes.json();
+      if (statusData.status !== 'running') {
+        setServiceStatus('offline');
+        setIsLoading(false);
+        return;
       }
     } catch {
-      setIframeUrl(`http://localhost:5001/templates?_omnix=${Date.now()}`);
       setServiceStatus('offline');
+      setIsLoading(false);
+      return;
     }
-  };
+
+    const existingSlideArt = project?.artifacts
+      ? Object.values(project.artifacts).find(
+          (a) => a.tool_name === 'slides' && a.source_data?.presentation_id
+        )
+      : null;
+
+    if (existingSlideArt?.source_data?.presentation_id && !initialPrompt.trim()) {
+      const presId = existingSlideArt.source_data.presentation_id;
+      setIframeUrl(withCacheBust(`http://localhost:5001/presentation?id=${presId}`));
+      setServiceStatus('running');
+      setIsLoading(false);
+      return;
+    }
+
+    const promptToCarry = initialPrompt.trim() || project?.name || 'Classroom Presentation';
+    if (lastPromptRef.current === promptToCarry && iframeUrl !== 'about:blank') {
+      setServiceStatus('running');
+      setIsLoading(false);
+      return;
+    }
+    lastPromptRef.current = promptToCarry;
+    createAndLaunchDeck(promptToCarry);
+  }, [createAndLaunchDeck, iframeUrl, initialPrompt, project]);
 
   useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
@@ -75,26 +130,34 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
   }, [onBack]);
 
   useEffect(() => {
-    // If opening an existing project with an active presentation and no new prompt was typed:
-    const existingSlideArt = project?.artifacts
-      ? Object.values(project.artifacts).find(
-          (a) => a.tool_name === 'slides' && a.source_data?.presentation_id
-        )
-      : null;
+    initStudio();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [initialPrompt, project?.project_id]);
 
-    if (existingSlideArt?.source_data?.presentation_id && !initialPrompt.trim()) {
-      const presId = existingSlideArt.source_data.presentation_id;
-      setIframeUrl(`http://localhost:5001/presentation?id=${presId}&_omnix=${Date.now()}`);
-      setServiceStatus('running');
-      setIsLoading(false);
-      return;
+  // Forward Side Chat copilot instructions directly to Presenton iframe + regenerate with context
+  useEffect(() => {
+    if (!copilotSeq || copilotSeq === lastCopilotSeqRef.current || !copilotPrompt.trim()) return;
+    lastCopilotSeqRef.current = copilotSeq;
+
+    // 1. Broadcast to Presenton copilot listener if embedded iframe is live
+    try {
+      iframeRef.current?.contentWindow?.postMessage(
+        {
+          type: 'OMNIX_COPILOT_PROMPT',
+          prompt: copilotPrompt.trim(),
+          context: chatContext,
+        },
+        '*'
+      );
+    } catch {
+      // cross-origin safe fallback
     }
 
-    const promptToCarry = initialPrompt.trim() || project?.name || 'Classroom Presentation';
-    if (lastPromptRef.current === promptToCarry) return;
-    lastPromptRef.current = promptToCarry;
-    createAndLaunchDeck(promptToCarry);
-  }, [initialPrompt, project]);
+    // 2. If Presenton is running, trigger a fresh context-aware presentation update
+    if (serviceStatus === 'running') {
+      createAndLaunchDeck(copilotPrompt.trim());
+    }
+  }, [copilotSeq, copilotPrompt, chatContext, serviceStatus, createAndLaunchDeck]);
 
   const handleReload = () => {
     setIsLoading(true);
@@ -103,8 +166,57 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
     }
   };
 
+  // Pure Presenton default — never fall back to the legacy SlideStudioView
+  if (serviceStatus === 'offline') {
+    return (
+      <div className="relative h-full w-full flex flex-col bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] overflow-hidden">
+        <header className="h-12 px-4 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1E1D1B]/80 flex items-center justify-between shrink-0">
+          <button
+            onClick={onBack}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-[#FF5C00] transition-colors"
+          >
+            <ArrowLeft className="w-3.5 h-3.5 text-[#FF5C00]" />
+            <span>Back to OMNIX</span>
+          </button>
+          <span className="text-xs font-mono text-amber-600 dark:text-amber-400">
+            Slide Engine Offline (Port 5001)
+          </span>
+        </header>
+
+        <div className="flex-1 flex flex-col items-center justify-center p-8 text-center gap-4 max-w-lg mx-auto">
+          <div className="w-14 h-14 rounded-2xl bg-[#FF5C00]/10 text-[#FF5C00] flex items-center justify-center">
+            <Presentation className="w-7 h-7" />
+          </div>
+          <h2 className="text-lg font-bold">OMNIX Slide Studio (Presenton) is Offline</h2>
+          <p className="text-xs text-slate-500 leading-relaxed">
+            Slide Studio defaults purely to the integrated Presenton engine on port <code className="font-mono">5001</code>.
+            Start Docker Desktop and run:
+          </p>
+          <pre className="w-full text-left text-xs font-mono bg-slate-900 text-emerald-400 rounded-xl px-4 py-3 overflow-x-auto">
+            docker start presenton
+          </pre>
+          <div className="flex items-center gap-3 pt-2">
+            <button
+              onClick={initStudio}
+              className="px-4 py-2 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
+            >
+              <RefreshCw className="w-3.5 h-3.5" />
+              Retry Connection
+            </button>
+            <button
+              onClick={onBack}
+              className="px-4 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-xs font-semibold hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+            >
+              Back to Home
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="relative h-screen w-screen flex flex-col bg-slate-950 text-slate-100 overflow-hidden font-sans select-none">
+    <div className="relative h-full w-full flex flex-col bg-slate-950 text-slate-100 overflow-hidden font-sans select-none">
       {/* Top Header Bar */}
       <header className="h-12 px-4 border-b border-slate-800 bg-[#111318] flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3">
@@ -127,7 +239,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
         <div className="flex items-center gap-3 text-xs">
           <span className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2.5 py-0.5 rounded-full">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Presenton Engine (Port 5001)
+            Slide Engine Active (Port 5001)
           </span>
           <button
             onClick={handleReload}
@@ -141,51 +253,16 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
 
       {/* Main Full-App Embed Frame (100% Height & Width) */}
       <div className="relative flex-1 w-full h-full bg-slate-950 overflow-hidden">
-        {/* Loading Overlay */}
         {isLoading && (
           <div className="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center z-10 gap-3">
             <Loader2 className="w-8 h-8 text-[#FF5C00] animate-spin" />
-            <p className="text-xs text-slate-300 font-semibold">Loading Presenton with prompt: &ldquo;{topicTitle}&rdquo;</p>
+            <p className="text-xs text-slate-300 font-semibold">
+              Loading OMNIX Slide Studio with prompt: &ldquo;{topicTitle}&rdquo;
+            </p>
             <p className="text-[11px] text-slate-400">Opening Theme Selection...</p>
           </div>
         )}
 
-        {/* Offline Fallback Warning */}
-        {serviceStatus === 'offline' && (
-          <div className="absolute inset-0 bg-slate-950/95 flex flex-col items-center justify-center z-20 gap-4 p-6 text-center">
-            <AlertCircle className="w-10 h-10 text-amber-400" />
-            <div>
-              <h3 className="text-base font-bold text-white mb-1">Presenton Service Not Detected</h3>
-              <p className="text-xs text-slate-400 max-w-md">
-                The local Presenton instance on port 5001 is offline or restarting. Click below to reconnect.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={async () => {
-                setServiceStatus('checking');
-                setIsLoading(true);
-                try {
-                  const res = await fetch('/api/tools/presenton/status');
-                  const data = await res.json();
-                  if (data.status === 'running') {
-                    setServiceStatus('running');
-                    handleReload();
-                  } else {
-                    setServiceStatus('offline');
-                  }
-                } catch {
-                  setServiceStatus('offline');
-                }
-              }}
-              className="px-4 py-2 bg-[#FF5C00] hover:bg-[#e05200] text-white rounded-lg text-xs font-semibold shadow-md transition-colors"
-            >
-              Start & Reconnect Presenton
-            </button>
-          </div>
-        )}
-
-        {/* Authentic Presenton Application */}
         <iframe
           ref={iframeRef}
           src={iframeUrl}
