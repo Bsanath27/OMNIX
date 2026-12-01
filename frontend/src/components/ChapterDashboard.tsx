@@ -15,6 +15,10 @@ import {
   fetchProjectChat,
   appendProjectChat,
   clearProjectChat,
+  fetchSimulationsCatalog,
+  fetchRecent3DModels,
+  SimulationEntry,
+  Recent3DModelItem,
   LlmModeState,
   ProjectManifest,
   Artifact,
@@ -173,7 +177,26 @@ export const ChapterDashboard: React.FC = () => {
   const [copilotSeq, setCopilotSeq] = useState(0);
   const [studio3DPrompt, setStudio3DPrompt] = useState('');
   const [studio3DSeq, setStudio3DSeq] = useState(0);
+  const [initial3DGlbUrl, setInitial3DGlbUrl] = useState<string | undefined>(undefined);
+  const [initial3DGlbLabel, setInitial3DGlbLabel] = useState<string | undefined>(undefined);
   const [videoTopic, setVideoTopic] = useState('');
+
+  // Home Visual Asset Showcase state (live simulations + A40 3D models + curated decks/videos/quizzes)
+  const [showcaseTab, setShowcaseTab] = useState<'featured' | 'simulations' | '3d' | 'slides' | 'video' | 'quizzes'>('featured');
+  const [showcaseSims, setShowcaseSims] = useState<SimulationEntry[]>([]);
+  const [showcase3D, setShowcase3D] = useState<Recent3DModelItem[]>([]);
+
+  useEffect(() => {
+    fetchSimulationsCatalog()
+      .then((res) => {
+        const withThumbs = (res.simulations || []).filter((s) => !!s.thumbnail);
+        setShowcaseSims(withThumbs.slice(0, 8));
+      })
+      .catch(() => null);
+    fetchRecent3DModels(6)
+      .then((models) => setShowcase3D(models))
+      .catch(() => null);
+  }, []);
 
   useEffect(() => {
     try {
@@ -902,6 +925,268 @@ export const ChapterDashboard: React.FC = () => {
               </button>
             </div>
           </div>
+
+          {/* Visual Asset Library Sneak Peek (4-column gallery matching OMNIX Warm Academic / Warm Obsidian theme) */}
+          {(() => {
+            type ShowcaseCard = {
+              id: string;
+              title: string;
+              subtitle: string;
+              category: 'simulations' | '3d' | 'slides' | 'video' | 'quizzes';
+              badge: string;
+              imageUrl?: string;
+              accentBg: string;
+              onClick: () => void;
+            };
+
+            const simCards: ShowcaseCard[] = showcaseSims.slice(0, 4).map((sim) => ({
+              id: `sim_${sim.id}`,
+              title: sim.title,
+              subtitle: `${sim.subject} · Interactive Lab`,
+              category: 'simulations',
+              badge: 'SIMULATION',
+              imageUrl: sim.thumbnail ? `/sims/${sim.source}/${sim.thumbnail}` : undefined,
+              accentBg: 'from-blue-600/25 to-emerald-600/25',
+              onClick: () => {
+                const syntheticArt: Artifact = {
+                  id: `showcase_${sim.id}`,
+                  tool_name: 'simulations',
+                  project_id: selectedProject?.project_id || 'showcase',
+                  status: 'approved',
+                  files: [],
+                  source_data: {
+                    title: sim.title,
+                    simulations: showcaseSims.length > 0 ? showcaseSims : [sim],
+                    match_scores: {},
+                    matcher_mode: 'showcase',
+                  },
+                  grounding_refs: [],
+                  cost_estimate_usd: 0,
+                  created_at: new Date().toISOString(),
+                  updated_at: new Date().toISOString(),
+                };
+                setSimArtifact(syntheticArt);
+                setSimInitialId(sim.id);
+                setActiveView('simulations');
+              },
+            }));
+
+            const model3DCards: ShowcaseCard[] =
+              showcase3D.length > 0
+                ? showcase3D.slice(0, 4).map((m, idx) => ({
+                    id: `3d_${m.id}`,
+                    title: `3D Asset #${idx + 1} (${m.id.slice(0, 6)})`,
+                    subtitle: `${m.size_kb} KB · A40 TRELLIS .glb`,
+                    category: '3d',
+                    badge: '3D MODEL',
+                    imageUrl: m.thumbnail_url || undefined,
+                    accentBg: 'from-[#FF5C00]/25 to-amber-500/20',
+                    onClick: () => {
+                      setInitial3DGlbUrl(m.download_url);
+                      setInitial3DGlbLabel(`3D Asset ${m.id.slice(0, 6)}`);
+                      setActiveView('model3d');
+                    },
+                  }))
+                : [
+                    {
+                      id: '3d_demo_heart',
+                      title: 'Human Heart Cross-Section',
+                      subtitle: 'High-Fidelity PBR · A40 TRELLIS',
+                      category: '3d',
+                      badge: '3D MODEL',
+                      accentBg: 'from-[#FF5C00] via-[#E04E00] to-[#18181B]',
+                      onClick: () => {
+                        setStudio3DPrompt('Detailed anatomical human heart 3D educational model');
+                        setActiveView('model3d');
+                      },
+                    },
+                    {
+                      id: '3d_demo_cell',
+                      title: 'Eukaryotic Plant Cell',
+                      subtitle: 'Cutaway Ready · Classroom 3D',
+                      category: '3d',
+                      badge: '3D MODEL',
+                      accentBg: 'from-emerald-700 via-teal-800 to-[#151413]',
+                      onClick: () => {
+                        setStudio3DPrompt('3D educational model of a eukaryotic plant cell');
+                        setActiveView('model3d');
+                      },
+                    },
+                  ];
+
+            const curatedCards: ShowcaseCard[] = [
+              {
+                id: 'slide_newton',
+                title: "Newton's Laws of Motion",
+                subtitle: '6-Slide Academic Deck · Presenton',
+                category: 'slides',
+                badge: 'SLIDES',
+                accentBg: 'from-[#FF5C00] to-[#B83B00]',
+                onClick: () => {
+                  setPromptText("Newton's Laws of Motion classroom lecture deck with diagrams and speaker notes");
+                  setSelectedCapability('slides');
+                  setActiveView('studio');
+                },
+              },
+              {
+                id: 'video_wave',
+                title: 'Wave Interference & Optics',
+                subtitle: 'Manim STEM Explainer · Kokoro TTS',
+                category: 'video',
+                badge: 'VIDEO',
+                accentBg: 'from-[#18181B] via-[#1E293B] to-[#2563EB]',
+                onClick: () => {
+                  setVideoTopic('Wave Interference and Young Double Slit Experiment');
+                  setActiveView('video');
+                },
+              },
+              {
+                id: 'quiz_chem',
+                title: 'Chemical Bonding Check',
+                subtitle: 'Offline HTML5 Quiz & Flashcards',
+                category: 'quizzes',
+                badge: 'QUIZ',
+                accentBg: 'from-[#FAF7F2] via-orange-100 to-amber-200',
+                onClick: () => {
+                  setSelectedCapability('quizzes');
+                  setPromptText('Create a 5-question interactive quiz and flashcards on Chemical Bonding');
+                },
+              },
+              {
+                id: 'slide_thermo',
+                title: 'Laws of Thermodynamics',
+                subtitle: 'Editorial Visual Theme · Grounded',
+                category: 'slides',
+                badge: 'SLIDES',
+                accentBg: 'from-[#1E1D1B] via-[#32302C] to-[#FF5C00]/80',
+                onClick: () => {
+                  setPromptText('Laws of Thermodynamics with entropy examples and teacher notes');
+                  setSelectedCapability('slides');
+                  setActiveView('studio');
+                },
+              },
+            ];
+
+            const allCards: ShowcaseCard[] = [
+              ...simCards.slice(0, 2),
+              ...model3DCards.slice(0, 2),
+              ...curatedCards,
+              ...simCards.slice(2),
+              ...model3DCards.slice(2),
+            ];
+
+            const visibleCards = (
+              showcaseTab === 'featured'
+                ? allCards
+                : allCards.filter((c) => c.category === showcaseTab)
+            ).slice(0, 8);
+
+            const tabs: { id: typeof showcaseTab; label: string }[] = [
+              { id: 'featured', label: 'Featured' },
+              { id: 'simulations', label: 'Simulations' },
+              { id: '3d', label: '3D Models' },
+              { id: 'slides', label: 'Slides' },
+              { id: 'video', label: 'Videos' },
+              { id: 'quizzes', label: 'Quizzes' },
+            ];
+
+            return (
+              <section className="pt-8 text-left space-y-5 w-full">
+                {/* Header + Filter Pills (matching reference layout in OMNIX tokens) */}
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#18181B] dark:text-[#F5F2EB]">
+                    Get started with ready assets
+                  </h3>
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    {tabs.map((tab) => {
+                      const active = showcaseTab === tab.id;
+                      return (
+                        <button
+                          key={tab.id}
+                          onClick={() => setShowcaseTab(tab.id)}
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                            active
+                              ? 'bg-[#18181B] text-white border-[#18181B] dark:bg-[#F5F2EB] dark:text-[#151413] dark:border-[#F5F2EB] shadow-sm'
+                              : isDarkMode
+                                ? 'bg-[#1E1D1B] text-slate-300 border-[#32302C] hover:border-[#FF5C00]/60'
+                                : 'bg-white text-[#716D64] border-[#E8E2D8] hover:border-[#18181B]/40 hover:text-[#18181B]'
+                          }`}
+                        >
+                          {tab.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* 4-Column Visual Preview Grid */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  {visibleCards.map((card) => (
+                    <button
+                      key={card.id}
+                      onClick={card.onClick}
+                      className={`group relative aspect-[16/10] rounded-2xl overflow-hidden border text-left transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+                        isDarkMode
+                          ? 'bg-[#1E1D1B] border-[#32302C] hover:border-[#FF5C00]/60'
+                          : 'bg-white border-[#E8E2D8] hover:border-[#FF5C00]/60 shadow-sm'
+                      }`}
+                    >
+                      {card.imageUrl ? (
+                        <img
+                          src={card.imageUrl}
+                          alt={card.title}
+                          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                          loading="lazy"
+                        />
+                      ) : (
+                        <div className={`w-full h-full bg-gradient-to-br ${card.accentBg} p-4 flex flex-col justify-between`}>
+                          <span className="self-start text-[9px] font-bold tracking-widest uppercase px-2 py-0.5 rounded-full bg-black/25 text-white backdrop-blur-sm">
+                            {card.badge}
+                          </span>
+                          <div>
+                            <p className="text-sm font-extrabold leading-snug text-white drop-shadow-sm line-clamp-2">
+                              {card.title}
+                            </p>
+                            <p className="text-[10px] text-white/80 mt-0.5 truncate">{card.subtitle}</p>
+                          </div>
+                        </div>
+                      )}
+
+                      {/* Overlay caption for image-backed cards */}
+                      {card.imageUrl && (
+                        <>
+                          <span className="absolute top-2.5 left-2.5 text-[9px] font-bold tracking-wider uppercase px-2 py-0.5 rounded-full bg-[#18181B]/75 text-white backdrop-blur-sm">
+                            {card.badge}
+                          </span>
+                          <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/45 to-transparent p-3 pt-7">
+                            <p className="text-xs font-bold text-white leading-tight truncate">
+                              {card.title}
+                            </p>
+                            <p className="text-[10px] text-white/75 truncate">{card.subtitle}</p>
+                          </div>
+                        </>
+                      )}
+                    </button>
+                  ))}
+                </div>
+
+                {/* Subtle bottom fade peek + centered Browse all CTA */}
+                <div className="relative pt-2 flex justify-center">
+                  <button
+                    onClick={() => {
+                      if (showcaseTab === '3d') setActiveView('model3d');
+                      else if (showcaseTab === 'slides') setActiveView('studio');
+                      else if (showcaseTab === 'video') setActiveView('video');
+                      else setShowSimLibrary(true);
+                    }}
+                    className="px-5 py-2 rounded-xl border border-[#FF5C00] text-[#FF5C00] hover:bg-[#FF5C00] hover:text-white text-xs font-semibold transition-colors shadow-sm"
+                  >
+                    Browse all
+                  </button>
+                </div>
+              </section>
+            );
+          })()}
 
           {/* Recent Deliverables (Replit / Bolt Style Cards) */}
           {artifacts.length > 0 && (
@@ -2073,6 +2358,8 @@ export const ChapterDashboard: React.FC = () => {
                 onBack={() => setActiveView('home')}
                 externalPrompt={studio3DPrompt}
                 externalPromptSeq={studio3DSeq}
+                initialGlbUrl={initial3DGlbUrl}
+                initialGlbLabel={initial3DGlbLabel}
                 onAssistantReply={(reply) => appendChat('assistant', reply, '3d')}
               />
             </div>
@@ -2102,6 +2389,42 @@ export const ChapterDashboard: React.FC = () => {
         {activeView === 'library' && renderLibraryView()}
         {activeView === 'settings' && renderSettingsView()}
       </div>
+
+      {/* Global Simulations Library Modal (accessible from Home "Browse all", Tools, and Library) */}
+      <SimulationsLibraryModal
+        isOpen={showSimLibrary}
+        onClose={() => setShowSimLibrary(false)}
+        artifact={simArtifact}
+        projectId={selectedProject?.project_id}
+        isDarkMode={isDarkMode}
+        onOpenInStudio={(sim, updated) => {
+          if (updated) {
+            setSimArtifact(updated);
+          } else {
+            setSimArtifact({
+              id: `browse_${sim.id}`,
+              tool_name: 'simulations',
+              project_id: selectedProject?.project_id || 'showcase',
+              status: 'approved',
+              files: [],
+              source_data: {
+                title: sim.title,
+                simulations: showcaseSims.some((s) => s.id === sim.id) ? showcaseSims : [sim],
+                match_scores: {},
+                matcher_mode: 'library',
+              },
+              grounding_refs: [],
+              cost_estimate_usd: 0,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString(),
+            });
+          }
+          setSimInitialId(sim.id);
+          setShowSimLibrary(false);
+          setActiveView('simulations');
+        }}
+        onArtifactUpdated={(updated) => setSimArtifact(updated)}
+      />
     </div>
   );
 };
