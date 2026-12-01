@@ -89,29 +89,12 @@ body {
   animation: placeholder-fade-in 0.4s ease-out;
 }
 
-/* Smooth root scaling for Safari & Chrome on large external monitors / projectors (leaves 13-15" laptops at 16px) */
+/* Keep clean 16px root scale across all monitors — responsive max-w & grids handle wide displays without inflating UI */
 html, body, #root {
   width: 100%;
   min-height: 100dvh;
+  overflow-x: hidden;
   -webkit-text-size-adjust: 100%;
-}
-
-@media (min-width: 1720px) {
-  html {
-    font-size: 18px;
-  }
-}
-
-@media (min-width: 2200px) {
-  html {
-    font-size: 20px;
-  }
-}
-
-@media (min-width: 2800px) {
-  html {
-    font-size: 22px;
-  }
 }
 
 /* Seamless Main Chat -> Side Chat Composer View Transition Morph (Chrome + Safari 18+) */

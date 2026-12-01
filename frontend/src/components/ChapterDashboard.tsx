@@ -641,7 +641,7 @@ export const ChapterDashboard: React.FC = () => {
         </header>
 
         {/* Centered Bolt / Lovable Hero Stage */}
-        <main className="w-full max-w-[min(92vw,1180px)] mx-auto px-6 lg:px-10 py-10 sm:py-14 text-center space-y-8 my-auto z-10">
+        <main className="w-full max-w-5xl xl:max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 text-center space-y-6 my-auto z-10 min-w-0">
           {/* Hero Header (Sub-badge removed, better high-impact title and subtitle per feedback) */}
           <div className="space-y-3.5">
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.12]">
@@ -659,7 +659,7 @@ export const ChapterDashboard: React.FC = () => {
           {/* Floating Prompt Capsule (morphs seamlessly into StudioSideChat composer via View Transitions) */}
           <div
             style={{ viewTransitionName: 'omnix-chat-box' } as React.CSSProperties}
-            className="relative w-full max-w-[min(90vw,920px)] mx-auto group"
+            className="relative w-full max-w-2xl xl:max-w-3xl mx-auto group"
           >
             {/* Ambient Backlight Glow behind Capsule */}
             <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-[#FF5C00]/20 via-amber-500/15 to-orange-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10" />
@@ -1092,10 +1092,10 @@ export const ChapterDashboard: React.FC = () => {
             ];
 
             return (
-              <section className="pt-8 text-left space-y-5 w-full">
+              <section className="pt-4 text-left space-y-4 w-full min-w-0">
                 {/* Header + Filter Pills (matching reference layout in OMNIX tokens) */}
-                <div className="flex flex-wrap items-center justify-between gap-3">
-                  <h3 className="text-lg sm:text-xl font-bold tracking-tight text-[#18181B] dark:text-[#F5F2EB]">
+                <div className="flex flex-wrap items-center justify-between gap-2.5">
+                  <h3 className="text-base sm:text-lg font-bold tracking-tight text-[#18181B] dark:text-[#F5F2EB]">
                     Get started with ready assets
                   </h3>
                   <div className="flex items-center gap-1.5 flex-wrap">
@@ -2290,7 +2290,7 @@ export const ChapterDashboard: React.FC = () => {
       </aside>
 
       {/* 4. Foreground Application Canvas with Active View Router */}
-      <div className="relative z-10 flex-1 flex flex-col min-h-screen">
+      <div className="relative z-10 flex-1 min-w-0 flex flex-col min-h-screen overflow-x-hidden">
         {/* Mobile Navigation Header */}
         <div
           className="md:hidden h-14 px-4 flex items-center justify-between border-b"
