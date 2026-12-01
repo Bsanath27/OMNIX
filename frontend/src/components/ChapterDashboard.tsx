@@ -59,7 +59,7 @@ import { SimulationStudioView } from './SimulationStudioView';
 import { SimulationsLibraryModal } from './SimulationsLibraryModal';
 import { Model3DStudioView } from './Model3DStudioView';
 import { StudioSideChat, StudioChatMessage } from './StudioSideChat';
-import { FlaskConical, Box } from 'lucide-react';
+import { FlaskConical, Box, Scissors, RefreshCw, Eye, Library } from 'lucide-react';
 
 type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations' | 'model3d';
 type CapabilityType = 'all' | 'slides' | 'video' | 'quizzes' | 'diagrams' | 'simulations';
@@ -1792,19 +1792,10 @@ export const ChapterDashboard: React.FC = () => {
     );
   }
 
-  // Interactive Simulation Studio + Persistent Side Chat
+  // Interactive Simulation Studio + Unified Right Co-Pilot Rail & Drawer
   if (activeView === 'simulations' && simArtifact) {
     return (
       <div className={`h-screen w-screen flex overflow-hidden ${isDarkMode ? 'dark' : ''}`}>
-        <StudioSideChat
-          messages={chatMessages}
-          activeCapabilityLabel="Simulations Studio"
-          placeholder="Ask for another topic or simulation (e.g. projectile motion, acid-base)..."
-          isBusy={sideChatBusy}
-          isDarkMode={isDarkMode}
-          onSendMessage={handleSideChatSend}
-          onClearHistory={handleClearChat}
-        />
         <div className="flex-1 min-w-0 h-full overflow-hidden">
           <SimulationStudioView
             artifact={simArtifact}
@@ -1816,6 +1807,24 @@ export const ChapterDashboard: React.FC = () => {
             onArtifactUpdated={(updated) => setSimArtifact(updated)}
           />
         </div>
+        <StudioSideChat
+          messages={chatMessages}
+          activeCapabilityLabel="Simulations Co-Pilot"
+          placeholder="Ask for another topic or lab (e.g. projectile motion, acid-base titration)..."
+          quickActions={[
+            { id: 'sim_phys', label: 'Physics Lab', prompt: 'physics pendulum waves optics', icon: FlaskConical, iconColorClass: 'text-sky-500' },
+            { id: 'sim_chem', label: 'Chemistry Lab', prompt: 'chemistry acid base titration molecules', icon: FlaskConical, iconColorClass: 'text-purple-500' },
+            { id: 'sim_bio', label: 'Biology Lab', prompt: 'biology cell genetics evolution', icon: FlaskConical, iconColorClass: 'text-emerald-500' },
+            { id: 'sim_math', label: 'Math Visual', prompt: 'mathematics functions calculus geometry', icon: FlaskConical, iconColorClass: 'text-rose-500' },
+          ]}
+          railTools={[
+            { id: 'sim_lib', label: 'Browse All 123 Simulations', icon: Library, onClick: () => setShowSimLibrary(true) },
+          ]}
+          isBusy={sideChatBusy}
+          isDarkMode={isDarkMode}
+          onSendMessage={handleSideChatSend}
+          onClearHistory={handleClearChat}
+        />
         <SimulationsLibraryModal
           isOpen={showSimLibrary}
           onClose={() => setShowSimLibrary(false)}
@@ -2031,16 +2040,7 @@ export const ChapterDashboard: React.FC = () => {
         {/* View Switcher Routing */}
         {activeView === 'home' && renderHomeView()}
         {activeView === 'video' && (
-          <div className="flex flex-1 min-h-screen overflow-hidden">
-            <StudioSideChat
-              messages={chatMessages}
-              activeCapabilityLabel="Video Studio"
-              placeholder="Ask to adjust scenes, narration, or topic..."
-              isBusy={sideChatBusy}
-              isDarkMode={isDarkMode}
-              onSendMessage={handleSideChatSend}
-              onClearHistory={handleClearChat}
-            />
+          <div className="flex flex-1 h-screen overflow-hidden">
             <div className="flex-1 min-w-0 overflow-y-auto">
               <VideoStudioView
                 initialTopic={videoTopic || promptText}
@@ -2048,19 +2048,25 @@ export const ChapterDashboard: React.FC = () => {
                 onBack={() => setActiveView('home')}
               />
             </div>
-          </div>
-        )}
-        {activeView === 'model3d' && (
-          <div className="flex flex-1 min-h-screen overflow-hidden">
             <StudioSideChat
               messages={chatMessages}
-              activeCapabilityLabel="3D Studio · A40 TRELLIS"
-              placeholder="Prompt a 3D model, 'switch to ultra 2K', 'toggle cutaway'..."
+              activeCapabilityLabel="Video Co-Pilot"
+              placeholder="Ask Co-Pilot to adjust scenes, narration, or visual pacing..."
+              quickActions={[
+                { id: 'vid_short', label: 'Concise Script', prompt: 'Make the video script shorter and punchier for a 2-minute classroom intro', icon: Scissors, iconColorClass: 'text-[#FF5C00]' },
+                { id: 'vid_visual', label: 'More Visuals', prompt: 'Add step-by-step animated visual scenes with clear diagrams', icon: Eye, iconColorClass: 'text-sky-500' },
+                { id: 'vid_slow', label: 'Slower Pace', prompt: 'Slow down the narration pace and add comprehension pauses', icon: RefreshCw, iconColorClass: 'text-amber-500' },
+                { id: 'vid_summary', label: 'Key Takeaways', prompt: 'Add a final recap scene highlighting the 3 key exam formulas', icon: Sparkles, iconColorClass: 'text-purple-500' },
+              ]}
               isBusy={sideChatBusy}
               isDarkMode={isDarkMode}
               onSendMessage={handleSideChatSend}
               onClearHistory={handleClearChat}
             />
+          </div>
+        )}
+        {activeView === 'model3d' && (
+          <div className="flex flex-1 h-screen overflow-hidden">
             <div className="flex-1 min-w-0 overflow-y-auto">
               <Model3DStudioView
                 isDarkMode={isDarkMode}
@@ -2070,6 +2076,26 @@ export const ChapterDashboard: React.FC = () => {
                 onAssistantReply={(reply) => appendChat('assistant', reply, '3d')}
               />
             </div>
+            <StudioSideChat
+              messages={chatMessages}
+              activeCapabilityLabel="3D Co-Pilot"
+              placeholder="Ask Co-Pilot to generate a 3D model, switch to Ultra 2K, or slice cutaway..."
+              quickActions={[
+                { id: '3d_ultra', label: 'Ultra 2K', prompt: 'regenerate at ultra 2k high detail', icon: Sparkles, iconColorClass: 'text-[#FF5C00]' },
+                { id: '3d_cut', label: 'Cross-Section', prompt: 'toggle cutaway slice', icon: Scissors, iconColorClass: 'text-amber-500' },
+                { id: '3d_rot', label: 'Turntable', prompt: 'toggle turntable rotate', icon: RefreshCw, iconColorClass: 'text-sky-500' },
+                { id: '3d_wire', label: 'Wireframe', prompt: 'toggle wireframe', icon: Eye, iconColorClass: 'text-purple-500' },
+              ]}
+              railTools={[
+                { id: 'rail_cut', label: 'Toggle Cross-Section Cutaway', icon: Scissors, onClick: () => handleSideChatSend('toggle cutaway slice') },
+                { id: 'rail_rot', label: 'Toggle Turntable Rotate', icon: RefreshCw, onClick: () => handleSideChatSend('toggle turntable rotate') },
+                { id: 'rail_wire', label: 'Toggle Wireframe Mode', icon: Eye, onClick: () => handleSideChatSend('toggle wireframe') },
+              ]}
+              isBusy={sideChatBusy}
+              isDarkMode={isDarkMode}
+              onSendMessage={handleSideChatSend}
+              onClearHistory={handleClearChat}
+            />
           </div>
         )}
         {activeView === 'tools' && renderToolsView()}
