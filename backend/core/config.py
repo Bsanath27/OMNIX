@@ -39,8 +39,6 @@ class Settings(BaseSettings):
     GROQ_MODEL: str = "llama-3.3-70b-versatile"
     OPENROUTER_API_KEY: str = ""
     OPENROUTER_MODEL: str = "nvidia/nemotron-3.5-lightning:free"
-    OLLAMA_BASE_URL: str = "http://127.0.0.1:11434/v1"
-    OLLAMA_MODEL: str = "qwen2.5-coder:7b"
     PRIMARY_LLM_MODEL: str = "groq/llama-3.3-70b-versatile"
     FAST_LLM_MODEL: str = "groq/llama-3.1-8b-instant"
 
@@ -48,31 +46,24 @@ class Settings(BaseSettings):
     CLOUDFLARE_API_TOKEN: str = ""
     CLOUDFLARE_ACCOUNT_ID: str = ""
 
-    # Image & Video Providers
+    # Image & Video Providers (Cloud APIs)
     TOGETHER_API_KEY: str = ""
     FAL_KEY: str = ""
     REPLICATE_API_TOKEN: str = ""
     HF_TOKEN: str = ""
 
-    # Local Apple Silicon MLX Diffusion (mflux)
-    ENABLE_LOCAL_MLX_FLUX: bool = True
-    MLX_FLUX_BIN: str = ""
-    MLX_FLUX_MODEL: str = "dhairyashil/FLUX.1-schnell-mflux-4bit"
-    MLX_FLUX_BASE_MODEL: str = "schnell"
-    MLX_FLUX_STEPS: int = 4
-    MLX_FLUX_CACHE_LIMIT_GB: int = 8
-    MLX_FLUX_TIMEOUT_SECONDS: int = 240
-    LOCAL_VIDEO_MODE: str = "svd_i2v"  # "svd_i2v", "flux_morph", or "flux_kenburns"
-    SVD_PYTHON_BIN: str = "/Library/Frameworks/Python.framework/Versions/3.13/bin/python3"
-    SVD_MODEL: str = "stabilityai/stable-video-diffusion-img2vid"
-    SVD_FRAMES: int = 14
-    SVD_STEPS: int = 10
-    SVD_FPS: int = 7
-    SVD_TIMEOUT_SECONDS: int = 420
-
     # TTS Settings (kokoro-onnx on CPU)
     TTS_MODEL_PATH: str = ""
     TTS_VOICE: str = "af_heart"
+
+    # Remote A40 GPU Services (via SSH tunnel — zero local Mac ML execution)
+    GPU_SSH_HOST: str = "user@10.24.6.153"
+    GPU_TELEMETRY_URL: str = "http://127.0.0.1:9008"
+    TRELLIS_ENDPOINT_URL: str = "http://127.0.0.1:9006"
+    GPU_MIN_VRAM_TRELLIS_MB: int = 12000
+    GPU_MAX_UTIL_PERCENT: int = 85
+    GPU_IDLE_UNLOAD_SECONDS: int = 300
+    GPU_OFFLOAD_POLICY: str = "auto"  # "auto" | "gpu_only" | "cloud_only"
 
     # Concurrency controls
     MAX_CONCURRENT_MANIM_RENDERS: int = 3

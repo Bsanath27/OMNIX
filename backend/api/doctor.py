@@ -19,19 +19,38 @@ def check_python_package(pkg: str) -> bool:
     return importlib.util.find_spec(pkg) is not None
 
 
+async def _check_trellis_health() -> Dict[str, Any]:
+    url = getattr(settings, "TRELLIS_ENDPOINT_URL", "http://127.0.0.1:9006")
+    try:
+        async with httpx.AsyncClient(timeout=2.0) as client:
+            resp = await client.get(f"{url}/health")
+            if resp.status_code == 200:
+                data = resp.json()
+                return {
+                    "status": "ok",
+                    "message": f"TRELLIS 3D worker reachable (GPU free: {data.get('gpu_free_mb', '?')} MB)",
+                }
+    except Exception:
+        pass
+    return {
+        "status": "info",
+        "message": "TRELLIS 3D worker offline (start trellis_server.py on A40 & open SSH tunnel on 9006)",
+    }
+
+
 @router.get("", response_model=Dict[str, Any])
 async def run_diagnostics() -> Dict[str, Any]:
     """Inspect server capabilities and provider credentials."""
     active_llm = get_active_llm_provider()
     model_name = (
-        settings.OLLAMA_MODEL
-        if active_llm == "ollama"
-        else settings.GOOGLE_MODEL.replace("models/", "")
+        settings.GOOGLE_MODEL.replace("models/", "")
         if active_llm == "google"
         else settings.GROQ_MODEL
         if active_llm == "groq"
         else settings.OPENAI_MODEL
         if active_llm == "openai"
+        else settings.OPENROUTER_MODEL
+        if active_llm == "openrouter"
         else "none"
     )
 
@@ -91,16 +110,13 @@ async def run_diagnostics() -> Dict[str, Any]:
             "status": "ok" if bool(settings.CLOUDFLARE_API_TOKEN) else "info",
             "message": "Cloudflare token configured" if bool(settings.CLOUDFLARE_API_TOKEN) else "Cloudflare token not set (backup provider)"
         },
-        "mlx_flux": {
-            "status": "ok" if (settings.ENABLE_LOCAL_MLX_FLUX and bool(__import__("backend.tools.slides.image_service", fromlist=["resolve_mflux_binary"]).resolve_mflux_binary())) else "info",
-            "message": f"Local MLX FLUX.1 active ({settings.MLX_FLUX_MODEL})" if settings.ENABLE_LOCAL_MLX_FLUX else "Local MLX FLUX.1 disabled"
-        },
         "simulations": {
             "status": sims_status,
             "message": sims_message,
             "sources": sim_sources,
             "catalog_ready": catalog_ready,
         },
+        "trellis_3d": await _check_trellis_health(),
     }
 
     # Overall system health
@@ -145,19 +161,7 @@ def _persist_env_updates(updates: Dict[str, str]) -> None:
 
 @router.get("/llm-mode", response_model=Dict[str, Any])
 async def get_llm_mode() -> Dict[str, Any]:
-    """Return active LLM provider and availability of Cloud (Gemini) vs Local (Ollama)."""
-    ollama_running = False
-    ollama_models = []
-    try:
-        ollama_tags_url = settings.OLLAMA_BASE_URL.replace("/v1", "").rstrip("/") + "/api/tags"
-        async with httpx.AsyncClient(timeout=2.0) as client:
-            r = await client.get(ollama_tags_url)
-            if r.status_code == 200:
-                ollama_running = True
-                ollama_models = [m.get("name") for m in r.json().get("models", []) if m.get("name")]
-    except Exception:
-        pass
-
+    """Return active LLM provider (Cloud API only — local Mac Ollama disabled)."""
     presenton_running = False
     try:
         async with httpx.AsyncClient(timeout=1.5) as client:
@@ -170,42 +174,32 @@ async def get_llm_mode() -> Dict[str, Any]:
         "active_provider": get_active_llm_provider(),
         "google_configured": bool(settings.GOOGLE_API_KEY.strip()),
         "google_model": settings.GOOGLE_MODEL.replace("models/", ""),
-        "ollama_running": ollama_running,
-        "ollama_models": ollama_models,
-        "ollama_model": settings.OLLAMA_MODEL,
+        "ollama_running": False,
+        "ollama_models": [],
+        "ollama_model": "",
         "presenton_running": presenton_running,
     }
 
 
 @router.put("/llm-mode", response_model=Dict[str, Any])
 async def set_llm_mode(req: LlmModeRequest) -> Dict[str, Any]:
-    """Switch active LLM between Cloud API ('google') and Local ('ollama') across OMNIX and Presenton."""
+    """Switch active LLM provider (local Mac Ollama removed; Cloud API only)."""
     provider = req.provider.strip().lower()
-    if provider not in ("google", "ollama"):
-        raise HTTPException(status_code=400, detail="provider must be 'google' or 'ollama'")
-    if provider == "google" and not settings.GOOGLE_API_KEY.strip():
+    if provider != "google":
+        raise HTTPException(
+            status_code=400,
+            detail="Local Mac Ollama is disabled. Use Cloud API ('google') or configure remote A40 GPU.",
+        )
+    if not settings.GOOGLE_API_KEY.strip():
         raise HTTPException(status_code=400, detail="GOOGLE_API_KEY is not configured in .env")
 
     updates = {"LLM": provider}
     settings.LLM = provider
-    if req.ollama_model and req.ollama_model.strip():
-        settings.OLLAMA_MODEL = req.ollama_model.strip()
-        updates["OLLAMA_MODEL"] = settings.OLLAMA_MODEL
-
     _persist_env_updates(updates)
 
-    # Sync Presenton container if running
     presenton_synced = False
     try:
-        payload = (
-            {"LLM": "google", "GOOGLE_MODEL": settings.GOOGLE_MODEL}
-            if provider == "google"
-            else {
-                "LLM": "ollama",
-                "OLLAMA_URL": "http://host.docker.internal:11434",
-                "OLLAMA_MODEL": settings.OLLAMA_MODEL,
-            }
-        )
+        payload = {"LLM": "google", "GOOGLE_MODEL": settings.GOOGLE_MODEL}
         async with httpx.AsyncClient(timeout=3.0) as client:
             r = await client.put("http://localhost:5001/api/v1/admin/provider-settings", json=payload)
             presenton_synced = r.status_code == 200

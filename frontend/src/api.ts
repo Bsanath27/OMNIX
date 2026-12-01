@@ -796,6 +796,133 @@ export async function updateProjectSimulations(
   return res.json();
 }
 
+// ── Remote A40 GPU Observability & On-Demand 3D Generation ──────────────────
+export interface GpuDeviceInfo {
+  index: number;
+  name: string;
+  vram_used_mb: number;
+  vram_free_mb: number;
+  vram_total_mb: number;
+  utilization_pct: number;
+  temperature_c: number;
+}
+
+export interface GpuProcessInfo {
+  gpu_uuid: string;
+  pid: number;
+  process_name: string;
+  vram_used_mb: number;
+}
+
+export interface GpuModelRun {
+  run_id: string;
+  workload: string;
+  model: string;
+  target: 'gpu' | 'cloud';
+  reason: string;
+  status: 'running' | 'completed' | 'failed';
+  elapsed_seconds?: number;
+  error?: string;
+}
+
+export interface GpuStatusResponse {
+  ssh_host: string;
+  policy: 'auto' | 'gpu_only' | 'cloud_only';
+  idle_unload_seconds: number;
+  tunnel_online: boolean;
+  error?: string | null;
+  gpus: GpuDeviceInfo[];
+  processes: GpuProcessInfo[];
+  workers: Record<string, {
+    status?: string;
+    model?: string;
+    model_loaded?: boolean;
+    state?: string;
+    gpu_free_mb?: number;
+    idle_seconds?: number | null;
+    idle_unload_seconds?: number;
+  }>;
+  active_runs: GpuModelRun[];
+  recent_runs: GpuModelRun[];
+}
+
+export interface Model3DPartMeta {
+  name: string;
+  faces: number;
+  vertices: number;
+  centroid: number[];
+  explode_vector: number[];
+}
+
+export interface Generate3DResponse {
+  id: string;
+  model: string;
+  elapsed_seconds: number;
+  segmented: boolean;
+  parts_count: number;
+  parts: Model3DPartMeta[];
+  download_url: string;
+  route?: {
+    target: string;
+    model: string;
+    reason: string;
+    free_vram_mb: number;
+    gpu_util_pct: number;
+  };
+}
+
+export async function fetchGpuStatus(refresh = false): Promise<GpuStatusResponse> {
+  const res = await fetch(`/api/gpu/status${refresh ? '?refresh=true' : ''}`);
+  if (!res.ok) throw new Error('Failed to fetch GPU status');
+  return res.json();
+}
+
+export async function setGpuPolicy(policy: 'auto' | 'gpu_only' | 'cloud_only'): Promise<GpuStatusResponse> {
+  const res = await fetch('/api/gpu/policy', {
+    method: 'PUT',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ policy }),
+  });
+  if (!res.ok) throw new Error('Failed to update GPU policy');
+  return res.json();
+}
+
+export async function unloadTrellisVram(): Promise<{ status: string; gpu_free_mb?: number }> {
+  const res = await fetch('/api/gpu/unload/trellis', { method: 'POST' });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to unload TRELLIS' }));
+    throw new Error(typeof err.detail === 'string' ? err.detail : 'Failed to unload TRELLIS');
+  }
+  return res.json();
+}
+
+export async function generate3DModel(
+  file: File,
+  opts?: { seed?: number; simplify?: number; textureSize?: number; segmentParts?: boolean; numParts?: number }
+): Promise<Generate3DResponse> {
+  const form = new FormData();
+  form.append('file', file);
+  form.append('seed', String(opts?.seed ?? 42));
+  form.append('simplify', String(opts?.simplify ?? 0.95));
+  form.append('texture_size', String(opts?.textureSize ?? 1024));
+  form.append('segment_parts', String(opts?.segmentParts ?? true));
+  form.append('num_parts', String(opts?.numParts ?? 4));
+
+  const res = await fetch('/api/tools/3d/generate', {
+    method: 'POST',
+    body: form,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: '3D generation failed' }));
+    const msg =
+      typeof err.detail === 'string'
+        ? err.detail
+        : err.detail?.message || '3D generation failed';
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
 
 
 

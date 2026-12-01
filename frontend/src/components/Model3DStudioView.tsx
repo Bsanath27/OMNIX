@@ -1,367 +1,606 @@
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState, useCallback } from 'react';
+import * as THREE from 'three';
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {
+  ArrowLeft,
   Box,
   Upload,
   Sparkles,
   Download,
-  Maximize2,
-  Minimize2,
-  QrCode,
-  RotateCcw,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-  ArrowLeft,
   Layers,
+  Scissors,
   Eye,
-  X,
+  RotateCcw,
+  Loader2,
+  AlertCircle,
+  Cpu,
+  Cloud,
+  Trash2,
+  SlidersHorizontal,
 } from 'lucide-react';
-import { Button } from './ui/Button';
-import { Card } from './ui/Card';
-import { Tabs } from './ui/Tabs';
-import { StatusDot } from './ui/StatusDot';
+import {
+  fetchGpuStatus,
+  generate3DModel,
+  unloadTrellisVram,
+  GpuStatusResponse,
+  Generate3DResponse,
+} from '../api';
 
 export interface Model3DStudioViewProps {
   isDarkMode?: boolean;
   onBack?: () => void;
 }
 
-type InputMode = 'image' | 'text';
-type EngineChoice = 'triposr' | 'trellis2';
-type RenderMode = 'rendered' | 'wireframe';
-
-interface MockTaskItem {
-  id: string;
-  title: string;
-  engine: EngineChoice;
-  status: 'completed' | 'processing' | 'failed';
-  stats: string;
+interface PartEntry {
+  name: string;
+  mesh: THREE.Object3D;
+  basePos: THREE.Vector3;
+  explodeDir: THREE.Vector3;
 }
 
+type ClipAxis = 'off' | 'x' | 'y' | 'z';
+
 /**
- * Standalone OMNIX 3D Model Studio UI component (T-000075).
- * Styled with OMNIX Warm Academic / Warm Obsidian tokens and projection-ready typography.
- * Not integrated into the main OMNIX router or backend endpoints yet.
+ * OMNIX 3D Model Studio with:
+ * - On-demand A40 TRELLIS generation (pre-call VRAM check + idle unload)
+ * - 3D Asset Part Segmentation & Exploded Split View (0% -> 100%)
+ * - Real-time Cross-Section Cutaway Plane (X / Y / Z)
+ * - Part Isolation / Highlighting + local .glb preview
  */
 export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
+  isDarkMode,
   onBack,
 }) => {
-  const [inputMode, setInputMode] = useState<InputMode>('image');
-  const [engine, setEngine] = useState<EngineChoice>('triposr');
-  const [renderMode, setRenderMode] = useState<RenderMode>('rendered');
-  const [isFocusMode, setIsFocusMode] = useState(false);
-  const [showArModal, setShowArModal] = useState(false);
-  const [selectedFileName, setSelectedFileName] = useState<string | null>(null);
-  const [textPrompt, setTextPrompt] = useState('');
-  const [generationState, setGenerationState] = useState<'idle' | 'running' | 'done' | 'error'>('idle');
-  const [selectedTaskId, setSelectedTaskId] = useState<string>('t-1');
+  const mountRef = useRef<HTMLDivElement>(null);
+  const sceneRef = useRef<THREE.Scene | null>(null);
+  const cameraRef = useRef<THREE.PerspectiveCamera | null>(null);
+  const rendererRef = useRef<THREE.WebGLRenderer | null>(null);
+  const controlsRef = useRef<OrbitControls | null>(null);
+  const modelRootRef = useRef<THREE.Group | null>(null);
+  const partsRef = useRef<PartEntry[]>([]);
+  const clipPlaneRef = useRef<THREE.Plane>(new THREE.Plane(new THREE.Vector3(-1, 0, 0), 2));
 
-  const [tasks] = useState<MockTaskItem[]>([
-    { id: 't-1', title: 'Pendulum Clock', engine: 'trellis2', status: 'completed', stats: '100.8k verts • 1.8 MB .glb' },
-    { id: 't-2', title: 'Plant Cell Cutaway', engine: 'triposr', status: 'completed', stats: '41.8k verts • 1.6 MB .glb' },
-    { id: 't-3', title: 'Steam Engine', engine: 'triposr', status: 'completed', stats: '29.4k verts • 1.1 MB .glb' },
-  ]);
+  // UI state
+  const [gpu, setGpu] = useState<GpuStatusResponse | null>(null);
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [segmentParts, setSegmentParts] = useState(true);
+  const [numParts, setNumParts] = useState(4);
+  const [generating, setGenerating] = useState(false);
+  const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [lastResult, setLastResult] = useState<Generate3DResponse | null>(null);
+  const [activeModelLabel, setActiveModelLabel] = useState('Demo Segmented Cell (4 Parts)');
 
-  const handleFilePick = (e: React.ChangeEvent<HTMLInputElement>) => {
+  // Split view & cutaway controls
+  const [explodePct, setExplodePct] = useState(0);
+  const [clipAxis, setClipAxis] = useState<ClipAxis>('off');
+  const [clipPos, setClipPos] = useState(0);
+  const [wireframe, setWireframe] = useState(false);
+  const [partNames, setPartNames] = useState<string[]>([]);
+  const [isolatedPart, setIsolatedPart] = useState<string | null>(null);
+
+  // Poll live GPU status
+  const refreshGpu = useCallback((force = false) => {
+    fetchGpuStatus(force).then(setGpu).catch(() => null);
+  }, []);
+
+  useEffect(() => {
+    refreshGpu(true);
+    const id = setInterval(() => refreshGpu(false), 5000);
+    return () => clearInterval(id);
+  }, [refreshGpu]);
+
+  // Register a Three.js group's child meshes as explodable parts
+  const registerModelGroup = useCallback((group: THREE.Group) => {
+    const scene = sceneRef.current;
+    if (!scene) return;
+
+    if (modelRootRef.current) {
+      scene.remove(modelRootRef.current);
+    }
+
+    // Normalize scale & center at origin
+    const box = new THREE.Box3().setFromObject(group);
+    const center = box.getCenter(new THREE.Vector3());
+    const size = box.getSize(new THREE.Vector3());
+    const maxDim = Math.max(size.x, size.y, size.z, 0.001);
+    const scale = 2.2 / maxDim;
+    group.scale.setScalar(scale);
+    group.position.sub(center.multiplyScalar(scale));
+
+    const wrapper = new THREE.Group();
+    wrapper.add(group);
+    scene.add(wrapper);
+    modelRootRef.current = wrapper;
+
+    // Collect mesh children for exploded split view
+    const meshes: THREE.Mesh[] = [];
+    group.traverse((obj) => {
+      if ((obj as THREE.Mesh).isMesh) {
+        meshes.push(obj as THREE.Mesh);
+      }
+    });
+
+    const overallCenter = new THREE.Vector3();
+    const parts: PartEntry[] = meshes.map((m, idx) => {
+      const mBox = new THREE.Box3().setFromObject(m);
+      const mCenter = mBox.getCenter(new THREE.Vector3());
+      const dir = mCenter.clone().sub(overallCenter);
+      if (dir.lengthSq() < 1e-4) {
+        // Fallback radial direction if centered at origin
+        const angle = (idx / Math.max(1, meshes.length)) * Math.PI * 2;
+        dir.set(Math.cos(angle), 0.35 * (idx % 2 === 0 ? 1 : -1), Math.sin(angle));
+      }
+      dir.normalize();
+      return {
+        name: m.name || `Part_${idx + 1}`,
+        mesh: m,
+        basePos: m.position.clone(),
+        explodeDir: dir,
+      };
+    });
+
+    partsRef.current = parts;
+    setPartNames(parts.map((p) => p.name));
+    setIsolatedPart(null);
+    setExplodePct(0);
+  }, []);
+
+  // Build an interactive 4-part procedural demo model so Split View works immediately
+  const loadDemoSegmentedModel = useCallback(() => {
+    const group = new THREE.Group();
+    const partSpecs = [
+      { name: 'Core_Nucleus', geo: new THREE.SphereGeometry(0.42, 32, 32), color: 0xff5c00, pos: [0, 0, 0] },
+      { name: 'Upper_Shell', geo: new THREE.SphereGeometry(0.95, 32, 20, 0, Math.PI * 2, 0, Math.PI * 0.48), color: 0x2563eb, pos: [0, 0.05, 0] },
+      { name: 'Lower_Shell', geo: new THREE.SphereGeometry(0.95, 32, 20, 0, Math.PI * 2, Math.PI * 0.52, Math.PI * 0.48), color: 0x10b981, pos: [0, -0.05, 0] },
+      { name: 'Orbital_Ring', geo: new THREE.TorusGeometry(1.18, 0.07, 16, 64), color: 0xf59e0b, pos: [0, 0, 0] },
+    ];
+    for (const spec of partSpecs) {
+      const mat = new THREE.MeshStandardMaterial({
+        color: spec.color,
+        roughness: 0.35,
+        metalness: 0.15,
+        side: THREE.DoubleSide,
+      });
+      const mesh = new THREE.Mesh(spec.geo, mat);
+      mesh.name = spec.name;
+      mesh.position.set(spec.pos[0], spec.pos[1], spec.pos[2]);
+      if (spec.name === 'Orbital_Ring') {
+        mesh.rotation.x = Math.PI / 2.6;
+      }
+      group.add(mesh);
+    }
+    setActiveModelLabel('Demo Segmented Cell (4 Parts)');
+    registerModelGroup(group);
+  }, [registerModelGroup]);
+
+  // Load any .glb URL into Three.js
+  const loadGlbUrl = useCallback(
+    (url: string, label: string) => {
+      const loader = new GLTFLoader();
+      loader.load(
+        url,
+        (gltf) => {
+          setActiveModelLabel(label);
+          registerModelGroup(gltf.scene);
+        },
+        undefined,
+        (err) => {
+          setErrorMsg(`Failed to render GLB: ${String(err)}`);
+        }
+      );
+    },
+    [registerModelGroup]
+  );
+
+  // Initialize Three.js scene
+  useEffect(() => {
+    const container = mountRef.current;
+    if (!container) return;
+
+    const scene = new THREE.Scene();
+    sceneRef.current = scene;
+
+    const camera = new THREE.PerspectiveCamera(45, container.clientWidth / Math.max(container.clientHeight, 1), 0.1, 100);
+    camera.position.set(2.8, 2.1, 3.2);
+    cameraRef.current = camera;
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.localClippingEnabled = true;
+    container.innerHTML = '';
+    container.appendChild(renderer.domElement);
+    rendererRef.current = renderer;
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.08;
+    controlsRef.current = controls;
+
+    // Studio lighting
+    scene.add(new THREE.AmbientLight(0xffffff, 0.75));
+    const dirLight = new THREE.DirectionalLight(0xffffff, 1.2);
+    dirLight.position.set(5, 8, 5);
+    scene.add(dirLight);
+    const rimLight = new THREE.DirectionalLight(0xff5c00, 0.4);
+    rimLight.position.set(-5, -2, -5);
+    scene.add(rimLight);
+
+    const grid = new THREE.GridHelper(8, 16, 0x888888, 0x444444);
+    grid.position.y = -1.35;
+    (grid.material as THREE.Material).transparent = true;
+    (grid.material as THREE.Material).opacity = 0.2;
+    scene.add(grid);
+
+    loadDemoSegmentedModel();
+
+    let animId = 0;
+    const animate = () => {
+      animId = requestAnimationFrame(animate);
+      controls.update();
+      renderer.render(scene, camera);
+    };
+    animate();
+
+    const onResize = () => {
+      if (!container) return;
+      camera.aspect = container.clientWidth / Math.max(container.clientHeight, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    };
+    window.addEventListener('resize', onResize);
+
+    return () => {
+      cancelAnimationFrame(animId);
+      window.removeEventListener('resize', onResize);
+      controls.dispose();
+      renderer.dispose();
+    };
+  }, [loadDemoSegmentedModel]);
+
+  // Apply Explode Split View, Cutaway Plane, Wireframe, and Part Isolation
+  useEffect(() => {
+    const plane = clipPlaneRef.current;
+    if (clipAxis === 'x') plane.set(new THREE.Vector3(-1, 0, 0), clipPos);
+    else if (clipAxis === 'y') plane.set(new THREE.Vector3(0, -1, 0), clipPos);
+    else if (clipAxis === 'z') plane.set(new THREE.Vector3(0, 0, -1), clipPos);
+
+    const activePlanes = clipAxis === 'off' ? [] : [plane];
+    const explodeDistance = (explodePct / 100) * 1.4;
+
+    for (const part of partsRef.current) {
+      part.mesh.position
+        .copy(part.basePos)
+        .addScaledVector(part.explodeDir, explodeDistance);
+
+      const isDimmed = isolatedPart !== null && part.name !== isolatedPart;
+      part.mesh.traverse((child) => {
+        const mesh = child as THREE.Mesh;
+        if (!mesh.isMesh) return;
+        const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+        for (const m of mats) {
+          const std = m as THREE.MeshStandardMaterial;
+          std.wireframe = wireframe;
+          std.clippingPlanes = activePlanes;
+          std.transparent = isDimmed;
+          std.opacity = isDimmed ? 0.16 : 1.0;
+          std.needsUpdate = true;
+        }
+      });
+    }
+  }, [explodePct, clipAxis, clipPos, wireframe, isolatedPart]);
+
+  // Trigger A40 TRELLIS generation
+  const handleGenerate = async () => {
+    if (!selectedFile) {
+      setErrorMsg('Upload a reference image (PNG/JPG) first.');
+      return;
+    }
+    setGenerating(true);
+    setErrorMsg(null);
+    try {
+      const res = await generate3DModel(selectedFile, {
+        segmentParts,
+        numParts,
+      });
+      setLastResult(res);
+      loadGlbUrl(res.download_url, `${selectedFile.name} (${res.parts_count} parts)`);
+      refreshGpu(true);
+    } catch (err: any) {
+      setErrorMsg(err?.message || '3D generation failed');
+      refreshGpu(true);
+    } finally {
+      setGenerating(false);
+    }
+  };
+
+  // Preview any local .glb file directly in Split View
+  const handleLocalGlbPick = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      setSelectedFileName(file.name);
-      setGenerationState('idle');
-    }
+    if (!file) return;
+    const url = URL.createObjectURL(file);
+    setErrorMsg(null);
+    loadGlbUrl(url, file.name);
   };
 
-  const handlePreviewGenerate = () => {
-    if (inputMode === 'image' && !selectedFileName) {
-      setGenerationState('error');
-      return;
-    }
-    if (inputMode === 'text' && !textPrompt.trim()) {
-      setGenerationState('error');
-      return;
-    }
-    setGenerationState('running');
-    setTimeout(() => setGenerationState('done'), 1200);
+  const resetCamera = () => {
+    cameraRef.current?.position.set(2.8, 2.1, 3.2);
+    controlsRef.current?.target.set(0, 0, 0);
+    controlsRef.current?.update();
   };
+
+  const primaryGpu = gpu?.gpus?.[0];
+  const trellisWorker = gpu?.workers?.trellis_3d;
 
   return (
-    <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] p-4 md:p-6 transition-colors">
-      <div className="max-w-7xl mx-auto space-y-5">
-        {/* Header */}
-        <header className="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-[#E8E2D8] dark:border-[#32302C]">
+    <div
+      className={`min-h-screen flex flex-col bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] p-4 md:p-6 transition-colors ${isDarkMode ? 'dark' : ''}`}
+    >
+      <div className="max-w-7xl w-full mx-auto space-y-4 flex-1 flex flex-col">
+        {/* Header + Live A40 VRAM Bar */}
+        <header className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E8E2D8] dark:border-[#32302C]">
           <div className="flex items-center gap-3">
             {onBack && (
-              <Button variant="ghost" size="sm" onClick={onBack} leftIcon={<ArrowLeft className="w-4 h-4" />}>
+              <button
+                onClick={onBack}
+                className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-[#FF5C00] transition-colors"
+              >
+                <ArrowLeft className="w-4 h-4" />
                 Back
-              </Button>
+              </button>
             )}
-            <div className="w-10 h-10 rounded-xl bg-[#FF5C00] text-white flex items-center justify-center shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-[#FF5C00] text-white flex items-center justify-center shadow-sm">
               <Box className="w-5 h-5" />
             </div>
             <div>
-              <h1 className="text-xl font-semibold tracking-tight">3D Model Studio</h1>
-              <p className="text-sm text-[#716D64] dark:text-[#9CA3AF]">
-                Generate classroom-ready .glb models &amp; WebXR previews
-              </p>
+              <h1 className="text-base font-bold leading-tight">OMNIX 3D Studio · Split & Cutaway View</h1>
+              <p className="text-xs text-slate-500">On-demand A40 TRELLIS · Auto VRAM Unload · Interactive Part Segmentation</p>
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white dark:bg-[#1E1D1B] border border-[#E8E2D8] dark:border-[#32302C] text-sm">
-              <StatusDot status="ready" />
-              <span>Ready</span>
-            </div>
-            <Button
-              variant="secondary"
-              size="sm"
-              onClick={() => setIsFocusMode((v) => !v)}
-              leftIcon={isFocusMode ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-            >
-              {isFocusMode ? 'Exit Focus' : 'Focus'}
-            </Button>
+          <div className="flex flex-wrap items-center gap-2 text-xs">
+            {gpu?.tunnel_online && primaryGpu ? (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 border border-emerald-500/20 font-medium">
+                <Cpu className="w-3.5 h-3.5" />
+                A40: {(primaryGpu.vram_free_mb / 1024).toFixed(1)} GB free · {primaryGpu.utilization_pct}% util
+              </span>
+            ) : (
+              <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-200/70 dark:bg-slate-800 text-slate-600 dark:text-slate-300 font-medium">
+                <Cloud className="w-3.5 h-3.5" />
+                A40 Tunnel Offline (Demo / Local GLB Ready)
+              </span>
+            )}
+            {trellisWorker?.model_loaded && (
+              <button
+                onClick={() => unloadTrellisVram().then(() => refreshGpu(true)).catch(() => null)}
+                className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20 hover:bg-rose-500/20 font-medium"
+                title="Unload TRELLIS from A40 VRAM immediately"
+              >
+                <Trash2 className="w-3 h-3" />
+                Unload VRAM
+              </button>
+            )}
           </div>
         </header>
 
-        {/* Main 2-Column Studio Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
-          {/* Left Panel: Input & Engine Selection */}
-          {!isFocusMode && (
-            <Card className="lg:col-span-5 bg-white dark:bg-[#1E1D1B] border-[#E8E2D8] dark:border-[#32302C] rounded-2xl space-y-5">
-              <Tabs
-                items={[
-                  { id: 'image', label: 'Image → 3D', icon: <Upload className="w-4 h-4" /> },
-                  { id: 'text', label: 'Text → 3D', icon: <Sparkles className="w-4 h-4" /> },
-                ]}
-                activeId={inputMode}
-                onChange={(id) => {
-                  setInputMode(id as InputMode);
-                  setGenerationState('idle');
-                }}
-              />
-
-              {inputMode === 'image' ? (
-                <div className="space-y-2.5">
-                  <label className="block text-base font-medium">Reference Image</label>
-                  <label className="flex flex-col items-center justify-center p-6 rounded-xl border-2 border-dashed border-[#E8E2D8] dark:border-[#32302C] hover:border-[#FF5C00] bg-[#FAF7F2] dark:bg-[#151413] cursor-pointer transition-colors text-center">
-                    <Upload className="w-6 h-6 text-[#FF5C00] mb-2" />
-                    <span className="text-base font-medium">
-                      {selectedFileName ?? 'Drop or choose an image'}
-                    </span>
-                    <span className="text-sm text-[#716D64] dark:text-[#9CA3AF] mt-1">
-                      PNG, JPG, or WEBP • Unlabeled objects produce cleaner meshes
-                    </span>
-                    <input type="file" accept="image/*" className="hidden" onChange={handleFilePick} />
-                  </label>
-                </div>
-              ) : (
-                <div className="space-y-2.5">
-                  <label className="block text-base font-medium">Object Description</label>
-                  <textarea
-                    rows={4}
-                    value={textPrompt}
-                    onChange={(e) => setTextPrompt(e.target.value)}
-                    placeholder="Describe a single object on a plain background (no text labels)..."
-                    className="w-full rounded-xl p-3.5 text-base bg-[#FAF7F2] dark:bg-[#151413] border border-[#E8E2D8] dark:border-[#32302C] focus:outline-none focus:ring-2 focus:ring-[#FF5C00]"
-                  />
-                </div>
-              )}
-
-              {/* Engine Picker */}
-              <div className="space-y-2.5">
-                <label className="block text-base font-medium">Generation Engine</label>
-                <div className="space-y-2">
-                  <button
-                    type="button"
-                    onClick={() => setEngine('triposr')}
-                    className={`w-full text-left p-3.5 rounded-xl border transition-all ${
-                      engine === 'triposr'
-                        ? 'border-[#FF5C00] bg-[#FF5C00]/5 ring-1 ring-[#FF5C00]'
-                        : 'border-[#E8E2D8] dark:border-[#32302C] hover:border-[#FF5C00]/50'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-base font-semibold">TripoSR — Fast Preview</span>
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#FF5C00] text-white">~25s</span>
-                    </div>
-                    <p className="text-sm text-[#716D64] dark:text-[#9CA3AF] mt-1">
-                      Runs on Apple Metal &amp; NVIDIA • Ideal for quick drafts
-                    </p>
-                  </button>
-
-                  <button
-                    type="button"
-                    onClick={() => setEngine('trellis2')}
-                    className={`w-full text-left p-3.5 rounded-xl border transition-all ${
-                      engine === 'trellis2'
-                        ? 'border-[#FF5C00] bg-[#FF5C00]/5 ring-1 ring-[#FF5C00]'
-                        : 'border-[#E8E2D8] dark:border-[#32302C] hover:border-[#FF5C00]/50'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="text-base font-semibold">TRELLIS.2 — High-Detail PBR</span>
-                      <span className="text-xs font-medium px-2.5 py-0.5 rounded-full bg-[#FAF7F2] dark:bg-[#151413] border border-[#E8E2D8] dark:border-[#32302C]">
-                        PBR Atlas
-                      </span>
-                    </div>
-                    <p className="text-sm text-[#716D64] dark:text-[#9CA3AF] mt-1">
-                      Sharp mechanical geometry &amp; UV-mapped textures
-                    </p>
-                  </button>
-                </div>
+        {/* Main 2-column studio */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 flex-1">
+          {/* Left Controls Column */}
+          <aside className="lg:col-span-4 space-y-4">
+            {/* Generate on A40 Card */}
+            <div className="rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] p-4 space-y-3">
+              <div className="flex items-center justify-between">
+                <h2 className="text-sm font-bold flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-[#FF5C00]" />
+                  Generate 3D (A40 TRELLIS)
+                </h2>
+                <span className="text-[10px] font-mono text-slate-400">Lazy-load</span>
               </div>
 
-              {generationState === 'error' && (
-                <div className="flex items-center gap-2.5 p-3 rounded-xl bg-red-500/10 border border-red-500/20 text-red-600 dark:text-red-400 text-sm">
-                  <AlertCircle className="w-4 h-4 shrink-0" />
-                  <span>
-                    {inputMode === 'image'
-                      ? 'Please select a reference image first.'
-                      : 'Please enter an object description first.'}
-                  </span>
-                </div>
-              )}
-
-              <Button
-                variant="primary"
-                size="lg"
-                className="w-full bg-[#FF5C00] hover:bg-[#e55300] text-white"
-                onClick={handlePreviewGenerate}
-                isLoading={generationState === 'running'}
-                leftIcon={generationState === 'running' ? <Loader2 className="w-5 h-5 animate-spin" /> : <Sparkles className="w-5 h-5" />}
-              >
-                {generationState === 'running' ? 'Generating .glb...' : 'Generate 3D Model'}
-              </Button>
-            </Card>
-          )}
-
-          {/* Right Panel: 3D Viewport, WebXR & Task History */}
-          <Card
-            className={`${
-              isFocusMode ? 'lg:col-span-12' : 'lg:col-span-7'
-            } bg-white dark:bg-[#1E1D1B] border-[#E8E2D8] dark:border-[#32302C] rounded-2xl flex flex-col justify-between min-h-[520px] space-y-4`}
-          >
-            {/* Viewport Toolbar */}
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#E8E2D8] dark:border-[#32302C]">
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  variant={renderMode === 'rendered' ? 'primary' : 'secondary'}
-                  className={renderMode === 'rendered' ? 'bg-[#FF5C00] text-white' : ''}
-                  onClick={() => setRenderMode('rendered')}
-                  leftIcon={<Eye className="w-4 h-4" />}
-                >
-                  PBR
-                </Button>
-                <Button
-                  size="sm"
-                  variant={renderMode === 'wireframe' ? 'primary' : 'secondary'}
-                  className={renderMode === 'wireframe' ? 'bg-[#FF5C00] text-white' : ''}
-                  onClick={() => setRenderMode('wireframe')}
-                  leftIcon={<Layers className="w-4 h-4" />}
-                >
-                  Wireframe
-                </Button>
-                <Button size="sm" variant="ghost" leftIcon={<RotateCcw className="w-4 h-4" />}>
-                  Reset View
-                </Button>
-              </div>
-
-              <div className="flex items-center gap-2">
-                <Button
-                  size="sm"
-                  variant="outline"
-                  onClick={() => setShowArModal(true)}
-                  leftIcon={<QrCode className="w-4 h-4 text-[#2563EB] dark:text-[#3B82F6]" />}
-                >
-                  WebXR / AR
-                </Button>
-                <Button
-                  size="sm"
-                  variant="primary"
-                  className="bg-[#FF5C00] hover:bg-[#e55300] text-white"
-                  leftIcon={<Download className="w-4 h-4" />}
-                >
-                  Export .GLB
-                </Button>
-              </div>
-            </div>
-
-            {/* 3D Preview Stage (placeholder for <model-viewer> when integrated) */}
-            <div className="flex-1 rounded-xl bg-[#FAF7F2] dark:bg-[#151413] border border-[#E8E2D8] dark:border-[#32302C] flex flex-col items-center justify-center p-6 text-center min-h-[300px]">
-              <Box className="w-12 h-12 text-[#FF5C00] mb-3 opacity-85" />
-              <p className="text-base font-medium">
-                {tasks.find((t) => t.id === selectedTaskId)?.title ?? '3D Viewport'} ({renderMode.toUpperCase()})
-              </p>
-              <p className="text-sm text-[#716D64] dark:text-[#9CA3AF] mt-1">
-                {tasks.find((t) => t.id === selectedTaskId)?.stats}
-              </p>
-            </div>
-
-            {/* Recent Models Strip */}
-            <div className="pt-3 border-t border-[#E8E2D8] dark:border-[#32302C]">
-              <div className="flex items-center justify-between mb-2.5">
-                <span className="text-xs font-semibold uppercase tracking-wider text-[#716D64] dark:text-[#9CA3AF]">
-                  Recent Models
+              <label className="flex flex-col items-center justify-center gap-1.5 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 cursor-pointer hover:border-[#FF5C00] transition-colors text-center">
+                <Upload className="w-5 h-5 text-slate-400" />
+                <span className="text-xs font-medium">
+                  {selectedFile ? selectedFile.name : 'Upload reference image (PNG / JPG)'}
                 </span>
-                {generationState === 'done' && (
-                  <span className="inline-flex items-center gap-1 text-xs text-emerald-600 dark:text-emerald-400">
-                    <CheckCircle2 className="w-3.5 h-3.5" /> Preview ready
-                  </span>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
+                />
+              </label>
+
+              {/* Segmentation Controls */}
+              <div className="space-y-2 pt-1">
+                <label className="flex items-center justify-between text-xs">
+                  <span className="font-medium">Segment into Split Parts</span>
+                  <input
+                    type="checkbox"
+                    checked={segmentParts}
+                    onChange={(e) => setSegmentParts(e.target.checked)}
+                    className="accent-[#FF5C00]"
+                  />
+                </label>
+                {segmentParts && (
+                  <div className="flex items-center justify-between gap-3 text-xs">
+                    <span className="text-slate-500">Target parts: <strong>{numParts}</strong></span>
+                    <input
+                      type="range"
+                      min={2}
+                      max={8}
+                      value={numParts}
+                      onChange={(e) => setNumParts(Number(e.target.value))}
+                      className="flex-1 accent-[#FF5C00]"
+                    />
+                  </div>
                 )}
               </div>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                {tasks.map((task) => (
-                  <button
-                    key={task.id}
-                    type="button"
-                    onClick={() => setSelectedTaskId(task.id)}
-                    className={`text-left p-3 rounded-xl border transition-all ${
-                      selectedTaskId === task.id
-                        ? 'border-[#FF5C00] bg-[#FF5C00]/5'
-                        : 'border-[#E8E2D8] dark:border-[#32302C] hover:border-[#FF5C00]/50'
-                    }`}
-                  >
-                    <div className="text-sm font-semibold truncate">{task.title}</div>
-                    <div className="text-xs text-[#716D64] dark:text-[#9CA3AF] mt-0.5">
-                      {task.engine === 'trellis2' ? 'TRELLIS.2' : 'TripoSR'} • {task.status}
-                    </div>
-                  </button>
-                ))}
+
+              <button
+                onClick={handleGenerate}
+                disabled={generating}
+                className="w-full py-2.5 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+              >
+                {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                {generating ? 'Checking A40 VRAM & Generating…' : 'Generate Segmented 3D Asset'}
+              </button>
+
+              {errorMsg && (
+                <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs">
+                  <AlertCircle className="w-4 h-4 shrink-0 mt-0.5" />
+                  <span>{errorMsg}</span>
+                </div>
+              )}
+
+              <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+                <label className="text-[#FF5C00] hover:underline cursor-pointer font-medium">
+                  Load local .glb file
+                  <input type="file" accept=".glb,.gltf" className="hidden" onChange={handleLocalGlbPick} />
+                </label>
+                <button
+                  onClick={loadDemoSegmentedModel}
+                  className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200"
+                >
+                  Reset to Demo Cell
+                </button>
               </div>
             </div>
-          </Card>
+
+            {/* Split View & Cutaway Controls */}
+            <div className="rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] p-4 space-y-3">
+              <h2 className="text-sm font-bold flex items-center gap-1.5">
+                <SlidersHorizontal className="w-4 h-4 text-[#FF5C00]" />
+                Split & Cutaway Controls
+              </h2>
+
+              {/* Explode Slider */}
+              <div className="space-y-1">
+                <div className="flex justify-between text-xs">
+                  <span className="font-medium flex items-center gap-1">
+                    <Layers className="w-3.5 h-3.5 text-[#FF5C00]" /> Exploded Split View
+                  </span>
+                  <span className="font-mono text-slate-500">{explodePct}%</span>
+                </div>
+                <input
+                  type="range"
+                  min={0}
+                  max={100}
+                  value={explodePct}
+                  onChange={(e) => setExplodePct(Number(e.target.value))}
+                  className="w-full accent-[#FF5C00]"
+                />
+              </div>
+
+              {/* Cross-Section Cutaway Plane */}
+              <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-medium flex items-center gap-1">
+                    <Scissors className="w-3.5 h-3.5 text-[#FF5C00]" /> Cross-Section Cutaway
+                  </span>
+                  <div className="flex gap-1">
+                    {(['off', 'x', 'y', 'z'] as ClipAxis[]).map((ax) => (
+                      <button
+                        key={ax}
+                        onClick={() => setClipAxis(ax)}
+                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                          clipAxis === ax
+                            ? 'bg-[#FF5C00] text-white'
+                            : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
+                        }`}
+                      >
+                        {ax}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+                {clipAxis !== 'off' && (
+                  <input
+                    type="range"
+                    min={-1.5}
+                    max={1.5}
+                    step={0.05}
+                    value={clipPos}
+                    onChange={(e) => setClipPos(Number(e.target.value))}
+                    className="w-full accent-[#FF5C00]"
+                  />
+                )}
+              </div>
+
+              {/* Segmented Parts Inspector */}
+              <div className="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold">Segmented Parts ({partNames.length})</span>
+                  {isolatedPart && (
+                    <button
+                      onClick={() => setIsolatedPart(null)}
+                      className="text-[11px] text-[#FF5C00] hover:underline"
+                    >
+                      Show All
+                    </button>
+                  )}
+                </div>
+                <div className="flex flex-wrap gap-1.5">
+                  {partNames.map((name) => {
+                    const isSelected = isolatedPart === name;
+                    return (
+                      <button
+                        key={name}
+                        onClick={() => setIsolatedPart(isSelected ? null : name)}
+                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium border transition-colors ${
+                          isSelected
+                            ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
+                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#FF5C00]/60'
+                        }`}
+                      >
+                        {name}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </aside>
+
+          {/* Right Three.js Interactive Viewport */}
+          <section className="lg:col-span-8 rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-gradient-to-b from-slate-100 to-slate-200/70 dark:from-[#1C1A18] dark:to-[#111010] flex flex-col overflow-hidden min-h-[520px]">
+            <div className="flex items-center justify-between px-4 py-2.5 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1E1D1B]/80 text-xs">
+              <span className="font-semibold truncate">{activeModelLabel}</span>
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setWireframe((v) => !v)}
+                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium flex items-center gap-1 ${
+                    wireframe
+                      ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
+                      : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
+                  }`}
+                >
+                  <Eye className="w-3 h-3" /> Wireframe
+                </button>
+                <button
+                  onClick={resetCamera}
+                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium flex items-center gap-1 text-slate-600 dark:text-slate-300"
+                >
+                  <RotateCcw className="w-3 h-3" /> Reset View
+                </button>
+                {lastResult?.download_url && (
+                  <a
+                    href={lastResult.download_url}
+                    download
+                    className="px-2.5 py-1 rounded-lg bg-[#FF5C00] text-white text-[11px] font-semibold flex items-center gap-1"
+                  >
+                    <Download className="w-3 h-3" /> .glb
+                  </a>
+                )}
+              </div>
+            </div>
+
+            <div ref={mountRef} className="flex-1 w-full min-h-[460px] cursor-grab active:cursor-grabbing" />
+          </section>
         </div>
       </div>
-
-      {/* WebXR / AR QR Modal */}
-      {showArModal && (
-        <div className="fixed inset-0 z-50 bg-black/60 flex items-center justify-center p-4">
-          <div className="bg-white dark:bg-[#1E1D1B] border border-[#E8E2D8] dark:border-[#32302C] rounded-2xl p-6 max-w-sm w-full space-y-4 text-center shadow-xl">
-            <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold">Open in WebXR / AR</h2>
-              <button
-                type="button"
-                onClick={() => setShowArModal(false)}
-                className="p-1 rounded-lg hover:bg-[#FAF7F2] dark:hover:bg-[#151413]"
-              >
-                <X className="w-5 h-5" />
-              </button>
-            </div>
-            <p className="text-sm text-[#716D64] dark:text-[#9CA3AF]">
-              Scan with an Android (WebXR) or iOS (Quick Look) device to inspect the 3D model in the classroom.
-            </p>
-            <div className="w-36 h-36 mx-auto rounded-xl border border-[#E8E2D8] dark:border-[#32302C] flex items-center justify-center bg-[#FAF7F2] dark:bg-[#151413]">
-              <QrCode className="w-20 h-20 text-[#18181B] dark:text-[#F5F2EB]" />
-            </div>
-            <Button
-              variant="primary"
-              className="w-full bg-[#FF5C00] hover:bg-[#e55300] text-white"
-              onClick={() => setShowArModal(false)}
-            >
-              Done
-            </Button>
-          </div>
-        </div>
-      )}
     </div>
   );
 };
+
+export default Model3DStudioView;

@@ -1,0 +1,196 @@
+"""On-Demand TRELLIS Image-to-3D Worker for Remote A40 GPU (port 9006).
+
+Key safety & VRAM guarantees:
+1. Starts with ZERO VRAM allocated (model_loaded=False).
+2. Before loading/generating, checks `nvidia-smi` free VRAM and active processes.
+   Refuses with HTTP 503 if free VRAM < MIN_FREE_VRAM_MB so lab workloads are never OOM-killed.
+3. Unloads the model from VRAM automatically after IDLE_UNLOAD_SECONDS of inactivity
+   (`del pipeline; gc.collect(); torch.cuda.empty_cache()`).
+4. Optionally segments the generated `.glb` into multi-part nodes for OMNIX Split View.
+
+Run on A40 server (inside /mnt/storage/omnix/.venv):
+    HF_HOME=/mnt/storage/omnix/cache/huggingface \
+    TRELLIS_MODEL_DIR=/mnt/storage/omnix/models/trellis-image-large \
+    uvicorn trellis_server:app --host 127.0.0.1 --port 9006
+"""
+import gc
+import io
+import os
+import subprocess
+import threading
+import time
+import uuid
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
+from fastapi.responses import FileResponse
+
+from mesh_segmenter import segment_glb_to_parts
+
+app = FastAPI(title="OMNIX On-Demand TRELLIS 3D Worker", version="2.0.0")
+
+MODEL_DIR = os.getenv("TRELLIS_MODEL_DIR", "/mnt/storage/omnix/models/trellis-image-large")
+OUTPUT_DIR = Path(os.getenv("TRELLIS_OUTPUT_DIR", "/mnt/storage/omnix/outputs/3d"))
+OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+
+MIN_FREE_VRAM_MB = int(os.getenv("GPU_MIN_VRAM_TRELLIS_MB", "12000"))
+IDLE_UNLOAD_SECONDS = int(os.getenv("GPU_IDLE_UNLOAD_SECONDS", "300"))
+
+_lock = threading.Lock()
+_pipeline: Any = None
+_last_used_at: float = 0.0
+_is_generating: bool = False
+
+
+def _query_gpu_free_mb() -> int:
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
+            text=True,
+            timeout=5,
+        ).strip()
+        frees = [int(float(x.strip())) for x in out.splitlines() if x.strip()]
+        return max(frees) if frees else 0
+    except Exception:
+        return 0
+
+
+def _unload_pipeline_locked() -> None:
+    global _pipeline
+    if _pipeline is not None:
+        del _pipeline
+        _pipeline = None
+        gc.collect()
+        try:
+            import torch
+            if torch.cuda.is_available():
+                torch.cuda.empty_cache()
+                torch.cuda.ipc_collect()
+        except Exception:
+            pass
+
+
+def _idle_watchdog() -> None:
+    while True:
+        time.sleep(15)
+        with _lock:
+            if (
+                _pipeline is not None
+                and not _is_generating
+                and _last_used_at > 0
+                and (time.time() - _last_used_at) >= IDLE_UNLOAD_SECONDS
+            ):
+                _unload_pipeline_locked()
+
+
+threading.Thread(target=_idle_watchdog, daemon=True).start()
+
+
+def _ensure_pipeline_loaded() -> Any:
+    """Check VRAM first, then lazily load TRELLIS onto CUDA."""
+    global _pipeline, _last_used_at
+    if _pipeline is not None:
+        _last_used_at = time.time()
+        return _pipeline
+
+    free_mb = _query_gpu_free_mb()
+    if free_mb < MIN_FREE_VRAM_MB:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Insufficient A40 VRAM to load TRELLIS (free: {free_mb} MB, required: {MIN_FREE_VRAM_MB} MB).",
+        )
+
+    from trellis.pipelines import TrellisImageTo3DPipeline  # type: ignore
+
+    pipe = TrellisImageTo3DPipeline.from_pretrained(MODEL_DIR)
+    pipe.cuda()
+    _pipeline = pipe
+    _last_used_at = time.time()
+    return _pipeline
+
+
+@app.get("/health")
+async def health() -> Dict[str, Any]:
+    free_mb = _query_gpu_free_mb()
+    idle_s = round(time.time() - _last_used_at, 1) if (_pipeline is not None and _last_used_at > 0) else None
+    return {
+        "status": "ok",
+        "model": "TRELLIS-image-large",
+        "model_loaded": _pipeline is not None,
+        "state": "generating" if _is_generating else ("loaded" if _pipeline is not None else "unloaded"),
+        "gpu_free_mb": free_mb,
+        "idle_seconds": idle_s,
+        "idle_unload_seconds": IDLE_UNLOAD_SECONDS,
+    }
+
+
+@app.post("/unload")
+async def force_unload() -> Dict[str, Any]:
+    """Manually unload TRELLIS from VRAM immediately."""
+    with _lock:
+        if _is_generating:
+            raise HTTPException(409, "Cannot unload while generation is in progress.")
+        _unload_pipeline_locked()
+    return {"status": "unloaded", "gpu_free_mb": _query_gpu_free_mb()}
+
+
+@app.post("/generate-3d")
+async def generate_3d(
+    file: UploadFile = File(...),
+    seed: int = Form(42),
+    simplify: float = Form(0.95),
+    texture_size: int = Form(1024),
+    segment_parts: bool = Form(True),
+    num_parts: int = Form(4),
+) -> Dict[str, Any]:
+    global _is_generating, _last_used_at
+    from PIL import Image
+    from trellis.utils import postprocessing_utils  # type: ignore
+
+    raw_bytes = await file.read()
+    image = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
+    model_id = uuid.uuid4().hex[:12]
+    raw_glb = OUTPUT_DIR / f"{model_id}_raw.glb"
+    final_glb = OUTPUT_DIR / f"{model_id}.glb"
+
+    t0 = time.time()
+    with _lock:
+        _is_generating = True
+        try:
+            pipe = _ensure_pipeline_loaded()
+            outputs = pipe.run(image, seed=seed)
+            glb = postprocessing_utils.to_glb(
+                outputs["gaussian"][0],
+                outputs["mesh"][0],
+                simplify=simplify,
+                texture_size=texture_size,
+            )
+            glb.export(str(raw_glb))
+            _last_used_at = time.time()
+        finally:
+            _is_generating = False
+
+    parts_info: Optional[Dict[str, Any]] = None
+    if segment_parts:
+        parts_info = segment_glb_to_parts(raw_glb, final_glb, num_parts=num_parts)
+        raw_glb.unlink(missing_ok=True)
+    else:
+        raw_glb.rename(final_glb)
+
+    return {
+        "id": model_id,
+        "model": "TRELLIS-image-large",
+        "elapsed_seconds": round(time.time() - t0, 2),
+        "segmented": bool(segment_parts),
+        "parts_count": parts_info["parts_count"] if parts_info else 1,
+        "parts": parts_info["parts"] if parts_info else [],
+    }
+
+
+@app.get("/download/{model_id}")
+async def download_model(model_id: str):
+    path = OUTPUT_DIR / f"{model_id}.glb"
+    if not path.is_file():
+        raise HTTPException(404, "3D model not found")
+    return FileResponse(str(path), media_type="model/gltf-binary", filename=f"model_{model_id}.glb")

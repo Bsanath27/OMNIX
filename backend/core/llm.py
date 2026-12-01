@@ -10,8 +10,7 @@ logger = logging.getLogger(__name__)
 
 
 def get_active_llm_provider() -> str:
-    """Return the name of the active and configured LLM provider."""
-    # Check configured provider in settings
+    """Return the name of the active and configured Cloud LLM provider (no local Mac Ollama)."""
     provider_pref = (settings.LLM or "").lower().strip()
     if provider_pref == "google" and settings.GOOGLE_API_KEY.strip():
         return "google"

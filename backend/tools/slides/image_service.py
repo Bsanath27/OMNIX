@@ -1,9 +1,15 @@
 import asyncio
+import base64
 import hashlib
 import json
 import logging
+import os
 import re
+import shutil
 import ssl
+import subprocess
+import tempfile
+import threading
 import urllib.parse
 import urllib.request
 from io import BytesIO
@@ -15,6 +21,8 @@ from PIL import Image, ImageDraw
 from backend.core.config import settings
 
 logger = logging.getLogger(__name__)
+
+_mlx_lock = threading.Lock()
 
 CACHE_DIR = settings.ROOT_DIR / "output" / "image_cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -41,11 +49,37 @@ def clean_search_query(prompt: str) -> str:
 
 
 STYLE_PROMPTS = {
-    "scientific": "labeled educational scientific diagram of {query}, clean high contrast, dark slate background, clear annotations, detailed vector schematic, 16:9 widescreen, 4k",
+    "scientific": "educational scientific illustration of {query}, clean high contrast, dark slate background, detailed vector schematic, no text, no labels, 16:9 widescreen, 4k",
+    "no_text": "cinematic 3D educational visual of {query}, pure visual illustration, strictly no text, no labels, no letters, no words, no numbers, no annotations, no captions, no watermark, studio lighting, 16:9 widescreen, 8k",
     "3d_concept": "modern 3D educational concept render of {query}, studio lighting, dark minimalist background, vibrant neon accents, octane render, 16:9 widescreen, 8k",
     "vector_art": "flat minimalist infographic vector illustration of {query}, geometric shapes, clean lines, dark slate background, 16:9 widescreen",
     "photorealistic": "authentic high-resolution scientific photograph of {query}, macro photography, laboratory specimen or natural environment, sharp focus, 16:9 widescreen",
 }
+
+ROLE_PROMPTS = {
+    "hero": "masterpiece dramatic focal educational 3D visual of {query}, volumetric studio lighting, high contrast, crisp scientific details, centered composition, cinematic 16:9 widescreen, 8k, octane render",
+    "subsection": "detailed pedagogical cross-section illustration explaining the mechanism and structure of {query}, clear cutaway breakdown, clean dark slate background, annotated components, 16:9 widescreen",
+    "background": "subtle dark atmospheric ambient wallpaper representing {query}, soft glowing scientific bokeh, dark indigo-slate minimalist backdrop, low contrast textured depth for readable text overlay, 16:9 widescreen",
+    "tertiary": "isolated compact 3D scientific diagram of {query}, high contrast, laboratory precision, clean dark background, detailed concept model",
+    "filler": "abstract scientific and technological geometric motif representing {query}, sleek vector curves, particle nodes, elegant minimalist aesthetic, dark background",
+    "diagram_schematic": "precise labeled technical schematic and educational blueprint of {query}, clean annotations, isometric vector styling, high contrast, dark slate background, 16:9 widescreen",
+    "comparison_split": "side-by-side comparative split scientific illustration contrasting {query}, clear dual visual states, labeled differences, high clarity, clean lighting, 16:9 widescreen",
+    "worked_example": "authentic real-world educational photograph and experimental laboratory demonstration of {query}, sharp macro focus, natural classroom context, 16:9 widescreen",
+    "timeline_milestone": "panoramic historical scientific illustration depicting the discovery and evolution of {query}, cinematic lighting, chronological milestone scene, 16:9 widescreen",
+    "infographic_stat": "bold minimalist infographic visualization featuring {query}, data-driven geometric aesthetics, vibrant neon accents, clean dark background",
+    "portrait_quote": "distinguished academic portrait bust representing the foundational pioneer of {query}, studio rim lighting, classical scholar aesthetic, isolated dark background",
+}
+
+
+def get_role_prompt(query: str, role: str) -> str:
+    """Return tailored diffusion prompt for standard or arbitrary open-ended placeholder roles."""
+    clean_q = clean_search_query(query)
+    role_key = (role or "hero").lower().strip()
+    if role_key in ROLE_PROMPTS:
+        return ROLE_PROMPTS[role_key].format(query=clean_q)
+    # Dynamic synthesis for arbitrary/custom roles (extensible to any new role)
+    friendly_role = role_key.replace("_", " ").title()
+    return f"high-definition educational {friendly_role} visual of {clean_q}, dark slate minimalist background, crisp scientific clarity, professional lighting, 16:9 widescreen, 8k"
 
 
 def fetch_from_wikimedia(query: str, width: int = 1024) -> Optional[bytes]:
@@ -121,20 +155,145 @@ def fetch_from_ddg(query: str) -> Optional[bytes]:
 
 
 def fetch_from_ai_diffusion(prompt: str, width: int = 1024, height: int = 768) -> Optional[bytes]:
-    """Generate high-quality AI visual via fast diffusion engine with SSL verification."""
+    """Generate high-quality AI visual via cloud open-source neural diffusion APIs (no local Mac MLX execution)."""
+    clean_p = prompt.strip()
     ctx = get_ssl_context()
-    encoded_prompt = urllib.parse.quote(prompt[:120])
-    # Pass model=flux to utilize the free Flux diffusion engine without 402 payment errors
-    url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?width={width}&height={height}&model=flux&nologo=true"
+
+    # Priority 1: Together AI Cloud API (FLUX.1-schnell / SDXL) if key provided
+    together_key = (settings.TOGETHER_API_KEY or os.getenv("TOGETHER_API_KEY", "")).strip()
+    if together_key:
+        try:
+            logger.info(f"[Cloud Diffusion] Calling Together AI API (FLUX.1-schnell) for: {clean_p[:50]}...")
+            req_data = json.dumps({
+                "model": "black-forest-labs/FLUX.1-schnell",
+                "prompt": clean_p,
+                "width": width,
+                "height": height,
+                "steps": 4,
+                "n": 1,
+                "response_format": "b64_json"
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                "https://api.together.xyz/v1/images/generations",
+                headers={
+                    "Authorization": f"Bearer {together_key}",
+                    "Content-Type": "application/json",
+                    "User-Agent": "OMNIX/1.0"
+                },
+                data=req_data
+            )
+            with urllib.request.urlopen(req, context=ctx, timeout=15) as resp:
+                data = json.loads(resp.read().decode())
+                b64 = data.get("data", [{}])[0].get("b64_json")
+                if b64:
+                    raw = base64.b64decode(b64)
+                    if len(raw) > 5000:
+                        logger.info(f"[Cloud Diffusion] Together AI FLUX image generated ({len(raw)} bytes)")
+                        return raw
+        except Exception as e:
+            logger.warning(f"[Cloud Diffusion] Together AI notice: {e}")
+
+    # Priority 2: Fal.ai Cloud API (FLUX [schnell]) if key provided
+    fal_key = (settings.FAL_KEY or os.getenv("FAL_KEY", "")).strip()
+    if fal_key:
+        try:
+            logger.info(f"[Cloud Diffusion] Calling Fal.ai Cloud API (FLUX.1-schnell) for: {clean_p[:50]}...")
+            req_data = json.dumps({
+                "prompt": clean_p,
+                "image_size": "landscape_16_9",
+                "num_inference_steps": 4,
+            }).encode("utf-8")
+            req = urllib.request.Request(
+                "https://queue.fal.run/fal-ai/flux/schnell",
+                headers={
+                    "Authorization": f"Key {fal_key}",
+                    "Content-Type": "application/json",
+                },
+                data=req_data
+            )
+            with urllib.request.urlopen(req, context=ctx, timeout=15) as resp:
+                data = json.loads(resp.read().decode())
+                img_url = data.get("images", [{}])[0].get("url")
+                if img_url:
+                    img_req = urllib.request.Request(img_url, headers={"User-Agent": "Mozilla/5.0"})
+                    with urllib.request.urlopen(img_req, context=ctx, timeout=10) as img_resp:
+                        raw = img_resp.read()
+                        if len(raw) > 5000:
+                            logger.info(f"[Cloud Diffusion] Fal.ai FLUX image generated ({len(raw)} bytes)")
+                            return raw
+        except Exception as e:
+            logger.warning(f"[Cloud Diffusion] Fal.ai notice: {e}")
+
+    # Priority 3: Hugging Face Serverless Inference API (FLUX.1-schnell / SDXL) if HF_TOKEN is configured
+    hf_token = (settings.HF_TOKEN or os.getenv("HF_TOKEN", "")).strip()
+    if hf_token:
+        for model_id in ["black-forest-labs/FLUX.1-schnell", "stabilityai/stable-diffusion-xl-base-1.0"]:
+            try:
+                logger.info(f"[Cloud Diffusion] Calling Hugging Face Inference ({model_id}) for: {clean_p[:50]}...")
+                req = urllib.request.Request(
+                    f"https://router.huggingface.co/hf-inference/models/{model_id}",
+                    headers={
+                        "Authorization": f"Bearer {hf_token}",
+                        "Content-Type": "application/json",
+                    },
+                    data=json.dumps({"inputs": clean_p}).encode("utf-8")
+                )
+                with urllib.request.urlopen(req, context=ctx, timeout=20) as resp:
+                    if resp.status == 200:
+                        raw = resp.read()
+                        if len(raw) > 5000:
+                            logger.info(f"[Cloud Diffusion] Hugging Face {model_id} image generated ({len(raw)} bytes)")
+                            return raw
+            except Exception as e:
+                logger.warning(f"[Cloud Diffusion] Hugging Face ({model_id}) notice: {e}")
+
+    # Priority 4: Free Remote Cloud Neural Diffusion via Pollinations (NVidia Sana, 0% local GPU)
     try:
-        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-        with urllib.request.urlopen(req, context=ctx, timeout=15) as resp:
+        encoded_prompt = urllib.parse.quote(clean_p)
+        url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?model=sana&width={width}&height={height}&nologo=true"
+        headers = {
+            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
+        }
+        logger.info(f"[Cloud Diffusion] Generating with remote cloud Sana model: {clean_p[:60]}...")
+        req = urllib.request.Request(url, headers=headers)
+        with urllib.request.urlopen(req, context=ctx, timeout=14) as resp:
             if resp.status == 200:
-                raw = resp.read()
-                if len(raw) > 4000:
-                    return raw
+                raw_bytes = resp.read()
+                if len(raw_bytes) > 5000:
+                    logger.info(f"[Cloud Diffusion] Synthesized visual via remote Sana ({len(raw_bytes)} bytes)")
+                    return raw_bytes
     except Exception as e:
-        logger.debug(f"[AI Diffusion] Error: {e}")
+        logger.warning(f"[Cloud Diffusion] Remote Sana notice: {e}")
+
+    # Priority 4: Gradio SDXL-Lightning Space (if quota unblocked)
+    try:
+        from gradio_client import Client
+        logger.info(f"[Cloud Diffusion] Trying SDXL-Lightning: {clean_p[:60]}...")
+        client = Client("AP123/SDXL-Lightning")
+        res = client.predict(
+            clean_p,
+            "4-Step",
+            api_name="/generate_image"
+        )
+        if res and Path(res).exists():
+            with open(res, "rb") as f:
+                raw_bytes = f.read()
+                if len(raw_bytes) > 4000:
+                    logger.info(f"[Cloud Diffusion] Generated image via SDXL-Lightning ({len(raw_bytes)} bytes)")
+                    return raw_bytes
+    except Exception as e:
+        logger.warning(f"[Cloud Diffusion] SDXL-Lightning notice: {e}")
+
+    # Priority 5: Wikimedia Commons High-Resolution Educational Diagrams
+    try:
+        q_term = clean_search_query(clean_p)
+        wiki_bytes = fetch_from_wikimedia(q_term, width=width)
+        if wiki_bytes and len(wiki_bytes) > 5000:
+            logger.info(f"[Cloud Diffusion] Fallback to Wikimedia Commons diagram for '{q_term}' ({len(wiki_bytes)} bytes)")
+            return wiki_bytes
+    except Exception as e:
+        logger.debug(f"[Cloud Diffusion] Wikimedia fallback notice: {e}")
+
     return None
 
 
@@ -218,10 +377,26 @@ def normalize_to_jpeg(image_bytes: bytes, target_width: int = 1024, target_heigh
         return image_bytes
 
 
-def resolve_image(query: str, title: str = "", width: int = 1024, height: int = 768) -> Dict[str, Any]:
-    """Resolve an educational diagram/image via multi-tier caching resolver."""
+def resolve_image(
+    query: str,
+    title: str = "",
+    width: int = 1024,
+    height: int = 768,
+    role: str = "hero",
+    prompt: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Resolve an educational diagram/image via multi-tier caching resolver with placeholder role awareness."""
     clean_q = clean_search_query(query)
-    cache_key = hashlib.md5(f"{clean_q}_{width}_{height}".encode("utf-8")).hexdigest()
+    role_key = (role or "hero").lower().strip()
+    
+    # Compute full tailored diffusion prompt based on placeholder role
+    if prompt and len(prompt.strip()) > 10:
+        ai_prompt = prompt.strip()
+    else:
+        ai_prompt = get_role_prompt(clean_q, role_key)
+
+    # Cache key includes role and query
+    cache_key = hashlib.md5(f"{role_key}_{clean_q}_{width}_{height}".encode("utf-8")).hexdigest()
     cache_file = CACHE_DIR / f"{cache_key}.jpg"
 
     if cache_file.exists() and cache_file.stat().st_size > 3000:
@@ -231,30 +406,19 @@ def resolve_image(query: str, title: str = "", width: int = 1024, height: int = 
             "source": "cache",
             "cache_key": cache_key,
             "query": query,
+            "role": role_key,
+            "prompt": ai_prompt,
         }
 
     raw: Optional[bytes] = None
-    source = "procedural"
+    source = "ai_diffusion"
 
-    # Priority 1: Wikimedia Commons (verified textbook labeled SVGs & diagrams)
-    raw = fetch_from_wikimedia(clean_q, width=width)
+    # Priority 1: Neural Diffusion Model (Sana / SDXL)
+    raw = fetch_from_ai_diffusion(ai_prompt, width=width, height=height)
     if raw:
-        source = "wikimedia"
+        source = "ai_diffusion"
 
-    # Priority 2: DuckDuckGo Educational
-    if not raw:
-        raw = fetch_from_ddg(f"{clean_q} diagram")
-        if raw:
-            source = "duckduckgo"
-
-    # Priority 3: Fast AI Diffusion
-    if not raw:
-        ai_prompt = f"educational scientific illustration of {clean_q}, dark slate background, high contrast, clean vector style, 16:9"
-        raw = fetch_from_ai_diffusion(ai_prompt, width=width, height=height)
-        if raw:
-            source = "ai_diffusion"
-
-    # Priority 4: Procedural schematic (guaranteed)
+    # Priority 2: Offline High-Contrast Procedural Schematic (Guaranteed zero-failure, NO web scraping)
     if not raw:
         raw = create_procedural_schematic(title or clean_q, clean_q, width, height)
         source = "procedural"
@@ -269,6 +433,8 @@ def resolve_image(query: str, title: str = "", width: int = 1024, height: int = 
         "source": source,
         "cache_key": cache_key,
         "query": query,
+        "role": role_key,
+        "prompt": ai_prompt,
     }
 
 
@@ -278,23 +444,26 @@ def generate_ai_image(
     title: str = "",
     width: int = 1024,
     height: int = 768,
+    role: Optional[str] = None,
 ) -> Dict[str, Any]:
-    """Generate a custom, targeted AI visual based on user-chosen style."""
+    """Generate a custom, targeted AI visual based on user-chosen style or role using diffusion model."""
     clean_p = prompt.strip()
-    template = STYLE_PROMPTS.get(style, STYLE_PROMPTS["scientific"])
-    full_prompt = template.format(query=clean_p)
+    
+    if role:
+        full_prompt = get_role_prompt(clean_p, role)
+    else:
+        template = STYLE_PROMPTS.get(style, STYLE_PROMPTS["scientific"])
+        full_prompt = template.format(query=clean_p)
 
     # Create distinct cache key per style + prompt
-    cache_key = hashlib.md5(f"ai_{style}_{clean_p}_{width}_{height}".encode("utf-8")).hexdigest()
+    cache_key = hashlib.md5(f"ai_{style}_{role}_{clean_p}_{width}_{height}".encode("utf-8")).hexdigest()
     cache_file = CACHE_DIR / f"{cache_key}.jpg"
 
+    # Priority 1: Fast AI Diffusion Model
     raw = fetch_from_ai_diffusion(full_prompt, width=width, height=height)
     source = "ai_diffusion"
 
-    # Fallback to Wikimedia or procedural if diffusion temporarily fails
-    if not raw:
-        raw = fetch_from_wikimedia(clean_search_query(clean_p), width=width)
-        source = "wikimedia" if raw else "procedural"
+    # Priority 2: Offline Procedural Schematic (Zero-failure, NO web scraping)
     if not raw:
         raw = create_procedural_schematic(title or clean_p, clean_p, width, height)
         source = "procedural"
@@ -308,15 +477,23 @@ def generate_ai_image(
         "file_path": str(cache_file),
         "source": source,
         "cache_key": cache_key,
-        "prompt": prompt,
+        "prompt": full_prompt,
         "style": style,
+        "role": role or "hero",
     }
 
 
-async def resolve_image_async(query: str, title: str = "", width: int = 1024, height: int = 768) -> Dict[str, Any]:
+async def resolve_image_async(
+    query: str,
+    title: str = "",
+    width: int = 1024,
+    height: int = 768,
+    role: str = "hero",
+    prompt: Optional[str] = None,
+) -> Dict[str, Any]:
     """Asynchronous wrapper for resolve_image."""
     loop = asyncio.get_event_loop()
-    return await loop.run_in_executor(None, resolve_image, query, title, width, height)
+    return await loop.run_in_executor(None, resolve_image, query, title, width, height, role, prompt)
 
 
 async def generate_ai_image_async(
@@ -325,7 +502,8 @@ async def generate_ai_image_async(
     title: str = "",
     width: int = 1024,
     height: int = 768,
+    role: Optional[str] = None,
 ) -> Dict[str, Any]:
     """Asynchronous wrapper for generate_ai_image."""
     loop = asyncio.get_event_loop()
-    return await loop.run_in_executor(None, generate_ai_image, prompt, style, title, width, height)
+    return await loop.run_in_executor(None, generate_ai_image, prompt, style, title, width, height, role)

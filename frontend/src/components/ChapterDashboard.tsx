@@ -53,9 +53,10 @@ import { PresentonNativeEmbed } from './PresentonNativeEmbed';
 import { VideoStudioView } from './video/VideoStudioView';
 import { SimulationStudioView } from './SimulationStudioView';
 import { SimulationsLibraryModal } from './SimulationsLibraryModal';
-import { FlaskConical } from 'lucide-react';
+import { Model3DStudioView } from './Model3DStudioView';
+import { FlaskConical, Box } from 'lucide-react';
 
-type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations';
+type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations' | 'model3d';
 type CapabilityType = 'all' | 'slides' | 'video' | 'quizzes' | 'diagrams' | 'simulations';
 
 export const ChapterDashboard: React.FC = () => {
@@ -1705,6 +1706,7 @@ export const ChapterDashboard: React.FC = () => {
               { id: 'home' as NavView, label: 'Home', icon: Home, desc: 'Conversational Studio' },
               { id: 'studio' as NavView, label: 'Slide Studio', icon: Presentation, desc: 'Presenton 16:9 Stage' },
               { id: 'video' as NavView, label: 'Video Studio', icon: Film, desc: 'Diffusion & Manim Video' },
+              { id: 'model3d' as NavView, label: '3D Studio', icon: Box, desc: 'A40 TRELLIS & Split View' },
               { id: 'tools' as NavView, label: 'Tools', icon: Wrench, desc: 'Pedagogical Engines' },
               { id: 'library' as NavView, label: 'Library', icon: BookOpen, desc: 'Chapters & Passages' },
               { id: 'settings' as NavView, label: 'Settings', icon: Settings, desc: 'Diagnostics & System' },
@@ -1824,6 +1826,7 @@ export const ChapterDashboard: React.FC = () => {
                     { id: 'home' as NavView, label: 'Home', icon: Home },
                     { id: 'studio' as NavView, label: 'Slide Studio', icon: Presentation },
                     { id: 'video' as NavView, label: 'Video Studio', icon: Film },
+                    { id: 'model3d' as NavView, label: '3D Studio', icon: Box },
                     { id: 'tools' as NavView, label: 'Tools', icon: Wrench },
                     { id: 'library' as NavView, label: 'Library', icon: BookOpen },
                     { id: 'settings' as NavView, label: 'Settings', icon: Settings },
@@ -1872,6 +1875,12 @@ export const ChapterDashboard: React.FC = () => {
         {activeView === 'video' && (
           <VideoStudioView
             initialTopic={promptText}
+            isDarkMode={isDarkMode}
+            onBack={() => setActiveView('home')}
+          />
+        )}
+        {activeView === 'model3d' && (
+          <Model3DStudioView
             isDarkMode={isDarkMode}
             onBack={() => setActiveView('home')}
           />
