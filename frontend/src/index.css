@@ -89,11 +89,11 @@ body {
   animation: placeholder-fade-in 0.4s ease-out;
 }
 
-/* Keep clean 16px root scale across all monitors — responsive max-w & grids handle wide displays without inflating UI */
+/* Keep clean 16px root scale across all monitors — overflow-x: clip preserves position: sticky! */
 html, body, #root {
   width: 100%;
   min-height: 100dvh;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-text-size-adjust: 100%;
 }
 

@@ -641,16 +641,16 @@ export const ChapterDashboard: React.FC = () => {
         </header>
 
         {/* Centered Bolt / Lovable Hero Stage */}
-        <main className="w-full max-w-5xl xl:max-w-6xl mx-auto px-5 sm:px-8 py-8 sm:py-10 text-center space-y-6 my-auto z-10 min-w-0">
+        <main className="w-full max-w-5xl xl:max-w-6xl mx-auto px-5 sm:px-8 py-5 sm:py-6 text-center space-y-5 z-10 min-w-0">
           {/* Hero Header (Sub-badge removed, better high-impact title and subtitle per feedback) */}
-          <div className="space-y-3.5">
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+          <div className="space-y-2.5">
+            <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-black tracking-tight text-slate-900 dark:text-white leading-[1.12]">
               What would you like to teach{" "}
               <span className="bg-gradient-to-r from-[#FF5C00] via-orange-500 to-amber-500 bg-clip-text text-transparent">
                 today?
               </span>
             </h1>
-            <p className="text-sm sm:text-base max-w-xl mx-auto text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+            <p className="text-sm max-w-xl mx-auto text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
               Type any lesson topic, concept, or test question. OMNIX automatically routes and builds your presentation slides, interactive assessments, or visual explainers.
             </p>
           </div>
@@ -813,28 +813,30 @@ export const ChapterDashboard: React.FC = () => {
               </button>
             </div>
 
-            {/* Single-column horizontal template list (Linear / GitHub Copilot style) */}
-            <div className="flex flex-col divide-y divide-slate-100 dark:divide-slate-800/70 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+            {/* Compact 3-column template grid (fits cleanly above the asset gallery fold) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
               {/* SLIDES */}
               <button
                 onClick={() => {
                   setSelectedCapability("slides");
                   setPromptText("Create a 6-slide classroom lecture presentation with clear learning objectives, core concepts, and teacher speaker notes for each slide.");
                 }}
-                className={`flex items-center gap-4 px-4 py-3.5 text-left w-full group transition-colors ${isDarkMode
-                  ? "bg-[#16181D] hover:bg-[#1E2027]"
-                  : "bg-white hover:bg-orange-50/60"
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                  ? "bg-[#16181D] border-slate-800 hover:border-[#FF5C00]/50 hover:bg-[#1E2027]"
+                  : "bg-white border-slate-200/90 hover:border-[#FF5C00]/50 hover:bg-orange-50/40 shadow-xs"
                   }`}
               >
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[#FF5C00]/10">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#FF5C00]/10 mt-0.5">
                   <Presentation className="w-4 h-4 text-[#FF5C00]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5C00] mb-0.5">Slides</p>
-                  <h4 className={`text-sm font-semibold ${isDarkMode ? "text-white" : "text-slate-900"}`}>Classroom Lecture Presentation</h4>
-                  <p className="text-xs text-slate-500 leading-snug mt-0.5">6 slides with speaker notes, every point linked to textbook passage citations.</p>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5C00]">Slides</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#FF5C00] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </div>
+                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Classroom Lecture Deck</h4>
+                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">6 slides with speaker notes & textbook citations.</p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-[#FF5C00] group-hover:translate-x-0.5 transition-all shrink-0" />
               </button>
 
               {/* VIDEO */}
@@ -843,20 +845,22 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("video");
                   setPromptText("Generate a 2D Manim physics animation with synchronized Kokoro TTS voiceover explaining key equations.");
                 }}
-                className={`flex items-center gap-4 px-4 py-3.5 text-left w-full group transition-colors ${isDarkMode
-                  ? "bg-[#16181D] hover:bg-[#1E2027]"
-                  : "bg-white hover:bg-orange-50/60"
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                  ? "bg-[#16181D] border-slate-800 hover:border-blue-500/50 hover:bg-[#1E2027]"
+                  : "bg-white border-slate-200/90 hover:border-blue-500/50 hover:bg-blue-50/30 shadow-xs"
                   }`}
               >
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-blue-500/10">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-blue-500/10 mt-0.5">
                   <Video className="w-4 h-4 text-blue-500" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-blue-500 mb-0.5">Video</p>
-                  <h4 className={`text-sm font-semibold ${isDarkMode ? "text-white" : "text-slate-900"}`}>STEM Animated Explainer</h4>
-                  <p className="text-xs text-slate-500 leading-snug mt-0.5">2D mathematical animations with voiceover explaining tricky formulas and mechanics.</p>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-500">Video</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </div>
+                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>STEM Animated Explainer</h4>
+                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">2D Manim animations with synchronized voiceover.</p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all shrink-0" />
               </button>
 
               {/* QUIZZES */}
@@ -865,20 +869,22 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("quizzes");
                   setPromptText("Create a 4-question formative assessment with multiple choice, true/false, and flashcard revision cards.");
                 }}
-                className={`flex items-center gap-4 px-4 py-3.5 text-left w-full group transition-colors ${isDarkMode
-                  ? "bg-[#16181D] hover:bg-[#1E2027]"
-                  : "bg-white hover:bg-orange-50/60"
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                  ? "bg-[#16181D] border-slate-800 hover:border-emerald-500/50 hover:bg-[#1E2027]"
+                  : "bg-white border-slate-200/90 hover:border-emerald-500/50 hover:bg-emerald-50/30 shadow-xs"
                   }`}
               >
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-emerald-500/10">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-emerald-500/10 mt-0.5">
                   <FileQuestion className="w-4 h-4 text-emerald-500" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-500 mb-0.5">Quizzes</p>
-                  <h4 className={`text-sm font-semibold ${isDarkMode ? "text-white" : "text-slate-900"}`}>Interactive Quiz & Study Cards</h4>
-                  <p className="text-xs text-slate-500 leading-snug mt-0.5">Works offline in class, no internet needed for students to review.</p>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Quizzes</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </div>
+                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Interactive Quiz & Cards</h4>
+                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">Offline MCQs, true/false, and revision flashcards.</p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all shrink-0" />
               </button>
 
               {/* DIAGRAMS */}
@@ -887,20 +893,22 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("diagrams");
                   setPromptText("Build a structured concept flowchart organizing the main topics and subordinate definitions.");
                 }}
-                className={`flex items-center gap-4 px-4 py-3.5 text-left w-full group transition-colors ${isDarkMode
-                  ? "bg-[#16181D] hover:bg-[#1E2027]"
-                  : "bg-white hover:bg-orange-50/60"
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                  ? "bg-[#16181D] border-slate-800 hover:border-purple-500/50 hover:bg-[#1E2027]"
+                  : "bg-white border-slate-200/90 hover:border-purple-500/50 hover:bg-purple-50/30 shadow-xs"
                   }`}
               >
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-purple-500/10">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-purple-500/10 mt-0.5">
                   <Network className="w-4 h-4 text-purple-500" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-purple-500 mb-0.5">Diagrams</p>
-                  <h4 className={`text-sm font-semibold ${isDarkMode ? "text-white" : "text-slate-900"}`}>Concept Mind Map</h4>
-                  <p className="text-xs text-slate-500 leading-snug mt-0.5">Visual flowchart showing relationships between key domain concepts.</p>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-500">Diagrams</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </div>
+                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Concept Mind Map</h4>
+                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">Visual flowchart linking key domain concepts.</p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all shrink-0" />
               </button>
 
               {/* SIMULATIONS */}
@@ -909,20 +917,43 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("simulations");
                   setPromptText("Find interactive STEM simulations for this chapter so students can explore concepts with adjustable parameters.");
                 }}
-                className={`flex items-center gap-4 px-4 py-3.5 text-left w-full group transition-colors ${isDarkMode
-                  ? "bg-[#16181D] hover:bg-[#1E2027]"
-                  : "bg-white hover:bg-orange-50/60"
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                  ? "bg-[#16181D] border-slate-800 hover:border-[#FF5C00]/50 hover:bg-[#1E2027]"
+                  : "bg-white border-slate-200/90 hover:border-[#FF5C00]/50 hover:bg-orange-50/40 shadow-xs"
                   }`}
               >
-                <div className="w-9 h-9 rounded-xl flex items-center justify-center shrink-0 bg-[#FF5C00]/10">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#FF5C00]/10 mt-0.5">
                   <FlaskConical className="w-4 h-4 text-[#FF5C00]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-[#FF5C00] mb-0.5">Simulations</p>
-                  <h4 className={`text-sm font-semibold ${isDarkMode ? "text-white" : "text-slate-900"}`}>Interactive STEM Simulation</h4>
-                  <p className="text-xs text-slate-500 leading-snug mt-0.5">AI-matched simulations (Macedonia Lab + Learn Math) with adjustable parameters for classroom projection.</p>
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5C00]">Simulations</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#FF5C00] group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </div>
+                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Interactive STEM Lab</h4>
+                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">Adjustable classroom labs for physics & math.</p>
                 </div>
-                <ChevronRight className="w-4 h-4 text-slate-300 group-hover:text-[#FF5C00] group-hover:translate-x-0.5 transition-all shrink-0" />
+              </button>
+
+              {/* 3D STUDIO */}
+              <button
+                onClick={() => setActiveView("model3d")}
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                  ? "bg-[#16181D] border-slate-800 hover:border-amber-500/50 hover:bg-[#1E2027]"
+                  : "bg-white border-slate-200/90 hover:border-amber-500/50 hover:bg-amber-50/40 shadow-xs"
+                  }`}
+              >
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-amber-500/10 mt-0.5">
+                  <Box className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+                </div>
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-center justify-between gap-1">
+                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">3D Models</span>
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                  </div>
+                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>3D Studio (FLUX + TRELLIS)</h4>
+                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">Preview images & build interactive 3D models.</p>
+                </div>
               </button>
             </div>
           </div>
@@ -1157,29 +1188,31 @@ export const ChapterDashboard: React.FC = () => {
                             : 'bg-white border-[#E8E2D8] hover:border-[#FF5C00]/60 shadow-sm'
                         }`}
                       >
-                        {/* Zone 1: Clean 16:9 Upper Preview Container with Hover Action Overlay */}
+                        {/* Zone 1: Clean 16:9 Upper Preview Container with Corner Badge & Hover Action Overlay */}
                         <div
                           className={`relative aspect-video w-full overflow-hidden ${
-                            isDarkMode ? 'bg-[#151413]' : 'bg-[#FAF7F2]'
+                            card.category === '3d'
+                              ? 'bg-white dark:bg-[#151413]'
+                              : isDarkMode
+                                ? 'bg-[#151413]'
+                                : 'bg-[#FAF7F2]'
                           }`}
                         >
+                          <span className="absolute top-2 left-2 z-10 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#18181B]/75 text-white backdrop-blur-sm">
+                            {card.badge}
+                          </span>
                           {card.imageUrl ? (
                             <img
                               src={card.imageUrl}
                               alt={card.title}
                               className={`w-full h-full transition-transform duration-300 group-hover:scale-105 ${
-                                card.category === '3d' ? 'object-contain p-3' : 'object-cover'
+                                card.category === '3d' ? 'object-contain p-2.5' : 'object-cover'
                               }`}
                               loading="lazy"
                             />
                           ) : (
                             /* Crisp Miniature App-Frame Preview for Slides / Video / Quiz */
-                            <div className={`w-full h-full bg-gradient-to-br ${card.accentBg} p-3.5 flex flex-col justify-between transition-transform duration-300 group-hover:scale-105`}>
-                              <div className="flex items-center gap-1">
-                                <span className="w-2 h-2 rounded-full bg-white/40" />
-                                <span className="w-2 h-2 rounded-full bg-white/30" />
-                                <span className="w-2 h-2 rounded-full bg-white/20" />
-                              </div>
+                            <div className={`w-full h-full bg-gradient-to-br ${card.accentBg} p-3.5 flex flex-col justify-end transition-transform duration-300 group-hover:scale-105`}>
                               <div className="rounded-lg bg-white/15 backdrop-blur-sm border border-white/20 p-2.5 space-y-1.5">
                                 <div className="h-1.5 w-1/3 rounded bg-[#FF5C00]" />
                                 <div className="h-2 w-4/5 rounded bg-white/80" />
@@ -1189,7 +1222,7 @@ export const ChapterDashboard: React.FC = () => {
                           )}
 
                           {/* Replit-style Hover Scrim + Centered Orange CTA Pill */}
-                          <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                          <div className="absolute inset-0 bg-black/40 backdrop-blur-[1px] opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center z-10">
                             <span className="px-3.5 py-1.5 rounded-xl bg-[#FF5C00] text-white text-xs font-bold shadow-lg flex items-center gap-1.5">
                               <span>{ctaLabel}</span>
                               <ArrowRight className="w-3.5 h-3.5" />
@@ -1197,22 +1230,11 @@ export const ChapterDashboard: React.FC = () => {
                           </div>
                         </div>
 
-                        {/* Zone 2: Clean Card Body Below Thumbnail */}
-                        <div className="p-3.5 flex-1 flex flex-col gap-1">
-                          <div className="flex items-start justify-between gap-2">
-                            <h4 className="font-semibold text-xs sm:text-sm tracking-tight leading-snug text-[#18181B] dark:text-[#F5F2EB] line-clamp-1">
-                              {card.title}
-                            </h4>
-                            <span
-                              className={`shrink-0 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                                isDarkMode
-                                  ? 'bg-[#2B2926] text-slate-300'
-                                  : 'bg-[#FAF7F2] text-[#716D64] border border-[#E8E2D8]'
-                              }`}
-                            >
-                              {card.badge}
-                            </span>
-                          </div>
+                        {/* Zone 2: Full-Width Clean Card Body Below Thumbnail */}
+                        <div className="p-3.5 flex-1 flex flex-col gap-0.5">
+                          <h4 className="font-semibold text-xs sm:text-sm tracking-tight leading-snug text-[#18181B] dark:text-[#F5F2EB] line-clamp-1">
+                            {card.title}
+                          </h4>
                           <p className="text-[11px] text-[#716D64] dark:text-[#9CA3AF] line-clamp-1">
                             {card.subtitle}
                           </p>
@@ -2204,7 +2226,7 @@ export const ChapterDashboard: React.FC = () => {
 
   return (
     <div
-      className={`relative min-h-screen transition-colors duration-300 flex flex-col md:flex-row font-sans overflow-x-hidden ${isDarkMode ? 'dark textured-canvas-dark text-slate-100' : 'textured-canvas-light text-slate-900'
+      className={`relative min-h-screen transition-colors duration-300 flex flex-col md:flex-row font-sans overflow-x-clip ${isDarkMode ? 'dark textured-canvas-dark text-slate-100' : 'textured-canvas-light text-slate-900'
         }`}
     >
       {/* Global Navigation Sidebar */}
@@ -2290,7 +2312,7 @@ export const ChapterDashboard: React.FC = () => {
       </aside>
 
       {/* 4. Foreground Application Canvas with Active View Router */}
-      <div className="relative z-10 flex-1 min-w-0 flex flex-col min-h-screen overflow-x-hidden">
+      <div className="relative z-10 flex-1 min-w-0 flex flex-col min-h-screen overflow-x-clip">
         {/* Mobile Navigation Header */}
         <div
           className="md:hidden h-14 px-4 flex items-center justify-between border-b"
