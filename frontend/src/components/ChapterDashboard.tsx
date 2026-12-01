@@ -12,6 +12,9 @@ import {
   routeCapabilityPrompt,
   getLlmMode,
   setLlmMode,
+  fetchProjectChat,
+  appendProjectChat,
+  clearProjectChat,
   LlmModeState,
   ProjectManifest,
   Artifact,
@@ -180,18 +183,37 @@ export const ChapterDashboard: React.FC = () => {
     }
   }, [chatMessages]);
 
+  // Sync shared project chat_history.json whenever active project changes
+  useEffect(() => {
+    const pid = selectedProject?.project_id;
+    if (!pid) return;
+    fetchProjectChat(pid)
+      .then((serverMsgs) => {
+        if (serverMsgs.length > 0) setChatMessages(serverMsgs);
+      })
+      .catch(() => null);
+  }, [selectedProject?.project_id]);
+
   const appendChat = (role: 'user' | 'assistant', content: string, capability?: string) => {
     const now = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-    setChatMessages((prev) => [
-      ...prev.slice(-39),
-      {
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        role,
-        content,
-        capability,
-        timestamp: now,
-      },
-    ]);
+    const msg: StudioChatMessage = {
+      id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      role,
+      content,
+      capability,
+      timestamp: now,
+    };
+    setChatMessages((prev) => [...prev.slice(-39), msg]);
+    if (selectedProject?.project_id) {
+      appendProjectChat(selectedProject.project_id, msg).catch(() => null);
+    }
+  };
+
+  const handleClearChat = () => {
+    setChatMessages([]);
+    if (selectedProject?.project_id) {
+      clearProjectChat(selectedProject.project_id).catch(() => null);
+    }
   };
 
   const buildChatContext = () =>
@@ -1752,30 +1774,20 @@ export const ChapterDashboard: React.FC = () => {
     </div>
   );
 
-  // Seamless Full-App Presenton Integration + Persistent Side Chat Copilot
+  // Seamless Full-App Presenton Integration (full-width — uses Presenton's built-in right assistant linked via chatContext)
   if (activeView === 'studio') {
     return (
-      <div className={`h-screen w-screen flex overflow-hidden ${isDarkMode ? 'dark' : ''}`}>
-        <StudioSideChat
-          messages={chatMessages}
-          activeCapabilityLabel="Slide Studio · Presenton Copilot"
-          placeholder="Ask Presenton to refine slides, change tone, or add examples..."
-          isBusy={sideChatBusy}
+      <div className={`h-screen w-screen overflow-hidden ${isDarkMode ? 'dark' : ''}`}>
+        <PresentonNativeEmbed
+          project={selectedProject}
+          initialPrompt={promptText}
+          copilotPrompt={copilotPrompt}
+          copilotSeq={copilotSeq}
+          chatContext={buildChatContext()}
           isDarkMode={isDarkMode}
-          onSendMessage={handleSideChatSend}
-          onClearHistory={() => setChatMessages([])}
+          onBack={() => setActiveView('home')}
+          onPresentonTurn={(role, content) => appendChat(role, content, 'slides')}
         />
-        <div className="flex-1 min-w-0 h-full">
-          <PresentonNativeEmbed
-            project={selectedProject}
-            initialPrompt={promptText}
-            copilotPrompt={copilotPrompt}
-            copilotSeq={copilotSeq}
-            chatContext={buildChatContext()}
-            isDarkMode={isDarkMode}
-            onBack={() => setActiveView('home')}
-          />
-        </div>
       </div>
     );
   }
@@ -1791,7 +1803,7 @@ export const ChapterDashboard: React.FC = () => {
           isBusy={sideChatBusy}
           isDarkMode={isDarkMode}
           onSendMessage={handleSideChatSend}
-          onClearHistory={() => setChatMessages([])}
+          onClearHistory={handleClearChat}
         />
         <div className="flex-1 min-w-0 h-full overflow-hidden">
           <SimulationStudioView
@@ -2027,7 +2039,7 @@ export const ChapterDashboard: React.FC = () => {
               isBusy={sideChatBusy}
               isDarkMode={isDarkMode}
               onSendMessage={handleSideChatSend}
-              onClearHistory={() => setChatMessages([])}
+              onClearHistory={handleClearChat}
             />
             <div className="flex-1 min-w-0 overflow-y-auto">
               <VideoStudioView
@@ -2047,7 +2059,7 @@ export const ChapterDashboard: React.FC = () => {
               isBusy={sideChatBusy}
               isDarkMode={isDarkMode}
               onSendMessage={handleSideChatSend}
-              onClearHistory={() => setChatMessages([])}
+              onClearHistory={handleClearChat}
             />
             <div className="flex-1 min-w-0 overflow-y-auto">
               <Model3DStudioView

@@ -16,6 +16,7 @@ export interface PresentonNativeEmbedProps {
   chatContext?: string;
   isDarkMode?: boolean;
   onBack: () => void;
+  onPresentonTurn?: (role: 'user' | 'assistant', content: string) => void;
 }
 
 export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
@@ -26,6 +27,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
   chatContext = '',
   isDarkMode: _isDarkMode = true,
   onBack,
+  onPresentonTurn,
 }) => {
   const [iframeUrl, setIframeUrl] = useState<string>('about:blank');
   const [isLoading, setIsLoading] = useState<boolean>(true);
@@ -123,11 +125,16 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
     const handleMessage = (event: MessageEvent) => {
       if (event.data?.type === 'OMNIX_NAVIGATE_BACK') {
         onBack();
+      } else if (event.data?.type === 'OMNIX_PRESENTON_TURN' && event.data?.content) {
+        onPresentonTurn?.(
+          event.data.role === 'assistant' ? 'assistant' : 'user',
+          String(event.data.content)
+        );
       }
     };
     window.addEventListener('message', handleMessage);
     return () => window.removeEventListener('message', handleMessage);
-  }, [onBack]);
+  }, [onBack, onPresentonTurn]);
 
   useEffect(() => {
     initStudio();
@@ -268,7 +275,19 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
           src={iframeUrl}
           title="OMNIX Slide Studio"
           className="w-full h-full border-0"
-          onLoad={() => setIsLoading(false)}
+          onLoad={() => {
+            setIsLoading(false);
+            if (chatContext) {
+              try {
+                iframeRef.current?.contentWindow?.postMessage(
+                  { type: 'OMNIX_CHAT_CONTEXT', context: chatContext },
+                  '*'
+                );
+              } catch {
+                // cross-origin safe
+              }
+            }
+          }}
           allow="clipboard-read; clipboard-write; fullscreen"
         />
       </div>

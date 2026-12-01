@@ -1684,6 +1684,62 @@ async def generate_slide_script(project_id: str, req: GenerateSlideScriptRequest
     )
 
 
+# ── Shared Project Chat History (data/projects/<id>/chat_history.json) ────────
+class ChatMessagePayload(BaseModel):
+    id: str
+    role: str  # "user" | "assistant"
+    content: str
+    capability: Optional[str] = None
+    timestamp: str
+
+
+def _chat_history_path(project_id: str) -> Path:
+    proj_dir = settings.PROJECTS_DIR / project_id
+    if not proj_dir.is_dir():
+        raise HTTPException(status_code=404, detail=f"Project '{project_id}' not found")
+    return proj_dir / "chat_history.json"
+
+
+@router.get("/{project_id}/chat", response_model=List[Dict[str, Any]])
+async def get_project_chat(project_id: str) -> List[Dict[str, Any]]:
+    """Return shared conversation thread for a project across all studios."""
+    path = _chat_history_path(project_id)
+    if not path.is_file():
+        return []
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+@router.post("/{project_id}/chat", response_model=List[Dict[str, Any]])
+async def append_project_chat(project_id: str, msg: ChatMessagePayload) -> List[Dict[str, Any]]:
+    """Append a turn to the project's shared chat_history.json (capped at 50 turns)."""
+    path = _chat_history_path(project_id)
+    history: List[Dict[str, Any]] = []
+    if path.is_file():
+        try:
+            loaded = json.loads(path.read_text(encoding="utf-8"))
+            if isinstance(loaded, list):
+                history = loaded
+        except Exception:
+            history = []
+    history.append(msg.model_dump())
+    history = history[-50:]
+    path.write_text(json.dumps(history, indent=2), encoding="utf-8")
+    return history
+
+
+@router.delete("/{project_id}/chat", response_model=Dict[str, str])
+async def clear_project_chat(project_id: str) -> Dict[str, str]:
+    """Clear a project's shared conversation thread."""
+    path = _chat_history_path(project_id)
+    if path.is_file():
+        path.unlink()
+    return {"status": "cleared"}
+
+
 
 
 

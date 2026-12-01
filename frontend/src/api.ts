@@ -711,6 +711,23 @@ export interface SimulationArtifactData {
   matcher_mode: string;
 }
 
+/** Resolve either a local `/sims/...` asset path or a remote `https://` simulation URL. */
+export function resolveSimulationUrl(sim: SimulationEntry): string {
+  if (/^https?:\/\//i.test(sim.entry_point)) {
+    return sim.entry_point;
+  }
+  return `/sims/${sim.source}/${sim.entry_point}`;
+}
+
+/** Resolve either a local `/sims/...` thumbnail path or a remote `https://` thumbnail URL. */
+export function resolveSimulationThumbnail(sim: SimulationEntry): string | null {
+  if (!sim.thumbnail) return null;
+  if (/^https?:\/\//i.test(sim.thumbnail)) {
+    return sim.thumbnail;
+  }
+  return `/sims/${sim.source}/${sim.thumbnail}`;
+}
+
 export async function fetchSimulationsCatalog(params?: {
   subject?: string;
   source?: string;
@@ -975,6 +992,38 @@ export async function generateTextTo3D(
     throw new Error(msg);
   }
   return res.json();
+}
+
+// ── Shared Project Chat History ──────────────────────────────────────────────
+export interface ProjectChatMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  capability?: string;
+  timestamp: string;
+}
+
+export async function fetchProjectChat(projectId: string): Promise<ProjectChatMessage[]> {
+  const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/chat`);
+  if (!res.ok) return [];
+  return res.json();
+}
+
+export async function appendProjectChat(
+  projectId: string,
+  msg: ProjectChatMessage
+): Promise<ProjectChatMessage[]> {
+  const res = await fetch(`/api/projects/${encodeURIComponent(projectId)}/chat`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(msg),
+  });
+  if (!res.ok) return [];
+  return res.json();
+}
+
+export async function clearProjectChat(projectId: string): Promise<void> {
+  await fetch(`/api/projects/${encodeURIComponent(projectId)}/chat`, { method: 'DELETE' });
 }
 
 
