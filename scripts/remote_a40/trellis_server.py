@@ -181,6 +181,7 @@ def generate_3d(
     image.save(str(input_png))
 
     t0 = time.time()
+    parts_info: Optional[Dict[str, Any]] = None
     with _lock:
         _is_generating = True
         try:
@@ -196,16 +197,23 @@ def generate_3d(
                 texture_size=texture_size,
             )
             glb.export(str(raw_glb))
+
+            if segment_parts:
+                # Reuse TRELLIS's already-loaded Apache-2.0 DINOv2 encoder for semantic part lifting
+                dinov2 = pipe.models.get("image_cond_model") if hasattr(pipe, "models") else None
+                parts_info = segment_glb_to_parts(
+                    raw_glb,
+                    final_glb,
+                    num_parts=num_parts,
+                    dinov2_model=dinov2,
+                )
+                raw_glb.unlink(missing_ok=True)
+            else:
+                raw_glb.rename(final_glb)
+
             _last_used_at = time.time()
         finally:
             _is_generating = False
-
-    parts_info: Optional[Dict[str, Any]] = None
-    if segment_parts:
-        parts_info = segment_glb_to_parts(raw_glb, final_glb, num_parts=num_parts)
-        raw_glb.unlink(missing_ok=True)
-    else:
-        raw_glb.rename(final_glb)
 
     return {
         "id": model_id,
