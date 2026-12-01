@@ -27,10 +27,12 @@ import {
   fetchGpuStatus,
   generate3DModel,
   generateTextTo3D,
-  edit3DModel,
+  preview3DReference,
+  build3DFromPreview,
   unloadTrellisVram,
   GpuStatusResponse,
   Generate3DResponse,
+  Staged3DPreview,
 } from '../api';
 
 export interface Model3DStudioViewProps {
@@ -93,6 +95,8 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   const [isDragging, setIsDragging] = useState(false);
   const [quality, setQuality] = useState<QualityPreset>('balanced');
   const [generating, setGenerating] = useState(false);
+  const [previewingImg, setPreviewingImg] = useState(false);
+  const [stagedPreview, setStagedPreview] = useState<Staged3DPreview | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<Generate3DResponse | null>(null);
   const [activeModelLabel, setActiveModelLabel] = useState('Studio Preview (Drop images or enter prompt)');
@@ -481,49 +485,45 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             }
           );
           loadGlbUrl(res.download_url, `${uploadedImages[0].file.name} (${cfg.label})`);
-        } else if (lastResult?.id || activePromptRef.current) {
-          // Iterative edit grounded in the previously generated 3D asset (Image Edit -> TRELLIS, with merged prompt fallback)
-          setInputTab('text');
-          res = await edit3DModel({
-            editInstruction: raw,
+        } else if (lastResult?.id || stagedPreview?.preview_id || activePromptRef.current) {
+          // 2-Step Preview-First Editing: run A40 FLUX img2img in ~3s so user inspects image BEFORE TRELLIS!
+          setPreviewingImg(true);
+          setGenerating(false);
+          const preview = await preview3DReference({
+            prompt: raw,
             previousModelId: lastResult?.id,
+            previousPreviewId: stagedPreview?.preview_id,
             previousPrompt: activePromptRef.current || textPrompt.trim(),
-            opts: {
-              seed: 42,
-              simplify: cfg.simplify,
-              textureSize: cfg.textureSize,
-              ssSteps: cfg.ssSteps,
-              slatSteps: cfg.slatSteps,
-              segmentParts: false,
-            },
+            strength: 0.62,
           });
-          const updatedDesc = res.merged_prompt || raw;
-          activePromptRef.current = updatedDesc;
-          setTextPrompt(updatedDesc);
-          loadGlbUrl(res.download_url, `${updatedDesc.slice(0, 36)} (${cfg.label})`);
+          setStagedPreview(preview);
+          activePromptRef.current = preview.prompt;
+          setTextPrompt(preview.prompt);
+          refreshGpu(true);
+          onAssistantReply?.(
+            `Generated 2D preview (${preview.mode}) for "${preview.prompt}". Inspect it on the left and click "Approve & Build 3D" when ready, or send another tweak!`
+          );
+          setPreviewingImg(false);
+          return;
         } else {
           setInputTab('text');
           setTextPrompt(raw);
           activePromptRef.current = raw;
-          res = await generateTextTo3D(raw, {
-            simplify: cfg.simplify,
-            textureSize: cfg.textureSize,
-            ssSteps: cfg.ssSteps,
-            slatSteps: cfg.slatSteps,
-            segmentParts: false,
-          });
-          loadGlbUrl(res.download_url, `${raw.slice(0, 36)} (${cfg.label})`);
+          setPreviewingImg(true);
+          setGenerating(false);
+          const preview = await preview3DReference({ prompt: raw });
+          setStagedPreview(preview);
+          refreshGpu(true);
+          onAssistantReply?.(
+            `Generated 2D studio preview (${preview.mode}). Inspect it and click "Approve & Build 3D", or ask for changes first!`
+          );
+          setPreviewingImg(false);
+          return;
         }
         setLastResult(res);
         refreshGpu(true);
-        const modeTag =
-          res.edit_mode === 'image_edit'
-            ? 'via Gemini Image Edit on previous asset'
-            : res.edit_mode === 'merged_prompt'
-              ? `via merged prompt ("${res.merged_prompt}")`
-              : '';
         onAssistantReply?.(
-          `Updated 3D asset ${modeTag} (${cfg.label}: ${res.faces?.toLocaleString() || '?'} faces, ${res.texture_size || cfg.textureSize}px texture) in ${res.elapsed_seconds}s.`
+          `Updated 3D asset (${cfg.label}: ${res.faces?.toLocaleString() || '?'} faces, ${res.texture_size || cfg.textureSize}px texture) in ${res.elapsed_seconds}s.`
         );
       } catch (err: any) {
         const msg = err?.message || '3D generation failed';
@@ -754,14 +754,107 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 </div>
               </div>
 
-              <button
-                onClick={handleGenerate}
-                disabled={generating}
-                className="w-full py-2.5 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
-              >
-                {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
-                {generating ? 'Running on A40 GPU…' : 'Generate High-Fidelity 3D'}
-              </button>
+              <div className="flex gap-2">
+                {inputTab === 'text' && (
+                  <button
+                    onClick={async () => {
+                      if (!textPrompt.trim()) {
+                        setErrorMsg('Enter a prompt first to preview the 2D reference image.');
+                        return;
+                      }
+                      setPreviewingImg(true);
+                      setErrorMsg(null);
+                      try {
+                        const prev = await preview3DReference({
+                          prompt: textPrompt.trim(),
+                          previousModelId: lastResult?.id,
+                          previousPreviewId: stagedPreview?.preview_id,
+                          previousPrompt: activePromptRef.current,
+                        });
+                        setStagedPreview(prev);
+                        activePromptRef.current = prev.prompt;
+                        refreshGpu(true);
+                      } catch (err: any) {
+                        setErrorMsg(err?.message || 'Preview failed');
+                      } finally {
+                        setPreviewingImg(false);
+                      }
+                    }}
+                    disabled={previewingImg || generating}
+                    className="flex-1 py-2.5 rounded-xl border border-[#FF5C00] text-[#FF5C00] hover:bg-[#FF5C00]/10 disabled:opacity-50 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    {previewingImg ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Eye className="w-3.5 h-3.5" />}
+                    {previewingImg ? 'Rendering 2D…' : 'Preview 2D First'}
+                  </button>
+                )}
+                <button
+                  onClick={handleGenerate}
+                  disabled={generating || previewingImg}
+                  className="flex-1 py-2.5 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                >
+                  {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                  {generating ? 'Running on A40 GPU…' : 'Generate 3D'}
+                </button>
+              </div>
+
+              {/* 2-Step Staged Reference Image Preview Card (Approve BEFORE running TRELLIS!) */}
+              {stagedPreview && (
+                <div className="rounded-xl border-2 border-[#FF5C00]/60 bg-orange-50/40 dark:bg-[#FF5C00]/10 p-3 space-y-2.5">
+                  <div className="flex items-center justify-between text-[11px]">
+                    <span className="font-bold text-[#FF5C00]">Reference Image Preview</span>
+                    <div className="flex items-center gap-1.5">
+                      <span className="font-mono text-[10px] text-slate-500">{stagedPreview.mode}</span>
+                      <button
+                        onClick={() => setStagedPreview(null)}
+                        className="text-slate-400 hover:text-rose-500"
+                        title="Dismiss preview"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  </div>
+                  <img
+                    src={stagedPreview.image_url}
+                    alt={stagedPreview.prompt}
+                    className="w-full aspect-square rounded-lg object-contain bg-white border border-slate-200 dark:border-slate-700"
+                  />
+                  <p className="text-[10px] text-slate-600 dark:text-slate-300 line-clamp-2">
+                    {stagedPreview.prompt}
+                  </p>
+                  <button
+                    onClick={async () => {
+                      const cfg = QUALITY_CONFIG[quality];
+                      setGenerating(true);
+                      setErrorMsg(null);
+                      try {
+                        const res = await build3DFromPreview(stagedPreview.preview_id, {
+                          simplify: cfg.simplify,
+                          textureSize: cfg.textureSize,
+                          ssSteps: cfg.ssSteps,
+                          slatSteps: cfg.slatSteps,
+                          segmentParts: false,
+                        });
+                        setLastResult(res);
+                        setStagedPreview(null);
+                        loadGlbUrl(res.download_url, `${stagedPreview.prompt.slice(0, 32)} (${cfg.label})`);
+                        refreshGpu(true);
+                        onAssistantReply?.(
+                          `Built 3D asset from approved preview (${cfg.label}: ${res.faces?.toLocaleString() || '?'} faces, ${res.texture_size || cfg.textureSize}px) in ${res.elapsed_seconds}s.`
+                        );
+                      } catch (err: any) {
+                        setErrorMsg(err?.message || '3D build failed');
+                      } finally {
+                        setGenerating(false);
+                      }
+                    }}
+                    disabled={generating}
+                    className="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                  >
+                    {generating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                    {generating ? 'Building 3D on A40…' : '✓ Approve & Build 3D'}
+                  </button>
+                </div>
+              )}
 
               {errorMsg && (
                 <div className="flex items-start gap-2 p-2.5 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 text-xs">

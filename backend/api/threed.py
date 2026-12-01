@@ -2,10 +2,12 @@
 import asyncio
 import base64
 import logging
+import uuid
+from pathlib import Path
 from typing import Any, Dict, List, Optional
 import httpx
 from fastapi import APIRouter, UploadFile, File, Form, HTTPException
-from fastapi.responses import StreamingResponse
+from fastapi.responses import FileResponse, StreamingResponse
 from pydantic import BaseModel
 
 from backend.core.config import settings
@@ -15,6 +17,52 @@ from backend.tools.slides.image_service import fetch_from_ai_diffusion
 
 logger = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/tools/3d", tags=["3D Generation"])
+
+STAGED_PREVIEW_DIR = settings.DATA_DIR / "staged_3d_previews"
+STAGED_PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
+
+
+async def _call_a40_flux_txt2img(prompt: str, seed: int = 42) -> Optional[bytes]:
+    """Generate a studio 3D reference image directly on A40 FLUX.1-schnell (:9005)."""
+    url = (getattr(settings, "GPU_FLUX_ENDPOINT_URL", "") or "").rstrip("/")
+    if not url:
+        return None
+    try:
+        async with track_execution("image", "FLUX.1-schnell txt2img (A40)", "gpu", "On-demand A40 FLUX studio render"):
+            async with httpx.AsyncClient(timeout=120.0) as client:
+                resp = await client.post(
+                    f"{url}/txt2img",
+                    data={"prompt": prompt, "width": 1024, "height": 1024, "steps": 4, "seed": seed},
+                )
+            if resp.status_code == 200 and len(resp.content) > 5000:
+                return resp.content
+            logger.warning(f"[A40 FLUX txt2img] HTTP {resp.status_code}: {resp.text[:200]}")
+    except Exception as exc:
+        logger.warning(f"[A40 FLUX txt2img] Unavailable: {exc}")
+    return None
+
+
+async def _call_a40_flux_img2img(
+    image_bytes: bytes, prompt: str, strength: float = 0.62, seed: int = 42
+) -> Optional[bytes]:
+    """Edit an existing reference image on A40 FLUX.1-schnell (:9005) while preserving silhouette & pose."""
+    url = (getattr(settings, "GPU_FLUX_ENDPOINT_URL", "") or "").rstrip("/")
+    if not url:
+        return None
+    try:
+        async with track_execution("image", "FLUX.1-schnell img2img (A40)", "gpu", "On-demand A40 FLUX image-to-image edit"):
+            async with httpx.AsyncClient(timeout=120.0) as client:
+                resp = await client.post(
+                    f"{url}/img2img",
+                    files={"file": ("source.png", image_bytes, "image/png")},
+                    data={"prompt": prompt, "strength": strength, "steps": 6, "seed": seed},
+                )
+            if resp.status_code == 200 and len(resp.content) > 5000:
+                return resp.content
+            logger.warning(f"[A40 FLUX img2img] HTTP {resp.status_code}: {resp.text[:200]}")
+    except Exception as exc:
+        logger.warning(f"[A40 FLUX img2img] Unavailable: {exc}")
+    return None
 
 
 class TextTo3DRequest(BaseModel):
@@ -315,55 +363,184 @@ async def preview_3d_cutout(model_id: str):
     return StreamingResponse(iter([resp.content]), media_type="image/png")
 
 
+class PreviewReferenceRequest(BaseModel):
+    prompt: str
+    previous_model_id: Optional[str] = None
+    previous_preview_id: Optional[str] = None
+    previous_prompt: Optional[str] = None
+    strength: float = 0.62
+    seed: int = 42
+
+
+class BuildFromPreviewRequest(BaseModel):
+    preview_id: str
+    seed: int = 42
+    simplify: float = 0.70
+    texture_size: int = 1024
+    ss_steps: int = 25
+    slat_steps: int = 25
+    segment_parts: bool = False
+    num_parts: int = 4
+
+
+@router.post("/preview-reference")
+async def preview_3d_reference(req: PreviewReferenceRequest) -> Dict[str, Any]:
+    """Stage 1 of 2-step 3D flow: generate or img2img-edit the 2D reference image for user approval BEFORE running TRELLIS."""
+    instruction = req.prompt.strip()
+    if not instruction:
+        raise HTTPException(400, "Prompt cannot be empty.")
+
+    source_bytes: Optional[bytes] = None
+    if req.previous_preview_id:
+        p = STAGED_PREVIEW_DIR / f"{req.previous_preview_id}.png"
+        if p.is_file():
+            source_bytes = p.read_bytes()
+    elif req.previous_model_id:
+        trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
+        try:
+            async with httpx.AsyncClient(timeout=15.0) as client:
+                r = await client.get(f"{trellis_url}/preview/{req.previous_model_id}/input")
+                if r.status_code != 200:
+                    r = await client.get(f"{trellis_url}/preview/{req.previous_model_id}/cutout")
+                if r.status_code == 200 and len(r.content) > 1000:
+                    source_bytes = r.content
+        except Exception:
+            pass
+
+    base_prompt = (req.previous_prompt or "").strip()
+    if not base_prompt and source_bytes:
+        base_prompt = await _describe_image_with_gemini(source_bytes)
+    merged_prompt = await _merge_3d_prompt(base_prompt, instruction) if source_bytes or base_prompt else instruction
+
+    studio_prompt = (
+        f"3D studio product render of {merged_prompt}, single isolated centered object, "
+        f"clean three-quarter front view, solid pure white background, soft even studio lighting, "
+        f"sharp geometric detail, no text, no labels, full object in frame"
+    )
+
+    out_bytes: Optional[bytes] = None
+    mode = "a40_flux_txt2img"
+
+    if source_bytes:
+        # Priority 1: Local A40 FLUX img2img (preserves exact silhouette & pose, $0, zero 429s)
+        out_bytes = await _call_a40_flux_img2img(source_bytes, studio_prompt, strength=req.strength, seed=req.seed)
+        if out_bytes:
+            mode = "a40_flux_img2img"
+        else:
+            # Priority 2: Gemini Image Edit if quota available
+            out_bytes = await _edit_image_with_gemini(source_bytes, instruction)
+            if out_bytes:
+                mode = "gemini_image_edit"
+
+    if not out_bytes:
+        out_bytes = await _call_a40_flux_txt2img(studio_prompt, seed=req.seed)
+        if out_bytes:
+            mode = "a40_flux_txt2img"
+        else:
+            out_bytes = await asyncio.to_thread(fetch_from_ai_diffusion, studio_prompt, 1024, 1024)
+            mode = "cloud_fallback"
+
+    if not out_bytes:
+        raise HTTPException(503, "Could not generate preview image (check A40 FLUX tunnel :9005 or cloud keys).")
+
+    preview_id = uuid.uuid4().hex[:12]
+    (STAGED_PREVIEW_DIR / f"{preview_id}.png").write_bytes(out_bytes)
+    return {
+        "preview_id": preview_id,
+        "image_url": f"/api/tools/3d/staged-preview/{preview_id}",
+        "prompt": merged_prompt,
+        "mode": mode,
+    }
+
+
+@router.get("/staged-preview/{preview_id}")
+async def get_staged_preview(preview_id: str):
+    path = STAGED_PREVIEW_DIR / f"{preview_id}.png"
+    if not path.is_file():
+        raise HTTPException(404, "Staged preview not found")
+    return FileResponse(str(path), media_type="image/png")
+
+
+@router.post("/build-from-preview")
+async def build_3d_from_preview(req: BuildFromPreviewRequest):
+    """Stage 2 of 2-step 3D flow: send the user-approved 2D preview image straight to A40 TRELLIS."""
+    path = STAGED_PREVIEW_DIR / f"{req.preview_id}.png"
+    if not path.is_file():
+        raise HTTPException(404, "Approved preview image not found")
+    img_bytes = path.read_bytes()
+    return await _dispatch_to_trellis(
+        image_tuples=[("files", (f"{req.preview_id}.png", img_bytes, "image/png"))],
+        form_data={
+            "seed": req.seed,
+            "simplify": req.simplify,
+            "texture_size": req.texture_size,
+            "ss_steps": req.ss_steps,
+            "slat_steps": req.slat_steps,
+            "segment_parts": str(req.segment_parts).lower(),
+            "num_parts": req.num_parts,
+        },
+        model_label="Approved FLUX Preview -> TRELLIS (A40)",
+    )
+
+
 @router.post("/edit")
 async def edit_3d_model(req: Edit3DRequest):
     """Iteratively edit a previously generated 3D asset.
-    Path 1: Fetch previous studio reference image + edit via Gemini Image Edit -> A40 TRELLIS.
-    Path 2 (Fallback): LLM merges previous_prompt + edit_instruction -> Cloud FLUX -> A40 TRELLIS (same seed).
+    Priority 1: Local A40 FLUX img2img on previous reference image (preserves silhouette, $0).
+    Priority 2: Gemini Image Edit.
+    Priority 3: A40 FLUX txt2img / Cloud fallback with Vision-merged prompt.
     """
     edit_text = req.edit_instruction.strip()
     if not edit_text:
         raise HTTPException(400, "edit_instruction cannot be empty.")
 
     prev_image_bytes: Optional[bytes] = None
-    edited_bytes: Optional[bytes] = None
-    edit_mode = "merged_prompt"
-
-    # Path 1: Fetch previous studio reference image + edit in-place via Gemini Image Edit
     if req.previous_model_id:
         trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
         try:
-            async with httpx.AsyncClient(timeout=20.0) as client:
+            async with httpx.AsyncClient(timeout=15.0) as client:
                 prev_resp = await client.get(f"{trellis_url}/preview/{req.previous_model_id}/input")
                 if prev_resp.status_code != 200:
                     prev_resp = await client.get(f"{trellis_url}/preview/{req.previous_model_id}/cutout")
                 if prev_resp.status_code == 200 and len(prev_resp.content) > 1000:
                     prev_image_bytes = prev_resp.content
-                    edited_bytes = await _edit_image_with_gemini(prev_image_bytes, edit_text)
-                    if edited_bytes:
-                        edit_mode = "image_edit"
         except Exception as exc:
-            logger.warning(f"[3D Edit] Could not fetch/edit previous image ({req.previous_model_id}): {exc}")
+            logger.warning(f"[3D Edit] Could not fetch previous image ({req.previous_model_id}): {exc}")
 
-    # Ensure we always know what the previous object is (via Vision if user uploaded an image without text)
     base_prompt = (req.previous_prompt or "").strip()
     if not base_prompt and prev_image_bytes:
         base_prompt = await _describe_image_with_gemini(prev_image_bytes)
     merged_prompt = await _merge_3d_prompt(base_prompt, edit_text)
 
-    # Path 2: Fallback to cumulative merged prompt with same seed for structural continuity
+    studio_prompt = (
+        f"3D studio product render of {merged_prompt}, single isolated centered object, "
+        f"clean three-quarter front view, solid pure white background, soft even studio lighting, "
+        f"sharp geometric detail, no text, no labels, full object in frame"
+    )
+
+    edited_bytes: Optional[bytes] = None
+    edit_mode = "merged_prompt"
+
+    if prev_image_bytes:
+        edited_bytes = await _call_a40_flux_img2img(prev_image_bytes, studio_prompt, strength=0.62, seed=req.seed)
+        if edited_bytes:
+            edit_mode = "a40_flux_img2img"
+        else:
+            edited_bytes = await _edit_image_with_gemini(prev_image_bytes, edit_text)
+            if edited_bytes:
+                edit_mode = "image_edit"
+
     if not edited_bytes:
-        studio_prompt = (
-            f"3D studio product render of {merged_prompt}, single isolated centered object, "
-            f"clean three-quarter front view, solid pure white background, soft even studio lighting, "
-            f"sharp geometric detail, no text, no labels, no shadows on background, full object in frame"
-        )
-        edited_bytes = await asyncio.to_thread(fetch_from_ai_diffusion, studio_prompt, 1024, 1024)
-        if not edited_bytes:
-            raise HTTPException(
-                503,
-                "Could not synthesize edited reference image (check GOOGLE_API_KEY / HF_TOKEN / TOGETHER_API_KEY).",
-            )
+        edited_bytes = await _call_a40_flux_txt2img(studio_prompt, seed=req.seed)
+        if edited_bytes:
+            edit_mode = "a40_flux_txt2img"
+        else:
+            edited_bytes = await asyncio.to_thread(fetch_from_ai_diffusion, studio_prompt, 1024, 1024)
+            if not edited_bytes:
+                raise HTTPException(
+                    503,
+                    "Could not synthesize edited reference image (check A40 FLUX :9005 or cloud keys).",
+                )
 
     result = await _dispatch_to_trellis(
         image_tuples=[("files", ("edited_ref.png", edited_bytes, "image/png"))],

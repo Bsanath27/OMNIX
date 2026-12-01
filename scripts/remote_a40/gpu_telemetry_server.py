@@ -16,6 +16,7 @@ from fastapi import FastAPI
 app = FastAPI(title="OMNIX A40 GPU Telemetry", version="1.0.0")
 
 TRELLIS_LOCAL_URL = os.getenv("TRELLIS_LOCAL_URL", "http://127.0.0.1:9006")
+FLUX_LOCAL_URL = os.getenv("FLUX_LOCAL_URL", "http://127.0.0.1:9005")
 
 
 def query_nvidia_smi() -> Dict[str, Any]:
@@ -83,15 +84,16 @@ def query_nvidia_smi() -> Dict[str, Any]:
 async def probe_workers() -> Dict[str, Any]:
     """Check health & VRAM loaded state of on-demand OMNIX GPU workers."""
     workers: Dict[str, Any] = {}
-    try:
-        async with httpx.AsyncClient(timeout=2.0) as client:
-            r = await client.get(f"{TRELLIS_LOCAL_URL}/health")
-            if r.status_code == 200:
-                workers["trellis_3d"] = r.json()
-            else:
-                workers["trellis_3d"] = {"status": "error", "http_status": r.status_code}
-    except Exception:
-        workers["trellis_3d"] = {"status": "offline", "model_loaded": False}
+    for key, url in (("trellis_3d", TRELLIS_LOCAL_URL), ("flux_2d", FLUX_LOCAL_URL)):
+        try:
+            async with httpx.AsyncClient(timeout=2.0) as client:
+                r = await client.get(f"{url}/health")
+                if r.status_code == 200:
+                    workers[key] = r.json()
+                else:
+                    workers[key] = {"status": "error", "http_status": r.status_code}
+        except Exception:
+            workers[key] = {"status": "offline", "model_loaded": False}
     return workers
 
 

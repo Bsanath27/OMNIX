@@ -1082,6 +1082,69 @@ export async function fetchRecent3DModels(limit = 8): Promise<Recent3DModelItem[
   }
 }
 
+export interface Staged3DPreview {
+  preview_id: string;
+  image_url: string;
+  prompt: string;
+  mode: string;
+}
+
+export async function preview3DReference(params: {
+  prompt: string;
+  previousModelId?: string;
+  previousPreviewId?: string;
+  previousPrompt?: string;
+  strength?: number;
+  seed?: number;
+}): Promise<Staged3DPreview> {
+  const res = await fetch('/api/tools/3d/preview-reference', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      prompt: params.prompt,
+      previous_model_id: params.previousModelId || null,
+      previous_preview_id: params.previousPreviewId || null,
+      previous_prompt: params.previousPrompt || null,
+      strength: params.strength ?? 0.62,
+      seed: params.seed ?? 42,
+    }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Preview generation failed' }));
+    throw new Error(typeof err.detail === 'string' ? err.detail : 'Preview generation failed');
+  }
+  return res.json();
+}
+
+export async function build3DFromPreview(
+  previewId: string,
+  opts?: Generate3DOptions
+): Promise<Generate3DResponse> {
+  const res = await fetch('/api/tools/3d/build-from-preview', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      preview_id: previewId,
+      seed: opts?.seed ?? 42,
+      simplify: opts?.simplify ?? 0.7,
+      texture_size: opts?.textureSize ?? 1024,
+      ss_steps: opts?.ssSteps ?? 25,
+      slat_steps: opts?.slatSteps ?? 25,
+      segment_parts: opts?.segmentParts ?? false,
+      num_parts: opts?.numParts ?? 4,
+    }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: '3D build from preview failed' }));
+    const msg =
+      typeof err.detail === 'string'
+        ? err.detail
+        : err.detail?.message || '3D build from preview failed';
+    throw new Error(msg);
+  }
+  return res.json();
+}
+
 
 
 

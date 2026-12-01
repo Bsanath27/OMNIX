@@ -60,7 +60,9 @@ class Settings(BaseSettings):
     # Remote A40 GPU Services (via SSH tunnel — zero local Mac ML execution)
     GPU_SSH_HOST: str = "user@10.24.6.153"
     GPU_TELEMETRY_URL: str = "http://127.0.0.1:9008"
+    GPU_FLUX_ENDPOINT_URL: str = "http://127.0.0.1:9005"
     TRELLIS_ENDPOINT_URL: str = "http://127.0.0.1:9006"
+    GPU_MIN_VRAM_FLUX_MB: int = 24000
     GPU_MIN_VRAM_TRELLIS_MB: int = 12000
     GPU_MAX_UTIL_PERCENT: int = 85
     GPU_IDLE_UNLOAD_SECONDS: int = 300
