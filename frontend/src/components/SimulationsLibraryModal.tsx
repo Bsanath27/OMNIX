@@ -18,6 +18,8 @@ import {
   fetchSimulationsCatalog,
   updateProjectSimulations,
   SimulationArtifactData,
+  resolveSimulationUrl,
+  resolveSimulationThumbnail,
 } from '../api';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
@@ -35,7 +37,8 @@ const subjectColor = (s: string) =>
 
 function SimThumbnailLg({ sim }: { sim: SimulationEntry }) {
   const [err, setErr] = useState(false);
-  if (!sim.thumbnail || err) {
+  const thumbUrl = resolveSimulationThumbnail(sim);
+  if (!thumbUrl || err) {
     return (
       <div
         className={`w-full h-full flex items-center justify-center text-2xl font-bold uppercase ${subjectColor(sim.subject as string)}`}
@@ -46,7 +49,7 @@ function SimThumbnailLg({ sim }: { sim: SimulationEntry }) {
   }
   return (
     <img
-      src={`/sims/${sim.source}/${sim.thumbnail}`}
+      src={thumbUrl}
       alt={sim.title}
       className="w-full h-full object-cover"
       onError={() => setErr(true)}
@@ -136,7 +139,9 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
         (s.title_es ?? '').toLowerCase().includes(q) ||
         s.topics.some((t) => t.toLowerCase().includes(q));
       const matchesSub =
-        subjectTab === 'All' || s.subject.toLowerCase() === subjectTab.toLowerCase();
+        subjectTab === 'All' ||
+        s.subject.toLowerCase() === subjectTab.toLowerCase() ||
+        (subjectTab === 'Earth Science' && s.subject.toLowerCase() === 'earth');
       const matchesSrc =
         sourceFilter === 'All Sources' || s.source.toUpperCase() === sourceFilter;
       return matchesQ && matchesSub && matchesSrc;
@@ -396,7 +401,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                   <p className="text-[10px] text-slate-400 capitalize">{previewSim.source} · {previewSim.license}</p>
                 </div>
                 <a
-                  href={`/sims/${previewSim.source}/${previewSim.entry_point}`}
+                  href={resolveSimulationUrl(previewSim)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-[#FF5C00] transition-colors"
@@ -413,8 +418,8 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                 </button>
               </div>
 
-              {/* iframe */}
-              <div className="relative flex-1">
+              {/* Rounded stage frame for seamless PhET/external embed */}
+              <div className="relative flex-1 m-2 rounded-xl overflow-hidden border border-[#E8E2D8] dark:border-[#32302C] bg-[#0B0F19]">
                 {previewLoad === 'loading' && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 z-10 bg-[#F4F1EC] dark:bg-[#111010]">
                     <Loader2 className="w-6 h-6 animate-spin text-[#FF5C00]" />
@@ -423,9 +428,9 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                 )}
                 <iframe
                   key={previewSim.id}
-                  src={`/sims/${previewSim.source}/${previewSim.entry_point}`}
+                  src={resolveSimulationUrl(previewSim)}
                   title={previewSim.title}
-                  sandbox="allow-scripts allow-same-origin allow-forms"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-popups"
                   allow="fullscreen"
                   className="w-full h-full border-0"
                   onLoad={() => setPreviewLoad('ready')}

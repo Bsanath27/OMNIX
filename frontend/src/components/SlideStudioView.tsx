@@ -5,11 +5,13 @@ import {
   ConceptItem,
   VocabularyItem,
   updateProjectSlides,
+  exportProjectPptx,
   suggestSlideEdits,
   SuggestEditsResponse,
   refineSingleCard,
   generateSlideScript,
   compileSlideFromOutline,
+  generateAIImage,
 } from '../api';
 // @ts-ignore
 import { templateV2UiToHtml, templateV2UiToHtmlFragment } from '../lib/presenton_renderer.mjs';
@@ -57,6 +59,7 @@ import {
   Quote,
   Mic,
   GripVertical,
+  X,
 } from 'lucide-react';
 import { BarChart, Bar, Cell, ResponsiveContainer, Tooltip } from 'recharts';
 import { RightEditPanel, ActiveRightPanel } from './RightEditPanel';
@@ -420,6 +423,8 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
   const [isAIStudioOpen, setIsAIStudioOpen] = useState(false);
   const [isSpeakerNotesDrawerOpen, setIsSpeakerNotesDrawerOpen] = useState(false);
   const [isChartStudioOpen, setIsChartStudioOpen] = useState(false);
+  const [isPromptInspectorOpen, setIsPromptInspectorOpen] = useState(false);
+  const [isRegeneratingImage, setIsRegeneratingImage] = useState(false);
 
   // Slides data
   const [currentArtifact, setCurrentArtifact] = useState<Artifact | null>(initialArtifact);
@@ -433,6 +438,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
   // State for AI Refinements & Editing
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
+  const [isExporting, setIsExporting] = useState(false);
   const [isSuggesting, setIsSuggesting] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState<SuggestEditsResponse | null>(null);
   const [copilotPrompt, setCopilotPrompt] = useState('');
@@ -968,6 +974,39 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
     }
   };
 
+  // On-Demand PPTX Export
+  const handleExportPptx = async () => {
+    if (!project) return;
+    setIsExporting(true);
+    try {
+      const blob = await exportProjectPptx(project.project_id, {
+        slides: editableSlides,
+        theme: activeThemeKey,
+        project_title: project.name || 'presentation',
+      });
+      const url = window.URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      const cleanTitle = (project.name || 'presentation')
+        .replace(/[^a-zA-Z0-9_\-\s]/g, '')
+        .trim()
+        .replace(/\s+/g, '_');
+      a.download = `${cleanTitle || 'presentation'}.pptx`;
+      document.body.appendChild(a);
+      a.click();
+      window.URL.revokeObjectURL(url);
+      document.body.removeChild(a);
+    } catch (err: any) {
+      console.error('Failed to export PPTX:', err);
+      // Fallback: direct download link with backend auto-compiler
+      const targetPptx = currentArtifact?.files?.find((f) => f.endsWith('.pptx')) || 'slides/slides.pptx';
+      const fallbackUrl = `/api/projects/${project.project_id}/download/${targetPptx}`;
+      window.open(fallbackUrl, '_blank');
+    } finally {
+      setIsExporting(false);
+    }
+  };
+
   // AI Suggestion Trigger
   const handleTriggerRefinement = async (instruction: string, promptText?: string) => {
     if (!project) return;
@@ -1088,8 +1127,6 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
     );
   };
 
-  const pptxFile = currentArtifact?.files?.find((f) => f.endsWith('.pptx')) || 'slides/slides.pptx';
-
   return (
     <div className={`h-screen w-screen flex flex-col overflow-hidden select-none font-sans ${
       isDarkMode ? 'bg-[#151413] text-[#F5F2EB]' : 'bg-[#FAF7F2] text-[#18181B]'
@@ -1173,14 +1210,19 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           </button>
 
           {/* Primary Action: Download .pptx */}
-          <a
-            href={project ? `/api/projects/${project.project_id}/download/${pptxFile}` : '#'}
-            download
-            className="bg-[#FF5C00] hover:bg-[#e05200] active:scale-95 text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm shadow-orange-500/20 transition-all"
+          <button
+            onClick={handleExportPptx}
+            disabled={isExporting}
+            className="bg-[#FF5C00] hover:bg-[#e05200] active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm shadow-orange-500/20 transition-all cursor-pointer"
+            title="Compile and download high-fidelity 16:9 PowerPoint presentation"
           >
-            <Download className="w-3.5 h-3.5" />
-            <span>Download .pptx</span>
-          </a>
+            {isExporting ? (
+              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+            ) : (
+              <Download className="w-3.5 h-3.5" />
+            )}
+            <span>{isExporting ? 'Exporting PPTX...' : 'Download .pptx'}</span>
+          </button>
         </div>
       </header>
 
@@ -1590,6 +1632,21 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 <span>AI Visual</span>
               </button>
 
+              {(activeSlide?.image_url || activeSlide?.image_prompt || activeSlide?.image_query) && (
+                <button
+                  onClick={() => setIsPromptInspectorOpen(true)}
+                  className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-[#FF5C00] font-mono text-[11px] border border-orange-500/20 transition-all max-w-[210px] truncate"
+                  title={`Click to inspect & edit image prompt: ${activeSlide.image_prompt || activeSlide.image_query || activeSlide.title}`}
+                >
+                  <span className="px-1 py-0.2 rounded bg-[#FF5C00] text-white text-[9px] font-bold uppercase shrink-0">
+                    {activeSlide.image_role || 'Visual'}
+                  </span>
+                  <span className="truncate">
+                    {activeSlide.image_prompt || activeSlide.image_query || activeSlide.title}
+                  </span>
+                </button>
+              )}
+
               <div className="h-4 w-px bg-black/10 dark:bg-white/10" />
 
               <button
@@ -1943,11 +2000,13 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                   {/* Right Column: 5 cols (approx 40%) - Topic Visual Photographic Card */}
                   <div
-                    className="lg:col-span-5 relative rounded-2xl overflow-hidden border flex flex-col justify-end group shadow-lg min-h-[220px]"
+                    className="lg:col-span-5 relative rounded-2xl overflow-hidden border flex flex-col justify-between group shadow-lg min-h-[220px] cursor-pointer"
                     style={{
                       borderColor: activeTheme.cardBorder,
                       borderRadius: activeTheme.cardRadius,
                     }}
+                    onClick={() => setIsPromptInspectorOpen(true)}
+                    title="Click to view & edit AI diffusion prompt"
                   >
                     <img
                       src={resolveSlideVisual(activeSlide.image_query, activeSlide.image_url)}
@@ -1955,20 +2014,42 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                       loading="lazy"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/40" />
+
+                    {/* Top Floating Prompt & Role Pill */}
+                    <div className="relative z-10 p-2.5 flex items-center justify-between gap-1.5">
+                      <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[10px] font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider shadow-sm flex items-center gap-1">
+                        <Sparkles className="w-2.5 h-2.5" />
+                        {activeSlide.image_role || 'hero'}
+                      </span>
+                      <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[9px] font-mono text-slate-300 border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                        Click to inspect prompt
+                      </span>
+                    </div>
 
                     {/* Bottom Caption & Live Image Query Editor */}
-                    <div className="relative z-10 p-3 flex items-center justify-between gap-1.5">
-                      <div className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] text-white font-mono flex-1 min-w-0">
+                    <div
+                      className="relative z-10 p-3 flex items-center justify-between gap-1.5"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <div
+                        onClick={() => setIsPromptInspectorOpen(true)}
+                        className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] text-white font-mono flex-1 min-w-0 cursor-pointer hover:border-orange-500/40 transition"
+                        title="Click to view and edit full AI diffusion prompt"
+                      >
                         <ImageIcon className="w-3 h-3 text-[#FF5C00] shrink-0" />
-                        <input
-                          type="text"
-                          value={activeSlide.image_query || `${activeSlide.title} diagram`}
-                          onChange={(e) => handleUpdateSlideField('image_query', e.target.value)}
-                          className="bg-transparent border-none focus:outline-none text-[10px] text-white w-full truncate"
-                          title="Click to edit image search query"
-                        />
+                        <span className="truncate text-[10px] text-slate-200">
+                          {activeSlide.image_prompt || activeSlide.image_query || `${activeSlide.title} diagram`}
+                        </span>
                       </div>
+                      <button
+                        onClick={() => setIsPromptInspectorOpen(true)}
+                        className="px-2 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-[10px] font-semibold"
+                        title="View and edit image diffusion prompt"
+                      >
+                        <Sparkles className="w-3 h-3 text-[#FF5C00]" />
+                        <span>Prompt</span>
+                      </button>
                       <button
                         onClick={() => setIsAIStudioOpen(true)}
                         className="px-2 py-1 rounded-lg bg-gradient-to-r from-[#FF5C00] to-orange-600 hover:from-orange-500 hover:to-orange-600 text-white border border-orange-500/30 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-[10px] font-semibold"
@@ -1986,7 +2067,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         <span>Stock</span>
                       </button>
                       <button
-                        onClick={() => setIsAIStudioOpen(true)}
+                        onClick={() => setIsPromptInspectorOpen(true)}
                         className="p-1 rounded-lg bg-black/60 hover:bg-[#FF5C00] text-white border border-white/10 transition-colors shadow-sm shrink-0"
                         title="Regenerate / Synthesize with AI"
                       >
@@ -3078,28 +3159,52 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               {/* ── PRESENTON SMART LAYOUT: FULL-BLEED IMAGE HERO ── */}
               {activeSlide?.archetype === 'image_hero_full' && (
                 <div
-                  className="relative w-full h-[300px] rounded-3xl overflow-hidden border shadow-xl flex items-end p-6"
+                  className="relative w-full h-[300px] rounded-3xl overflow-hidden border shadow-xl flex items-end p-6 cursor-pointer group"
                   style={{ borderColor: activeTheme.cardBorder }}
+                  onClick={() => setIsPromptInspectorOpen(true)}
+                  title="Click to view & edit AI diffusion prompt"
                 >
                   <img
                     src={resolveSlideVisual(activeSlide?.image_query || activeSlide?.title, activeSlide?.image_url)}
                     alt={activeSlide?.title}
-                    className="absolute inset-0 w-full h-full object-cover"
+                    className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent" />
-                  <div className="relative z-10 w-full bg-black/60 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-white space-y-1.5">
+                  
+                  {/* Top Floating Prompt & Role Pill */}
+                  <div className="absolute top-4 inset-x-6 z-10 flex items-center justify-between">
+                    <span className="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                      <Sparkles className="w-3 h-3" />
+                      Role: {activeSlide.image_role || 'hero'}
+                    </span>
+                    <span className="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono text-slate-300 border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                      Click image to inspect prompt
+                    </span>
+                  </div>
+
+                  <div className="relative z-10 w-full bg-black/60 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-white space-y-1.5" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF5C00] text-white inline-block">
                         Visual Feature Insight
                       </span>
-                      <button
-                        onClick={() => setIsAIStudioOpen(true)}
-                        className="px-2 py-0.5 rounded-lg bg-black/60 hover:bg-[#FF5C00] text-white border border-white/20 text-[10px] font-semibold flex items-center gap-1 transition-colors"
-                        title="Open AI Image Studio"
-                      >
-                        <Sparkles className="w-3 h-3 text-[#FF5C00]" />
-                        <span>AI Studio</span>
-                      </button>
+                      <div className="flex items-center gap-1.5">
+                        <button
+                          onClick={() => setIsPromptInspectorOpen(true)}
+                          className="px-2 py-0.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 text-[10px] font-semibold flex items-center gap-1 transition-colors"
+                          title="View and edit image diffusion prompt"
+                        >
+                          <Sparkles className="w-3 h-3 text-[#FF5C00]" />
+                          <span>Prompt</span>
+                        </button>
+                        <button
+                          onClick={() => setIsAIStudioOpen(true)}
+                          className="px-2 py-0.5 rounded-lg bg-black/60 hover:bg-[#FF5C00] text-white border border-white/20 text-[10px] font-semibold flex items-center gap-1 transition-colors"
+                          title="Open AI Image Studio"
+                        >
+                          <Sparkles className="w-3 h-3 text-[#FF5C00]" />
+                          <span>AI Studio</span>
+                        </button>
+                      </div>
                     </div>
                     <div className="text-sm font-bold leading-snug">
                       {activeSlide?.cards?.[0]?.title || activeSlide?.title}
@@ -3614,6 +3719,172 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               onChangeChartType={(type) => handleUpdateSlideField('chart_type', type)}
               onClose={() => setIsChartStudioOpen(false)}
             />
+          </div>
+        </div>
+      )}
+
+      {/* ============================================================ */}
+      {/* IMAGE PROMPT & PLACEHOLDER ROLE INSPECTOR MODAL            */}
+      {/* ============================================================ */}
+      {isPromptInspectorOpen && activeSlide && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
+          <div
+            className={`relative w-full max-w-xl rounded-3xl border shadow-2xl overflow-hidden p-6 space-y-5 ${
+              isDarkMode ? 'bg-[#121316] border-white/10 text-white' : 'bg-white border-slate-200 text-slate-900'
+            }`}
+          >
+            {/* Header */}
+            <div className="flex items-center justify-between border-b pb-4 border-white/10">
+              <div className="flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[#FF5C00]">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="font-bold text-base leading-tight">Slide Visual & Diffusion Prompt</h3>
+                  <p className="text-xs text-slate-400 font-mono">
+                    Slide {currentSlideIndex + 1}: {activeSlide.title}
+                  </p>
+                </div>
+              </div>
+              <button
+                onClick={() => setIsPromptInspectorOpen(false)}
+                className="p-1.5 rounded-xl hover:bg-white/10 text-slate-400 hover:text-white transition"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Visual Preview Banner */}
+            <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black/80 flex items-center justify-center shadow-inner group">
+              {activeSlide.image_url ? (
+                <img
+                  src={activeSlide.image_url}
+                  alt={activeSlide.title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="text-center p-4 text-slate-500">
+                  <ImageIcon className="w-8 h-8 mx-auto mb-1 opacity-40 text-[#FF5C00]" />
+                  <span className="text-xs font-mono">No visual generated yet</span>
+                </div>
+              )}
+              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider">
+                Role: {activeSlide.image_role || 'hero'}
+              </div>
+            </div>
+
+            {/* Placeholder Role Selector */}
+            <div className="space-y-1.5">
+              <label className="text-xs font-mono font-semibold text-[#FF5C00] uppercase tracking-wider block">
+                Image Placeholder Role
+              </label>
+              <div className="grid grid-cols-4 gap-1.5 text-xs">
+                {[
+                  { id: 'hero', label: 'Hero', desc: 'Focal banner / title centerpiece' },
+                  { id: 'subsection', label: 'Subsection', desc: 'Process / split cutaway diagram' },
+                  { id: 'background', label: 'Background', desc: 'Ambient atmospheric texture' },
+                  { id: 'diagram_schematic', label: 'Schematic', desc: 'Labeled technical blueprint' },
+                  { id: 'comparison_split', label: 'Comparison', desc: 'Side-by-side contrast' },
+                  { id: 'worked_example', label: 'Real Example', desc: 'Lab / practical application' },
+                  { id: 'tertiary', label: 'Tertiary', desc: 'Supporting card visual' },
+                  { id: 'filler', label: 'Filler', desc: 'Abstract geometric motif' },
+                ].map((r) => {
+                  const isSelected = (activeSlide.image_role || 'hero') === r.id;
+                  return (
+                    <button
+                      key={r.id}
+                      onClick={() => handleUpdateSlideField('image_role', r.id)}
+                      className={`p-2 rounded-xl border text-center transition-all ${
+                        isSelected
+                          ? 'bg-[#FF5C00]/15 border-[#FF5C00] text-[#FF5C00] font-bold shadow-xs'
+                          : 'bg-black/20 border-white/10 text-slate-400 hover:text-white'
+                      }`}
+                      title={r.desc}
+                    >
+                      <div className="font-semibold text-xs truncate">{r.label}</div>
+                      <div className="text-[9px] opacity-70 truncate">{r.id}</div>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* Image Diffusion Prompt Editor */}
+            <div className="space-y-1.5">
+              <div className="flex items-center justify-between">
+                <label className="text-xs font-mono font-semibold text-[#FF5C00] uppercase tracking-wider">
+                  AI Diffusion Prompt
+                </label>
+                <span className="text-[10px] text-slate-400 font-mono">
+                  Synthesized via Sana Neural Diffusion
+                </span>
+              </div>
+              <textarea
+                rows={3}
+                value={activeSlide.image_prompt || activeSlide.image_query || `${activeSlide.title} scientific diagram`}
+                onChange={(e) => {
+                  handleUpdateSlideField('image_prompt', e.target.value);
+                  handleUpdateSlideField('image_query', e.target.value);
+                }}
+                className={`w-full text-xs p-3 rounded-2xl border font-mono resize-none focus:outline-none focus:ring-1 focus:ring-[#FF5C00] ${
+                  isDarkMode ? 'bg-black/40 border-white/10 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
+                }`}
+                placeholder="Enter diffusion prompt describing subject, lighting, angle, and details..."
+              />
+            </div>
+
+            {/* Modal Actions */}
+            <div className="flex items-center justify-between pt-2 border-t border-white/10">
+              <button
+                onClick={() => {
+                  setIsPromptInspectorOpen(false);
+                  setIsAIStudioOpen(true);
+                }}
+                className="px-3.5 py-2 rounded-xl border border-white/10 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5"
+              >
+                <Sparkles className="w-3.5 h-3.5 text-[#FF5C00]" />
+                Advanced AI Studio
+              </button>
+
+              <div className="flex items-center gap-2">
+                <button
+                  onClick={() => setIsPromptInspectorOpen(false)}
+                  className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white transition"
+                >
+                  Close
+                </button>
+                <button
+                  onClick={async () => {
+                    setIsRegeneratingImage(true);
+                    try {
+                      const promptToUse = activeSlide.image_prompt || activeSlide.image_query || activeSlide.title;
+                      const roleToUse = activeSlide.image_role || 'hero';
+                      const res = await generateAIImage(promptToUse, 'scientific', activeSlide.title, roleToUse);
+                      if (res && res.url) {
+                        handleUpdateSlideField('image_url', res.url);
+                        handleUpdateSlideField('image_prompt', res.prompt || promptToUse);
+                      }
+                    } catch (err: any) {
+                      alert(`Regeneration failed: ${err.message}`);
+                    } finally {
+                      setIsRegeneratingImage(false);
+                    }
+                  }}
+                  disabled={isRegeneratingImage}
+                  className="px-5 py-2 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs font-bold shadow-md shadow-orange-500/25 flex items-center gap-1.5 transition disabled:opacity-50"
+                >
+                  {isRegeneratingImage ? (
+                    <>
+                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> Synthesizing...
+                    </>
+                  ) : (
+                    <>
+                      <RefreshCw className="w-3.5 h-3.5" /> Re-prompt Visual
+                    </>
+                  )}
+                </button>
+              </div>
+            </div>
           </div>
         </div>
       )}

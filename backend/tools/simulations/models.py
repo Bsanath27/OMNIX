@@ -3,6 +3,7 @@ from __future__ import annotations
 import json
 from pathlib import Path
 from typing import List, Literal, Optional
+from urllib.parse import urlparse
 
 from pydantic import BaseModel, Field, computed_field, field_validator, model_validator
 
@@ -55,8 +56,18 @@ class SimulationEntry(BaseModel):
         return s
 
     @staticmethod
-    def _validate_safe_relative_path(v: str, field_name: str) -> str:
+    def _is_external_https_url(v: str) -> bool:
         s = v.strip()
+        if not s.startswith("https://") or any(ch.isspace() for ch in s):
+            return False
+        parsed = urlparse(s)
+        return parsed.scheme == "https" and bool(parsed.netloc)
+
+    @classmethod
+    def _validate_safe_relative_path(cls, v: str, field_name: str) -> str:
+        s = v.strip()
+        if cls._is_external_https_url(s):
+            return s
         path_part = s.split("#", 1)[0].split("?", 1)[0]
         if (
             not path_part
@@ -170,16 +181,17 @@ def validate_catalog_assets(
                 f"Simulation source directory missing for '{entry.id}': {source_dir}"
             )
 
-        rel_entry = entry.entry_point.split("#", 1)[0].split("?", 1)[0]
-        entry_file = (source_dir / rel_entry).resolve()
-        if not entry_file.is_relative_to(source_dir):
-            raise ValueError(f"entry_point escapes source directory for '{entry.id}': {entry.entry_point}")
-        if not entry_file.is_file():
-            raise FileNotFoundError(
-                f"Simulation entry_point missing on disk for '{entry.id}': {entry_file}"
-            )
+        if not SimulationEntry._is_external_https_url(entry.entry_point):
+            rel_entry = entry.entry_point.split("#", 1)[0].split("?", 1)[0]
+            entry_file = (source_dir / rel_entry).resolve()
+            if not entry_file.is_relative_to(source_dir):
+                raise ValueError(f"entry_point escapes source directory for '{entry.id}': {entry.entry_point}")
+            if not entry_file.is_file():
+                raise FileNotFoundError(
+                    f"Simulation entry_point missing on disk for '{entry.id}': {entry_file}"
+                )
 
-        if entry.thumbnail is not None:
+        if entry.thumbnail is not None and not SimulationEntry._is_external_https_url(entry.thumbnail):
             thumb_file = (source_dir / entry.thumbnail).resolve()
             if not thumb_file.is_relative_to(source_dir):
                 raise ValueError(

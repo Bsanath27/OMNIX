@@ -1,7 +1,10 @@
+import hashlib
 import json
 import logging
 from pathlib import Path
+import re
 from typing import Any, Dict, List, Optional
+import urllib.request
 from pydantic import BaseModel, Field
 
 from pptx import Presentation
@@ -277,7 +280,98 @@ THEME_PALETTES = {
         "primary": hex_to_rgb("#60A5FA"), "accent": hex_to_rgb("#38BDF8"), "highlight": hex_to_rgb("#FF5C00"),
         "text": hex_to_rgb("#F8FAFC"), "muted": hex_to_rgb("#94A3B8"),
     },
+    "edu-stem": {
+        "bg": hex_to_rgb("#FFFFFF"), "card_bg": hex_to_rgb("#F0F9FF"), "card_border": hex_to_rgb("#BAE6FD"),
+        "primary": hex_to_rgb("#0284C7"), "accent": hex_to_rgb("#0EA5E9"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#0C4A6E"), "muted": hex_to_rgb("#0284C7"),
+    },
+    "edu-whitepaper": {
+        "bg": hex_to_rgb("#F8FAFC"), "card_bg": hex_to_rgb("#FFFFFF"), "card_border": hex_to_rgb("#CBD5E1"),
+        "primary": hex_to_rgb("#1D4ED8"), "accent": hex_to_rgb("#3B82F6"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#0F172A"), "muted": hex_to_rgb("#475569"),
+    },
+    "edu-chalk": {
+        "bg": hex_to_rgb("#1A2A1A"), "card_bg": hex_to_rgb("#243824"), "card_border": hex_to_rgb("#86EFAC"),
+        "primary": hex_to_rgb("#4ADE80"), "accent": hex_to_rgb("#86EFAC"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#F0FDF4"), "muted": hex_to_rgb("#86EFAC"),
+    },
+    "dynamic": {
+        "bg": hex_to_rgb("#18181B"), "card_bg": hex_to_rgb("#27272A"), "card_border": hex_to_rgb("#F87171"),
+        "primary": hex_to_rgb("#F87171"), "accent": hex_to_rgb("#EF4444"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#E5E7EB"), "muted": hex_to_rgb("#EF4444"),
+    },
+    "executive": {
+        "bg": hex_to_rgb("#FFFFFF"), "card_bg": hex_to_rgb("#F5F3FF"), "card_border": hex_to_rgb("#7C3AED"),
+        "primary": hex_to_rgb("#7C3AED"), "accent": hex_to_rgb("#8B5CF6"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#1F2937"), "muted": hex_to_rgb("#8B5CF6"),
+    },
+    "general": {
+        "bg": hex_to_rgb("#FFFFFF"), "card_bg": hex_to_rgb("#F8FAFC"), "card_border": hex_to_rgb("#CBD5E1"),
+        "primary": hex_to_rgb("#0F172A"), "accent": hex_to_rgb("#3B82F6"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#0F172A"), "muted": hex_to_rgb("#64748B"),
+    },
+    "momentum": {
+        "bg": hex_to_rgb("#111827"), "card_bg": hex_to_rgb("#1F2937"), "card_border": hex_to_rgb("#60A5FA"),
+        "primary": hex_to_rgb("#60A5FA"), "accent": hex_to_rgb("#93C5FD"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#E5E7EB"), "muted": hex_to_rgb("#93C5FD"),
+    },
+    "nova": {
+        "bg": hex_to_rgb("#FFFFFF"), "card_bg": hex_to_rgb("#F3F4F6"), "card_border": hex_to_rgb("#312E81"),
+        "primary": hex_to_rgb("#312E81"), "accent": hex_to_rgb("#3B82F6"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#1F2937"), "muted": hex_to_rgb("#3B82F6"),
+    },
+    "pulse": {
+        "bg": hex_to_rgb("#1E1B4B"), "card_bg": hex_to_rgb("#312E81"), "card_border": hex_to_rgb("#818CF8"),
+        "primary": hex_to_rgb("#818CF8"), "accent": hex_to_rgb("#A5B4FC"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#E2E8F0"), "muted": hex_to_rgb("#A5B4FC"),
+    },
+    "signal": {
+        "bg": hex_to_rgb("#FFFBEB"), "card_bg": hex_to_rgb("#FFFFFF"), "card_border": hex_to_rgb("#EA580C"),
+        "primary": hex_to_rgb("#EA580C"), "accent": hex_to_rgb("#FB923C"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#292524"), "muted": hex_to_rgb("#FB923C"),
+    },
+    "standard": {
+        "bg": hex_to_rgb("#F0F4F8"), "card_bg": hex_to_rgb("#FFFFFF"), "card_border": hex_to_rgb("#D6E0EA"),
+        "primary": hex_to_rgb("#1E40AF"), "accent": hex_to_rgb("#3B82F6"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#1E293B"), "muted": hex_to_rgb("#64748B"),
+    },
+    "swift": {
+        "bg": hex_to_rgb("#F0F9FF"), "card_bg": hex_to_rgb("#FFFFFF"), "card_border": hex_to_rgb("#0284C7"),
+        "primary": hex_to_rgb("#0369A1"), "accent": hex_to_rgb("#38BDF8"), "highlight": hex_to_rgb("#FF5C00"),
+        "text": hex_to_rgb("#0C4A6E"), "muted": hex_to_rgb("#38BDF8"),
+    },
 }
+
+
+THEME_ALIASES: Dict[str, str] = {
+    "edu_stem": "edu-stem",
+    "edustem": "edu-stem",
+    "edu-stem": "edu-stem",
+    "edu_whitepaper": "edu-whitepaper",
+    "edu-whitepaper": "edu-whitepaper",
+    "edu_chalk": "edu-chalk",
+    "edu-chalk": "edu-chalk",
+    "academic_clean": "academic_clean",
+    "solar_obsidian": "solar_obsidian",
+    "col_blue": "col_blue",
+    "midnight_tech": "midnight_tech",
+}
+
+
+def get_theme_palette(theme_name: str) -> Dict[str, RGBColor]:
+    """Resolve theme palette with robust alias fallback and default palette guarantee."""
+    key = (theme_name or "").strip()
+    if key in THEME_PALETTES:
+        return THEME_PALETTES[key]
+    normalized = key.lower().replace(" ", "_")
+    if normalized in THEME_PALETTES:
+        return THEME_PALETTES[normalized]
+    if key.lower().replace("_", "-") in THEME_PALETTES:
+        return THEME_PALETTES[key.lower().replace("_", "-")]
+    alias = THEME_ALIASES.get(normalized) or THEME_ALIASES.get(key.lower())
+    if alias and alias in THEME_PALETTES:
+        return THEME_PALETTES[alias]
+    return THEME_PALETTES.get("col_blue", THEME_PALETTES["daktilo"])
 
 
 class SlideCard(BaseModel):
@@ -288,6 +382,8 @@ class SlideCard(BaseModel):
     isChart: Optional[bool] = False
     chartData: Optional[List[Dict[str, Any]]] = None
     image_url: Optional[str] = None
+    image_prompt: Optional[str] = None
+    image_role: Optional[str] = None
 
 
 class SlideContent(BaseModel):
@@ -301,6 +397,10 @@ class SlideContent(BaseModel):
     grounding: Optional[GroundingRef] = None
     image_query: Optional[str] = None
     image_url: Optional[str] = None
+    image_role: Optional[str] = "hero"  # "hero", "subsection", "background", "tertiary", "filler"
+    image_prompt: Optional[str] = None
+    background_image_url: Optional[str] = None
+    background_image_prompt: Optional[str] = None
     chart_data: Optional[List[Dict[str, Any]]] = None
     html_content: Optional[str] = None
     template_layout_id: Optional[str] = None
@@ -580,6 +680,84 @@ def populate_card_text(
             p.alignment = align
 
 
+def resolve_slide_image_file(slide_data: SlideContent) -> Optional[Path]:
+    """Resolve, download, or generate an image file for embedding into PowerPoint slide."""
+    cache_dir = settings.ROOT_DIR / "output" / "image_cache"
+    cache_dir.mkdir(parents=True, exist_ok=True)
+
+    # Candidates from slide fields
+    img_candidates = [
+        slide_data.image_url,
+        slide_data.background_image_url,
+    ]
+    if slide_data.cards:
+        for c in slide_data.cards:
+            if getattr(c, "image_url", None):
+                img_candidates.append(c.image_url)
+
+    for cand_url in img_candidates:
+        if not cand_url or not isinstance(cand_url, str):
+            continue
+        cleaned = cand_url.strip()
+        if not cleaned:
+            continue
+
+        # 1. Local filesystem path
+        if not cleaned.startswith("http://") and not cleaned.startswith("https://"):
+            local_p = Path(cleaned)
+            if local_p.exists() and local_p.is_file():
+                return local_p
+            if "/static/images/" in cleaned:
+                fname = cleaned.split("/static/images/")[-1].split("?")[0]
+                target = cache_dir / fname
+                if target.exists() and target.is_file():
+                    return target
+
+        # 2. Remote HTTP/HTTPS URL
+        if cleaned.startswith("http://") or cleaned.startswith("https://"):
+            if "/static/images/" in cleaned:
+                fname = cleaned.split("/static/images/")[-1].split("?")[0]
+                target = cache_dir / fname
+                if target.exists() and target.is_file():
+                    return target
+
+            url_hash = hashlib.md5(cleaned.encode("utf-8")).hexdigest()
+            ext = ".jpg"
+            if ".png" in cleaned.lower():
+                ext = ".png"
+            cached_file = cache_dir / f"remote_{url_hash}{ext}"
+            if cached_file.exists() and cached_file.stat().st_size > 1000:
+                return cached_file
+            try:
+                req = urllib.request.Request(
+                    cleaned,
+                    headers={"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"}
+                )
+                with urllib.request.urlopen(req, timeout=8) as resp:
+                    data = resp.read()
+                    if len(data) > 1000:
+                        with open(cached_file, "wb") as f:
+                            f.write(data)
+                        return cached_file
+            except Exception as e:
+                logger.debug(f"Could not download remote slide image {cleaned}: {e}")
+
+    # 3. Fallback: Neural Diffusion / Procedural Generator via image_service
+    q_str = slide_data.image_query or slide_data.title
+    if q_str:
+        try:
+            from backend.tools.slides.image_service import resolve_image
+            role = slide_data.image_role or ("hero" if slide_data.archetype in ("hero_title", "hero_stat", "hero_visual_split") else "subsection")
+            res = resolve_image(q_str, slide_data.title, role=role, prompt=slide_data.image_prompt)
+            cand = Path(res["file_path"])
+            if cand.exists() and cand.is_file():
+                return cand
+        except Exception as e:
+            logger.debug(f"Image resolve error in PPTX compiler: {e}")
+
+    return None
+
+
 def build_presentation_file(slides: List[SlideContent], theme_name: str, output_path: Path) -> None:
     """Deterministic high-fidelity OpenXML PowerPoint compiler matching Presenton archetypes."""
     prs = Presentation()
@@ -587,7 +765,7 @@ def build_presentation_file(slides: List[SlideContent], theme_name: str, output_
     prs.slide_width = Inches(13.33)
     prs.slide_height = Inches(7.5)
 
-    palette = THEME_PALETTES.get(theme_name, THEME_PALETTES.get("col_blue", THEME_PALETTES["daktilo"]))
+    palette = get_theme_palette(theme_name)
     blank_layout = prs.slide_layouts[6]
 
     for slide_data in slides:
@@ -654,7 +832,7 @@ def build_presentation_file(slides: List[SlideContent], theme_name: str, output_
                 p_stat.alignment = PP_ALIGN.CENTER
 
         # ── 2. EDITORIAL QUOTE ARCHETYPE ──
-        elif archetype == "editorial_quote":
+        elif archetype in ("editorial_quote", "portrait_quote"):
             quote_box = add_card_box(
                 slide, Inches(1.5), Inches(1.5), Inches(10.33), Inches(4.8),
                 palette["card_bg"], palette["card_border"], Pt(2)
@@ -722,7 +900,7 @@ def build_presentation_file(slides: List[SlideContent], theme_name: str, output_
                 p_sub.space_before = Pt(2)
 
             # ── 4. BEFORE / AFTER OR PROS / CONS ARCHETYPE ──
-            if archetype in ("before_after", "pros_cons"):
+            if archetype in ("before_after", "pros_cons", "comparison_split", "split_comparison"):
                 col_width = Inches(5.65)
                 gap = Inches(0.43)
                 left_col = Inches(0.8)
@@ -743,7 +921,7 @@ def build_presentation_file(slides: List[SlideContent], theme_name: str, output_
                 populate_card_text(shape_right, c_right, palette, title_size=Pt(20))
 
             # ── 5. TIMELINE / SEQUENCE STEPS ARCHETYPE ──
-            elif archetype in ("timeline", "sequence_steps"):
+            elif archetype in ("timeline", "sequence_steps", "timeline_milestone"):
                 track = slide.shapes.add_shape(MSO_SHAPE.RECTANGLE, Inches(1.0), Inches(2.35), Inches(11.33), Inches(0.08))
                 track.fill.solid()
                 track.fill.fore_color.rgb = palette["accent"]
@@ -808,8 +986,8 @@ def build_presentation_file(slides: List[SlideContent], theme_name: str, output_
                     populate_card_text(shape, card, palette, title_size=Pt(16), body_size=Pt(11))
 
             # ── 9. STATS GRID / STAT CALLOUT ARCHETYPE ──
-            elif archetype in ("stats_grid", "stat_callout"):
-                if archetype == "stat_callout" and len(cards) >= 2:
+            elif archetype in ("stats_grid", "stat_callout", "infographic_stat"):
+                if archetype in ("stat_callout", "infographic_stat") and len(cards) >= 2:
                     shape_hero = add_card_box(slide, Inches(0.8), Inches(2.0), Inches(5.0), Inches(4.8), palette["card_bg"], palette["highlight"], Pt(2))
                     populate_card_text(shape_hero, cards[0], palette, stat_first=True, stat_size=Pt(48))
 
@@ -830,30 +1008,13 @@ def build_presentation_file(slides: List[SlideContent], theme_name: str, output_
                         populate_card_text(shape, card, palette, stat_first=True, stat_size=Pt(40))
 
             # ── 10. HERO VISUAL SPLIT / CHART DATA ARCHETYPE ──
-            elif archetype in ("hero_visual_split", "chart_data"):
+            elif archetype in ("hero_visual_split", "chart_data", "diagram_schematic", "worked_example"):
                 left_shape = add_card_box(slide, Inches(0.8), Inches(2.0), Inches(6.8), Inches(4.8), palette["card_bg"], palette["card_border"])
                 c_main = cards[0] if cards else SlideCard(title="Core Synthesis", body="Structured explanation with quantitative or photographic grounding.")
                 populate_card_text(left_shape, c_main, palette, title_size=Pt(20), body_size=Pt(13))
 
-                # Check for cached or resolvable local picture
-                img_file = None
-                if slide_data.image_url and "/static/images/" in slide_data.image_url:
-                    img_filename = slide_data.image_url.split("/static/images/")[-1].split("?")[0]
-                    cand = settings.ROOT_DIR / "output" / "image_cache" / img_filename
-                    if cand.exists():
-                        img_file = cand
-
-                if not img_file and (slide_data.image_query or archetype == "hero_visual_split"):
-                    try:
-                        from backend.tools.slides.image_service import resolve_image
-                        q_str = slide_data.image_query or slide_data.title
-                        res = resolve_image(q_str, slide_data.title)
-                        cand = Path(res["file_path"])
-                        if cand.exists():
-                            img_file = cand
-                    except Exception as e:
-                        logger.debug(f"Image resolve error in PPTX compiler: {e}")
-
+                # Resolve local, remote, or generated diagram image
+                img_file = resolve_slide_image_file(slide_data)
                 picture_added = False
                 if img_file and img_file.exists():
                     try:
@@ -1009,6 +1170,13 @@ class SlideTool(BaseTool):
         slides: List[SlideContent] = []
         topic = brief.topic or (outline.get("title") if outline else "Lesson Presentation")
 
+        bg_res = None
+        try:
+            from backend.tools.slides.image_service import resolve_image
+            bg_res = resolve_image(f"{topic} atmospheric background", topic, role="background")
+        except Exception as e:
+            logger.debug(f"Background image notice: {e}")
+
         slides.append(SlideContent(
             slide_number=1,
             title=topic,
@@ -1025,7 +1193,10 @@ class SlideTool(BaseTool):
                 "Source-Grounded Classroom Learning Module"
             ],
             speaker_notes="Welcome students to today's session. Introduce the overarching chapter goal and connect it to prior knowledge.",
-            grounding=None
+            grounding=None,
+            image_role="background",
+            background_image_url=bg_res.get("url") if bg_res else None,
+            background_image_prompt=bg_res.get("prompt") if bg_res else None,
         ))
 
         objectives = outline.get("learning_objectives", []) if outline else []
@@ -1068,6 +1239,23 @@ class SlideTool(BaseTool):
                 c_name = c.get("concept", f"Concept {idx + 1}")
                 c_expl = c.get("explanation", "")
 
+                is_visual = (idx in (0, 1))
+                arch = "hero_visual_split" if is_visual else "card_grid_3"
+                img_url = None
+                img_query = None
+                img_prompt = None
+                img_role = "hero" if idx == 0 else "subsection"
+
+                if is_visual:
+                    img_query = f"{c_name} scientific diagram"
+                    try:
+                        from backend.tools.slides.image_service import resolve_image
+                        img_res = resolve_image(img_query, c_name, role=img_role)
+                        img_url = img_res.get("url")
+                        img_prompt = img_res.get("prompt")
+                    except Exception as e:
+                        logger.warning(f"Could not resolve image for slide: {e}")
+
                 slide_cards = [
                     SlideCard(badge="Definition", title="Core Principle", body=c_expl[:180]),
                     SlideCard(badge="Application", title="Classroom Context", body=f"Examine practical implications and analytical methods for {c_name}."),
@@ -1078,16 +1266,34 @@ class SlideTool(BaseTool):
                     slide_number=slide_num,
                     title=c_name,
                     subtitle=f"Section grounded in {g_ref.passage_id}" if g_ref else "In-depth Concept Exploration",
-                    archetype="card_grid_3",
+                    archetype=arch,
                     cards=slide_cards,
                     bullets=[c_expl, f"Targeted for {brief.grade_level} comprehension"],
                     speaker_notes=f"Deep-dive discussion on {c_name}. Prompt students for real-world analogies.{notes_citation}",
-                    grounding=g_ref
+                    grounding=g_ref,
+                    image_query=img_query,
+                    image_url=img_url,
+                    image_role=img_role if is_visual else None,
+                    image_prompt=img_prompt if is_visual else None,
                 ))
         else:
             for idx, (pid, text) in enumerate(passage_items[:brief.num_slides - 3]):
                 slide_num = len(slides) + 1
                 g_ref = GroundingRef(passage_id=pid, quote=text[:60].strip())
+
+                is_visual = (idx == 0)
+                arch = "hero_visual_split" if is_visual else "card_grid_3"
+                img_url = None
+                img_query = None
+
+                if is_visual:
+                    img_query = f"{topic} mechanism"
+                    try:
+                        from backend.tools.slides.image_service import resolve_image
+                        img_res = resolve_image(img_query, topic)
+                        img_url = img_res.get("url")
+                    except Exception as e:
+                        logger.warning(f"Could not resolve image for slide: {e}")
 
                 slide_cards = [
                     SlideCard(badge="Curriculum Excerpt", title=f"Source [{pid}]", body=text[:160].strip()),
@@ -1099,11 +1305,13 @@ class SlideTool(BaseTool):
                     slide_number=slide_num,
                     title=f"Core Concept {idx + 1}",
                     subtitle=f"Curriculum Section Grounded in {pid}",
-                    archetype="card_grid_3",
+                    archetype=arch,
                     cards=slide_cards,
                     bullets=[text[:160].strip(), f"Passage grounding: [{pid}]"],
                     speaker_notes=f"Discuss {pid}: {text[:120]}... [Ref: {pid}]",
-                    grounding=g_ref
+                    grounding=g_ref,
+                    image_query=img_query,
+                    image_url=img_url,
                 ))
 
         slides.append(SlideContent(

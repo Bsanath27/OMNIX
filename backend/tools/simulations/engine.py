@@ -480,7 +480,12 @@ class SimulationTool(BaseTool):
             tool_name=self.name,
             project_id=ctx.project_id,
             status=ArtifactStatus.NEEDS_REVIEW,
-            files=[f"/sims/{sim.source}/{sim.entry_point}" for sim in result.simulations],
+            files=[
+                sim.entry_point
+                if sim.entry_point.startswith("https://")
+                else f"/sims/{sim.source}/{sim.entry_point}"
+                for sim in result.simulations
+            ],
             source_data={
                 "title": display_title,
                 "simulations": [sim.model_dump() for sim in result.simulations],

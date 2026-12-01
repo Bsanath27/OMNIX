@@ -192,7 +192,7 @@ def test_empty_non_matching_and_max_results():
     matcher = SimulationMatcher()
 
     assert matcher.match(SimulationBrief(topic="", subject="Physics")).simulations == []
-    assert matcher.match(SimulationBrief(topic="pendulums", subject="Physics")).simulations == []
+    assert matcher.match(SimulationBrief(topic="xyznonexistenttopic", subject="Physics")).simulations == []
     assert matcher.match(SimulationBrief(topic="Medieval Poetry", subject="Physics")).simulations == []
     assert (
         matcher.match(

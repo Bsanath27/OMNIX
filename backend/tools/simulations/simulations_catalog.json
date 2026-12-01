@@ -6922,7 +6922,1417 @@
       ],
       "tech": "HTML5 Canvas",
       "license": "MIT"
+    },
+    {
+      "id": "phet:forces-and-motion-basics",
+      "source": "phet",
+      "title": "Forces and Motion: Basics",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "force",
+        "motion",
+        "friction",
+        "newton",
+        "net force",
+        "acceleration",
+        "inertia",
+        "tug of war"
+      ],
+      "grade_levels": [
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:projectile-motion",
+      "source": "phet",
+      "title": "Projectile Motion",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "projectile",
+        "trajectory",
+        "kinematics",
+        "parabola",
+        "velocity",
+        "gravity",
+        "air resistance",
+        "range"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/projectile-motion/latest/projectile-motion-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:pendulum-lab",
+      "source": "phet",
+      "title": "Pendulum Lab",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "pendulum",
+        "simple harmonic motion",
+        "oscillation",
+        "period",
+        "frequency",
+        "gravity",
+        "energy conservation"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/pendulum-lab/latest/pendulum-lab-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:energy-skate-park",
+      "source": "phet",
+      "title": "Energy Skate Park",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "kinetic energy",
+        "potential energy",
+        "conservation of energy",
+        "mechanical energy",
+        "friction",
+        "thermal energy"
+      ],
+      "grade_levels": [
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/energy-skate-park/latest/energy-skate-park-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:gravity-and-orbits",
+      "source": "phet",
+      "title": "Gravity and Orbits",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "gravity",
+        "orbit",
+        "satellite",
+        "planet",
+        "kepler",
+        "centripetal force",
+        "newton",
+        "astrophysics"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/gravity-and-orbits/latest/gravity-and-orbits-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:hookes-law",
+      "source": "phet",
+      "title": "Hooke's Law",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "hookes law",
+        "spring",
+        "elasticity",
+        "spring constant",
+        "potential energy",
+        "force",
+        "displacement"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/hookes-law/latest/hookes-law-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:wave-on-a-string",
+      "source": "phet",
+      "title": "Wave on a String",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "waves",
+        "transverse wave",
+        "amplitude",
+        "frequency",
+        "wavelength",
+        "damping",
+        "reflection",
+        "standing wave"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/wave-on-a-string/latest/wave-on-a-string-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:wave-interference",
+      "source": "phet",
+      "title": "Wave Interference",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "wave interference",
+        "diffraction",
+        "double slit",
+        "sound",
+        "light",
+        "water waves",
+        "superposition"
+      ],
+      "grade_levels": [
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/wave-interference/latest/wave-interference-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:bending-light",
+      "source": "phet",
+      "title": "Bending Light",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "refraction",
+        "reflection",
+        "snells law",
+        "optics",
+        "prism",
+        "index of refraction",
+        "total internal reflection"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/bending-light/latest/bending-light_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/bending-light/latest/bending-light-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:geometric-optics",
+      "source": "phet",
+      "title": "Geometric Optics",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "optics",
+        "convex lens",
+        "concave lens",
+        "mirror",
+        "focal length",
+        "ray diagram",
+        "real image",
+        "virtual image"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/geometric-optics/latest/geometric-optics-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:circuit-construction-kit-dc",
+      "source": "phet",
+      "title": "Circuit Construction Kit: DC",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "electric circuit",
+        "dc circuit",
+        "resistor",
+        "battery",
+        "current",
+        "voltage",
+        "series",
+        "parallel",
+        "kirchhoff"
+      ],
+      "grade_levels": [
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/circuit-construction-kit-dc/latest/circuit-construction-kit-dc-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:faradays-law",
+      "source": "phet",
+      "title": "Faraday's Law",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "faradays law",
+        "electromagnetic induction",
+        "magnetic flux",
+        "magnet",
+        "coil",
+        "induced emf",
+        "generator"
+      ],
+      "grade_levels": [
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/faradays-law/latest/faradays-law-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:ohms-law",
+      "source": "phet",
+      "title": "Ohm's Law",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "ohms law",
+        "voltage",
+        "current",
+        "resistance",
+        "circuit",
+        "electricity"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/ohms-law/latest/ohms-law-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:charges-and-fields",
+      "source": "phet",
+      "title": "Charges and Fields",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "electric field",
+        "electrostatics",
+        "point charge",
+        "equipotential",
+        "voltage",
+        "coulomb",
+        "dipole"
+      ],
+      "grade_levels": [
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/charges-and-fields/latest/charges-and-fields-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:gas-properties",
+      "source": "phet",
+      "title": "Gas Properties",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "ideal gas law",
+        "pressure",
+        "temperature",
+        "volume",
+        "kinetic molecular theory",
+        "thermodynamics",
+        "diffusion"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/gas-properties/latest/gas-properties-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:states-of-matter",
+      "source": "phet",
+      "title": "States of Matter",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "states of matter",
+        "solid",
+        "liquid",
+        "gas",
+        "phase change",
+        "thermodynamics",
+        "intermolecular forces"
+      ],
+      "grade_levels": [
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/states-of-matter/latest/states-of-matter-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:blackbody-spectrum",
+      "source": "phet",
+      "title": "Blackbody Spectrum",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "blackbody radiation",
+        "planck",
+        "wiens law",
+        "thermal radiation",
+        "wavelength",
+        "temperature",
+        "quantum"
+      ],
+      "grade_levels": [
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/blackbody-spectrum/latest/blackbody-spectrum_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/blackbody-spectrum/latest/blackbody-spectrum-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:photoelectric-effect",
+      "source": "phet",
+      "title": "Photoelectric Effect",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "photoelectric effect",
+        "photon",
+        "work function",
+        "quantum mechanics",
+        "threshold frequency",
+        "stopping potential"
+      ],
+      "grade_levels": [
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/photoelectric-effect/latest/photoelectric-effect_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/photoelectric-effect/latest/photoelectric-effect-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:sound-waves",
+      "source": "phet",
+      "title": "Sound Waves",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "sound",
+        "acoustics",
+        "frequency",
+        "amplitude",
+        "longitudinal wave",
+        "interference",
+        "pitch"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/sound-waves/latest/sound-waves-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:buoyancy",
+      "source": "phet",
+      "title": "Buoyancy",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "buoyancy",
+        "archimedes principle",
+        "density",
+        "fluid mechanics",
+        "floating",
+        "sinking",
+        "displacement"
+      ],
+      "grade_levels": [
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/buoyancy/latest/buoyancy_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/buoyancy/latest/buoyancy-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:friction",
+      "source": "phet",
+      "title": "Friction",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "friction",
+        "thermal energy",
+        "kinetic energy",
+        "atoms",
+        "heat",
+        "surface"
+      ],
+      "grade_levels": [
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/friction/latest/friction_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/friction/latest/friction-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:coulombs-law",
+      "source": "phet",
+      "title": "Coulomb's Law",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "coulombs law",
+        "electrostatic force",
+        "charge",
+        "inverse square law",
+        "electrostatics"
+      ],
+      "grade_levels": [
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/coulombs-law/latest/coulombs-law-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:keplers-laws",
+      "source": "phet",
+      "title": "Kepler's Laws",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "keplers laws",
+        "orbital mechanics",
+        "ellipse",
+        "eccentricity",
+        "orbital period",
+        "gravitation"
+      ],
+      "grade_levels": [
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/keplers-laws/latest/keplers-laws_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/keplers-laws/latest/keplers-laws-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:build-an-atom",
+      "source": "phet",
+      "title": "Build an Atom",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "atom",
+        "proton",
+        "neutron",
+        "electron",
+        "atomic number",
+        "mass number",
+        "isotope",
+        "ion",
+        "periodic table"
+      ],
+      "grade_levels": [
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:balancing-chemical-equations",
+      "source": "phet",
+      "title": "Balancing Chemical Equations",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "chemical equation",
+        "balancing equations",
+        "stoichiometry",
+        "conservation of mass",
+        "reactants",
+        "products"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/balancing-chemical-equations/latest/balancing-chemical-equations-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:acid-base-solutions",
+      "source": "phet",
+      "title": "Acid-Base Solutions",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "acid",
+        "base",
+        "ph",
+        "strong acid",
+        "weak acid",
+        "equilibrium",
+        "hydronium",
+        "hydroxide"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/acid-base-solutions/latest/acid-base-solutions-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:ph-scale",
+      "source": "phet",
+      "title": "pH Scale",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "ph scale",
+        "acidity",
+        "basicity",
+        "logarithm",
+        "hydronium",
+        "concentration",
+        "neutralization"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/ph-scale/latest/ph-scale-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:molarity",
+      "source": "phet",
+      "title": "Molarity",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "molarity",
+        "concentration",
+        "moles",
+        "solution",
+        "solute",
+        "solvent",
+        "dilution"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/molarity/latest/molarity_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/molarity/latest/molarity-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:reactants-products-and-leftovers",
+      "source": "phet",
+      "title": "Reactants, Products and Leftovers",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "limiting reactant",
+        "excess reactant",
+        "stoichiometry",
+        "chemical reaction",
+        "yield"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/reactants-products-and-leftovers/latest/reactants-products-and-leftovers-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:molecule-shapes",
+      "source": "phet",
+      "title": "Molecule Shapes",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "vsepr",
+        "molecular geometry",
+        "bond angle",
+        "lone pair",
+        "chemical bonding",
+        "tetrahedral",
+        "trigonal planar"
+      ],
+      "grade_levels": [
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/molecule-shapes/latest/molecule-shapes-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:isotopes-and-atomic-mass",
+      "source": "phet",
+      "title": "Isotopes and Atomic Mass",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "isotope",
+        "atomic mass",
+        "abundance",
+        "neutron",
+        "nucleus",
+        "periodic table"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/isotopes-and-atomic-mass/latest/isotopes-and-atomic-mass-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:diffusion",
+      "source": "phet",
+      "title": "Diffusion",
+      "title_es": null,
+      "subject": "chemistry",
+      "topics": [
+        "diffusion",
+        "kinetic theory",
+        "concentration gradient",
+        "particle motion",
+        "temperature",
+        "mass"
+      ],
+      "grade_levels": [
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/diffusion/latest/diffusion_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/diffusion/latest/diffusion-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:graphing-lines",
+      "source": "phet",
+      "title": "Graphing Lines",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "linear equation",
+        "slope",
+        "y-intercept",
+        "point-slope",
+        "slope-intercept",
+        "coordinate plane"
+      ],
+      "grade_levels": [
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/graphing-lines/latest/graphing-lines_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/graphing-lines/latest/graphing-lines-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:graphing-quadratics",
+      "source": "phet",
+      "title": "Graphing Quadratics",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "quadratic function",
+        "parabola",
+        "vertex",
+        "axis of symmetry",
+        "roots",
+        "focus",
+        "directrix"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/graphing-quadratics/latest/graphing-quadratics_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/graphing-quadratics/latest/graphing-quadratics-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:calculus-grapher",
+      "source": "phet",
+      "title": "Calculus Grapher",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "calculus",
+        "derivative",
+        "integral",
+        "slope of tangent",
+        "area under curve",
+        "antiderivative"
+      ],
+      "grade_levels": [
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/calculus-grapher/latest/calculus-grapher-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:vector-addition",
+      "source": "phet",
+      "title": "Vector Addition",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "vectors",
+        "vector addition",
+        "magnitude",
+        "direction",
+        "components",
+        "resultant",
+        "trigonometry"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/vector-addition/latest/vector-addition-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:function-builder",
+      "source": "phet",
+      "title": "Function Builder",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "functions",
+        "input output",
+        "domain",
+        "range",
+        "linear function",
+        "inverse function"
+      ],
+      "grade_levels": [
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/function-builder/latest/function-builder_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/function-builder/latest/function-builder-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:area-model-algebra",
+      "source": "phet",
+      "title": "Area Model Algebra",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "algebra",
+        "polynomial multiplication",
+        "factoring",
+        "distributive property",
+        "binomials",
+        "area model"
+      ],
+      "grade_levels": [
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/area-model-algebra/latest/area-model-algebra_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/area-model-algebra/latest/area-model-algebra-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:equality-explorer",
+      "source": "phet",
+      "title": "Equality Explorer",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "linear equations",
+        "algebra",
+        "balance",
+        "variables",
+        "inequalities",
+        "solving equations"
+      ],
+      "grade_levels": [
+        "Grade 6",
+        "Grade 7",
+        "Grade 8",
+        "Grade 9"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/equality-explorer/latest/equality-explorer_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/equality-explorer/latest/equality-explorer-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:plinko-probability",
+      "source": "phet",
+      "title": "Plinko Probability",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "probability",
+        "binomial distribution",
+        "statistics",
+        "histogram",
+        "expected value",
+        "pascals triangle"
+      ],
+      "grade_levels": [
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/plinko-probability/latest/plinko-probability-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:trig-tour",
+      "source": "phet",
+      "title": "Trig Tour",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "trigonometry",
+        "unit circle",
+        "sine",
+        "cosine",
+        "tangent",
+        "radians",
+        "degrees"
+      ],
+      "grade_levels": [
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/trig-tour/latest/trig-tour-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:curve-fitting",
+      "source": "phet",
+      "title": "Curve Fitting",
+      "title_es": null,
+      "subject": "mathematics",
+      "topics": [
+        "regression",
+        "least squares",
+        "polynomial fit",
+        "chi squared",
+        "data analysis",
+        "statistics"
+      ],
+      "grade_levels": [
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/curve-fitting/latest/curve-fitting-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:greenhouse-effect",
+      "source": "phet",
+      "title": "Greenhouse Effect",
+      "title_es": null,
+      "subject": "earth",
+      "topics": [
+        "greenhouse effect",
+        "climate change",
+        "infrared radiation",
+        "photons",
+        "atmosphere",
+        "carbon dioxide",
+        "global warming"
+      ],
+      "grade_levels": [
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/greenhouse-effect/latest/greenhouse-effect-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:natural-selection",
+      "source": "phet",
+      "title": "Natural Selection",
+      "title_es": null,
+      "subject": "biology",
+      "topics": [
+        "natural selection",
+        "evolution",
+        "genetics",
+        "mutation",
+        "adaptation",
+        "population",
+        "dominant recessive"
+      ],
+      "grade_levels": [
+        "Grade 7",
+        "Grade 8",
+        "Grade 9",
+        "Grade 10",
+        "Grade 11"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/natural-selection/latest/natural-selection-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:gene-expression-essentials",
+      "source": "phet",
+      "title": "Gene Expression Essentials",
+      "title_es": null,
+      "subject": "biology",
+      "topics": [
+        "gene expression",
+        "transcription",
+        "translation",
+        "mrna",
+        "ribosome",
+        "protein synthesis",
+        "dna"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/gene-expression-essentials/latest/gene-expression-essentials-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
+    },
+    {
+      "id": "phet:neuron",
+      "source": "phet",
+      "title": "Neuron",
+      "title_es": null,
+      "subject": "biology",
+      "topics": [
+        "neuron",
+        "action potential",
+        "membrane potential",
+        "sodium potassium",
+        "axon",
+        "neurobiology",
+        "ion channels"
+      ],
+      "grade_levels": [
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "https://phet.colorado.edu/sims/html/neuron/latest/neuron_en.html",
+      "thumbnail": "https://phet.colorado.edu/sims/html/neuron/latest/neuron-600.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / Scenery",
+      "license": "CC-BY 4.0"
     }
   ],
-  "total": 123
+  "total": 169
 }

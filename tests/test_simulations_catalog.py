@@ -59,6 +59,7 @@ def test_catalog_schema_counts_and_unique_ids():
 
     assert by_source.get("macedonia") == 115
     assert by_source.get("learn-math") == 8
+    assert by_source.get("phet") == 46
     assert subjects_seen == allowed_subjects
 
 
@@ -70,12 +71,13 @@ def test_catalog_assets_exist_on_disk():
 
     for entry in catalog.simulations:
         source_dir = (settings.SIMS_DIR / entry.source).resolve()
-        rel_entry = entry.entry_point.split("#", 1)[0]
-        entry_file = (source_dir / rel_entry).resolve()
-        assert entry_file.is_relative_to(source_dir)
-        assert entry_file.is_file(), f"Missing entry_point for {entry.id}: {entry_file}"
+        if not entry.entry_point.startswith("https://"):
+            rel_entry = entry.entry_point.split("#", 1)[0]
+            entry_file = (source_dir / rel_entry).resolve()
+            assert entry_file.is_relative_to(source_dir)
+            assert entry_file.is_file(), f"Missing entry_point for {entry.id}: {entry_file}"
 
-        if entry.thumbnail is not None:
+        if entry.thumbnail is not None and not entry.thumbnail.startswith("https://"):
             thumb_file = (source_dir / entry.thumbnail).resolve()
             assert thumb_file.is_relative_to(source_dir)
             assert thumb_file.is_file(), f"Missing thumbnail for {entry.id}: {thumb_file}"
@@ -185,8 +187,8 @@ def test_catalog_api_unfiltered_and_filters():
     res_math = client.get("/api/simulations/catalog", params={"subject": "mathematics"})
     assert res_math.status_code == 200
     math_data = res_math.json()
-    assert math_data["total"] == 8
-    assert all(s["source"] == "learn-math" and s["subject"] == "mathematics" for s in math_data["simulations"])
+    assert math_data["total"] == 18
+    assert all(s["source"] in {"learn-math", "phet"} and s["subject"] == "mathematics" for s in math_data["simulations"])
 
     res_chem = client.get("/api/simulations/catalog", params={"subject": "chemistry"})
     assert res_chem.status_code == 200

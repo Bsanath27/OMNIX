@@ -18,6 +18,8 @@ import {
   SimulationArtifactData,
   Artifact,
   updateProjectSimulations,
+  resolveSimulationUrl,
+  resolveSimulationThumbnail,
 } from '../api';
 
 // ── Subject colours ──────────────────────────────────────────────────────────
@@ -34,7 +36,8 @@ const subjectColor = (s: string) =>
 // ── Thumbnail helper ─────────────────────────────────────────────────────────
 function SimThumbnail({ sim }: { sim: SimulationEntry }) {
   const [err, setErr] = useState(false);
-  if (!sim.thumbnail || err) {
+  const thumbUrl = resolveSimulationThumbnail(sim);
+  if (!thumbUrl || err) {
     return (
       <div
         className={`w-10 h-10 rounded-lg flex items-center justify-center text-xs font-bold uppercase shrink-0 ${subjectColor(sim.subject as string)}`}
@@ -45,9 +48,9 @@ function SimThumbnail({ sim }: { sim: SimulationEntry }) {
   }
   return (
     <img
-      src={`/sims/${sim.source}/${sim.thumbnail}`}
+      src={thumbUrl}
       alt={sim.title}
-      className="w-10 h-10 rounded-lg object-cover shrink-0 border border-slate-200 dark:border-slate-700"
+      className="w-10 h-10 rounded-lg object-cover shrink-0 border border-slate-200 dark:border-slate-700 bg-slate-900"
       onError={() => setErr(true)}
     />
   );
@@ -297,11 +300,14 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
         <main className="flex-1 flex flex-col overflow-hidden bg-[#F4F1EC] dark:bg-[#111010]">
           {activeSim ? (
             <>
-              <div className="relative flex-1">
+              {/* Rounded lab stage container avoids edge/chrome clash with external sims like PhET */}
+              <div className="relative flex-1 m-2 sm:m-3 rounded-xl overflow-hidden border border-[#E8E2D8] dark:border-[#32302C] shadow-sm bg-[#0B0F19]">
                 {iframeState === 'loading' && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#F4F1EC] dark:bg-[#111010] z-10">
                     <Loader2 className="w-8 h-8 text-[#FF5C00] animate-spin" />
-                    <p className="text-sm text-slate-500">Loading simulation…</p>
+                    <p className="text-sm text-slate-500">
+                      Loading {activeSim.source === 'phet' ? 'PhET Interactive Simulation' : 'simulation'}…
+                    </p>
                   </div>
                 )}
                 {iframeState === 'error' && (
@@ -309,7 +315,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                     <AlertCircle className="w-8 h-8 text-red-400" />
                     <p className="text-sm text-slate-500">Failed to load simulation.</p>
                     <a
-                      href={`/sims/${activeSim.source}/${activeSim.entry_point}`}
+                      href={resolveSimulationUrl(activeSim)}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-xs text-[#FF5C00] underline"
@@ -321,23 +327,29 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                 <iframe
                   ref={iframeRef}
                   key={activeSim.id}
-                  src={`/sims/${activeSim.source}/${activeSim.entry_point}`}
+                  src={resolveSimulationUrl(activeSim)}
                   title={activeSim.title}
-                  sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock"
+                  sandbox="allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-popups"
                   allow="fullscreen"
-                  className="w-full h-full min-h-[600px] border-0"
+                  className="w-full h-full border-0"
                   onLoad={() => setIframeState('ready')}
                   onError={() => setIframeState('error')}
                 />
               </div>
 
-              {/* Bottom metadata bar */}
-              <footer className="shrink-0 flex flex-wrap items-center gap-2 px-4 py-2.5 border-t border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1C1A18] text-xs">
+              {/* Compact bottom metadata strip (minimal height so it doesn't compete with PhET's bottom bar) */}
+              <footer className="shrink-0 flex flex-wrap items-center gap-2 px-4 py-1.5 border-t border-[#E8E2D8] dark:border-[#32302C] bg-white/90 dark:bg-[#1C1A18]/90 text-[11px]">
                 <span
                   className={`px-2 py-0.5 rounded-full font-medium text-[10px] ${subjectColor(activeSim.subject as string)}`}
                 >
                   {activeSim.subject}
                 </span>
+
+                {activeSim.source === 'phet' && (
+                  <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 font-medium text-[10px]">
+                    PhET · CC-BY 4.0
+                  </span>
+                )}
 
                 {activeSim.grade_levels?.length > 0 && (
                   <span className="text-slate-400">
@@ -362,7 +374,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                 )}
 
                 <a
-                  href={`/sims/${activeSim.source}/${activeSim.entry_point}`}
+                  href={resolveSimulationUrl(activeSim)}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="flex items-center gap-1 text-slate-400 hover:text-[#FF5C00] transition-colors ml-auto"
