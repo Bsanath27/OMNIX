@@ -12,7 +12,7 @@ router = APIRouter(prefix="/api/tools/3d", tags=["3D Generation"])
 async def generate_3d_model(
     file: UploadFile = File(...),
     seed: int = Form(42),
-    simplify: float = Form(0.95),
+    simplify: float = Form(0.75),
     texture_size: int = Form(1024),
     segment_parts: bool = Form(True),
     num_parts: int = Form(4),
@@ -53,6 +53,7 @@ async def generate_3d_model(
             resp.raise_for_status()
             data = resp.json()
             data["download_url"] = f"/api/tools/3d/download/{data['id']}"
+            data["cutout_url"] = f"/api/tools/3d/preview/{data['id']}/cutout"
             data["route"] = decision.to_dict()
             return data
         except httpx.ConnectError:
@@ -80,6 +81,20 @@ async def download_3d_model(model_id: str):
         media_type="model/gltf-binary",
         headers={"Content-Disposition": f"attachment; filename=model_{model_id}.glb"},
     )
+
+
+@router.get("/preview/{model_id}/cutout")
+async def preview_3d_cutout(model_id: str):
+    trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.get(f"{trellis_url}/preview/{model_id}/cutout")
+            if resp.status_code == 404:
+                raise HTTPException(404, "Cutout not found")
+            resp.raise_for_status()
+    except httpx.ConnectError:
+        raise HTTPException(503, "TRELLIS GPU worker not reachable.")
+    return StreamingResponse(iter([resp.content]), media_type="image/png")
 
 
 @router.get("/health")

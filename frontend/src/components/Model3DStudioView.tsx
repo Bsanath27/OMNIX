@@ -18,6 +18,7 @@ import {
   Cloud,
   Trash2,
   SlidersHorizontal,
+  X,
 } from 'lucide-react';
 import {
   fetchGpuStatus,
@@ -64,12 +65,31 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   // UI state
   const [gpu, setGpu] = useState<GpuStatusResponse | null>(null);
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
+  const [isDragging, setIsDragging] = useState(false);
+  const [qualitySimplify, setQualitySimplify] = useState<number>(0.75);
   const [segmentParts, setSegmentParts] = useState(true);
   const [numParts, setNumParts] = useState(4);
   const [generating, setGenerating] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<Generate3DResponse | null>(null);
   const [activeModelLabel, setActiveModelLabel] = useState('Demo Segmented Cell (4 Parts)');
+
+  // Sync object URL preview whenever selectedFile changes
+  const handleSelectImageFile = useCallback((file: File | null) => {
+    setSelectedFile(file);
+    setErrorMsg(null);
+    setPreviewUrl((prev) => {
+      if (prev) URL.revokeObjectURL(prev);
+      return file ? URL.createObjectURL(file) : null;
+    });
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
 
   // Split view & cutaway controls
   const [explodePct, setExplodePct] = useState(0);
@@ -301,6 +321,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     setErrorMsg(null);
     try {
       const res = await generate3DModel(selectedFile, {
+        simplify: qualitySimplify,
         segmentParts,
         numParts,
       });
@@ -398,18 +419,122 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 <span className="text-[10px] font-mono text-slate-400">Lazy-load</span>
               </div>
 
-              <label className="flex flex-col items-center justify-center gap-1.5 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl p-4 cursor-pointer hover:border-[#FF5C00] transition-colors text-center">
-                <Upload className="w-5 h-5 text-slate-400" />
-                <span className="text-xs font-medium">
-                  {selectedFile ? selectedFile.name : 'Upload reference image (PNG / JPG)'}
-                </span>
-                <input
-                  type="file"
-                  accept="image/*"
-                  className="hidden"
-                  onChange={(e) => setSelectedFile(e.target.files?.[0] || null)}
-                />
-              </label>
+              {/* Drag & Drop + Live Image Preview */}
+              <div
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setIsDragging(true);
+                }}
+                onDragLeave={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setIsDragging(false);
+                }}
+                onDrop={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setIsDragging(false);
+                  const dropped = e.dataTransfer.files?.[0];
+                  if (dropped && dropped.type.startsWith('image/')) {
+                    handleSelectImageFile(dropped);
+                  } else if (dropped) {
+                    setErrorMsg('Please drop a PNG, JPG, or WEBP image.');
+                  }
+                }}
+                className={`relative rounded-xl border-2 border-dashed transition-colors ${
+                  isDragging
+                    ? 'border-[#FF5C00] bg-[#FF5C00]/10'
+                    : 'border-slate-300 dark:border-slate-700 hover:border-[#FF5C00]/70'
+                }`}
+              >
+                {previewUrl && selectedFile ? (
+                  <div className="p-2.5 flex items-center gap-3">
+                    <img
+                      src={previewUrl}
+                      alt={selectedFile.name}
+                      className="w-16 h-16 rounded-lg object-contain bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shrink-0"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <p className="text-xs font-semibold truncate">{selectedFile.name}</p>
+                      <p className="text-[10px] text-slate-500">
+                        {(selectedFile.size / 1024).toFixed(1)} KB · Ready for A40 TRELLIS
+                      </p>
+                      <label className="text-[10px] text-[#FF5C00] hover:underline cursor-pointer font-medium">
+                        Replace image
+                        <input
+                          type="file"
+                          accept="image/*"
+                          className="hidden"
+                          onChange={(e) => handleSelectImageFile(e.target.files?.[0] || null)}
+                        />
+                      </label>
+                    </div>
+                    <button
+                      onClick={() => handleSelectImageFile(null)}
+                      className="p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-rose-500"
+                      title="Clear image"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                ) : (
+                  <label className="flex flex-col items-center justify-center gap-1.5 p-5 cursor-pointer text-center">
+                    <Upload className={`w-5 h-5 ${isDragging ? 'text-[#FF5C00]' : 'text-slate-400'}`} />
+                    <span className="text-xs font-medium">
+                      {isDragging ? 'Drop image here' : 'Drag & drop image here, or click to upload'}
+                    </span>
+                    <span className="text-[10px] text-slate-400">PNG / JPG / WEBP · Auto background removal</span>
+                    <input
+                      type="file"
+                      accept="image/*"
+                      className="hidden"
+                      onChange={(e) => handleSelectImageFile(e.target.files?.[0] || null)}
+                    />
+                  </label>
+                )}
+              </div>
+
+              {/* Mesh Quality Preset */}
+              <div className="flex items-center justify-between text-xs pt-0.5">
+                <span className="text-slate-500 font-medium">Mesh Detail</span>
+                <div className="flex gap-1">
+                  {[
+                    { label: 'Draft', val: 0.9 },
+                    { label: 'Balanced', val: 0.75 },
+                    { label: 'High', val: 0.5 },
+                  ].map((q) => (
+                    <button
+                      key={q.label}
+                      onClick={() => setQualitySimplify(q.val)}
+                      className={`px-2 py-0.5 rounded text-[10px] font-semibold transition-colors ${
+                        qualitySimplify === q.val
+                          ? 'bg-[#FF5C00] text-white'
+                          : 'bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-800'
+                      }`}
+                    >
+                      {q.label}
+                    </button>
+                  ))}
+                </div>
+              </div>
+
+              {/* Post-Gen Cutout Verification */}
+              {lastResult?.cutout_url && (
+                <div className="flex items-center gap-2.5 p-2 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px]">
+                  <img
+                    src={lastResult.cutout_url}
+                    alt="Preprocessed Cutout"
+                    className="w-11 h-11 rounded-lg object-contain bg-[repeating-conic-gradient(#e5e7eb_0%_25%,transparent_0%_50%)] [background-size:8px_8px] border border-slate-200 dark:border-slate-700"
+                  />
+                  <div className="min-w-0 flex-1">
+                    <p className="font-semibold text-slate-700 dark:text-slate-200">TRELLIS Cutout Input</p>
+                    <p className="text-[10px] text-slate-500 truncate">
+                      {lastResult.parts_count} parts · {lastResult.segmentation_mode || 'mesh'} · {lastResult.elapsed_seconds}s
+                    </p>
+                  </div>
+                </div>
+              )}
 
               {/* Segmentation Controls */}
               <div className="space-y-2 pt-1">

@@ -858,10 +858,13 @@ export interface Generate3DResponse {
   id: string;
   model: string;
   elapsed_seconds: number;
+  simplify?: number;
   segmented: boolean;
+  segmentation_mode?: string;
   parts_count: number;
   parts: Model3DPartMeta[];
   download_url: string;
+  cutout_url?: string;
   route?: {
     target: string;
     model: string;
@@ -903,7 +906,7 @@ export async function generate3DModel(
   const form = new FormData();
   form.append('file', file);
   form.append('seed', String(opts?.seed ?? 42));
-  form.append('simplify', String(opts?.simplify ?? 0.95));
+  form.append('simplify', String(opts?.simplify ?? 0.75));
   form.append('texture_size', String(opts?.textureSize ?? 1024));
   form.append('segment_parts', String(opts?.segmentParts ?? true));
   form.append('num_parts', String(opts?.numParts ?? 4));

@@ -160,7 +160,7 @@ async def force_unload() -> Dict[str, Any]:
 def generate_3d(
     file: UploadFile = File(...),
     seed: int = Form(42),
-    simplify: float = Form(0.95),
+    simplify: float = Form(0.75),
     texture_size: int = Form(1024),
     segment_parts: bool = Form(True),
     num_parts: int = Form(4),
@@ -170,17 +170,25 @@ def generate_3d(
     from trellis.utils import postprocessing_utils  # type: ignore
 
     raw_bytes = file.file.read()
-    image = Image.open(io.BytesIO(raw_bytes)).convert("RGBA")
+    image = Image.open(io.BytesIO(raw_bytes))
+    if image.mode not in ("RGB", "RGBA"):
+        image = image.convert("RGB")
     model_id = uuid.uuid4().hex[:12]
+    input_png = OUTPUT_DIR / f"{model_id}_input.png"
+    cutout_png = OUTPUT_DIR / f"{model_id}_cutout.png"
     raw_glb = OUTPUT_DIR / f"{model_id}_raw.glb"
     final_glb = OUTPUT_DIR / f"{model_id}.glb"
+    image.save(str(input_png))
 
     t0 = time.time()
     with _lock:
         _is_generating = True
         try:
             pipe = _ensure_pipeline_loaded()
-            outputs = pipe.run(image, seed=seed)
+            # Run TRELLIS background removal + centering once and save cutout for UI verification
+            cutout = pipe.preprocess_image(image)
+            cutout.save(str(cutout_png))
+            outputs = pipe.run(cutout, seed=seed, preprocess_image=False)
             glb = postprocessing_utils.to_glb(
                 outputs["gaussian"][0],
                 outputs["mesh"][0],
@@ -203,10 +211,20 @@ def generate_3d(
         "id": model_id,
         "model": "TRELLIS-image-large",
         "elapsed_seconds": round(time.time() - t0, 2),
+        "simplify": simplify,
         "segmented": bool(segment_parts),
+        "segmentation_mode": parts_info.get("mode", "none") if parts_info else "none",
         "parts_count": parts_info["parts_count"] if parts_info else 1,
         "parts": parts_info["parts"] if parts_info else [],
     }
+
+
+@app.get("/preview/{model_id}/cutout")
+async def preview_cutout(model_id: str):
+    path = OUTPUT_DIR / f"{model_id}_cutout.png"
+    if not path.is_file():
+        raise HTTPException(404, "Cutout preview not found")
+    return FileResponse(str(path), media_type="image/png")
 
 
 @app.get("/download/{model_id}")
