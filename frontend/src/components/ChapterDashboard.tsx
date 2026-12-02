@@ -68,6 +68,35 @@ import { FlaskConical, Box, Scissors, RefreshCw, Eye, Library } from 'lucide-rea
 type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations' | 'model3d';
 type CapabilityType = 'all' | 'slides' | 'video' | 'quizzes' | 'diagrams' | 'simulations';
 
+export function parseNavFromLocation(pathname: string, search: string = ''): { view: NavView; projectId?: string } {
+  const clean = pathname.replace(/\/+$/, '') || '/';
+  const params = new URLSearchParams(search);
+  if (params.get('view') === 'studio') return { view: 'studio' };
+  if (clean === '/tools') return { view: 'tools' };
+  if (clean === '/chapters' || clean === '/library') return { view: 'library' };
+  if (clean === '/settings') return { view: 'settings' };
+  if (clean === '/slides' || clean === '/studio') return { view: 'studio' };
+  if (clean === '/video') return { view: 'video' };
+  if (clean === '/3d' || clean === '/model3d') return { view: 'model3d' };
+  if (clean === '/simulations') return { view: 'simulations' };
+  const chapterMatch = clean.match(/^\/c\/([^/?#]+)/);
+  if (chapterMatch) return { view: 'library', projectId: chapterMatch[1] };
+  return { view: 'home' };
+}
+
+function navViewToPath(view: NavView): string {
+  switch (view) {
+    case 'tools': return '/tools';
+    case 'library': return '/library';
+    case 'settings': return '/settings';
+    case 'studio': return '/slides';
+    case 'video': return '/video';
+    case 'model3d': return '/3d';
+    case 'simulations': return '/simulations';
+    default: return '/';
+  }
+}
+
 export const ChapterDashboard: React.FC = () => {
   // Theme state: defaults to clean modern minimalist light mode (#F8FAFC / #FFFFFF)
   // Animated cycling placeholder text for the prompt capsule
@@ -92,25 +121,38 @@ export const ChapterDashboard: React.FC = () => {
     return false;
   });
 
-  // Global Navigation & View state
+  // Global Navigation & View state (synced with browser pathname for deep-link support)
   const [activeView, setActiveViewRaw] = useState<NavView>(() => {
     if (typeof window !== 'undefined') {
-      const p = new URLSearchParams(window.location.search);
-      if (p.get('view') === 'studio') return 'studio';
+      return parseNavFromLocation(window.location.pathname, window.location.search).view;
     }
     return 'home';
   });
 
+  // Keep browser history in sync with activeView and support Back/Forward navigation
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    const handlePopState = () => {
+      const parsed = parseNavFromLocation(window.location.pathname, window.location.search);
+      setActiveViewRaw(parsed.view);
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   // Seamless View Transition: morphs Home prompt box into StudioSideChat composer
   const setActiveView = (next: NavView) => {
-    const reduced =
-      typeof window !== 'undefined' &&
-      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+    if (typeof window !== 'undefined') {
+      const targetPath = navViewToPath(next);
+      if (window.location.pathname !== targetPath) {
+        window.history.pushState({}, '', targetPath);
+      }
+    }
     const startVT =
       typeof document !== 'undefined'
         ? (document as any).startViewTransition?.bind(document)
         : null;
-    if (startVT && !reduced && next !== activeView) {
+    if (startVT && next !== activeView) {
       startVT(() => {
         flushSync(() => {
           setActiveViewRaw(next);
@@ -363,7 +405,8 @@ export const ChapterDashboard: React.FC = () => {
       const data = await fetchProjects();
       setProjects(data);
       const urlParams = new URLSearchParams(window.location.search);
-      const projParam = urlParams.get('project');
+      const parsedPath = parseNavFromLocation(window.location.pathname, window.location.search);
+      const projParam = urlParams.get('project') || parsedPath.projectId;
       const viewParam = urlParams.get('view');
       const darkParam = urlParams.get('dark');
 
