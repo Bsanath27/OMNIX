@@ -19,10 +19,11 @@ fi
 SSH_HOST="${GPU_SSH_HOST:-${ENV_HOST:-user@10.24.6.153}}"
 CONTROL_SOCK="/tmp/omnix_gpu_ssh_${SSH_HOST//[^a-zA-Z0-9]/_}.sock"
 
-# Ports forwarded: 9005 = FLUX.1-schnell (txt2img/img2img), 9006 = TRELLIS 3D, 9008 = A40 GPU Telemetry
+# Ports forwarded: 9005 = FLUX.1-schnell, 9006 = TRELLIS 3D, 9007 = Qwen2.5-14B-AWQ (0.0.0.0 so Presenton Docker reaches host.docker.internal:9007), 9008 = A40 GPU Telemetry
 FORWARDS=(
   "-L" "127.0.0.1:9005:127.0.0.1:9005"
   "-L" "127.0.0.1:9006:127.0.0.1:9006"
+  "-L" "0.0.0.0:9007:127.0.0.1:9007"
   "-L" "127.0.0.1:9008:127.0.0.1:9008"
 )
 
