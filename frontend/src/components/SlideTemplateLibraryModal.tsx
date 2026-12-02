@@ -344,15 +344,15 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 grid grid-cols-3 gap-1 bg-black/20 rounded items-center">
         <div className="p-1 bg-white/5 rounded border border-white/10 text-center space-y-0.5">
-          <div className="text-[10px] font-black text-[#FF5C00]">94%</div>
+          <div className="text-xs font-black text-[#FF5C00]">94%</div>
           <div className="h-0.5 w-full bg-[#FF5C00] rounded" />
         </div>
         <div className="p-1 bg-white/5 rounded border border-white/10 text-center space-y-0.5">
-          <div className="text-[10px] font-black text-white">3.2x</div>
+          <div className="text-xs font-black text-white">3.2x</div>
           <div className="h-0.5 w-full bg-white/40 rounded" />
         </div>
         <div className="p-1 bg-white/5 rounded border border-white/10 text-center space-y-0.5">
-          <div className="text-[10px] font-black text-emerald-400">100%</div>
+          <div className="text-xs font-black text-emerald-400">100%</div>
           <div className="h-0.5 w-full bg-emerald-400 rounded" />
         </div>
       </div>
@@ -573,7 +573,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold tracking-tight">Presenton Template Library</h2>
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#FF5C00] text-white">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FF5C00] text-white">
                   383+ Layouts
                 </span>
               </div>
@@ -687,17 +687,17 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                       >
                         <div>
                           <div className="flex items-center justify-between text-xs mb-1">
-                            <span className="font-mono text-[#FF5C00] text-[10px] uppercase font-bold">
+                            <span className="font-mono text-[#FF5C00] text-xs uppercase font-bold">
                               Layout 0{idx + 1}
                             </span>
-                            <span className="text-[10px] text-slate-400 font-mono">
+                            <span className="text-xs text-slate-400 font-mono">
                               {layout.components?.length || 0} components
                             </span>
                           </div>
                           <h4 className="font-bold text-xs text-white leading-snug truncate">
                             {layout.name || layout.id.replace(/_/g, ' ')}
                           </h4>
-                          <p className="text-[11px] text-slate-400 mt-1 line-clamp-2 leading-relaxed">
+                          <p className="text-xs text-slate-400 mt-1 line-clamp-2 leading-relaxed">
                             {layout.description || 'Pre-engineered Presenton coordinate layout.'}
                           </p>
                         </div>
@@ -722,7 +722,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
               <div className="space-y-4">
                 <div className="flex items-center justify-between text-xs text-slate-400 font-medium">
                   <span>Official Presenton Design Systems (16 packs, 383 pre-engineered layouts)</span>
-                  <span className="text-[11px] font-mono">Click any pack to explore and apply its layouts</span>
+                  <span className="text-xs font-mono">Click any pack to explore and apply its layouts</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -744,7 +744,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                               (e.target as HTMLElement).style.display = 'none';
                             }}
                           />
-                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-[10px] font-mono font-bold text-[#FF5C00]">
+                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-xs font-mono font-bold text-[#FF5C00]">
                             {pack.layout_count} Layouts
                           </div>
                         </div>
@@ -753,7 +753,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                           <h3 className="font-bold text-sm text-white group-hover:text-[#FF5C00] transition-colors">
                             {pack.name}
                           </h3>
-                          <p className="text-[11px] text-slate-400 line-clamp-2 mt-1 leading-snug">
+                          <p className="text-xs text-slate-400 line-clamp-2 mt-1 leading-snug">
                             {pack.description}
                           </p>
                         </div>
@@ -784,7 +784,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                             />
                           )}
                         </div>
-                        <span className="text-[10px] font-semibold text-[#FF5C00] group-hover:underline flex items-center gap-1">
+                        <span className="text-xs font-semibold text-[#FF5C00] group-hover:underline flex items-center gap-1">
                           <span>Explore</span>
                           <span>→</span>
                         </span>
@@ -804,7 +804,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
               isDarkMode ? 'border-[#2B2926] bg-[#151413]' : 'border-[#E8E2D8] bg-[#F7F4EE]'
             }`}
           >
-            <div className="text-[10px] font-mono font-bold text-slate-400 uppercase tracking-wider px-3 py-1.5">
+            <div className="text-xs font-mono font-bold text-slate-400 uppercase tracking-wider px-3 py-1.5">
               Categories
             </div>
             {TEMPLATE_CATEGORIES.map((cat) => {
@@ -823,7 +823,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                 >
                   <span>{cat.name}</span>
                   <span
-                    className={`text-[10px] font-mono px-1.5 py-0.5 rounded ${
+                    className={`text-xs font-mono px-1.5 py-0.5 rounded ${
                       isActive
                         ? 'bg-black/20 text-white'
                         : isDarkMode
@@ -842,7 +842,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
           <div className="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4">
             <div className="flex items-center justify-between text-xs text-slate-400 font-medium">
               <span>Showing {filteredTemplates.length} layout archetypes</span>
-              <span className="text-[11px] font-mono">1-click to transform current slide</span>
+              <span className="text-xs font-mono">1-click to transform current slide</span>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -864,7 +864,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                       <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-3 border border-black/10 dark:border-white/10 relative">
                         {template.previewSvg}
                         {isCurrent && (
-                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#FF5C00] text-white text-[10px] font-bold flex items-center gap-1 shadow-md">
+                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#FF5C00] text-white text-xs font-bold flex items-center gap-1 shadow-md">
                             <Check className="w-3 h-3" />
                             <span>Active</span>
                           </div>
@@ -874,13 +874,13 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                       {/* Title & Tag */}
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <h3 className="font-bold text-xs truncate">{template.name}</h3>
-                        <span className="text-[9px] font-mono font-bold px-1.5 py-0.5 rounded bg-[#FF5C00]/15 text-[#FF5C00] border border-[#FF5C00]/30 shrink-0">
+                        <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#FF5C00]/15 text-[#FF5C00] border border-[#FF5C00]/30 shrink-0">
                           {template.tag}
                         </span>
                       </div>
 
                       {/* Description */}
-                      <p className="text-[11px] text-slate-400 line-clamp-2 leading-relaxed mb-3">
+                      <p className="text-xs text-slate-400 line-clamp-2 leading-relaxed mb-3">
                         {template.description}
                       </p>
                     </div>

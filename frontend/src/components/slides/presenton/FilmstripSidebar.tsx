@@ -103,7 +103,7 @@ const FilmstripItem: React.FC<FilmstripItemProps> = ({
             <GripVertical className="w-3.5 h-3.5" />
           </button>
           <span
-            className={`font-mono font-bold text-[11px] ${
+            className={`font-mono font-bold text-xs ${
               isActive ? 'text-emerald-400' : 'text-slate-400'
             }`}
           >
@@ -173,11 +173,11 @@ const FilmstripItem: React.FC<FilmstripItemProps> = ({
       <div className="aspect-[16/9] w-full rounded-md bg-slate-950 p-2.5 flex flex-col justify-between border border-slate-800/80 overflow-hidden shadow-inner">
         <div>
           {slide.badge && (
-            <div className="text-[8px] font-bold tracking-widest text-emerald-400 uppercase truncate">
+            <div className="text-xs font-bold tracking-widest text-emerald-400 uppercase truncate">
               {slide.badge}
             </div>
           )}
-          <div className="text-[11px] font-semibold text-slate-200 line-clamp-1 leading-snug">
+          <div className="text-xs font-semibold text-slate-200 line-clamp-1 leading-snug">
             {slide.title || `Slide ${index + 1}`}
           </div>
         </div>
@@ -196,7 +196,7 @@ const FilmstripItem: React.FC<FilmstripItemProps> = ({
           )}
         </div>
 
-        <div className="flex items-center justify-between text-[9px] text-slate-500 font-mono mt-1">
+        <div className="flex items-center justify-between text-xs text-slate-500 font-mono mt-1">
           <span>{cardCount} {cardCount === 1 ? 'card' : 'cards'}</span>
           {slide.archetype && <span className="truncate max-w-[80px]">{slide.archetype}</span>}
         </div>

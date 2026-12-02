@@ -309,7 +309,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
                         <div className="space-y-3">
                           <div className="flex items-center justify-between">
                             <span
-                              className="text-[11px] font-semibold tracking-wider uppercase px-2 py-0.5 rounded border"
+                              className="text-xs font-semibold tracking-wider uppercase px-2 py-0.5 rounded border"
                               style={{
                                 borderColor: `${accentColor}30`,
                                 backgroundColor: `${accentColor}10`,
@@ -320,7 +320,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
                                 value={card.badge || `Section 0${idx + 1}`}
                                 placeholder="CATEGORY"
                                 onChange={(val) => updateCard(card.id, { badge: val })}
-                                className="text-[11px] font-semibold uppercase tracking-wider"
+                                className="text-xs font-semibold uppercase tracking-wider"
                               />
                             </span>
 
@@ -412,7 +412,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
                           {card.citation ? (
                             <div className="flex items-center gap-1 opacity-70">
                               <BookOpen className="w-3 h-3 text-emerald-400" />
-                              <span className="font-mono text-[10px]">
+                              <span className="font-mono text-xs">
                                 Ref: {card.citation}
                               </span>
                             </div>
@@ -423,7 +423,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
                           <button
                             type="button"
                             onClick={() => addCardBullet(card.id)}
-                            className="hover:text-emerald-400 text-slate-500 flex items-center gap-0.5 text-[10px] font-medium transition-colors"
+                            className="hover:text-emerald-400 text-slate-500 flex items-center gap-0.5 text-xs font-medium transition-colors"
                           >
                             <Plus className="w-3 h-3" />
                             <span>Add bullet</span>
@@ -483,7 +483,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-emerald-400 font-mono text-[11px]">
+            <span className="flex items-center gap-1 text-emerald-400 font-mono text-xs">
               <CheckCircle2 className="w-3.5 h-3.5" />
               Interactive Block Mode Active
             </span>

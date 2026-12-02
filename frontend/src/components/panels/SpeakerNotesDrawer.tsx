@@ -125,11 +125,11 @@ export function SpeakerNotesDrawer({
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-white tracking-tight">Speaker Delivery Drawer</h3>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FF5C00]/20 text-[#FF5C00] font-semibold">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#FF5C00]/20 text-[#FF5C00] font-semibold">
                   Slide {activeSlide?.slide_number || 1}
                 </span>
               </div>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Lecture script teleprompter, pacing tracker & pedagogical coaching
               </p>
             </div>
@@ -158,7 +158,7 @@ export function SpeakerNotesDrawer({
             <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1B19] border border-[#2B2926] text-xs font-mono">
               <span className="text-slate-400">Words:</span>
               <span className="font-bold text-white">{wordCount}</span>
-              <span className="text-slate-500 text-[10px]">(~130 wpm)</span>
+              <span className="text-slate-500 text-xs">(~130 wpm)</span>
             </div>
           </div>
 
@@ -171,7 +171,7 @@ export function SpeakerNotesDrawer({
               title="Copy to Clipboard"
             >
               {copiedScript ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              <span className="text-[11px] font-semibold">{copiedScript ? 'Copied' : 'Copy'}</span>
+              <span className="text-xs font-semibold">{copiedScript ? 'Copied' : 'Copy'}</span>
             </button>
 
             {/* 1-Click AI Script Generator */}
@@ -209,11 +209,11 @@ export function SpeakerNotesDrawer({
           {/* 1. Large Delivery Script Editor */}
           <div className="space-y-2">
             <div className="flex items-center justify-between">
-              <label className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
+              <label className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
                 <Volume2 className="w-3.5 h-3.5 text-[#FF5C00]" />
                 Lecturer Delivery Speech Script
               </label>
-              <span className="text-[10px] text-slate-500 font-mono">Spoken Verbatim or Guided Talking Points</span>
+              <span className="text-xs text-slate-500 font-mono">Spoken Verbatim or Guided Talking Points</span>
             </div>
 
             <textarea
@@ -226,7 +226,7 @@ export function SpeakerNotesDrawer({
 
             {/* Quick Insertion Delivery Cues */}
             <div className="flex items-center gap-1.5 flex-wrap pt-1">
-              <span className="text-[10px] font-mono text-slate-500 mr-1">Quick Cues:</span>
+              <span className="text-xs font-mono text-slate-500 mr-1">Quick Cues:</span>
               {[
                 '[Pause 3s]',
                 '[Ask Class Question]',
@@ -237,7 +237,7 @@ export function SpeakerNotesDrawer({
                 <button
                   key={tag}
                   onClick={() => handleInsertTag(tag)}
-                  className="px-2 py-0.5 rounded-md bg-[#22211E] border border-[#2F2D2A] text-slate-400 hover:text-white hover:border-[#FF5C00]/50 text-[10px] font-mono transition-all"
+                  className="px-2 py-0.5 rounded-md bg-[#22211E] border border-[#2F2D2A] text-slate-400 hover:text-white hover:border-[#FF5C00]/50 text-xs font-mono transition-all"
                 >
                   + {tag}
                 </button>
@@ -256,7 +256,7 @@ export function SpeakerNotesDrawer({
                   Formative Discussion Prompt
                 </h4>
               </div>
-              <span className="text-[10px] font-mono text-slate-500">Classroom Engagement</span>
+              <span className="text-xs font-mono text-slate-500">Classroom Engagement</span>
             </div>
 
             <textarea
@@ -270,7 +270,7 @@ export function SpeakerNotesDrawer({
 
           {/* 3. Pedagogical Coaching Tips Section */}
           <div className="space-y-3 pt-2 border-t border-[#23211F]">
-            <span className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider block">
+            <span className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider block">
               Presenton Pedagogical Coaching
             </span>
 
@@ -284,7 +284,7 @@ export function SpeakerNotesDrawer({
               <div className="pl-5 pt-1">
                 <button
                   onClick={() => handleInsertTag(`[Opening Hook: ${openingHook}]`)}
-                  className="text-[10px] text-amber-400 hover:text-amber-300 font-mono underline"
+                  className="text-xs text-amber-400 hover:text-amber-300 font-mono underline"
                 >
                   Insert into script
                 </button>

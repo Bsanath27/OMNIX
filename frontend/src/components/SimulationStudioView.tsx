@@ -256,7 +256,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                       >
                         {sim.title}
                       </p>
-                      <p className="text-[10px] text-slate-400 capitalize truncate">{sim.subject}</p>
+                      <p className="text-xs text-slate-400 capitalize truncate">{sim.subject}</p>
                     </div>
                     {projectId && (
                       <button
@@ -338,15 +338,15 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
               </div>
 
               {/* Compact bottom metadata strip (minimal height so it doesn't compete with PhET's bottom bar) */}
-              <footer className="shrink-0 flex flex-wrap items-center gap-2 px-4 py-1.5 border-t border-[#E8E2D8] dark:border-[#32302C] bg-white/90 dark:bg-[#1C1A18]/90 text-[11px]">
+              <footer className="shrink-0 flex flex-wrap items-center gap-2 px-4 py-1.5 border-t border-[#E8E2D8] dark:border-[#32302C] bg-white/90 dark:bg-[#1C1A18]/90 text-xs">
                 <span
-                  className={`px-2 py-0.5 rounded-full font-medium text-[10px] ${subjectColor(activeSim.subject as string)}`}
+                  className={`px-2 py-0.5 rounded-full font-medium text-xs ${subjectColor(activeSim.subject as string)}`}
                 >
                   {activeSim.subject}
                 </span>
 
                 {activeSim.source === 'phet' && (
-                  <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 font-medium text-[10px]">
+                  <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-700 dark:bg-sky-900/40 dark:text-sky-300 font-medium text-xs">
                     PhET · CC-BY 4.0
                   </span>
                 )}
@@ -360,7 +360,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                 {activeSim.topics?.slice(0, 4).map((t) => (
                   <span
                     key={t}
-                    className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px]"
+                    className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs"
                   >
                     {t}
                   </span>

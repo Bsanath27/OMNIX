@@ -30,7 +30,7 @@ export const Chip: React.FC<ChipProps> = ({
       {icon && <span className={active ? 'text-brand' : 'opacity-70'}>{icon}</span>}
       <span>{label}</span>
       {count !== undefined && (
-        <span className="text-[11px] opacity-75 font-mono">({count})</span>
+        <span className="text-xs opacity-75 font-mono">({count})</span>
       )}
     </button>
   );

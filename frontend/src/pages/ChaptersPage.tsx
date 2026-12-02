@@ -195,12 +195,12 @@ export const ChaptersPage: React.FC = () => {
                         {p.name}
                       </h3>
                       {p.source_filename ? (
-                        <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-mono font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                        <span className="shrink-0 inline-flex items-center gap-1 text-xs font-mono font-medium px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
                           <CheckCircle2 className="w-3 h-3" />
                           Grounded
                         </span>
                       ) : (
-                        <span className="shrink-0 inline-flex items-center gap-1 text-[10px] font-medium px-2 py-0.5 rounded-full bg-surface-light-subtle dark:bg-surface-dark-subtle text-content-light-subtle dark:text-content-dark-subtle border border-border-light dark:border-border-dark">
+                        <span className="shrink-0 inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full bg-surface-light-subtle dark:bg-surface-dark-subtle text-content-light-subtle dark:text-content-dark-subtle border border-border-light dark:border-border-dark">
                           Draft
                         </span>
                       )}

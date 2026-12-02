@@ -236,11 +236,11 @@ export function ChartStudioPanel({
           <div>
             <div className="flex items-center gap-2">
               <h3 className="text-sm font-bold text-white tracking-tight">{title}</h3>
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FF5C00]/20 text-[#FF5C00] font-semibold">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#FF5C00]/20 text-[#FF5C00] font-semibold">
                 Live Sync
               </span>
             </div>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-400 mt-0.5">
               Edit scientific metrics, toggle formats & preview in real-time
             </p>
           </div>
@@ -260,7 +260,7 @@ export function ChartStudioPanel({
       <div className="p-5 space-y-5 overflow-y-auto max-h-[calc(100vh-220px)]">
         {/* ── 1. CHART TYPE SELECTOR ── */}
         <div>
-          <label className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider block mb-2">
+          <label className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider block mb-2">
             Visualization Style
           </label>
           <div className="grid grid-cols-3 gap-2">
@@ -302,7 +302,7 @@ export function ChartStudioPanel({
                   </div>
                   <div>
                     <div className="text-xs font-bold">{type.label}</div>
-                    <div className="text-[10px] text-slate-500 line-clamp-1">{type.desc}</div>
+                    <div className="text-xs text-slate-500 line-clamp-1">{type.desc}</div>
                   </div>
                 </button>
               );
@@ -313,11 +313,11 @@ export function ChartStudioPanel({
         {/* ── 2. LIVE INTERACTIVE VISUAL PREVIEW ── */}
         <div className="p-4 rounded-xl bg-[#171614] border border-[#2B2926] space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
+            <span className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
               <Sparkles className="w-3 h-3 text-[#FF5C00]" />
               Real-time Preview
             </span>
-            <span className="text-[10px] font-mono text-slate-400">
+            <span className="text-xs font-mono text-slate-400">
               Total: <strong className="text-white font-bold">{totalValue}</strong> ({points.length} pts)
             </span>
           </div>
@@ -332,7 +332,7 @@ export function ChartStudioPanel({
                   <div key={idx} className="space-y-1">
                     <div className="flex items-center justify-between text-xs">
                       <span className="font-semibold text-slate-200 truncate pr-2">{pt.label}</span>
-                      <span className="font-mono text-[11px] font-bold" style={{ color }}>
+                      <span className="font-mono text-xs font-bold" style={{ color }}>
                         {pt.value} <span className="text-slate-500 font-normal">({pct}%)</span>
                       </span>
                     </div>
@@ -382,7 +382,7 @@ export function ChartStudioPanel({
                 </svg>
                 <div className="absolute inset-0 flex flex-col items-center justify-center text-center pointer-events-none">
                   <span className="text-lg font-black text-white font-mono leading-none">{totalValue}</span>
-                  <span className="text-[9px] font-mono text-slate-400 uppercase tracking-wider mt-0.5">Sum</span>
+                  <span className="text-xs font-mono text-slate-400 uppercase tracking-wider mt-0.5">Sum</span>
                 </div>
               </div>
 
@@ -394,7 +394,7 @@ export function ChartStudioPanel({
                       <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ backgroundColor: arc.color }} />
                       <span className="text-slate-300 truncate">{arc.label}</span>
                     </div>
-                    <span className="font-mono text-[11px] font-bold text-white shrink-0">
+                    <span className="font-mono text-xs font-bold text-white shrink-0">
                       {arc.percentage}%
                     </span>
                   </div>
@@ -477,7 +477,7 @@ export function ChartStudioPanel({
         {/* ── 3. DATA SERIES EDITOR (ADD / EDIT / DELETE) ── */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <span className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider">
+            <span className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider">
               Data Points ({points.length})
             </span>
             <button
@@ -565,7 +565,7 @@ export function ChartStudioPanel({
                       onChange={(e) => handleUpdateValue(idx, e.target.value)}
                       className="flex-1 accent-[#FF5C00] h-1.5 bg-black/40 rounded-lg cursor-pointer"
                     />
-                    <span className="text-[10px] font-mono text-slate-400 w-10 text-right">
+                    <span className="text-xs font-mono text-slate-400 w-10 text-right">
                       {Math.round((pt.value / maxValue) * 100)}%
                     </span>
                   </div>
@@ -578,11 +578,11 @@ export function ChartStudioPanel({
         {/* ── 4. CURRICULUM PRESET DATASETS ── */}
         <div className="pt-2 border-t border-[#23211F]">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider">
+            <span className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider">
               Educational Presets
             </span>
             {copiedNotification && (
-              <span className="text-[10px] font-mono text-emerald-400 flex items-center gap-1">
+              <span className="text-xs font-mono text-emerald-400 flex items-center gap-1">
                 <Check className="w-3 h-3" /> Preset Loaded
               </span>
             )}
@@ -599,7 +599,7 @@ export function ChartStudioPanel({
                 }`}
               >
                 <div className="text-xs font-semibold truncate">{preset.name}</div>
-                <div className="text-[10px] text-slate-500 font-mono capitalize">
+                <div className="text-xs text-slate-500 font-mono capitalize">
                   {preset.type.replace('_', ' ')} • {preset.data.length} pts
                 </div>
               </button>

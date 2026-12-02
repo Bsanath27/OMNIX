@@ -67,7 +67,7 @@ export const DoctorBanner: React.FC = () => {
                 {report.app_name} v{report.app_version}
               </span>
               <span
-                className={`px-2 py-0.5 rounded-full font-semibold border text-[10px] ${
+                className={`px-2 py-0.5 rounded-full font-semibold border text-xs ${
                   report.status === 'ok'
                     ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20'
                     : 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
@@ -105,7 +105,7 @@ export const DoctorBanner: React.FC = () => {
 
           {/* On-Demand TRELLIS VRAM State */}
           {trellisWorker && (
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
               TRELLIS: {trellisWorker.state || (trellisWorker.model_loaded ? 'loaded' : 'unloaded')}
               {trellisWorker.model_loaded && (
                 <button
@@ -131,7 +131,7 @@ export const DoctorBanner: React.FC = () => {
                   .then(setGpu)
                   .catch(() => null)
               }
-              className="text-[11px] rounded-md border border-slate-200 dark:border-slate-700 bg-transparent px-2 py-0.5 text-slate-600 dark:text-slate-300"
+              className="text-xs rounded-md border border-slate-200 dark:border-slate-700 bg-transparent px-2 py-0.5 text-slate-600 dark:text-slate-300"
               title="GPU Offload Policy"
             >
               <option value="auto">Route: Auto (VRAM Check)</option>
@@ -152,12 +152,12 @@ export const DoctorBanner: React.FC = () => {
       {/* Row 2: Last Routing Decision + Component Checks */}
       <div className="flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-slate-100 dark:border-slate-800/80">
         {lastRun ? (
-          <span className="text-[11px] text-slate-500 dark:text-slate-400 truncate max-w-xl">
+          <span className="text-xs text-slate-500 dark:text-slate-400 truncate max-w-xl">
             Last run: <strong className="text-slate-700 dark:text-slate-200">{lastRun.model}</strong> →{' '}
             {lastRun.target.toUpperCase()} ({lastRun.status}) — {lastRun.reason}
           </span>
         ) : (
-          <span className="text-[11px] text-slate-400">
+          <span className="text-xs text-slate-400">
             On-demand mode: models stay unloaded (0 GB VRAM) until invoked, then auto-unload after{' '}
             {gpu?.idle_unload_seconds ?? 300}s idle.
           </span>
@@ -171,7 +171,7 @@ export const DoctorBanner: React.FC = () => {
                 {comp.status === 'warning' && <AlertTriangle className="w-3 h-3 text-amber-500" />}
                 {comp.status === 'missing' && <XCircle className="w-3 h-3 text-rose-500" />}
                 {comp.status === 'info' && <Info className="w-3 h-3 text-slate-400" />}
-                <span className="capitalize text-slate-500 dark:text-slate-400 text-[11px]">
+                <span className="capitalize text-slate-500 dark:text-slate-400 text-xs">
                   {name.replace('_', ' ')}
                 </span>
               </div>

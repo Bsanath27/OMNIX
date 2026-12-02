@@ -168,7 +168,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
           {/* Drawer Body: Quick Refinements 2x2 Grid + Carried Conversation Stream */}
           <div className="flex-1 overflow-y-auto p-3.5 space-y-4">
             <div
-              className={`flex items-center justify-between pb-2 border-b text-[10px] text-slate-400 ${
+              className={`flex items-center justify-between pb-2 border-b text-xs text-slate-400 ${
                 isDarkMode ? 'border-[#2B2926]' : 'border-[#E8E2D8]'
               }`}
             >
@@ -179,7 +179,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
             {/* 2x2 Quick Refinements Grid (exact SlideEditPanels anatomy) */}
             {quickActions.length > 0 && (
               <div className="space-y-2">
-                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                   QUICK REFINEMENTS
                 </span>
                 <div className="grid grid-cols-2 gap-2 text-xs">
@@ -213,7 +213,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
               {messages.length === 0 ? (
                 <div className="py-6 flex flex-col items-center justify-center text-center px-3 gap-1.5 text-slate-400">
                   <MessageSquare className="w-5 h-5 text-[#FF5C00]/60" />
-                  <p className="text-[11px] leading-relaxed">
+                  <p className="text-xs leading-relaxed">
                     Your main chat carries here automatically. Prompt changes or click a quick refinement above.
                   </p>
                 </div>
@@ -234,7 +234,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                     >
                       {msg.content}
                     </div>
-                    <span className="text-[9px] text-slate-400 px-1 flex items-center gap-1">
+                    <span className="text-xs text-slate-400 px-1 flex items-center gap-1">
                       {msg.capability && (
                         <span className="uppercase font-mono text-[#FF5C00]/80">{msg.capability}</span>
                       )}
@@ -245,7 +245,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
               )}
 
               {isBusy && (
-                <div className="flex items-center gap-2 text-[11px] font-semibold text-[#FF5C00] bg-[#FF5C00]/10 border border-[#FF5C00]/30 rounded-xl px-2.5 py-2 animate-pulse">
+                <div className="flex items-center gap-2 text-xs font-semibold text-[#FF5C00] bg-[#FF5C00]/10 border border-[#FF5C00]/30 rounded-xl px-2.5 py-2 animate-pulse">
                   <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                   <span>{busyLabel}</span>
                 </div>
@@ -295,7 +295,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
             </div>
 
             <div className="flex items-center justify-between">
-              <label className="flex items-center gap-1.5 text-[11px] text-slate-500 dark:text-slate-400 cursor-pointer">
+              <label className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 cursor-pointer">
                 <input
                   type="checkbox"
                   checked={strictMatch}
@@ -379,7 +379,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
         </div>
 
         {/* Turn counter indicator at bottom of rail */}
-        <span className="text-[10px] font-mono text-slate-400" title="Carried chat turns">
+        <span className="text-xs font-mono text-slate-400" title="Carried chat turns">
           {messages.length}
         </span>
       </div>

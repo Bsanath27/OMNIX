@@ -37,7 +37,7 @@ export const Tabs: React.FC<TabsProps> = ({
             {tab.icon && <span className={isActive ? 'text-brand' : 'opacity-70'}>{tab.icon}</span>}
             <span>{tab.label}</span>
             {tab.badge !== undefined && (
-              <span className={`text-[11px] px-2 py-0.5 rounded-full font-medium ${
+              <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${
                 isActive
                   ? 'bg-brand/10 text-brand'
                   : 'bg-surface-light dark:bg-surface-dark text-content-light-muted dark:text-content-dark-muted'

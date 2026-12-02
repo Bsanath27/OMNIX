@@ -75,7 +75,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onNewChapter }) => {
             <div className="font-extrabold text-sm sm:text-base tracking-tight text-content-light dark:text-content-dark">
               {STRINGS.app.name}
             </div>
-            <div className="text-[10px] sm:text-[11px] font-medium text-content-light-subtle dark:text-content-dark-subtle leading-tight">
+            <div className="text-xs sm:text-xs font-medium text-content-light-subtle dark:text-content-dark-subtle leading-tight">
               {STRINGS.app.programme}
             </div>
           </div>
@@ -84,7 +84,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onNewChapter }) => {
 
       {/* 2. Active Chapter Dropdown Selector (Real backend data, no hardcoded items) */}
       <div className="p-3 border-b border-border-light dark:border-border-dark relative" ref={dropdownRef}>
-        <div className="text-[10px] font-bold uppercase tracking-wider text-content-light-subtle dark:text-content-dark-subtle mb-1.5 px-1">
+        <div className="text-xs font-bold uppercase tracking-wider text-content-light-subtle dark:text-content-dark-subtle mb-1.5 px-1">
           Active Chapter
         </div>
         <button
@@ -199,7 +199,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onNewChapter }) => {
                 <span>{item.label}</span>
               </div>
               {item.badge && (
-                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark text-content-light-subtle dark:text-content-dark-subtle">
+                <span className="px-2 py-0.5 rounded-full text-xs font-bold bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark text-content-light-subtle dark:text-content-dark-subtle">
                   {item.badge}
                 </span>
               )}
@@ -248,7 +248,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onNewChapter }) => {
                 key={mode.id}
                 type="button"
                 onClick={() => setTheme(mode.id)}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-[11px] font-medium transition-all ${
+                className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
                   isSelected
                     ? 'bg-surface-light dark:bg-surface-dark text-content-light dark:text-content-dark shadow-sm font-semibold'
                     : 'text-content-light-subtle dark:text-content-dark-subtle hover:text-content-light dark:hover:text-content-dark'

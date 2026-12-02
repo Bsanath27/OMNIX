@@ -83,7 +83,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
           <span className="text-xs font-bold text-slate-100 truncate max-w-[220px]">
             {title || 'Lesson Presentation'}
           </span>
-          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+          <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
             <Sparkles className="w-3 h-3 text-emerald-400" />
             Studio Pro
           </span>
@@ -174,7 +174,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
           >
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
-          <span className="font-mono text-[11px] px-1 font-semibold text-slate-400">
+          <span className="font-mono text-xs px-1 font-semibold text-slate-400">
             {zoomLevel}%
           </span>
           <button

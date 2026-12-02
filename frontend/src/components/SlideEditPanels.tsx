@@ -122,7 +122,7 @@ export function RightEditDock({
         >
           +
         </button>
-        <span className="text-[10px] font-mono text-slate-500">{zoomLevel}%</span>
+        <span className="text-xs font-mono text-slate-500">{zoomLevel}%</span>
         <button
           onClick={() => setZoomLevel((prev) => Math.max(50, prev - 10))}
           className="w-7 h-7 rounded-lg bg-[#1C1B19] border border-[#2B2926] flex items-center justify-center hover:text-white hover:border-slate-500 text-xs font-mono transition-colors"
@@ -229,7 +229,7 @@ export function RightToolDrawer({
         ============================================================== */}
         {activeToolPanel === 'text' && (
           <div className="space-y-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
               INSERT TEXT BLOCKS
             </span>
 
@@ -251,7 +251,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Explanation Card</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Structured title and descriptive paragraph block.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Structured title and descriptive paragraph block.</p>
                 </div>
               </button>
             )}
@@ -274,7 +274,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Bullet Points</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">3-item concise list block for rapid classroom recall.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">3-item concise list block for rapid classroom recall.</p>
                 </div>
               </button>
             )}
@@ -298,7 +298,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">LaTeX / Math Formula</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">High-contrast formula card with notation support.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">High-contrast formula card with notation support.</p>
                 </div>
               </button>
             )}
@@ -321,7 +321,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Teacher Callout Alert</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">High-visibility card to flag critical exam points or pitfalls.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">High-visibility card to flag critical exam points or pitfalls.</p>
                 </div>
               </button>
             )}
@@ -344,7 +344,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Editorial Quote</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Italicized postulate block with attribution header.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Italicized postulate block with attribution header.</p>
                 </div>
               </button>
             )}
@@ -356,7 +356,7 @@ export function RightToolDrawer({
         ============================================================== */}
         {activeToolPanel === 'elements' && (
           <div className="space-y-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
               PRE-STYLED ELEMENTS
             </span>
 
@@ -380,9 +380,9 @@ export function RightToolDrawer({
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Metric Stat Card</h4>
-                    <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-400">1000 kg/m³</span>
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-orange-500/20 text-orange-400">1000 kg/m³</span>
                   </div>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Big bold numeric callout with contextual definition.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Big bold numeric callout with contextual definition.</p>
                 </div>
               </button>
             )}
@@ -401,7 +401,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">2-Column Comparison</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Side-by-side split layout for comparing two concepts.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Side-by-side split layout for comparing two concepts.</p>
                 </div>
               </button>
             )}
@@ -420,7 +420,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">3-Card Bento Grid</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Balanced three-card layout for concepts or properties.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Balanced three-card layout for concepts or properties.</p>
                 </div>
               </button>
             )}
@@ -443,7 +443,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Pros & Cons Card</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Side-by-side trade-off review card.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Side-by-side trade-off review card.</p>
                 </div>
               </button>
             )}
@@ -455,7 +455,7 @@ export function RightToolDrawer({
         ============================================================== */}
         {activeToolPanel === 'charts' && (
           <div className="space-y-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
               DYNAMIC VISUALIZATIONS
             </span>
 
@@ -485,7 +485,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Bar Chart</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Horizontal or vertical comparative bars with dynamic values.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Horizontal or vertical comparative bars with dynamic values.</p>
                 </div>
               </button>
             )}
@@ -514,7 +514,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Donut Breakdown</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Percentage distribution ring for ratios and splits.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Percentage distribution ring for ratios and splits.</p>
                 </div>
               </button>
             )}
@@ -538,7 +538,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Metric Stat Gauge</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">High-impact numeric metric with certainty indicator.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">High-impact numeric metric with certainty indicator.</p>
                 </div>
               </button>
             )}
@@ -550,7 +550,7 @@ export function RightToolDrawer({
         ============================================================== */}
         {activeToolPanel === 'diagrams' && (
           <div className="space-y-3">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
               STRUCTURAL DIAGRAMS
             </span>
 
@@ -572,7 +572,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Step-by-Step Flow</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Linear sequence of 3 interconnected procedural steps.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Linear sequence of 3 interconnected procedural steps.</p>
                 </div>
               </button>
             )}
@@ -595,7 +595,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Circular Feedback Cycle</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Closed repeating process loop diagram.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Closed repeating process loop diagram.</p>
                 </div>
               </button>
             )}
@@ -618,7 +618,7 @@ export function RightToolDrawer({
                 </div>
                 <div>
                   <h4 className="text-xs font-semibold text-slate-100 group-hover:text-white">Hierarchical Pyramid</h4>
-                  <p className="text-[11px] text-slate-400 mt-0.5">Foundational to advanced multi-tier conceptual pyramid.</p>
+                  <p className="text-xs text-slate-400 mt-0.5">Foundational to advanced multi-tier conceptual pyramid.</p>
                 </div>
               </button>
             )}
@@ -630,7 +630,7 @@ export function RightToolDrawer({
         ============================================================== */}
         {activeToolPanel === 'theme' && (
           <div className="space-y-4">
-            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 block">
+            <span className="text-xs font-bold uppercase tracking-wider text-slate-400 block">
               16 PRESENTON COLOR PALETTES
             </span>
 
@@ -658,7 +658,7 @@ export function RightToolDrawer({
                     <span className="text-xs font-semibold text-slate-200 block truncate">
                       {t.name || key.charAt(0).toUpperCase() + key.slice(1)}
                     </span>
-                    <span className="text-[10px] text-slate-500 font-mono">
+                    <span className="text-xs text-slate-500 font-mono">
                       {t.isDark ? 'Dark Studio' : 'Editorial Light'}
                     </span>
                     {isSelected && (
@@ -678,14 +678,14 @@ export function RightToolDrawer({
         ============================================================== */}
         {activeToolPanel === 'copilot' && (
           <div className="space-y-4">
-            <div className="flex items-center justify-between pb-2 border-b border-[#2B2926] text-[10px] text-slate-500">
+            <div className="flex items-center justify-between pb-2 border-b border-[#2B2926] text-xs text-slate-500">
               <span>Autosaved</span>
               <span className="hover:text-slate-300 cursor-pointer">Canvas Settings</span>
             </div>
 
             {/* Quick Refinements 2x2 Grid */}
             <div className="space-y-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
                 QUICK REFINEMENTS
               </span>
               <div className="grid grid-cols-2 gap-2 text-xs">
@@ -732,13 +732,13 @@ export function RightToolDrawer({
                   <div className="flex items-center gap-1.5">
                     <button
                       onClick={onDismissSuggestion}
-                      className="text-slate-400 hover:text-white text-[11px]"
+                      className="text-slate-400 hover:text-white text-xs"
                     >
                       Dismiss
                     </button>
                     <button
                       onClick={onApplySuggestion}
-                      className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] font-bold flex items-center gap-1 shadow-sm"
+                      className="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold flex items-center gap-1 shadow-sm"
                     >
                       <Check className="w-3 h-3" /> Apply
                     </button>
@@ -778,7 +778,7 @@ export function RightToolDrawer({
               </div>
 
               <div className="flex items-center justify-between">
-                <label className="flex items-center gap-1.5 text-[11px] text-slate-400 cursor-pointer">
+                <label className="flex items-center gap-1.5 text-xs text-slate-400 cursor-pointer">
                   <input type="checkbox" defaultChecked className="rounded border-slate-700 bg-transparent text-[#FF5C00] focus:ring-0" />
                   <span>Strict Textbook Match</span>
                 </label>

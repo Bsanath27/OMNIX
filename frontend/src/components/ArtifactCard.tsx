@@ -386,7 +386,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                         <span className="text-xs uppercase tracking-wider text-orange-400 font-bold font-mono bg-orange-950/60 border border-orange-500/30 px-2 py-0.5 rounded">
                           Slide {currentSlideIndex + 1} of {slidesData.length}
                         </span>
-                        <span className="text-[11px] font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700 flex items-center gap-1">
+                        <span className="text-xs font-mono text-slate-400 bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700 flex items-center gap-1">
                           <Layout className="w-3 h-3 text-sky-400" />
                           {(activeSlide?.archetype || 'card_grid_3').replace('_', ' ').toUpperCase()}
                         </span>
@@ -436,7 +436,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                             >
                               <div>
                                 {card.badge && (
-                                  <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-[#FF5C00] bg-orange-950/80 border border-orange-800/50 px-2 py-0.5 rounded mb-2">
+                                  <span className="inline-block text-xs font-bold uppercase tracking-wider text-[#FF5C00] bg-orange-950/80 border border-orange-800/50 px-2 py-0.5 rounded mb-2">
                                     {card.badge}
                                   </span>
                                 )}
@@ -467,7 +467,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                               Diffusion Visual Asset
                             </div>
                           )}
-                          <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur text-[10px] text-white font-mono border border-white/20 flex items-center gap-1.5">
+                          <div className="absolute bottom-2 left-2 px-2.5 py-1 rounded-lg bg-black/70 backdrop-blur text-xs text-white font-mono border border-white/20 flex items-center gap-1.5">
                             <Sparkles className="w-3 h-3 text-[#FF5C00]" />
                             <span>Diffusion Concept Visual</span>
                           </div>
@@ -489,7 +489,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                           >
                             <div>
                               {card.badge && (
-                                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-sky-400 bg-sky-950/80 border border-sky-800/50 px-2 py-0.5 rounded mb-2">
+                                <span className="inline-block text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-950/80 border border-sky-800/50 px-2 py-0.5 rounded mb-2">
                                   {card.badge}
                                 </span>
                               )}
@@ -614,14 +614,14 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                       {/* Card Items Section */}
                       <div>
                         <div className="flex justify-between items-center mb-2">
-                          <label className="block text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider text-[11px]">
+                          <label className="block text-slate-700 dark:text-slate-300 font-bold uppercase tracking-wider text-xs">
                             Slide Visual Cards ({activeSlide?.cards?.length || 0})
                           </label>
                           {(activeSlide?.cards?.length || 0) < 3 && (
                             <button
                               type="button"
                               onClick={handleAddCard}
-                              className="text-[11px] text-[#FF5C00] hover:text-[#e05200] font-bold flex items-center gap-1"
+                              className="text-xs text-[#FF5C00] hover:text-[#e05200] font-bold flex items-center gap-1"
                             >
                               <Plus className="w-3.5 h-3.5" /> Add Card
                             </button>
@@ -635,7 +635,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                               className="border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 rounded-xl p-3.5 relative shadow-sm"
                             >
                               <div className="flex justify-between items-center mb-2">
-                                <span className="font-bold text-[10px] text-slate-400 uppercase font-mono">
+                                <span className="font-bold text-xs text-slate-400 uppercase font-mono">
                                   Card #{cIdx + 1}
                                 </span>
                                 {(activeSlide.cards.length > 1) && (
@@ -652,7 +652,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
 
                               <div className="space-y-2">
                                 <div>
-                                  <label className="block text-[10px] text-slate-500 mb-0.5 font-medium">Badge Tag</label>
+                                  <label className="block text-xs text-slate-500 mb-0.5 font-medium">Badge Tag</label>
                                   <input
                                     type="text"
                                     placeholder="e.g. Concept, Step 1"
@@ -663,7 +663,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                                 </div>
                                 {activeSlide.archetype === 'hero_stat' && (
                                   <div>
-                                    <label className="block text-[10px] text-slate-500 mb-0.5 font-medium">Hero Stat / Number</label>
+                                    <label className="block text-xs text-slate-500 mb-0.5 font-medium">Hero Stat / Number</label>
                                     <input
                                       type="text"
                                       placeholder="e.g. 98%, 3.5x"
@@ -674,7 +674,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                                   </div>
                                 )}
                                 <div>
-                                  <label className="block text-[10px] text-slate-500 mb-0.5 font-medium">Card Title</label>
+                                  <label className="block text-xs text-slate-500 mb-0.5 font-medium">Card Title</label>
                                   <input
                                     type="text"
                                     placeholder="Card title"
@@ -684,7 +684,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                                   />
                                 </div>
                                 <div>
-                                  <label className="block text-[10px] text-slate-500 mb-0.5 font-medium">Card Body</label>
+                                  <label className="block text-xs text-slate-500 mb-0.5 font-medium">Card Body</label>
                                   <textarea
                                     rows={3}
                                     placeholder="Explain key mechanism..."
@@ -778,11 +778,11 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                 {quizItems.map((item: any, idx: number) => (
                   <div key={idx} className="border border-slate-200 rounded-xl p-3.5 bg-slate-50">
                     <div className="flex justify-between items-center mb-1.5">
-                      <span className="text-[10px] font-semibold uppercase tracking-wider bg-slate-200 text-slate-700 px-2 py-0.5 rounded">
+                      <span className="text-xs font-semibold uppercase tracking-wider bg-slate-200 text-slate-700 px-2 py-0.5 rounded">
                         {item.type.replace('_', ' ')}
                       </span>
                       {item.grounding && (
-                        <span className="text-[10px] font-mono text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">
+                        <span className="text-xs font-mono text-sky-600 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200">
                           [{item.grounding.passage_id}]
                         </span>
                       )}
@@ -867,7 +867,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                                   className={`w-full h-full flex flex-col items-center justify-center gap-1.5 px-3 text-center ${theme.bgClass}`}
                                 >
                                   <SubjectIcon className={`w-8 h-8 ${theme.textClass}`} />
-                                  <span className="text-[10px] font-mono text-slate-600 dark:text-slate-300 truncate max-w-full">
+                                  <span className="text-xs font-mono text-slate-600 dark:text-slate-300 truncate max-w-full">
                                     {sim.tech || sim.subject}
                                   </span>
                                 </div>
@@ -880,11 +880,11 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                               </h4>
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span
-                                  className={`capitalize text-[10px] font-semibold px-2 py-0.5 rounded-full border ${theme.badgeClass}`}
+                                  className={`capitalize text-xs font-semibold px-2 py-0.5 rounded-full border ${theme.badgeClass}`}
                                 >
                                   {sim.subject}
                                 </span>
-                                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
                                   {sim.license}
                                 </span>
                               </div>
@@ -892,7 +892,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                           </div>
 
                           <div className="px-3.5 pb-3 pt-2 border-t border-slate-200/80 dark:border-slate-700/80 flex items-center justify-between gap-2">
-                            <span className="text-[10px] font-mono text-slate-400 truncate">
+                            <span className="text-xs font-mono text-slate-400 truncate">
                               {sim.source}
                             </span>
                             <button
@@ -901,7 +901,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                                 e.stopPropagation();
                                 onOpenSimulationStudio?.(currentArtifact, sim.id);
                               }}
-                              className="px-2.5 py-1 rounded-lg bg-[#FF5C00] hover:bg-[#e05200] text-white text-[11px] font-semibold transition-colors shrink-0"
+                              className="px-2.5 py-1 rounded-lg bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs font-semibold transition-colors shrink-0"
                             >
                               Launch →
                             </button>
@@ -924,7 +924,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                   <div className="flex items-center justify-between mb-1">
                     <span className="font-mono font-bold text-sky-600">[{ref.passage_id}]</span>
                     <span
-                      className={`px-2 py-0.5 rounded text-[10px] font-medium ${ref.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
+                      className={`px-2 py-0.5 rounded text-xs font-medium ${ref.verified ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
                         }`}
                     >
                       {ref.verified ? 'Verified Grounding' : 'Partial Match'}
@@ -940,7 +940,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
         )}
 
         {activeTab === 'raw' && (
-          <pre className="text-[11px] font-mono bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto max-h-[360px]">
+          <pre className="text-xs font-mono bg-slate-900 text-slate-200 p-4 rounded-xl overflow-x-auto max-h-[360px]">
             {JSON.stringify(currentArtifact.source_data, null, 2)}
           </pre>
         )}

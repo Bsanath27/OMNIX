@@ -101,7 +101,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
                 <Icon className={`w-4 h-4 transition-transform group-hover:scale-110 ${isActive ? 'scale-105' : ''}`} />
 
                 {item.badge && (
-                  <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 px-1 rounded-full bg-[#FF5C00] text-white text-[9px] font-black font-mono flex items-center justify-center ring-2 ring-[#141312]">
+                  <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 px-1 rounded-full bg-[#FF5C00] text-white text-xs font-black font-mono flex items-center justify-center ring-2 ring-[#141312]">
                     {item.badge}
                   </span>
                 )}
@@ -119,7 +119,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
                 <div className="flex items-center gap-1.5">
                   <span>{item.label}</span>
                   {item.shortcut && (
-                    <kbd className="text-[10px] font-mono px-1 py-0.5 rounded bg-white/10 text-slate-400">
+                    <kbd className="text-xs font-mono px-1 py-0.5 rounded bg-white/10 text-slate-400">
                       {item.shortcut}
                     </kbd>
                   )}
@@ -163,7 +163,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
           <button
             type="button"
             onClick={handleResetZoom}
-            className="text-[10px] font-mono py-1 px-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors flex items-center justify-center gap-0.5"
+            className="text-xs font-mono py-1 px-1 rounded hover:bg-white/10 text-slate-400 hover:text-white transition-colors flex items-center justify-center gap-0.5"
             aria-label="Reset Zoom to 100%"
           >
             <span>{zoomLevel}%</span>

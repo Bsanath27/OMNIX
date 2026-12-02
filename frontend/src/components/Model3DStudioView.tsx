@@ -678,7 +678,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                             ? `Add more angles (${uploadedImages.length}/4 views)`
                             : 'Drag & drop 1–4 images (front, side, back)'}
                       </span>
-                      <span className="text-[10px] text-slate-400">
+                      <span className="text-xs text-slate-400">
                         Tip: 2–4 angles give much sharper 360° backs & sides
                       </span>
                       <input
@@ -697,7 +697,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   {/* Thumbnail Strip */}
                   {uploadedImages.length > 0 && (
                     <div className="space-y-1.5">
-                      <div className="flex items-center justify-between text-[11px]">
+                      <div className="flex items-center justify-between text-xs">
                         <span className="font-semibold text-slate-600 dark:text-slate-300">
                           {uploadedImages.length > 1
                             ? `Multi-View 360° (${uploadedImages.length} images)`
@@ -705,7 +705,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                         </span>
                         <button
                           onClick={clearAllImages}
-                          className="text-rose-500 hover:underline text-[10px]"
+                          className="text-rose-500 hover:underline text-xs"
                         >
                           Clear all
                         </button>
@@ -743,7 +743,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                     placeholder="e.g. Detailed anatomical human heart, 3D educational textbook model..."
                     className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-2.5 text-xs focus:outline-none focus:border-[#FF5C00]"
                   />
-                  <p className="text-[10px] text-slate-400">
+                  <p className="text-xs text-slate-400">
                     Generates a clean 3/4 white-background studio render first, then converts it to 3D on A40 TRELLIS.
                   </p>
                 </div>
@@ -767,7 +767,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                         }`}
                       >
                         <p className="text-xs font-bold leading-tight">{c.label}</p>
-                        <p className={`text-[10px] ${active ? 'text-white/85' : 'text-slate-400'}`}>{c.desc}</p>
+                        <p className={`text-xs ${active ? 'text-white/85' : 'text-slate-400'}`}>{c.desc}</p>
                       </button>
                     );
                   })}
@@ -820,10 +820,10 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               {/* 2-Step Staged Reference Image Preview Card (Approve BEFORE running TRELLIS!) */}
               {stagedPreview && (
                 <div className="rounded-xl border-2 border-[#FF5C00]/60 bg-orange-50/40 dark:bg-[#FF5C00]/10 p-3 space-y-2.5">
-                  <div className="flex items-center justify-between text-[11px]">
+                  <div className="flex items-center justify-between text-xs">
                     <span className="font-bold text-[#FF5C00]">Reference Image Preview</span>
                     <div className="flex items-center gap-1.5">
-                      <span className="font-mono text-[10px] text-slate-500">{stagedPreview.mode}</span>
+                      <span className="font-mono text-xs text-slate-500">{stagedPreview.mode}</span>
                       <button
                         onClick={() => setStagedPreview(null)}
                         className="text-slate-400 hover:text-rose-500"
@@ -838,7 +838,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                     alt={stagedPreview.prompt}
                     className="w-full aspect-square rounded-lg object-contain bg-white border border-slate-200 dark:border-slate-700"
                   />
-                  <p className="text-[10px] text-slate-600 dark:text-slate-300 line-clamp-2">
+                  <p className="text-xs text-slate-600 dark:text-slate-300 line-clamp-2">
                     {stagedPreview.prompt}
                   </p>
                   <button
@@ -885,7 +885,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
 
               {/* Post-Gen Cutout + Mesh Quality Telemetry */}
               {lastResult && (
-                <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-[11px]">
+                <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs">
                   {lastResult.cutout_url && (
                     <img
                       src={lastResult.cutout_url}
@@ -897,7 +897,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                     <p className="font-semibold text-slate-700 dark:text-slate-200 truncate">
                       {lastResult.input_mode || '3D Asset Ready'} · {lastResult.elapsed_seconds}s
                     </p>
-                    <p className="text-[10px] text-slate-500">
+                    <p className="text-xs text-slate-500">
                       {lastResult.faces ? `${lastResult.faces.toLocaleString()} faces` : ''}{' '}
                       {lastResult.texture_size ? `· ${lastResult.texture_size}px tex` : ''}{' '}
                       {lastResult.ss_steps ? `· ${lastResult.ss_steps} steps` : ''}
@@ -906,7 +906,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 </div>
               )}
 
-              <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[11px]">
+              <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
                 <label className="text-[#FF5C00] hover:underline cursor-pointer font-medium">
                   Load local .glb file
                   <input type="file" accept=".glb,.gltf" className="hidden" onChange={handleLocalGlbPick} />
@@ -937,7 +937,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                       <button
                         key={ax}
                         onClick={() => setClipAxis(ax)}
-                        className={`px-2 py-0.5 rounded text-[10px] font-bold uppercase ${
+                        className={`px-2 py-0.5 rounded text-xs font-bold uppercase ${
                           clipAxis === ax
                             ? 'bg-[#FF5C00] text-white'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
@@ -970,7 +970,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               <div className="flex items-center gap-1.5">
                 <button
                   onClick={() => setAutoRotate((v) => !v)}
-                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium flex items-center gap-1 ${
+                  className={`px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center gap-1 ${
                     autoRotate
                       ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -980,7 +980,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 </button>
                 <button
                   onClick={() => setWireframe((v) => !v)}
-                  className={`px-2.5 py-1 rounded-lg border text-[11px] font-medium flex items-center gap-1 ${
+                  className={`px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center gap-1 ${
                     wireframe
                       ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
@@ -990,7 +990,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 </button>
                 <button
                   onClick={resetCamera}
-                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-[11px] font-medium flex items-center gap-1 text-slate-600 dark:text-slate-300"
+                  className="px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium flex items-center gap-1 text-slate-600 dark:text-slate-300"
                 >
                   <RotateCcw className="w-3 h-3" /> Reset
                 </button>
@@ -998,7 +998,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   <a
                     href={lastResult.download_url}
                     download
-                    className="px-2.5 py-1 rounded-lg bg-[#FF5C00] text-white text-[11px] font-semibold flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-[#FF5C00] text-white text-xs font-semibold flex items-center gap-1"
                   >
                     <Download className="w-3 h-3" /> .glb
                   </a>
@@ -1018,7 +1018,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                           ? 'Step 1/2: Generating 2D Studio Reference Image…'
                           : 'Step 2/2: Building 3D Mesh on A40 TRELLIS…'}
                       </p>
-                      <p className="text-[10px] text-slate-300">
+                      <p className="text-xs text-slate-300">
                         {previewingImg
                           ? 'You will be able to preview & approve the 2D image before 3D builds'
                           : 'Running 25–30 sampling steps & UV texture baking on A40 GPU 0'}

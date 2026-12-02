@@ -234,7 +234,7 @@ export const HomePage: React.FC = () => {
 
                   {/* 2. Active Chapter Switcher from real backend data */}
                   <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-content-light-subtle dark:text-content-dark-subtle mb-1.5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-content-light-subtle dark:text-content-dark-subtle mb-1.5">
                       Active Chapter ({projects.length})
                     </div>
                     <div className="space-y-1 max-h-32 overflow-y-auto pr-1">
@@ -414,7 +414,7 @@ export const HomePage: React.FC = () => {
                 className="group p-5 rounded-2xl border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark hover:border-brand/60 hover:shadow-sm cursor-pointer transition-all duration-200"
               >
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-bold uppercase tracking-wider text-brand">
+                  <span className="text-xs font-bold uppercase tracking-wider text-brand">
                     {tmpl.tool}
                   </span>
                   <ChevronDown className="w-4 h-4 text-content-light-subtle dark:text-content-dark-subtle -rotate-90 group-hover:translate-x-0.5 transition-transform" />

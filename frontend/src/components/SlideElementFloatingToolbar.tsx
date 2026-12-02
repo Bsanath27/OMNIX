@@ -152,7 +152,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
               isDarkMode ? 'bg-[#1C1B19] border-[#383531]' : 'bg-white border-slate-200'
             }`}
           >
-            <div className="text-[10px] font-mono uppercase tracking-wider text-slate-400 px-2 py-1">
+            <div className="text-xs font-mono uppercase tracking-wider text-slate-400 px-2 py-1">
               Switch Card Layout
             </div>
             {ARCHETYPE_OPTIONS.map((item) => {
@@ -210,7 +210,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
               isDarkMode ? 'bg-[#1C1B19] border-[#383531]' : 'bg-white border-slate-200'
             }`}
           >
-            <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-400">
+            <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400">
               <span className="flex items-center gap-1 text-[#FF5C00]">
                 <Sparkles className="w-3 h-3" /> Refine Card #{cardIndex + 1}
               </span>
@@ -230,7 +230,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
                   key={p}
                   type="button"
                   onClick={() => handleApplyPrompt(p)}
-                  className={`px-2 py-1 rounded-lg text-[11px] font-medium transition-colors ${
+                  className={`px-2 py-1 rounded-lg text-xs font-medium transition-colors ${
                     isDarkMode
                       ? 'bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white border border-white/5'
                       : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-200'

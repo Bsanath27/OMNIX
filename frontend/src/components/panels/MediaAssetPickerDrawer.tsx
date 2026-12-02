@@ -364,7 +364,7 @@ export function MediaAssetPickerDrawer({
             </div>
             <div>
               <h3 className="text-sm font-bold text-white tracking-tight">Media & Icon Asset Picker</h3>
-              <p className="text-[11px] text-slate-400 mt-0.5">
+              <p className="text-xs text-slate-400 mt-0.5">
                 Curated high-res educational visuals & Lucide vector iconography
               </p>
             </div>
@@ -391,7 +391,7 @@ export function MediaAssetPickerDrawer({
           >
             <ImageIcon className="w-3.5 h-3.5" />
             <span>Unsplash Photography</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-black/30 text-white/80">
+            <span className="text-xs font-mono px-1.5 py-0.5 rounded-full bg-black/30 text-white/80">
               {CURATED_PHOTOS.length}
             </span>
           </button>
@@ -406,7 +406,7 @@ export function MediaAssetPickerDrawer({
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Iconography</span>
-            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded-full bg-black/30 text-white/80">
+            <span className="text-xs font-mono px-1.5 py-0.5 rounded-full bg-black/30 text-white/80">
               {ICON_REGISTRY.length}
             </span>
           </button>
@@ -445,7 +445,7 @@ export function MediaAssetPickerDrawer({
                   <button
                     key={cat}
                     onClick={() => setPhotoCategory(cat)}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-semibold whitespace-nowrap transition-all ${
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                       photoCategory === cat
                         ? 'bg-[#FF5C00]/20 text-[#FF5C00] border border-[#FF5C00]/50'
                         : 'bg-[#1C1B19] text-slate-400 border border-[#2B2926] hover:text-slate-200 hover:bg-[#252421]'
@@ -459,10 +459,10 @@ export function MediaAssetPickerDrawer({
               {/* Photo Grid */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider">
+                  <span className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider">
                     Curated Results ({filteredPhotos.length})
                   </span>
-                  <span className="text-[10px] text-slate-500">Click photo to apply to active slide</span>
+                  <span className="text-xs text-slate-500">Click photo to apply to active slide</span>
                 </div>
 
                 {filteredPhotos.length === 0 ? (
@@ -505,7 +505,7 @@ export function MediaAssetPickerDrawer({
 
                           {/* Top Badges */}
                           <div className="absolute top-2 left-2 flex items-center gap-1">
-                            <span className="px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-black/70 text-slate-200 backdrop-blur-sm">
+                            <span className="px-1.5 py-0.5 rounded text-xs font-mono font-bold bg-black/70 text-slate-200 backdrop-blur-sm">
                               {photo.category}
                             </span>
                           </div>
@@ -521,7 +521,7 @@ export function MediaAssetPickerDrawer({
                             <p className="text-xs font-bold text-white truncate drop-shadow">
                               {photo.title}
                             </p>
-                            <p className="text-[10px] text-slate-300 truncate">Photo by {photo.author}</p>
+                            <p className="text-xs text-slate-300 truncate">Photo by {photo.author}</p>
                           </div>
                         </div>
                       );
@@ -532,7 +532,7 @@ export function MediaAssetPickerDrawer({
 
               {/* Custom Image URL / AI Prompt Option */}
               <div className="pt-4 border-t border-[#23211F] space-y-3">
-                <span className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider block">
+                <span className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider block">
                   Custom Visual Link or AI Generation
                 </span>
 
@@ -604,7 +604,7 @@ export function MediaAssetPickerDrawer({
                   <button
                     key={cat}
                     onClick={() => setIconCategory(cat)}
-                    className={`px-3 py-1 rounded-lg text-[11px] font-semibold transition-all ${
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                       iconCategory === cat
                         ? 'bg-[#FF5C00]/20 text-[#FF5C00] border border-[#FF5C00]/50'
                         : 'bg-[#1C1B19] text-slate-400 border border-[#2B2926] hover:text-slate-200 hover:bg-[#252421]'
@@ -636,10 +636,10 @@ export function MediaAssetPickerDrawer({
               {/* Icon Grid */}
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono uppercase font-bold text-slate-400 tracking-wider">
+                  <span className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider">
                     Lucide Icon Catalog ({filteredIcons.length})
                   </span>
-                  <span className="text-[10px] text-slate-500">1-click attach to card</span>
+                  <span className="text-xs text-slate-500">1-click attach to card</span>
                 </div>
 
                 {filteredIcons.length === 0 ? (
@@ -680,7 +680,7 @@ export function MediaAssetPickerDrawer({
                           <IconComp className={`w-5 h-5 transition-transform group-hover:scale-110 ${
                             isSelected ? 'text-[#FF5C00]' : 'text-slate-300 group-hover:text-white'
                           }`} />
-                          <span className="text-[10px] font-mono text-slate-400 group-hover:text-slate-200 truncate max-w-full">
+                          <span className="text-xs font-mono text-slate-400 group-hover:text-slate-200 truncate max-w-full">
                             {item.name}
                           </span>
                         </button>

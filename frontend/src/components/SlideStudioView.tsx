@@ -1185,7 +1185,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           {/* Presenton Theme Selector */}
           <div className="flex items-center gap-1.5 bg-[#23211F] px-2.5 py-1 rounded-xl border border-[#32302C] text-xs">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: activeTheme.accentColor }} />
-            <span className="text-slate-400 text-[11px] font-mono">Theme:</span>
+            <span className="text-slate-400 text-xs font-mono">Theme:</span>
             <select
               value={activeThemeKey}
               onChange={(e) => setActiveThemeKey(e.target.value)}
@@ -1236,7 +1236,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           <div className="space-y-1.5 flex-1 flex flex-col overflow-hidden">
             {/* Filmstrip Header */}
             <div className="flex items-center justify-between pb-1 px-1 border-b border-black/5 dark:border-[#2B2926]">
-              <span className="text-[11px] font-bold text-slate-700 dark:text-slate-200">
+              <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                 Slides <span className="text-slate-400 font-mono">({editableSlides.length})</span>
               </span>
               <div className="flex items-center gap-0.5">
@@ -1274,12 +1274,12 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   >
                     <div className="flex items-center justify-between gap-1 mb-1">
                       <div className="flex items-center gap-1.5 flex-1 min-w-0">
-                        <span className={`text-[10px] font-mono font-bold px-1 rounded shrink-0 ${
+                        <span className={`text-xs font-mono font-bold px-1 rounded shrink-0 ${
                           isSelected ? 'bg-[#FF5C00] text-white' : 'bg-black/10 dark:bg-white/10 text-slate-500'
                         }`}>
                           {formattedNumber}
                         </span>
-                        <h5 className="text-[11px] font-semibold truncate leading-tight flex-1 min-w-0 text-slate-800 dark:text-slate-200">
+                        <h5 className="text-xs font-semibold truncate leading-tight flex-1 min-w-0 text-slate-800 dark:text-slate-200">
                           {slide.title || `Slide ${idx + 1}`}
                         </h5>
                       </div>
@@ -1293,11 +1293,11 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         borderColor: isSelected ? activeTheme.accentColor : activeTheme.cardBorder,
                       }}
                     >
-                      <div className="flex items-center justify-between text-[7px] font-mono">
+                      <div className="flex items-center justify-between text-xs font-mono">
                         <span style={{ color: activeTheme.subtitleColor }} className="truncate max-w-[70px]">
                           SL{idx + 1}
                         </span>
-                        <span className="text-[6px] px-1 rounded font-bold" style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.badgeText }}>
+                        <span className="text-xs px-1 rounded font-bold" style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.badgeText }}>
                           16:9
                         </span>
                       </div>
@@ -1395,7 +1395,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
           {/* Filmstrip Footer: Drag to Order & Scale Slider */}
           <div className="pt-3 border-t border-[#2B2926] space-y-2">
-            <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono">
+            <div className="flex items-center justify-between text-xs text-slate-500 font-mono">
               <span className="flex items-center gap-1">
                 <span className="font-bold">::</span> Drag to order
               </span>
@@ -1421,7 +1421,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             >
               <PanelLeftOpen className="w-4 h-4 text-[#FF5C00]" />
             </button>
-            <span className="text-[10px] font-mono text-slate-500 [writing-mode:vertical-lr] rotate-180 tracking-wider uppercase font-semibold">
+            <span className="text-xs font-mono text-slate-500 [writing-mode:vertical-lr] rotate-180 tracking-wider uppercase font-semibold">
               Slides ({editableSlides.length})
             </span>
             <div className="w-1.5 h-1.5 rounded-full bg-[#FF5C00]/40" />
@@ -1444,24 +1444,24 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2 mb-2 text-xs border-b border-black/5 dark:border-white/10">
             <div className="flex items-center gap-2">
               <span className="w-2 h-2 rounded-full bg-[#FF5C00] animate-pulse" />
-              <span className="text-[11px] font-bold uppercase tracking-wider text-[#FF5C00]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#FF5C00]">
                 CURRICULUM MODE: ACTIVE
               </span>
               <span className="text-slate-400 dark:text-slate-600">|</span>
-              <span className="text-slate-500 dark:text-slate-400 text-[11px] font-mono">
+              <span className="text-slate-500 dark:text-slate-400 text-xs font-mono">
                 Grounding Sync: Verified Stable
               </span>
               <span className="text-slate-500 dark:text-slate-400 text-xs">|</span>
-              <span className="px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] text-[10px] font-mono font-bold text-slate-400">
+              <span className="px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] text-xs font-mono font-bold text-slate-400">
                 SLIDE {String(currentSlideIndex + 1).padStart(2, '0')} / {String(editableSlides.length).padStart(2, '0')}
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] text-[10px] font-mono font-bold text-emerald-500 flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] text-xs font-mono font-bold text-emerald-500 flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" />
                 <span>{activeSlide?.standard || 'Curriculum Standard'}</span>
               </span>
             </div>
 
-            <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-[11px] font-mono">
+            <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-xs font-mono">
               <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] shadow-xs">
                 <Maximize2 className="w-3 h-3 text-[#FF5C00]" />
                 <span>16:9 Widescreen</span>
@@ -1513,7 +1513,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                 {isLayoutMenuOpen && (
                   <div className="absolute left-0 top-full mt-2 w-64 max-h-96 overflow-y-auto rounded-2xl bg-white dark:bg-[#1C1B19] border border-black/10 dark:border-[#383531] shadow-2xl p-2 z-50 space-y-1">
-                    <div className="px-2 py-1 text-[10px] font-mono uppercase tracking-wider text-slate-400 font-bold">
+                    <div className="px-2 py-1 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
                       Layout Archetypes
                     </div>
                     <div className="h-px bg-black/10 dark:bg-white/10 mb-1" />
@@ -1555,7 +1555,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           <ArchIcon className="w-4 h-4 text-[#FF5C00] mt-0.5 shrink-0" />
                           <div>
                             <div className="font-bold text-xs">{archetype.label}</div>
-                            <div className="text-[10px] text-slate-400">{archetype.desc}</div>
+                            <div className="text-xs text-slate-400">{archetype.desc}</div>
                           </div>
                         </button>
                       );
@@ -1584,7 +1584,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               <div className="flex items-center bg-black/5 dark:bg-white/5 rounded-lg p-0.5 border border-black/5 dark:border-white/5">
                 <button
                   onClick={() => setSlideViewMode('bespoke')}
-                  className={`px-2.5 py-1 rounded-md font-bold text-[11px] transition-all flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-md font-bold text-xs transition-all flex items-center gap-1.5 ${
                     slideViewMode === 'bespoke'
                       ? 'bg-[#FF5C00] text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white'
@@ -1596,7 +1596,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 </button>
                 <button
                   onClick={() => setSlideViewMode('cards')}
-                  className={`px-2.5 py-1 rounded-md font-bold text-[11px] transition-all flex items-center gap-1.5 ${
+                  className={`px-2.5 py-1 rounded-md font-bold text-xs transition-all flex items-center gap-1.5 ${
                     slideViewMode === 'cards'
                       ? 'bg-[#FF5C00] text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white'
@@ -1635,10 +1635,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               {(activeSlide?.image_url || activeSlide?.image_prompt || activeSlide?.image_query) && (
                 <button
                   onClick={() => setIsPromptInspectorOpen(true)}
-                  className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-[#FF5C00] font-mono text-[11px] border border-orange-500/20 transition-all max-w-[210px] truncate"
+                  className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-[#FF5C00] font-mono text-xs border border-orange-500/20 transition-all max-w-[210px] truncate"
                   title={`Click to inspect & edit image prompt: ${activeSlide.image_prompt || activeSlide.image_query || activeSlide.title}`}
                 >
-                  <span className="px-1 py-0.2 rounded bg-[#FF5C00] text-white text-[9px] font-bold uppercase shrink-0">
+                  <span className="px-1 py-0.2 rounded bg-[#FF5C00] text-white text-xs font-bold uppercase shrink-0">
                     {activeSlide.image_role || 'Visual'}
                   </span>
                   <span className="truncate">
@@ -1727,7 +1727,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   value={activeSlide?.subtitle || ''}
                   placeholder={`${(project?.outline?.subject || 'Curriculum').toUpperCase()} · ${(project?.outline?.grade_level || 'Grade 10').toUpperCase()}`}
                   onChange={(e) => handleUpdateSlideField('subtitle', e.target.value)}
-                  className="font-bold uppercase tracking-widest text-[10px] font-mono opacity-80 bg-transparent border-none focus:outline-none focus:opacity-100 hover:bg-black/5 dark:hover:bg-white/5 rounded px-1 transition-colors w-full cursor-text"
+                  className="font-bold uppercase tracking-widest text-xs font-mono opacity-80 bg-transparent border-none focus:outline-none focus:opacity-100 hover:bg-black/5 dark:hover:bg-white/5 rounded px-1 transition-colors w-full cursor-text"
                   style={{ color: activeTheme.accentColor }}
                 />
               </div>
@@ -1762,7 +1762,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     ].map((chip: string, ci: number) => (
                       <span
                         key={ci}
-                        className="text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full font-mono border"
+                        className="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full font-mono border"
                         style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor, borderColor: activeTheme.cardBorder }}
                       >
                         {chip}
@@ -1806,12 +1806,12 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                   {/* Dummy for original card 2 wiring — keep */}
                   {false && (<div>
-                    <span className="text-[10px] font-bold uppercase tracking-wider font-mono block" style={{ color: activeTheme.accentColor }}>
+                    <span className="text-xs font-bold uppercase tracking-wider font-mono block" style={{ color: activeTheme.accentColor }}>
                         Learning Competency
                       </span>
                     </div>)}
                   {false && (<div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider font-mono block" style={{ color: activeTheme.accentColor }}>
+                      <span className="text-xs font-bold uppercase tracking-wider font-mono block" style={{ color: activeTheme.accentColor }}>
                         Key Application
                       </span>
                     </div>)}
@@ -1839,7 +1839,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       {renderFloatingToolbar(cIdx, card)}
                       <div>
                         <span
-                          className="inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2 font-mono"
+                          className="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2 font-mono"
                           style={{
                             backgroundColor: activeTheme.badgeBg,
                             color: activeTheme.badgeText,
@@ -1863,7 +1863,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         />
                       </div>
                       {card.citation && (
-                        <span className="text-[9px] font-mono mt-2 opacity-70" style={{ color: activeTheme.accentColor }}>
+                        <span className="text-xs font-mono mt-2 opacity-70" style={{ color: activeTheme.accentColor }}>
                           [{card.citation}]
                         </span>
                       )}
@@ -1912,7 +1912,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           rows={2}
                           value={card.body || ''}
                           onChange={(e) => handleUpdateCardField(cIdx, 'body', e.target.value)}
-                          className="w-full text-[11px] leading-relaxed bg-transparent border-none focus:outline-none resize-none"
+                          className="w-full text-xs leading-relaxed bg-transparent border-none focus:outline-none resize-none"
                           style={{ color: activeTheme.cardBodyColor, fontFamily: activeTheme.bodyFont }}
                         />
                       </div>
@@ -1944,7 +1944,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       {renderFloatingToolbar(0, activeSlide.cards?.[0])}
                       <div>
                         <span
-                          className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono inline-block mb-1.5"
+                          className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono inline-block mb-1.5"
                           style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.badgeText }}
                         >
                           {activeSlide.cards?.[0]?.badge || 'Core Principle'}
@@ -1983,7 +1983,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     >
                       {renderFloatingToolbar(1, activeSlide.cards?.[1])}
                       <span
-                        className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono inline-block mb-1 w-max"
+                        className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono inline-block mb-1 w-max"
                         style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.badgeText }}
                       >
                         {activeSlide.cards?.[1]?.badge || 'Observable Proof'}
@@ -2018,11 +2018,11 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                     {/* Top Floating Prompt & Role Pill */}
                     <div className="relative z-10 p-2.5 flex items-center justify-between gap-1.5">
-                      <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[10px] font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider shadow-sm flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-xs font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider shadow-sm flex items-center gap-1">
                         <Sparkles className="w-2.5 h-2.5" />
                         {activeSlide.image_role || 'hero'}
                       </span>
-                      <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-[9px] font-mono text-slate-300 border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
+                      <span className="px-2 py-0.5 rounded-md bg-black/75 backdrop-blur-md text-xs font-mono text-slate-300 border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1">
                         Click to inspect prompt
                       </span>
                     </div>
@@ -2034,17 +2034,17 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     >
                       <div
                         onClick={() => setIsPromptInspectorOpen(true)}
-                        className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-[10px] text-white font-mono flex-1 min-w-0 cursor-pointer hover:border-orange-500/40 transition"
+                        className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-xs text-white font-mono flex-1 min-w-0 cursor-pointer hover:border-orange-500/40 transition"
                         title="Click to view and edit full AI diffusion prompt"
                       >
                         <ImageIcon className="w-3 h-3 text-[#FF5C00] shrink-0" />
-                        <span className="truncate text-[10px] text-slate-200">
+                        <span className="truncate text-xs text-slate-200">
                           {activeSlide.image_prompt || activeSlide.image_query || `${activeSlide.title} diagram`}
                         </span>
                       </div>
                       <button
                         onClick={() => setIsPromptInspectorOpen(true)}
-                        className="px-2 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-[10px] font-semibold"
+                        className="px-2 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-xs font-semibold"
                         title="View and edit image diffusion prompt"
                       >
                         <Sparkles className="w-3 h-3 text-[#FF5C00]" />
@@ -2052,7 +2052,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       </button>
                       <button
                         onClick={() => setIsAIStudioOpen(true)}
-                        className="px-2 py-1 rounded-lg bg-gradient-to-r from-[#FF5C00] to-orange-600 hover:from-orange-500 hover:to-orange-600 text-white border border-orange-500/30 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-[10px] font-semibold"
+                        className="px-2 py-1 rounded-lg bg-gradient-to-r from-[#FF5C00] to-orange-600 hover:from-orange-500 hover:to-orange-600 text-white border border-orange-500/30 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-xs font-semibold"
                         title="Open AI Image Studio (Diffusion, Wikimedia, Styles)"
                       >
                         <Sparkles className="w-3 h-3" />
@@ -2060,7 +2060,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       </button>
                       <button
                         onClick={() => setIsMediaPickerOpen(true)}
-                        className="px-2 py-1 rounded-lg bg-black/60 hover:bg-black/80 text-white border border-white/10 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-[10px] font-semibold"
+                        className="px-2 py-1 rounded-lg bg-black/60 hover:bg-black/80 text-white border border-white/10 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-xs font-semibold"
                         title="Open Media Asset Picker (Stock Photography & Icons)"
                       >
                         <ImageIcon className="w-3 h-3 text-slate-300" />
@@ -2094,7 +2094,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     <div>
                       <div className="flex items-center justify-between mb-2">
                         <span
-                          className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono"
+                          className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono"
                           style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.badgeText }}
                         >
                           Empirical Data Analysis
@@ -2102,13 +2102,13 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => setIsChartStudioOpen(true)}
-                            className="flex items-center gap-1 text-[10px] font-mono font-bold px-2 py-0.5 rounded border border-[#FF5C00]/40 text-[#FF5C00] bg-[#FF5C00]/10 hover:bg-[#FF5C00] hover:text-white transition-all shadow-sm"
+                            className="flex items-center gap-1 text-xs font-mono font-bold px-2 py-0.5 rounded border border-[#FF5C00]/40 text-[#FF5C00] bg-[#FF5C00]/10 hover:bg-[#FF5C00] hover:text-white transition-all shadow-sm"
                             title="Open Interactive Chart & Data Studio"
                           >
                             <BarChart3 className="w-3 h-3" />
                             <span>Edit in Chart Studio</span>
                           </button>
-                          <div className="flex items-center gap-1 text-[11px] font-mono font-bold" style={{ color: activeTheme.accentColor }}>
+                          <div className="flex items-center gap-1 text-xs font-mono font-bold" style={{ color: activeTheme.accentColor }}>
                             <BarChart3 className="w-3.5 h-3.5" />
                             <span>Curriculum Benchmark</span>
                           </div>
@@ -2153,10 +2153,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       return (
                         <div className="flex flex-col h-full">
                           <div className="flex items-center justify-between mb-3">
-                            <span className="text-[10px] font-mono uppercase font-bold tracking-wider" style={{ color: activeTheme.subtitleColor }}>
+                            <span className="text-xs font-mono uppercase font-bold tracking-wider" style={{ color: activeTheme.subtitleColor }}>
                               Relative Performance
                             </span>
-                            <span className="text-[10px] font-mono font-bold" style={{ color: activeTheme.accentColor }}>
+                            <span className="text-xs font-mono font-bold" style={{ color: activeTheme.accentColor }}>
                               Chart View
                             </span>
                           </div>
@@ -2183,13 +2183,13 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             {/* Manual X-axis labels */}
                             <div className="flex justify-around mt-1 px-2">
                               {chartDataPoints.map((pt: any, i: number) => (
-                                <span key={i} className="text-[9px] font-mono text-center truncate max-w-[60px]" style={{ color: activeTheme.subtitleColor }}>
+                                <span key={i} className="text-xs font-mono text-center truncate max-w-[60px]" style={{ color: activeTheme.subtitleColor }}>
                                   {pt.label}
                                 </span>
                               ))}
                             </div>
                           </div>
-                          <div className="pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-[10px] font-mono" style={{ color: activeTheme.subtitleColor }}>
+                          <div className="pt-3 border-t border-black/5 dark:border-white/5 flex items-center justify-between text-xs font-mono" style={{ color: activeTheme.subtitleColor }}>
                             <span>Source: Textbook Empirical Data</span>
                             <span>Variance: ±1.2%</span>
                           </div>
@@ -2224,7 +2224,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             {cIdx + 1}
                           </div>
                           <span
-                            className="mt-1 text-[10px] font-mono font-bold uppercase tracking-wider"
+                            className="mt-1 text-xs font-mono font-bold uppercase tracking-wider"
                             style={{ color: activeTheme.accentColor }}
                           >
                             {card.stat || `Phase ${cIdx + 1}`}
@@ -2248,7 +2248,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       >
                         <div>
                           <span
-                            className="inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-1.5 font-mono"
+                            className="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-1.5 font-mono"
                             style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.badgeText }}
                           >
                             {card.badge || `Milestone 0${cIdx + 1}`}
@@ -2300,7 +2300,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             {cIdx + 1}
                           </span>
                           <span
-                            className="text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono"
+                            className="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded font-mono"
                             style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.badgeText }}
                           >
                             {card.badge || `Step 0${cIdx + 1}`}
@@ -2350,12 +2350,12 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       <div>
                         <div className="flex items-center justify-between mb-3">
                           <span
-                            className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded font-mono"
+                            className="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded font-mono"
                             style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.badgeText }}
                           >
                             {card.badge || 'Benchmark Metric'}
                           </span>
-                          <div className="flex items-center gap-1 text-[11px] font-mono font-bold" style={{ color: activeTheme.accentColor }}>
+                          <div className="flex items-center gap-1 text-xs font-mono font-bold" style={{ color: activeTheme.accentColor }}>
                             <TrendingUp className="w-3.5 h-3.5" />
                             <span>Verified Focus</span>
                           </div>
@@ -2429,7 +2429,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                               {String(cIdx + 1).padStart(2, '0')}
                             </div>
                             <span
-                              className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2 inline-block"
+                              className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-2 inline-block"
                               style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor }}
                             >
                               {card.badge || `Stage ${cIdx + 1}`}
@@ -2445,7 +2445,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                               rows={2}
                               value={card.body || ''}
                               onChange={(e) => handleUpdateCardField(cIdx, 'body', e.target.value)}
-                              className="w-full text-[11px] leading-relaxed bg-transparent border-none focus:outline-none resize-none"
+                              className="w-full text-xs leading-relaxed bg-transparent border-none focus:outline-none resize-none"
                               style={{ color: activeTheme.cardBodyColor, fontFamily: activeTheme.bodyFont }}
                             />
                           </div>
@@ -2491,10 +2491,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-rose-500/20 text-rose-400 border border-rose-500/30">
                           {activeSlide?.cards?.[0]?.badge || 'BEFORE / TRADITIONAL'}
                         </span>
-                        <span className="text-[10px] font-mono text-rose-400/80 font-semibold">Challenge State</span>
+                        <span className="text-xs font-mono text-rose-400/80 font-semibold">Challenge State</span>
                       </div>
                       <textarea
                         rows={1}
@@ -2512,7 +2512,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       />
                       <div className="space-y-1.5 pt-2 border-t border-rose-500/20">
                         {(activeSlide?.cards?.[0]?.points || ['Manual lesson preparation fatigue', 'Frequent conceptual omissions', 'Disconnected question pools']).map((pt: string, pIdx: number) => (
-                          <div key={pIdx} className="flex items-center gap-2 text-[11px] text-rose-300/80">
+                          <div key={pIdx} className="flex items-center gap-2 text-xs text-rose-300/80">
                             <span className="w-1.5 h-1.5 rounded-full bg-rose-500 shrink-0" />
                             <span>{pt}</span>
                           </div>
@@ -2531,10 +2531,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   >
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2.5 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30">
                           {activeSlide?.cards?.[1]?.badge || 'AFTER / TRANSFORMED'}
                         </span>
-                        <span className="text-[10px] font-mono text-emerald-400 font-bold">Solution State</span>
+                        <span className="text-xs font-mono text-emerald-400 font-bold">Solution State</span>
                       </div>
                       <textarea
                         rows={1}
@@ -2552,7 +2552,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       />
                       <div className="space-y-1.5 pt-2 border-t border-emerald-500/20">
                         {(activeSlide?.cards?.[1]?.points || ['Zero-hallucination textbook citations', 'Instant 105+ Presenton smart layouts', 'Live teacher delivery co-pilot']).map((pt: string, pIdx: number) => (
-                          <div key={pIdx} className="flex items-center gap-2 text-[11px] text-emerald-300">
+                          <div key={pIdx} className="flex items-center gap-2 text-xs text-emerald-300">
                             <Check className="w-3 h-3 text-emerald-400 shrink-0" />
                             <span>{pt}</span>
                           </div>
@@ -2576,7 +2576,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         <div className="w-5 h-5 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400">
                           <Check className="w-3 h-3" />
                         </div>
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-emerald-400">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-emerald-400">
                           {activeSlide?.cards?.[0]?.badge || 'PROS & ADVANTAGES'}
                         </span>
                       </div>
@@ -2615,7 +2615,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         <div className="w-5 h-5 rounded-full bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
                           <ShieldAlert className="w-3 h-3" />
                         </div>
-                        <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-amber-400">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">
                           {activeSlide?.cards?.[1]?.badge || 'CONS & BOUNDARY CONSTRAINTS'}
                         </span>
                       </div>
@@ -2678,7 +2678,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           className="w-full text-xs font-bold bg-transparent border-none focus:outline-none resize-none leading-snug text-white placeholder:text-white/40"
                           style={{ fontFamily: activeTheme.headingFont }}
                         />
-                        <div className="text-[9px] font-mono uppercase tracking-wider text-white/70">
+                        <div className="text-xs font-mono uppercase tracking-wider text-white/70">
                           {activeSlide?.cards?.[0]?.badge || 'TIER 03 • PEAK'}
                         </div>
                       </div>
@@ -2706,7 +2706,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           className="w-full text-xs font-bold bg-transparent border-none focus:outline-none resize-none leading-snug"
                           style={{ color: activeTheme.cardTitleColor, fontFamily: activeTheme.headingFont }}
                         />
-                        <div className="text-[9px] font-mono uppercase tracking-wider" style={{ color: activeTheme.accentColor }}>
+                        <div className="text-xs font-mono uppercase tracking-wider" style={{ color: activeTheme.accentColor }}>
                           {activeSlide?.cards?.[1]?.badge || 'TIER 02 • CORE'}
                         </div>
                       </div>
@@ -2734,7 +2734,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           className="w-full text-xs font-bold bg-transparent border-none focus:outline-none resize-none leading-snug"
                           style={{ color: activeTheme.cardTitleColor, fontFamily: activeTheme.headingFont }}
                         />
-                        <div className="text-[9px] font-mono uppercase tracking-wider" style={{ color: activeTheme.cardBodyColor }}>
+                        <div className="text-xs font-mono uppercase tracking-wider" style={{ color: activeTheme.cardBodyColor }}>
                           {activeSlide?.cards?.[2]?.badge || 'TIER 01 • FOUNDATION'}
                         </div>
                       </div>
@@ -2752,7 +2752,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     style={{ backgroundColor: activeTheme.cardBg, borderColor: activeTheme.cardBorder }}
                   >
                     <div>
-                      <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded" style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor }}>
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded" style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor }}>
                         {activeSlide?.cards?.[0]?.badge || '01 Foundation'}
                       </span>
                       <textarea
@@ -2766,7 +2766,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         rows={2}
                         value={activeSlide?.cards?.[0]?.body || 'Establish vocabulary and fundamental physical units.'}
                         onChange={(e) => handleUpdateCardField(0, 'body', e.target.value)}
-                        className="w-full text-[11px] leading-relaxed bg-transparent border-none focus:outline-none resize-none mt-1"
+                        className="w-full text-xs leading-relaxed bg-transparent border-none focus:outline-none resize-none mt-1"
                         style={{ color: activeTheme.cardBodyColor, fontFamily: activeTheme.bodyFont }}
                       />
                     </div>
@@ -2778,7 +2778,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     style={{ backgroundColor: activeTheme.cardBg, borderColor: activeTheme.cardBorder }}
                   >
                     <div>
-                      <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded" style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor }}>
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded" style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor }}>
                         {activeSlide?.cards?.[1]?.badge || '02 Application'}
                       </span>
                       <textarea
@@ -2792,7 +2792,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         rows={3}
                         value={activeSlide?.cards?.[1]?.body || 'Apply formulas and quantitative analysis to laboratory findings.'}
                         onChange={(e) => handleUpdateCardField(1, 'body', e.target.value)}
-                        className="w-full text-[11px] leading-relaxed bg-transparent border-none focus:outline-none resize-none mt-1"
+                        className="w-full text-xs leading-relaxed bg-transparent border-none focus:outline-none resize-none mt-1"
                         style={{ color: activeTheme.cardBodyColor, fontFamily: activeTheme.bodyFont }}
                       />
                     </div>
@@ -2809,7 +2809,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF5C00] text-white">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF5C00] text-white">
                           {activeSlide?.cards?.[2]?.badge || '03 Peak Mastery'}
                         </span>
                         <ArrowUpRight className="w-4 h-4 text-[#FF5C00]" />
@@ -2867,7 +2867,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           <div>
                             <div className="flex items-center justify-between mb-1.5">
                               <span
-                                className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded"
+                                className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded"
                                 style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor }}
                               >
                                 {badgeVal}
@@ -2887,7 +2887,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                               rows={3}
                               value={bodyVal}
                               onChange={(e) => handleUpdateCardField(idx, 'body', e.target.value)}
-                              className="w-full text-[11px] bg-transparent border-none focus:outline-none resize-none leading-relaxed mt-1"
+                              className="w-full text-xs bg-transparent border-none focus:outline-none resize-none leading-relaxed mt-1"
                               style={{ color: activeTheme.cardBodyColor, fontFamily: activeTheme.bodyFont }}
                             />
                           </div>
@@ -2925,7 +2925,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           }}
                         >
                           {renderFloatingToolbar(idx, card)}
-                          <span className="text-[9px] font-mono font-bold uppercase tracking-wider block mb-1" style={{ color: activeTheme.accentColor }}>
+                          <span className="text-xs font-mono font-bold uppercase tracking-wider block mb-1" style={{ color: activeTheme.accentColor }}>
                             {card.badge || defaultBadges[idx]}
                           </span>
                           <textarea
@@ -2939,7 +2939,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             rows={2}
                             value={card.body || defaultBodies[idx]}
                             onChange={(e) => handleUpdateCardField(idx, 'body', e.target.value)}
-                            className="w-full text-[11px] bg-transparent border-none focus:outline-none resize-none leading-relaxed mt-1"
+                            className="w-full text-xs bg-transparent border-none focus:outline-none resize-none leading-relaxed mt-1"
                             style={{ color: activeTheme.cardBodyColor, fontFamily: activeTheme.bodyFont }}
                           />
                         </div>
@@ -2958,10 +2958,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       }}
                     >
                       <Sparkles className="w-5 h-5 mb-1" style={{ color: activeTheme.accentColor }} />
-                      <span className="text-[11px] font-bold text-center leading-tight font-mono uppercase tracking-tight" style={{ color: activeTheme.cardTitleColor }}>
+                      <span className="text-xs font-bold text-center leading-tight font-mono uppercase tracking-tight" style={{ color: activeTheme.cardTitleColor }}>
                         {activeSlide?.title?.slice(0, 24) || 'Core Thesis'}
                       </span>
-                      <span className="text-[9px] font-mono mt-1 opacity-70" style={{ color: activeTheme.accentColor }}>
+                      <span className="text-xs font-mono mt-1 opacity-70" style={{ color: activeTheme.accentColor }}>
                         System Hub
                       </span>
                     </div>
@@ -2991,7 +2991,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           }}
                         >
                           {renderFloatingToolbar(idx, card)}
-                          <span className="text-[9px] font-mono font-bold uppercase tracking-wider block mb-1" style={{ color: activeTheme.accentColor }}>
+                          <span className="text-xs font-mono font-bold uppercase tracking-wider block mb-1" style={{ color: activeTheme.accentColor }}>
                             {card.badge || defaultBadges[idx - 2]}
                           </span>
                           <textarea
@@ -3005,7 +3005,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             rows={2}
                             value={card.body || defaultBodies[idx - 2]}
                             onChange={(e) => handleUpdateCardField(idx, 'body', e.target.value)}
-                            className="w-full text-[11px] bg-transparent border-none focus:outline-none resize-none leading-relaxed mt-1"
+                            className="w-full text-xs bg-transparent border-none focus:outline-none resize-none leading-relaxed mt-1"
                             style={{ color: activeTheme.cardBodyColor, fontFamily: activeTheme.bodyFont }}
                           />
                         </div>
@@ -3065,7 +3065,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     >
                       {renderFloatingToolbar(cIdx, card)}
                       <div className="flex items-center justify-between mb-1.5">
-                        <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded inline-block" style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor }}>
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded inline-block" style={{ backgroundColor: activeTheme.badgeBg, color: activeTheme.accentColor }}>
                           {card.badge || `Concept 0${cIdx + 1}`}
                         </span>
                         {getCardDragProps(cIdx).dragHandle}
@@ -3081,7 +3081,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         rows={2}
                         value={card.body || ''}
                         onChange={(e) => handleUpdateCardField(cIdx, 'body', e.target.value)}
-                        className="w-full text-[11px] leading-relaxed bg-transparent border-none focus:outline-none resize-none"
+                        className="w-full text-xs leading-relaxed bg-transparent border-none focus:outline-none resize-none"
                         style={{ color: activeTheme.cardBodyColor, fontFamily: activeTheme.bodyFont }}
                       />
                     </div>
@@ -3123,7 +3123,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             type="text"
                             value={badgeVal}
                             onChange={(e) => handleUpdateCardField(idx, 'badge', e.target.value)}
-                            className="text-[10px] font-mono font-bold uppercase tracking-wider block w-full text-center bg-transparent border-none focus:outline-none"
+                            className="text-xs font-mono font-bold uppercase tracking-wider block w-full text-center bg-transparent border-none focus:outline-none"
                             style={{ color: activeTheme.accentColor }}
                           />
                           <input
@@ -3173,24 +3173,24 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   
                   {/* Top Floating Prompt & Role Pill */}
                   <div className="absolute top-4 inset-x-6 z-10 flex items-center justify-between">
-                    <span className="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
+                    <span className="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-xs font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider flex items-center gap-1.5 shadow-sm">
                       <Sparkles className="w-3 h-3" />
                       Role: {activeSlide.image_role || 'hero'}
                     </span>
-                    <span className="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono text-slate-300 border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
+                    <span className="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-xs font-mono text-slate-300 border border-white/10 opacity-0 group-hover:opacity-100 transition-opacity">
                       Click image to inspect prompt
                     </span>
                   </div>
 
                   <div className="relative z-10 w-full bg-black/60 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-white space-y-1.5" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF5C00] text-white inline-block">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF5C00] text-white inline-block">
                         Visual Feature Insight
                       </span>
                       <div className="flex items-center gap-1.5">
                         <button
                           onClick={() => setIsPromptInspectorOpen(true)}
-                          className="px-2 py-0.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 text-[10px] font-semibold flex items-center gap-1 transition-colors"
+                          className="px-2 py-0.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 text-xs font-semibold flex items-center gap-1 transition-colors"
                           title="View and edit image diffusion prompt"
                         >
                           <Sparkles className="w-3 h-3 text-[#FF5C00]" />
@@ -3198,7 +3198,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         </button>
                         <button
                           onClick={() => setIsAIStudioOpen(true)}
-                          className="px-2 py-0.5 rounded-lg bg-black/60 hover:bg-[#FF5C00] text-white border border-white/20 text-[10px] font-semibold flex items-center gap-1 transition-colors"
+                          className="px-2 py-0.5 rounded-lg bg-black/60 hover:bg-[#FF5C00] text-white border border-white/20 text-xs font-semibold flex items-center gap-1 transition-colors"
                           title="Open AI Image Studio"
                         >
                           <Sparkles className="w-3 h-3 text-[#FF5C00]" />
@@ -3291,7 +3291,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         <div>
                           {card.badge && (
                             <span
-                              className="inline-block text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-1.5 font-mono"
+                              className="inline-block text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded mb-1.5 font-mono"
                               style={{
                                 backgroundColor: activeTheme.badgeBg,
                                 color: activeTheme.badgeText,
@@ -3325,7 +3325,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             <div className="my-2 space-y-1.5 p-2 rounded-xl bg-black/20 border border-white/5">
                               {card.chartData.map((d: any, i: number) => (
                                 <div key={i} className="space-y-0.5">
-                                  <div className="flex justify-between text-[10px] font-mono text-slate-300">
+                                  <div className="flex justify-between text-xs font-mono text-slate-300">
                                     <span>{d.label}</span>
                                     <span>{d.value}</span>
                                   </div>
@@ -3353,7 +3353,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         </div>
 
                         {card.citation && (
-                          <span className="text-[9px] font-mono mt-1 opacity-70" style={{ color: activeTheme.accentColor }}>
+                          <span className="text-xs font-mono mt-1 opacity-70" style={{ color: activeTheme.accentColor }}>
                             [{card.citation}]
                           </span>
                         )}
@@ -3415,10 +3415,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               >
                 <Lightbulb className="w-3.5 h-3.5 text-[#FF5C00]" />
                 <span className="font-semibold text-xs">Speaker Notes</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
                   Grounded
                 </span>
-                <span className="text-[10px] font-mono text-slate-500">
+                <span className="text-xs font-mono text-slate-500">
                   {activeSlide?.est_delivery || "3m 45s"}
                 </span>
                 <ChevronUp className={`w-3.5 h-3.5 text-slate-400 transition-transform ${isNotesOpen ? 'rotate-180' : ''}`} />
@@ -3427,7 +3427,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsSpeakerNotesDrawerOpen(true)}
-                  className="text-[10px] font-semibold text-slate-300 hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#252422] hover:bg-[#2e2d2a] border border-[#383531] transition-all cursor-pointer"
+                  className="text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#252422] hover:bg-[#2e2d2a] border border-[#383531] transition-all cursor-pointer"
                   title="Open Dedicated Presenter Delivery Guide Drawer"
                 >
                   <Mic className="w-3 h-3 text-[#FF5C00]" />
@@ -3437,7 +3437,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 <button
                   disabled={isGeneratingScript}
                   onClick={handleGenerateLiveScript}
-                  className="text-[10px] font-semibold text-[#FF5C00] hover:text-orange-400 disabled:opacity-50 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 transition-all cursor-pointer"
+                  className="text-xs font-semibold text-[#FF5C00] hover:text-orange-400 disabled:opacity-50 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 transition-all cursor-pointer"
                   title="Use LLM to generate an authentic classroom teacher lecture script"
                 >
                   {isGeneratingScript ? (
@@ -3469,7 +3469,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   <div className="flex items-start gap-2 p-2 rounded-xl bg-orange-500/10 border border-orange-500/20 text-xs text-orange-200">
                     <MessageSquare className="w-3.5 h-3.5 text-[#FF5C00] shrink-0 mt-0.5" />
                     <div className="flex-1 min-w-0">
-                      <span className="font-bold text-[10px] uppercase tracking-wider text-[#FF5C00] block">
+                      <span className="font-bold text-xs uppercase tracking-wider text-[#FF5C00] block">
                         Formative Discussion Prompt
                       </span>
                       <p className="text-xs text-slate-800 dark:text-slate-200">{activeSlide.discussion_prompt}</p>
@@ -3768,7 +3768,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   <span className="text-xs font-mono">No visual generated yet</span>
                 </div>
               )}
-              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-[10px] font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider">
+              <div className="absolute top-3 left-3 px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md text-xs font-mono font-bold text-orange-400 border border-orange-500/30 uppercase tracking-wider">
                 Role: {activeSlide.image_role || 'hero'}
               </div>
             </div>
@@ -3802,7 +3802,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       title={r.desc}
                     >
                       <div className="font-semibold text-xs truncate">{r.label}</div>
-                      <div className="text-[9px] opacity-70 truncate">{r.id}</div>
+                      <div className="text-xs opacity-70 truncate">{r.id}</div>
                     </button>
                   );
                 })}
@@ -3815,7 +3815,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 <label className="text-xs font-mono font-semibold text-[#FF5C00] uppercase tracking-wider">
                   AI Diffusion Prompt
                 </label>
-                <span className="text-[10px] text-slate-400 font-mono">
+                <span className="text-xs text-slate-400 font-mono">
                   Synthesized via Sana Neural Diffusion
                 </span>
               </div>

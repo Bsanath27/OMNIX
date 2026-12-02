@@ -326,7 +326,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
     return (
       <div className="relative h-screen w-screen overflow-hidden flex flex-col">
         {/* Subtle sub-header banner linking back to the pipeline steps */}
-        <div className="h-7 bg-[#11100F] border-b border-[#2B2926] px-4 flex items-center justify-between text-[11px] text-slate-400 font-mono">
+        <div className="h-7 bg-[#11100F] border-b border-[#2B2926] px-4 flex items-center justify-between text-xs text-slate-400 font-mono">
           <div className="flex items-center gap-2">
             <span>PRESENTATION PIPELINE:</span>
             <button
@@ -355,7 +355,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
 
           <div className="flex items-center gap-3">
             {/* Presenton Studio Badge */}
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-800/40 text-[10px] font-mono text-emerald-400">
+            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-800/40 text-xs font-mono text-emerald-400">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
               <span>Presenton Engine</span>
             </div>
@@ -495,7 +495,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                   <span className="font-semibold text-emerald-400">Grounded Document:</span>
                   <span className="font-medium text-slate-300 truncate max-w-xs">{project.source_filename}</span>
                 </div>
-                <span className="text-[10px] font-mono text-emerald-500">
+                <span className="text-xs font-mono text-emerald-500">
                   {Object.keys(passages).length} Passages Extracted
                 </span>
               </div>
@@ -603,7 +603,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
             }`}
           >
             <div className="flex-1 w-full">
-              <span className="text-[10px] font-mono font-bold uppercase text-[#FF5C00] tracking-wider block mb-1">
+              <span className="text-xs font-mono font-bold uppercase text-[#FF5C00] tracking-wider block mb-1">
                 Active Outline Prompt
               </span>
               <input
@@ -671,7 +671,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                         <span className="px-2 py-0.5 rounded-lg bg-[#FF5C00]/15 text-[#FF5C00] font-mono text-xs font-bold border border-[#FF5C00]/30">
                           SLIDE {formattedNum}
                         </span>
-                        <span className="text-[10px] font-mono uppercase text-slate-500">
+                        <span className="text-xs font-mono uppercase text-slate-500">
                           {isFirst ? 'Title Module' : isLast ? 'Summary Checkpoint' : 'Concept Section'}
                         </span>
                       </div>
@@ -706,7 +706,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
 
                     {/* Editable Slide Title */}
                     <div className="mb-3">
-                      <label className="text-[10px] font-bold uppercase text-slate-500 block mb-1">
+                      <label className="text-xs font-bold uppercase text-slate-500 block mb-1">
                         Slide Heading
                       </label>
                       <input
@@ -722,13 +722,13 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                     {/* Bullet Points List */}
                     <div className="space-y-2">
                       <div className="flex items-center justify-between">
-                        <label className="text-[10px] font-bold uppercase text-slate-500 block">
+                        <label className="text-xs font-bold uppercase text-slate-500 block">
                           Core Key Points & Grounding
                         </label>
                         <button
                           type="button"
                           onClick={() => handleAddOutlineBullet(idx)}
-                          className="text-[10px] font-bold text-[#FF5C00] hover:underline flex items-center gap-1"
+                          className="text-xs font-bold text-[#FF5C00] hover:underline flex items-center gap-1"
                         >
                           <Plus className="w-3 h-3" />
                           <span>Add Key Point</span>
@@ -939,7 +939,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                         alt={tpl.name}
                         className="w-full h-full object-cover"
                       />
-                      <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-[10px] font-mono font-bold text-[#FF5C00]">
+                      <div className="absolute top-2.5 right-2.5 px-2 py-0.5 rounded-full bg-black/75 backdrop-blur-md border border-white/20 text-xs font-mono font-bold text-[#FF5C00]">
                         {EDU_DESIGN_SYSTEMS.has(tpl.id) ? '🎓 Classroom Ready' : '🏛️ 16:9 Design System'}
                       </div>
                     </div>
@@ -966,16 +966,16 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                       <h4 className="text-base font-bold flex items-center gap-2">
                         <span>{tpl.name}</span>
                         {EDU_DESIGN_SYSTEMS.has(tpl.id) ? (
-                          <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-[9px] font-mono font-bold">
+                          <span className="px-1.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-400 border border-emerald-500/40 text-xs font-mono font-bold">
                             🎓 OMNIX Education
                           </span>
                         ) : isMasterPack ? (
-                          <span className="px-1.5 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30 text-[9px] font-mono font-bold">
+                          <span className="px-1.5 py-0.5 rounded-full bg-blue-500/15 text-blue-400 border border-blue-500/30 text-xs font-mono font-bold">
                             🏛️ Design System
                           </span>
                         ) : null}
                         {isSelected && (
-                          <span className="px-2 py-0.5 rounded-full bg-[#FF5C00]/20 text-[#FF5C00] text-[10px] font-mono font-bold">
+                          <span className="px-2 py-0.5 rounded-full bg-[#FF5C00]/20 text-[#FF5C00] text-xs font-mono font-bold">
                             Selected
                           </span>
                         )}
@@ -1002,7 +1002,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                       {tpl.tags.map((tag: string, tIdx: number) => (
                         <span
                           key={tIdx}
-                          className="px-2 py-0.5 rounded-md text-[10px] font-mono bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400"
+                          className="px-2 py-0.5 rounded-md text-xs font-mono bg-black/5 dark:bg-white/5 text-slate-500 dark:text-slate-400"
                         >
                           {tag}
                         </span>

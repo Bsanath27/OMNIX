@@ -187,7 +187,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                 <Sparkles className="w-3.5 h-3.5 text-[#FF5C00]" />
                 Visual Prompt & Subject
               </label>
-              <span className="text-[11px] text-slate-500 font-mono">Tailored for educational accuracy</span>
+              <span className="text-xs text-slate-500 font-mono">Tailored for educational accuracy</span>
             </div>
             <div className="relative">
               <input
@@ -215,7 +215,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                   key={i}
                   type="button"
                   onClick={() => setPrompt(pill)}
-                  className="text-[11px] px-2.5 py-1 rounded-full bg-white/5 hover:bg-[#FF5C00]/20 hover:text-[#FF5C00] border border-white/10 text-slate-300 transition-colors"
+                  className="text-xs px-2.5 py-1 rounded-full bg-white/5 hover:bg-[#FF5C00]/20 hover:text-[#FF5C00] border border-white/10 text-slate-300 transition-colors"
                 >
                   {pill}
                 </button>
@@ -251,13 +251,13 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                       >
                         <Icon className="w-4 h-4" />
                       </div>
-                      <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
+                      <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-white/10 text-slate-300">
                         {style.badge}
                       </span>
                     </div>
                     <div>
                       <div className="text-xs font-semibold text-white">{style.label}</div>
-                      <div className="text-[10px] text-slate-400 line-clamp-2 mt-0.5 leading-snug">
+                      <div className="text-xs text-slate-400 line-clamp-2 mt-0.5 leading-snug">
                         {style.desc}
                       </div>
                     </div>
@@ -272,7 +272,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
             <div className="flex items-center justify-between text-xs text-slate-400">
               <span className="font-semibold text-slate-300">Current Visual Preview</span>
               {previewSource && (
-                <span className="text-[11px] font-mono px-2 py-0.5 rounded bg-white/10 text-emerald-400 border border-emerald-500/20">
+                <span className="text-xs font-mono px-2 py-0.5 rounded bg-white/10 text-emerald-400 border border-emerald-500/20">
                   {previewSource}
                 </span>
               )}
@@ -291,7 +291,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                       ? 'Generating visual with AI Diffusion Engine (~4s)...'
                       : 'Searching Wikimedia Commons public domain archive...'}
                   </span>
-                  <span className="text-[10px] text-slate-400">Rendering high-resolution educational asset</span>
+                  <span className="text-xs text-slate-400">Rendering high-resolution educational asset</span>
                 </div>
               ) : previewUrl ? (
                 <div className="relative w-full h-full group">
@@ -308,7 +308,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                 <div className="text-center p-6 space-y-1">
                   <ImageIcon className="w-8 h-8 mx-auto text-slate-600 mb-2" />
                   <p className="text-xs text-slate-400">No image assigned to this slide yet</p>
-                  <p className="text-[11px] text-slate-500">
+                  <p className="text-xs text-slate-500">
                     Click 'Generate with AI' or 'Search Wikimedia' below to attach a relevant diagram
                   </p>
                 </div>

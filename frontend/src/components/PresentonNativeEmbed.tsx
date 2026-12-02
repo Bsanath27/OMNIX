@@ -244,7 +244,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="hidden sm:flex items-center gap-1.5 text-[11px] font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2.5 py-0.5 rounded-full">
+          <span className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2.5 py-0.5 rounded-full">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
             Slide Engine Active (Port 5001)
           </span>
@@ -266,7 +266,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
             <p className="text-xs text-slate-300 font-semibold">
               Loading OMNIX Slide Studio with prompt: &ldquo;{topicTitle}&rdquo;
             </p>
-            <p className="text-[11px] text-slate-400">Opening Theme Selection...</p>
+            <p className="text-xs text-slate-400">Opening Theme Selection...</p>
           </div>
         )}
 

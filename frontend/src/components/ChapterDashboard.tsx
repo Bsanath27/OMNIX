@@ -737,7 +737,7 @@ export const ChapterDashboard: React.FC = () => {
                   </button>
 
                   {attachedFile && (
-                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-[#FF5C00]/30 text-[11px] font-medium text-[#FF5C00]">
+                    <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-[#FF5C00]/30 text-xs font-medium text-[#FF5C00]">
                       <Paperclip className="w-3 h-3" />
                       <span className="truncate max-w-[140px]">{attachedFile.name}</span>
                       <button
@@ -867,11 +867,11 @@ export const ChapterDashboard: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5C00]">Slides</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#FF5C00]">Slides</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#FF5C00] group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
                   <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Classroom Lecture Deck</h4>
-                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">6 slides with speaker notes & textbook citations.</p>
+                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">6 slides with speaker notes & textbook citations.</p>
                 </div>
               </button>
 
@@ -891,11 +891,11 @@ export const ChapterDashboard: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-blue-500">Video</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-blue-500">Video</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
                   <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>STEM Animated Explainer</h4>
-                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">2D Manim animations with synchronized voiceover.</p>
+                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">2D Manim animations with synchronized voiceover.</p>
                 </div>
               </button>
 
@@ -915,11 +915,11 @@ export const ChapterDashboard: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-emerald-500">Quizzes</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-500">Quizzes</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
                   <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Interactive Quiz & Cards</h4>
-                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">Offline MCQs, true/false, and revision flashcards.</p>
+                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">Offline MCQs, true/false, and revision flashcards.</p>
                 </div>
               </button>
 
@@ -939,11 +939,11 @@ export const ChapterDashboard: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-purple-500">Diagrams</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-purple-500">Diagrams</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
                   <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Concept Mind Map</h4>
-                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">Visual flowchart linking key domain concepts.</p>
+                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">Visual flowchart linking key domain concepts.</p>
                 </div>
               </button>
 
@@ -963,11 +963,11 @@ export const ChapterDashboard: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-[#FF5C00]">Simulations</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-[#FF5C00]">Simulations</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-[#FF5C00] group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
                   <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Interactive STEM Lab</h4>
-                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">Adjustable classroom labs for physics & math.</p>
+                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">Adjustable classroom labs for physics & math.</p>
                 </div>
               </button>
 
@@ -984,11 +984,11 @@ export const ChapterDashboard: React.FC = () => {
                 </div>
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">3D Models</span>
+                    <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">3D Models</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
                   <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>3D Studio (FLUX + TRELLIS)</h4>
-                  <p className="text-[11px] text-slate-500 leading-snug line-clamp-1 mt-0.5">Preview images & build interactive 3D models.</p>
+                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">Preview images & build interactive 3D models.</p>
                 </div>
               </button>
             </div>
@@ -1234,7 +1234,7 @@ export const ChapterDashboard: React.FC = () => {
                                 : 'bg-[#FAF7F2]'
                           }`}
                         >
-                          <span className="absolute top-2 left-2 z-10 text-[9px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#18181B]/75 text-white backdrop-blur-sm">
+                          <span className="absolute top-2 left-2 z-10 text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#18181B]/75 text-white backdrop-blur-sm">
                             {card.badge}
                           </span>
                           {card.imageUrl ? (
@@ -1271,14 +1271,14 @@ export const ChapterDashboard: React.FC = () => {
                           <h4 className="font-semibold text-xs sm:text-sm tracking-tight leading-snug text-[#18181B] dark:text-[#F5F2EB] line-clamp-1">
                             {card.title}
                           </h4>
-                          <p className="text-[11px] text-[#716D64] dark:text-[#9CA3AF] line-clamp-1">
+                          <p className="text-xs text-[#716D64] dark:text-[#9CA3AF] line-clamp-1">
                             {card.subtitle}
                           </p>
                         </div>
 
                         {/* Zone 3: Hairline Footer Attribution Bar */}
                         <div
-                          className={`px-3.5 py-2.5 border-t flex items-center justify-between text-[11px] ${
+                          className={`px-3.5 py-2.5 border-t flex items-center justify-between text-xs ${
                             isDarkMode
                               ? 'border-[#2B2926] text-slate-400'
                               : 'border-[#E8E2D8]/80 text-[#716D64]'
@@ -1294,7 +1294,7 @@ export const ChapterDashboard: React.FC = () => {
                             </span>
                             <span className="font-medium truncate">{sourceLabel}</span>
                           </div>
-                          <span className="text-[10px] font-mono text-slate-400 group-hover:text-[#FF5C00] transition-colors shrink-0">
+                          <span className="text-xs font-mono text-slate-400 group-hover:text-[#FF5C00] transition-colors shrink-0">
                             Open →
                           </span>
                         </div>
@@ -1357,7 +1357,7 @@ export const ChapterDashboard: React.FC = () => {
                           <p className="text-xs font-bold text-slate-900 dark:text-white truncate">
                             {art.source_data?.title || (isSlide ? `${selectedProject?.name || "Curriculum"} Deck` : isSimulation ? "Interactive Simulations" : "Assessment")}
                           </p>
-                          <p className="text-[10px] text-slate-400 truncate">
+                          <p className="text-xs text-slate-400 truncate">
                             {isSlide ? `${slideCount} Slides • Grounded` : isSimulation ? `${simCount} Simulation${simCount !== 1 ? 's' : ''} matched` : "Interactive Assessment"}
                           </p>
                         </div>
@@ -1370,7 +1370,7 @@ export const ChapterDashboard: React.FC = () => {
                               setSelectedSlideArtifact(art);
                               setActiveView("studio");
                             }}
-                            className="px-2.5 py-1 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white text-[11px] font-bold"
+                            className="px-2.5 py-1 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs font-bold"
                           >
                             Studio →
                           </button>
@@ -1382,7 +1382,7 @@ export const ChapterDashboard: React.FC = () => {
                               setSimInitialId(undefined);
                               setActiveView("simulations");
                             }}
-                            className="px-2.5 py-1 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white text-[11px] font-bold"
+                            className="px-2.5 py-1 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs font-bold"
                           >
                             Studio →
                           </button>
@@ -1489,7 +1489,7 @@ export const ChapterDashboard: React.FC = () => {
               Capability <span className="text-[#FF5C00]">Tools</span> Catalog
             </h2>
             {registeredTools.length > 0 && (
-              <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#FF5C00]/10 text-[#FF5C00] border border-[#FF5C00]/20">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#FF5C00]/10 text-[#FF5C00] border border-[#FF5C00]/20">
                 {registeredTools.length} Dynamic Engines Online
               </span>
             )}
@@ -1516,7 +1516,7 @@ export const ChapterDashboard: React.FC = () => {
                       <Icon className="w-5 h-5" />
                     </div>
                     <span
-                      className={`text-[10px] font-mono px-2 py-0.5 rounded-full border ${isDarkMode
+                      className={`text-xs font-mono px-2 py-0.5 rounded-full border ${isDarkMode
                         ? 'bg-[#151413] border-[#32302C] text-[#9CA3AF]'
                         : 'bg-[#FAF7F2] border-[#E8E2D8] text-[#716D64]'
                         }`}
@@ -1534,7 +1534,7 @@ export const ChapterDashboard: React.FC = () => {
                     {tool.features.map((f, i) => (
                       <span
                         key={i}
-                        className={`text-[10px] px-2 py-0.5 rounded-md ${isDarkMode ? 'bg-[#151413] text-[#9CA3AF]' : 'bg-slate-100 text-slate-600'
+                        className={`text-xs px-2 py-0.5 rounded-md ${isDarkMode ? 'bg-[#151413] text-[#9CA3AF]' : 'bg-slate-100 text-slate-600'
                           }`}
                       >
                         ✓ {f}
@@ -1547,7 +1547,7 @@ export const ChapterDashboard: React.FC = () => {
                   className="pt-5 mt-4 border-t flex items-center justify-between"
                   style={{ borderColor: isDarkMode ? '#32302C' : '#E8E2D8' }}
                 >
-                  <span className="text-[11px] text-slate-400 font-mono">Status: Ready</span>
+                  <span className="text-xs text-slate-400 font-mono">Status: Ready</span>
                   <button
                     onClick={() => {
                       setSelectedCapability(tool.capability);
@@ -1660,7 +1660,7 @@ export const ChapterDashboard: React.FC = () => {
             </div>
 
             {/* Quick Filter Tabs */}
-            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[11px] font-semibold">
+            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
               <button
                 onClick={() => setLibraryFilter('all')}
                 className={`flex-1 py-1 rounded-lg transition-all ${libraryFilter === 'all'
@@ -1783,23 +1783,23 @@ export const ChapterDashboard: React.FC = () => {
                       {/* Content Badges */}
                       <div className="flex items-center gap-1.5 flex-wrap mb-1.5">
                         {hasSlides && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-orange-500/10 text-[#FF5C00] border border-[#FF5C00]/20 font-semibold flex items-center gap-0.5">
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-orange-500/10 text-[#FF5C00] border border-[#FF5C00]/20 font-semibold flex items-center gap-0.5">
                             <Presentation className="w-2.5 h-2.5" /> Slides
                           </span>
                         )}
                         {p.source_filename && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-mono flex items-center gap-0.5">
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-mono flex items-center gap-0.5">
                             <CheckCircle2 className="w-2.5 h-2.5" /> Grounded
                           </span>
                         )}
                         {hasQuizzes && (
-                          <span className="text-[9px] px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20 font-semibold flex items-center gap-0.5">
+                          <span className="text-xs px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20 font-semibold flex items-center gap-0.5">
                             <FileQuestion className="w-2.5 h-2.5" /> Quiz
                           </span>
                         )}
                       </div>
 
-                      <div className="flex items-center justify-between text-[10px] text-slate-400">
+                      <div className="flex items-center justify-between text-xs text-slate-400">
                         <span className="truncate max-w-[150px] font-mono">
                           {p.source_filename ? p.source_filename : hasSlides ? 'Slide Deck' : 'Curriculum Project'}
                         </span>
@@ -1824,7 +1824,7 @@ export const ChapterDashboard: React.FC = () => {
                       <div className="flex items-center gap-2">
                         <h3 className="text-lg font-bold tracking-tight">{selectedProject.name}</h3>
                         {selectedProject.source_filename && (
-                          <span className="px-2 py-0.5 rounded-full text-[10px] bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-mono flex items-center gap-1">
+                          <span className="px-2 py-0.5 rounded-full text-xs bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-mono flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" /> Indexed & Grounded
                           </span>
                         )}
@@ -1889,7 +1889,7 @@ export const ChapterDashboard: React.FC = () => {
                           <FileText className="w-4 h-4 text-[#FF5C00]" />
                           <span>Deterministic Grounded Passages</span>
                         </h4>
-                        <p className={`text-[11px] mt-0.5 ${isDarkMode ? 'text-[#9CA3AF]' : 'text-[#716D64]'}`}>
+                        <p className={`text-xs mt-0.5 ${isDarkMode ? 'text-[#9CA3AF]' : 'text-[#716D64]'}`}>
                           Passage citations cite exact sentences with zero vector-database overhead.
                         </p>
                       </div>
@@ -1921,8 +1921,8 @@ export const ChapterDashboard: React.FC = () => {
                             title="Click to copy citation tag [Pxx-Sxx]"
                           >
                             <div className="flex items-center justify-between mb-1.5">
-                              <span className="font-mono text-[11px] text-[#FF5C00] font-bold">{pId}</span>
-                              <span className="text-[10px] text-slate-400 flex items-center gap-1 font-mono">
+                              <span className="font-mono text-xs text-[#FF5C00] font-bold">{pId}</span>
+                              <span className="text-xs text-slate-400 flex items-center gap-1 font-mono">
                                 <Copy className="w-3 h-3" />
                                 {copiedPassageId === pId ? 'Copied Citation!' : 'Copy Tag'}
                               </span>
@@ -1966,7 +1966,7 @@ export const ChapterDashboard: React.FC = () => {
                     }`}>
                     <Presentation className="w-8 h-8 mx-auto text-slate-400 mb-2 opacity-50" />
                     <p className="font-semibold text-xs">Ready for Deliverable Generation</p>
-                    <p className="text-[11px] text-slate-400 mt-1">
+                    <p className="text-xs text-slate-400 mt-1">
                       Use this project to generate structured presentation decks, interactive quizzes, or videos.
                     </p>
                     <div className="flex items-center justify-center gap-2 mt-4">
@@ -2022,7 +2022,7 @@ export const ChapterDashboard: React.FC = () => {
             <Cpu className="w-4 h-4 text-[#FF5C00]" />
             <h3 className="font-bold text-xs uppercase tracking-wider">System Capability Status</h3>
           </div>
-          <span className="text-[10px] font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+          <span className="text-xs font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
             /api/doctor
           </span>
         </div>
@@ -2042,7 +2042,7 @@ export const ChapterDashboard: React.FC = () => {
             <h3 className="font-bold text-xs uppercase tracking-wider">AI Model Provider (API vs Local)</h3>
           </div>
           {llmSwitchMsg && (
-            <span className="text-[11px] font-mono text-emerald-500">{llmSwitchMsg}</span>
+            <span className="text-xs font-mono text-emerald-500">{llmSwitchMsg}</span>
           )}
         </div>
         <p className={`text-xs ${isDarkMode ? 'text-[#9CA3AF]' : 'text-[#716D64]'}`}>
@@ -2060,7 +2060,7 @@ export const ChapterDashboard: React.FC = () => {
           >
             <div>
               <p className="text-xs font-bold">Cloud API · Google Gemini</p>
-              <p className="text-[10px] text-slate-400 font-mono">
+              <p className="text-xs text-slate-400 font-mono">
                 {llmMode?.google_model || 'gemini-3.1-flash-lite-preview'} · {llmMode?.google_configured ? 'Key Ready' : 'No Key'}
               </p>
             </div>
@@ -2077,7 +2077,7 @@ export const ChapterDashboard: React.FC = () => {
             <div className="flex items-center justify-between">
               <div>
                 <p className="text-xs font-bold">Local Model · Ollama</p>
-                <p className="text-[10px] text-slate-400 font-mono">
+                <p className="text-xs text-slate-400 font-mono">
                   {llmMode?.ollama_running ? 'Running on :11434' : 'Ollama Offline'}
                 </p>
               </div>
@@ -2089,7 +2089,7 @@ export const ChapterDashboard: React.FC = () => {
                 onClick={(e) => e.stopPropagation()}
                 onChange={(e) => handleSwitchLlm('ollama', e.target.value)}
                 disabled={isSwitchingLlm || !llmMode.ollama_running}
-                className={`text-[11px] font-mono px-2 py-1 rounded-lg border outline-none ${isDarkMode ? 'bg-[#151413] border-[#32302C] text-slate-200' : 'bg-[#FAF7F2] border-[#E8E2D8] text-slate-800'}`}
+                className={`text-xs font-mono px-2 py-1 rounded-lg border outline-none ${isDarkMode ? 'bg-[#151413] border-[#32302C] text-slate-200' : 'bg-[#FAF7F2] border-[#E8E2D8] text-slate-800'}`}
               >
                 {llmMode.ollama_models.map((m) => (
                   <option key={m} value={m}>{m}</option>
@@ -2124,7 +2124,7 @@ export const ChapterDashboard: React.FC = () => {
               <Sun className="w-4 h-4 text-amber-500" />
               <div>
                 <p className="text-xs font-bold text-black">Warm Creme (Light)</p>
-                <p className="text-[10px] text-slate-500 font-mono">#FAF7F2 · Solar Orange Mesh</p>
+                <p className="text-xs text-slate-500 font-mono">#FAF7F2 · Solar Orange Mesh</p>
               </div>
             </div>
             {!isDarkMode && <CheckCircle2 className="w-4 h-4 text-[#FF5C00]" />}
@@ -2141,7 +2141,7 @@ export const ChapterDashboard: React.FC = () => {
               <Moon className="w-4 h-4 text-amber-400" />
               <div>
                 <p className="text-xs font-bold">Warm Obsidian (Dark)</p>
-                <p className="text-[10px] text-slate-400 font-mono">#151413 · Deep Mesh Aura</p>
+                <p className="text-xs text-slate-400 font-mono">#151413 · Deep Mesh Aura</p>
               </div>
             </div>
             {isDarkMode && <CheckCircle2 className="w-4 h-4 text-[#FF5C00]" />}
@@ -2163,28 +2163,28 @@ export const ChapterDashboard: React.FC = () => {
             className={`p-3 rounded-xl border ${isDarkMode ? 'bg-[#151413] border-[#32302C]' : 'bg-[#FAF7F2] border-[#E8E2D8]'
               }`}
           >
-            <span className="text-[10px] uppercase text-slate-400 font-bold block mb-1">Target Audience</span>
+            <span className="text-xs uppercase text-slate-400 font-bold block mb-1">Target Audience</span>
             <span className="font-semibold">IIT Madras / COL Master Trainers</span>
           </div>
           <div
             className={`p-3 rounded-xl border ${isDarkMode ? 'bg-[#151413] border-[#32302C]' : 'bg-[#FAF7F2] border-[#E8E2D8]'
               }`}
           >
-            <span className="text-[10px] uppercase text-slate-400 font-bold block mb-1">Passage Grounding</span>
+            <span className="text-xs uppercase text-slate-400 font-bold block mb-1">Passage Grounding</span>
             <span className="font-semibold text-emerald-500">Zero Vector-DB Deterministic IDs [Pxx-Sxx]</span>
           </div>
           <div
             className={`p-3 rounded-xl border ${isDarkMode ? 'bg-[#151413] border-[#32302C]' : 'bg-[#FAF7F2] border-[#E8E2D8]'
               }`}
           >
-            <span className="text-[10px] uppercase text-slate-400 font-bold block mb-1">TTS Voice Model</span>
+            <span className="text-xs uppercase text-slate-400 font-bold block mb-1">TTS Voice Model</span>
             <span className="font-semibold">kokoro-onnx (CPU, Zero-PyTorch Footprint)</span>
           </div>
           <div
             className={`p-3 rounded-xl border ${isDarkMode ? 'bg-[#151413] border-[#32302C]' : 'bg-[#FAF7F2] border-[#E8E2D8]'
               }`}
           >
-            <span className="text-[10px] uppercase text-slate-400 font-bold block mb-1">Classroom Bundle Format</span>
+            <span className="text-xs uppercase text-slate-400 font-bold block mb-1">Classroom Bundle Format</span>
             <span className="font-semibold">Standalone Offline HTML + Media Assets</span>
           </div>
         </div>
@@ -2281,7 +2281,7 @@ export const ChapterDashboard: React.FC = () => {
                 <span className="font-bold text-base tracking-tight">OMNIX</span>
 
               </div>
-              <p className="text-[10px] text-slate-400 font-medium tracking-tight">IIT Madras · COL</p>
+              <p className="text-xs text-slate-400 font-medium tracking-tight">IIT Madras · COL</p>
             </div>
           </div>
 

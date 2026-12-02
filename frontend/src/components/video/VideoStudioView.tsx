@@ -332,7 +332,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
               <div>
                 <h1 className="text-base font-bold flex items-center gap-2">
                   OMNIX Video Studio
-                  <span className="text-[10px] px-2 py-0.5 rounded-full font-mono bg-orange-500/10 text-[#FF5C00] border border-[#FF5C00]/25 font-semibold">
+                  <span className="text-xs px-2 py-0.5 rounded-full font-mono bg-orange-500/10 text-[#FF5C00] border border-[#FF5C00]/25 font-semibold">
                     Leap Engine
                   </span>
                 </h1>
@@ -663,7 +663,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                       ) : (
                         <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-orange-950/20 to-amber-950/20 flex flex-col items-center justify-center p-4 text-center">
                           <ImageIcon className="w-8 h-8 text-[#FF5C00]/40 mb-1" />
-                          <span className="text-[10px] font-mono text-slate-400">Visual diagram queued</span>
+                          <span className="text-xs font-mono text-slate-400">Visual diagram queued</span>
                         </div>
                       )}
 
@@ -676,11 +676,11 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                         <div className="w-3 h-3 border-t border-r border-[#FF5C00]/60 absolute top-1 right-1" />
                         <div className="w-3 h-3 border-b border-l border-[#FF5C00]/60 absolute bottom-1 left-1" />
                         <div className="w-3 h-3 border-b border-r border-[#FF5C00]/60 absolute bottom-1 right-1" />
-                        <span className="text-[9px] font-mono text-white/30">+</span>
+                        <span className="text-xs font-mono text-white/30">+</span>
                       </div>
 
                       {/* Header tags in viewfinder */}
-                      <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between text-[9px] font-mono z-10">
+                      <div className="absolute top-2.5 inset-x-2.5 flex items-center justify-between text-xs font-mono z-10">
                         <span className="px-1.5 py-0.5 rounded-md bg-black/60 text-orange-300 border border-orange-500/30 backdrop-blur-sm">
                           Shot #{idx + 1} · 704x512
                         </span>
@@ -711,11 +711,11 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                       {/* Visual Concept pill */}
                       <div className="absolute bottom-2.5 inset-x-2.5 flex items-center justify-between z-10">
                         <div className="px-2.5 py-1 rounded-lg bg-black/75 backdrop-blur-md border border-white/15 max-w-[80%] shadow-lg">
-                          <span className="text-[10px] font-medium text-white line-clamp-1 leading-tight">
+                          <span className="text-xs font-medium text-white line-clamp-1 leading-tight">
                             {scene.visual_concept}
                           </span>
                         </div>
-                        <div className="px-2 py-0.5 rounded-md bg-black/75 text-slate-300 font-mono text-[9px] border border-white/10">
+                        <div className="px-2 py-0.5 rounded-md bg-black/75 text-slate-300 font-mono text-xs border border-white/10">
                           {scene.duration_seconds}s
                         </div>
                       </div>
@@ -728,7 +728,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                           Shot {idx + 1 < 10 ? `0${idx + 1}` : idx + 1}
                         </span>
                         <div className="flex items-center gap-2">
-                          <span className={`text-[11px] px-2 py-0.5 rounded-full font-mono ${
+                          <span className={`text-xs px-2 py-0.5 rounded-full font-mono ${
                             isApproved ? 'bg-orange-500/10 text-[#FF5C00] border border-orange-500/20' : 'bg-slate-800 text-slate-400'
                           }`}>
                             {isApproved ? 'Approved' : 'Excluded'}
@@ -746,7 +746,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                       {editingPromptSceneId === scene.id ? (
                         <div className="space-y-2 p-2.5 rounded-xl bg-orange-500/5 border border-orange-500/20">
                           <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-[#FF5C00] flex items-center gap-1 font-mono text-[11px]">
+                            <span className="font-semibold text-[#FF5C00] flex items-center gap-1 font-mono text-xs">
                               <Wand2 className="w-3 h-3" /> Edit Visual Prompt
                             </span>
                             <button
@@ -792,18 +792,18 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                       ) : (
                         <div className="space-y-1 text-xs">
                           <div className="flex items-center justify-between">
-                            <span className="text-[11px] text-[#FF5C00] font-semibold uppercase tracking-wider">
+                            <span className="text-xs text-[#FF5C00] font-semibold uppercase tracking-wider">
                               Diffusion Camera Prompt
                             </span>
                             <button
                               onClick={() => handleStartEditingPrompt(scene)}
-                              className="text-[11px] text-[#FF5C00] hover:text-orange-400 font-semibold flex items-center gap-1 transition"
+                              className="text-xs text-[#FF5C00] hover:text-orange-400 font-semibold flex items-center gap-1 transition"
                               title="Re-prompt this shot's visual"
                             >
                               <Wand2 className="w-3 h-3" /> Re-prompt
                             </button>
                           </div>
-                          <p className={`text-[11px] leading-relaxed line-clamp-3 ${mutedText}`}>
+                          <p className={`text-xs leading-relaxed line-clamp-3 ${mutedText}`}>
                             {scene.diffusion_prompt}
                           </p>
                         </div>
@@ -1046,7 +1046,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
 
             {/* Narration Transcript */}
             <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
-              <span className="text-[11px] font-mono text-[#FF5C00] font-bold uppercase tracking-wider flex items-center gap-1.5">
+              <span className="text-xs font-mono text-[#FF5C00] font-bold uppercase tracking-wider flex items-center gap-1.5">
                 <Volume2 className="w-3.5 h-3.5" /> Spoken Voiceover Narration
               </span>
               <p className="text-xs italic text-slate-200 leading-relaxed">
