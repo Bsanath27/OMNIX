@@ -684,6 +684,26 @@ async def export_project_pptx(project_id: str, req: ExportPptxRequest):
     )
 
 
+@router.post("/{project_id}/export-bundle")
+async def export_project_bundle(project_id: str):
+    """Build and stream a selective offline classroom & Moodle File-resource ZIP."""
+    from backend.services.export_bundle import build_offline_classroom_bundle
+
+    try:
+        zip_path = build_offline_classroom_bundle(project_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))
+    except Exception as exc:
+        logger.error(f"Offline bundle export failed for {project_id}: {exc}")
+        raise HTTPException(status_code=500, detail=f"Export bundle failed: {exc}")
+
+    return FileResponse(
+        path=str(zip_path),
+        media_type="application/zip",
+        filename=zip_path.name,
+    )
+
+
 class UpdateProjectSimulationsRequest(BaseModel):
     artifact_id: Optional[str] = None
     simulation_ids: List[str]

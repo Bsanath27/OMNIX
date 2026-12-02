@@ -203,6 +203,17 @@ export async function exportProjectPptx(
   return res.blob();
 }
 
+export async function exportOfflineBundle(projectId: string): Promise<Blob> {
+  const res = await fetch(`/api/projects/${projectId}/export-bundle`, {
+    method: 'POST',
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to export offline classroom bundle' }));
+    throw new Error(err.detail || 'Failed to export offline classroom bundle');
+  }
+  return res.blob();
+}
+
 export interface SuggestEditsResponse {
   project_id?: string;
   original_slide: Record<string, any>;

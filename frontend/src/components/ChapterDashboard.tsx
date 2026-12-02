@@ -17,6 +17,7 @@ import {
   clearProjectChat,
   fetchSimulationsCatalog,
   fetchRecent3DModels,
+  exportOfflineBundle,
   SimulationEntry,
   Recent3DModelItem,
   LlmModeState,
@@ -1303,11 +1304,41 @@ export const ChapterDashboard: React.FC = () => {
           {/* Recent Deliverables (Replit / Bolt Style Cards) */}
           {artifacts.length > 0 && (
             <div className="pt-4 text-left space-y-3 w-full">
-              <div className="flex items-center justify-between">
+              <div className="flex items-center justify-between gap-2 flex-wrap">
                 <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
                   Your Deliverables ({artifacts.length})
                 </h3>
-                <span className="text-xs text-slate-400 font-mono">Ready for classroom projection</span>
+                <div className="flex items-center gap-3">
+                  <span className="text-xs text-slate-400 font-mono">Ready for classroom projection</span>
+                  {selectedProject && (
+                    <button
+                      type="button"
+                      onClick={async () => {
+                        try {
+                          const blob = await exportOfflineBundle(selectedProject.project_id);
+                          const url = URL.createObjectURL(blob);
+                          const a = document.createElement("a");
+                          a.href = url;
+                          a.download = `${selectedProject.project_id}_offline_bundle.zip`;
+                          document.body.appendChild(a);
+                          a.click();
+                          a.remove();
+                          URL.revokeObjectURL(url);
+                        } catch (err: any) {
+                          console.error("Offline bundle export failed:", err);
+                        }
+                      }}
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-semibold transition-colors ${
+                        isDarkMode
+                          ? "bg-slate-800 border-slate-700 text-slate-200 hover:border-brand"
+                          : "bg-white border-slate-200 text-slate-700 hover:border-brand"
+                      }`}
+                    >
+                      <Download className="w-3.5 h-3.5" />
+                      Export Offline / Moodle Zip
+                    </button>
+                  )}
+                </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-3.5">
