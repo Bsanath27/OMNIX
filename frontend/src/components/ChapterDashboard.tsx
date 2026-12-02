@@ -754,13 +754,18 @@ export const ChapterDashboard: React.FC = () => {
                   )}
                 </div>
 
-                {/* Right Capability Pills & Build Send Button (NO EMOJIS, POLISHED ICONS) */}
-                <div className="flex items-center gap-2">
-                  <div className="hidden sm:flex items-center gap-1">
+                {/* Right: Single Canonical Composer Mode Selector (ADR-003) & Primary Build CTA */}
+                <div className="flex items-center gap-2 flex-wrap justify-end">
+                  <div
+                    role="radiogroup"
+                    aria-label="Output mode"
+                    className="flex items-center gap-1 p-0.5 rounded-lg bg-surface-subtle border border-border"
+                  >
                     {[
+                      { id: "all" as CapabilityType, label: "Auto", icon: Sparkles },
                       { id: "slides" as CapabilityType, label: "Slides", icon: Presentation },
-                      { id: "quizzes" as CapabilityType, label: "Quizzes", icon: FileQuestion },
                       { id: "video" as CapabilityType, label: "Video", icon: Video },
+                      { id: "quizzes" as CapabilityType, label: "Quizzes", icon: FileQuestion },
                       { id: "simulations" as CapabilityType, label: "Sims", icon: FlaskConical },
                     ].map((cap) => {
                       const Icon = cap.icon;
@@ -768,23 +773,39 @@ export const ChapterDashboard: React.FC = () => {
                       return (
                         <button
                           key={cap.id}
+                          type="button"
+                          role="radio"
+                          aria-checked={isSelected}
                           onClick={() => setSelectedCapability(cap.id)}
-                          className={`px-2.5 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${isSelected
-                            ? "bg-brand text-white shadow-sm"
-                            : "text-slate-500 hover:text-black dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800"
+                          className={`px-2.5 py-1 rounded-md text-xs font-medium flex items-center gap-1.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${isSelected
+                            ? "bg-surface text-content ring-1 ring-brand/60 shadow-subtle font-semibold"
+                            : "text-content-muted hover:text-content hover:bg-surface/60"
                             }`}
                         >
-                          <Icon className={`w-3.5 h-3.5 ${isSelected ? "text-white" : "text-slate-400"}`} />
+                          <Icon className={`w-3.5 h-3.5 ${isSelected ? "text-brand" : "text-content-subtle"}`} />
                           <span>{cap.label}</span>
                         </button>
                       );
                     })}
                   </div>
 
+                  {selectedCapability !== "all" && (
+                    <button
+                      type="button"
+                      onClick={() => setSelectedCapability("all")}
+                      aria-label="Reset output mode to Auto"
+                      title="Reset to Auto routing"
+                      className="p-1.5 rounded-lg text-content-muted hover:text-content hover:bg-surface-subtle transition-colors"
+                    >
+                      <X className="w-3.5 h-3.5" />
+                    </button>
+                  )}
+
                   <button
+                    type="button"
                     onClick={() => handleSendPrompt()}
                     disabled={isGenerating}
-                    className="px-4 py-2 rounded-2xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-md shadow-orange-500/30 transition-all shrink-0"
+                    className="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover active:bg-brand-active text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-brand transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                   >
                     {isGenerating ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -798,37 +819,7 @@ export const ChapterDashboard: React.FC = () => {
             </div>
           </div>
 
-          {/* Quick Filter Pills (NO EMOJIS, POLISHED ICONS) */}
-          <div className="flex items-center justify-center gap-2 text-xs font-medium pt-1 flex-wrap">
-            {[
-              { id: "all" as CapabilityType, label: "All Capabilities", icon: Sparkles },
-              { id: "slides" as CapabilityType, label: "Slides", icon: Presentation },
-              { id: "video" as CapabilityType, label: "Video", icon: Video },
-              { id: "quizzes" as CapabilityType, label: "Quizzes", icon: FileQuestion },
-              { id: "diagrams" as CapabilityType, label: "Diagrams", icon: Network },
-              { id: "simulations" as CapabilityType, label: "Simulations", icon: FlaskConical },
-            ].map((cap) => {
-              const Icon = cap.icon;
-              const isSelected = selectedCapability === cap.id;
-              return (
-                <button
-                  key={cap.id}
-                  onClick={() => setSelectedCapability(cap.id)}
-                  className={`px-3 py-1.5 rounded-full transition-all border text-xs font-semibold flex items-center gap-1.5 ${isSelected
-                    ? "bg-slate-900 text-white dark:bg-white dark:text-slate-900 border-transparent shadow-sm"
-                    : isDarkMode
-                      ? "bg-slate-800/60 border-slate-700/80 text-slate-300 hover:text-white"
-                      : "bg-white border-slate-200 text-slate-700 hover:text-black shadow-sm"
-                    }`}
-                >
-                  <Icon className={`w-3.5 h-3.5 ${isSelected ? (isDarkMode ? "text-slate-900" : "text-white") : "text-slate-400"}`} />
-                  <span>{cap.label}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Teacher-Ready Templates (Lovable / Bolt Bento Cards) */}
+          {/* Teacher-Ready Templates (Bento Cards) */}
           <div className="pt-4 text-left space-y-3 w-full">
             <div className="flex items-center justify-between">
               <div>
