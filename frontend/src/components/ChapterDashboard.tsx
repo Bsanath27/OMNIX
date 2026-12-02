@@ -604,30 +604,23 @@ export const ChapterDashboard: React.FC = () => {
 
         {/* Top Header Bar */}
         <header
-          className={`h-16 px-6 sm:px-10 border-b flex items-center justify-between sticky top-0 z-30 transition-colors ${isDarkMode ? "bg-[#111318]/80 border-slate-800/60 backdrop-blur-md" : "bg-[#F8FAFC]/80 border-slate-200/80 backdrop-blur-md"
-            }`}
+          className="h-14 px-6 sm:px-10 border-b border-border bg-surface-canvas/85 backdrop-blur-md flex items-center justify-between sticky top-0 z-30 transition-colors"
         >
-          {/* Left: Clean System Status */}
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className="font-semibold tracking-tight text-slate-700 dark:text-slate-300">OMNIX Studio</span>
-              <span className="text-slate-300 dark:text-slate-700">/</span>
-              <span className="text-[11px] text-slate-400">Autonomous Pedagogical Studio</span>
-            </div>
+          {/* Left: Minimal workspace indicator */}
+          <div className="flex items-center gap-2 text-caption text-content-muted">
+            <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
+            <span className="font-medium text-content">Workspace Ready</span>
           </div>
 
           {/* Right Header Controls */}
           <div className="flex items-center gap-3">
             <button
               onClick={() => setIsDarkMode(!isDarkMode)}
-              className={`p-2 rounded-xl border transition-colors ${isDarkMode
-                ? "bg-slate-800 border-slate-700 text-amber-400 hover:bg-slate-700"
-                : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm"
-                }`}
+              aria-label={isDarkMode ? "Switch to Light Theme" : "Switch to Dark Theme"}
+              className="p-2 rounded-lg border border-border bg-surface text-content hover:bg-surface-subtle shadow-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               title="Toggle Light/Dark Theme"
             >
-              {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-slate-600" />}
+              {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-content-muted" />}
             </button>
 
             <input
@@ -2284,30 +2277,19 @@ export const ChapterDashboard: React.FC = () => {
           </nav>
         </div>
 
-        {/* Bottom: Engine Status & Theme Controls */}
-        <div className="space-y-3 pt-4 border-t" style={{ borderColor: isDarkMode ? '#32302C' : '#E8E2D8' }}>
-          <div className="flex items-center justify-between px-1 text-xs">
-            <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" />
-              <span className={`text-[11px] font-medium ${isDarkMode ? 'text-slate-400' : 'text-slate-600'}`}>Presenton 5001</span>
-            </div>
-            <span className="text-[10px] font-mono text-slate-500">v0.5.0</span>
-          </div>
-
-          {/* Theme & Status Controls */}
-          <div className="flex items-center justify-between px-1 text-xs">
-            <span className={`text-[11px] ${isDarkMode ? 'text-[#9CA3AF]' : 'text-[#716D64]'}`}>Theme</span>
-            <button
-              onClick={() => setIsDarkMode(!isDarkMode)}
-              className={`p-1.5 rounded-lg border transition-colors ${isDarkMode
-                ? 'bg-[#151413] border-[#32302C] text-amber-400 hover:bg-[#252422]'
-                : 'bg-white border-[#E8E2D8] text-slate-700 hover:bg-slate-50 shadow-sm'
-                }`}
-              title="Toggle Theme"
-            >
-              {isDarkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
-            </button>
-          </div>
+        {/* Bottom: Clean White-Labeled Footer (service status lives in Settings > Services) */}
+        <div className="pt-3 border-t border-border">
+          <button
+            onClick={() => setActiveView('settings')}
+            className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-caption text-content-muted hover:text-content hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            title="View system services and configuration in Settings"
+          >
+            <span className="flex items-center gap-2">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
+              <span>Services online</span>
+            </span>
+            <span className="text-content-subtle">Settings</span>
+          </button>
         </div>
       </aside>
 
