@@ -2,6 +2,31 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --omnix-canvas: #FAF7F2;
+  --omnix-surface: #FFFFFF;
+  --omnix-surface-subtle: #F4F1EC;
+  --omnix-border: #E8E2D8;
+  --omnix-border-strong: #D6CEC2;
+  --omnix-content: #1C1B19;
+  --omnix-content-muted: #5C5852;
+  --omnix-content-subtle: #757068;
+  --omnix-brand: #D94800;
+  --omnix-brand-hover: #BF3E00;
+  --omnix-brand-glow: #FF5C00;
+}
+
+.dark {
+  --omnix-canvas: #151413;
+  --omnix-surface: #1C1B19;
+  --omnix-surface-subtle: #201F1C;
+  --omnix-border: #2B2926;
+  --omnix-border-strong: #3A3733;
+  --omnix-content: #F5F2EC;
+  --omnix-content-muted: #A39E93;
+  --omnix-content-subtle: #8A8479;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', 'Roboto', 'Oxygen',
@@ -9,36 +34,37 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  background-color: var(--omnix-canvas);
+  color: var(--omnix-content);
 }
 
-/* Clean Modern Minimalist Canvas (Pitch / Notion aesthetic) */
+/* Warm Cream & Espresso Stone Canvas (ADR-001) */
 .canvas-light {
-  background-color: #F8FAFC;
-  color: #0F172A;
+  background-color: #FAF7F2;
+  color: #1C1B19;
 }
 
 .canvas-dark {
-  background-color: #111318;
-  color: #F1F5F9;
+  background-color: #151413;
+  color: #F5F2EC;
 }
 
-/* Subtle modern textured background with soft gradient (Linear/Bolt style) */
+/* Subtle warm textured background with soft brand ambient glow */
 .textured-canvas-light {
-  background-color: #F8FAFC;
-  background-image: 
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 92, 0, 0.09), transparent 75%),
-    radial-gradient(ellipse 60% 40% at 50% 60%, rgba(249, 115, 22, 0.03), transparent 70%),
-    radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+  background-color: #FAF7F2;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 92, 0, 0.08), transparent 75%),
+    radial-gradient(ellipse 60% 40% at 50% 60%, rgba(217, 72, 0, 0.03), transparent 70%),
+    radial-gradient(rgba(168, 158, 144, 0.28) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 24px 24px;
 }
 
 .textured-canvas-dark {
-  /* Warmer dark: closer to Linear/Vercel than pure midnight */
-  background-color: #111318;
-  background-image: 
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(251, 146, 60, 0.10), transparent 75%),
-    radial-gradient(ellipse 50% 35% at 80% 90%, rgba(255, 92, 0, 0.06), transparent 70%),
-    radial-gradient(rgba(51, 65, 85, 0.20) 1px, transparent 1px);
+  background-color: #151413;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(255, 92, 0, 0.09), transparent 75%),
+    radial-gradient(ellipse 50% 35% at 80% 90%, rgba(217, 72, 0, 0.05), transparent 70%),
+    radial-gradient(rgba(74, 70, 64, 0.25) 1px, transparent 1px);
   background-size: 100% 100%, 100% 100%, 32px 32px;
 }
 
