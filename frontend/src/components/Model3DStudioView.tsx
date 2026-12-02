@@ -99,6 +99,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   const [generating, setGenerating] = useState(false);
   const [previewingImg, setPreviewingImg] = useState(false);
   const [stagedPreview, setStagedPreview] = useState<Staged3DPreview | null>(null);
+  const [fluxStrength, setFluxStrength] = useState<number>(0.88);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<Generate3DResponse | null>(null);
   const [activeModelLabel, setActiveModelLabel] = useState('Studio Preview (Drop images or enter prompt)');
@@ -513,7 +514,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             previousModelId: lastResult?.id,
             previousPreviewId: stagedPreview?.preview_id,
             previousPrompt: activePromptRef.current || textPrompt.trim(),
-            strength: 0.88,
+            strength: fluxStrength,
             seed: Math.floor(Math.random() * 100000),
           });
           setStagedPreview(preview);
@@ -774,6 +775,32 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 </div>
               </div>
 
+              {/* Optional FLUX Edit Strength Slider */}
+              {inputTab === 'text' && (
+                <div className="space-y-1 pt-0.5">
+                  <div className="flex items-center justify-between text-xs">
+                    <label htmlFor="flux-strength-slider" className="font-semibold text-slate-600 dark:text-slate-300">
+                      FLUX Edit Strength
+                    </label>
+                    <span className="font-mono text-xs text-slate-500">{fluxStrength.toFixed(2)}</span>
+                  </div>
+                  <input
+                    id="flux-strength-slider"
+                    type="range"
+                    min={0.65}
+                    max={0.90}
+                    step={0.01}
+                    value={fluxStrength}
+                    onChange={(e) => setFluxStrength(parseFloat(e.target.value))}
+                    className="w-full accent-brand cursor-pointer"
+                  />
+                  <div className="flex justify-between text-xs text-slate-400">
+                    <span>0.65 Subtle</span>
+                    <span>0.90 Strong</span>
+                  </div>
+                </div>
+              )}
+
               <div className="flex gap-2">
                 {inputTab === 'text' && (
                   <button
@@ -790,6 +817,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                           previousModelId: lastResult?.id,
                           previousPreviewId: stagedPreview?.preview_id,
                           previousPrompt: activePromptRef.current,
+                          strength: fluxStrength,
                         });
                         setStagedPreview(prev);
                         activePromptRef.current = prev.prompt;

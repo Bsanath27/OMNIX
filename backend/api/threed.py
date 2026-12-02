@@ -2,6 +2,8 @@
 import asyncio
 import base64
 import logging
+import os
+import time
 import uuid
 from pathlib import Path
 from typing import Any, Dict, List, Optional
@@ -20,6 +22,28 @@ router = APIRouter(prefix="/api/tools/3d", tags=["3D Generation"])
 
 STAGED_PREVIEW_DIR = settings.DATA_DIR / "staged_3d_previews"
 STAGED_PREVIEW_DIR.mkdir(parents=True, exist_ok=True)
+STAGED_PREVIEW_TTL_SECONDS = int(os.getenv("STAGED_PREVIEW_TTL_SECONDS", "3600"))
+
+
+def cleanup_staged_previews(max_age_seconds: int = STAGED_PREVIEW_TTL_SECONDS) -> int:
+    """Remove staged 3D preview images older than `max_age_seconds` to prevent unbounded disk growth."""
+    if not STAGED_PREVIEW_DIR.exists():
+        return 0
+    cutoff = time.time() - max(0, int(max_age_seconds))
+    removed = 0
+    for p in STAGED_PREVIEW_DIR.iterdir():
+        if not p.is_file() or p.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
+            continue
+        try:
+            if p.stat().st_mtime < cutoff:
+                p.unlink(missing_ok=True)
+                removed += 1
+        except Exception:
+            continue
+    return removed
+
+
+cleanup_staged_previews()
 
 
 async def _call_a40_flux_txt2img(prompt: str, seed: int = 42) -> Optional[bytes]:
@@ -443,6 +467,7 @@ async def preview_3d_reference(req: PreviewReferenceRequest) -> Dict[str, Any]:
     if not out_bytes:
         raise HTTPException(503, "Could not generate preview image (check A40 FLUX tunnel :9005 or cloud keys).")
 
+    cleanup_staged_previews()
     preview_id = uuid.uuid4().hex[:12]
     (STAGED_PREVIEW_DIR / f"{preview_id}.png").write_bytes(out_bytes)
     return {
