@@ -39,11 +39,11 @@ _is_generating: bool = False
 
 def _query_gpu_free_mb() -> int:
     try:
-        out = subprocess.check_output(
-            ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"],
-            text=True,
-            timeout=5,
-        ).strip()
+        cmd = ["nvidia-smi", "--query-gpu=memory.free", "--format=csv,noheader,nounits"]
+        vis = (os.getenv("CUDA_VISIBLE_DEVICES") or "").strip()
+        if vis and "," not in vis:
+            cmd.extend(["-i", vis])
+        out = subprocess.check_output(cmd, text=True, timeout=5).strip()
         frees = [int(float(x.strip())) for x in out.splitlines() if x.strip()]
         return max(frees) if frees else 0
     except Exception:
