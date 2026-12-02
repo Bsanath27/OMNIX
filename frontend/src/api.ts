@@ -919,6 +919,7 @@ export interface Generate3DOptions {
   slatSteps?: number;
   segmentParts?: boolean;
   numParts?: number;
+  autoMultiview?: boolean;
 }
 
 export async function fetchGpuStatus(refresh = false): Promise<GpuStatusResponse> {
@@ -962,6 +963,7 @@ export async function generate3DModel(
   form.append('slat_steps', String(opts?.slatSteps ?? 25));
   form.append('segment_parts', String(opts?.segmentParts ?? false));
   form.append('num_parts', String(opts?.numParts ?? 4));
+  form.append('auto_multiview', String(opts?.autoMultiview ?? true));
 
   const res = await fetch('/api/tools/3d/generate', {
     method: 'POST',
@@ -994,6 +996,7 @@ export async function generateTextTo3D(
       slat_steps: opts?.slatSteps ?? 25,
       segment_parts: opts?.segmentParts ?? false,
       num_parts: opts?.numParts ?? 4,
+      auto_multiview: opts?.autoMultiview ?? true,
     }),
   });
   if (!res.ok) {
@@ -1143,6 +1146,7 @@ export async function build3DFromPreview(
       slat_steps: opts?.slatSteps ?? 25,
       segment_parts: opts?.segmentParts ?? false,
       num_parts: opts?.numParts ?? 4,
+      auto_multiview: opts?.autoMultiview ?? true,
     }),
   });
   if (!res.ok) {

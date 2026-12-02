@@ -100,6 +100,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   const [previewingImg, setPreviewingImg] = useState(false);
   const [stagedPreview, setStagedPreview] = useState<Staged3DPreview | null>(null);
   const [fluxStrength, setFluxStrength] = useState<number>(0.88);
+  const [autoMultiview, setAutoMultiview] = useState<boolean>(true);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [lastResult, setLastResult] = useState<Generate3DResponse | null>(null);
   const [activeModelLabel, setActiveModelLabel] = useState('Studio Preview (Drop images or enter prompt)');
@@ -775,6 +776,19 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 </div>
               </div>
 
+              {/* Optional Auto Multi-View (Zero123++) Toggle */}
+              <label className="flex items-center justify-between gap-2 pt-0.5 text-xs cursor-pointer select-none">
+                <span className="font-semibold text-slate-600 dark:text-slate-300">
+                  Auto Multi-View (Zero123++)
+                </span>
+                <input
+                  type="checkbox"
+                  checked={autoMultiview}
+                  onChange={(e) => setAutoMultiview(e.target.checked)}
+                  className="accent-brand w-4 h-4 cursor-pointer"
+                />
+              </label>
+
               {/* Optional FLUX Edit Strength Slider */}
               {inputTab === 'text' && (
                 <div className="space-y-1 pt-0.5">
@@ -881,6 +895,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                           ssSteps: cfg.ssSteps,
                           slatSteps: cfg.slatSteps,
                           segmentParts: false,
+                          autoMultiview,
                         });
                         setLastResult(res);
                         setStagedPreview(null);

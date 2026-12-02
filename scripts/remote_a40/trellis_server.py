@@ -52,6 +52,7 @@ from mesh_segmenter import segment_glb_to_parts
 app = FastAPI(title="OMNIX On-Demand TRELLIS 3D Worker", version="2.0.0")
 
 MODEL_DIR = os.getenv("TRELLIS_MODEL_DIR", "/mnt/storage/omnix/models/trellis-image-large")
+ZERO123_MODEL_DIR = os.getenv("ZERO123_MODEL_DIR", "/mnt/storage/omnix/models/zero123plus-v1.2")
 OUTPUT_DIR = Path(os.getenv("TRELLIS_OUTPUT_DIR", "/mnt/storage/omnix/outputs/3d"))
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -60,6 +61,7 @@ IDLE_UNLOAD_SECONDS = int(os.getenv("GPU_IDLE_UNLOAD_SECONDS", "300"))
 
 _lock = threading.Lock()
 _pipeline: Any = None
+_mv_pipeline: Any = None
 _last_used_at: float = 0.0
 _is_generating: bool = False
 
@@ -78,10 +80,14 @@ def _query_gpu_free_mb() -> int:
 
 
 def _unload_pipeline_locked() -> None:
-    global _pipeline
-    if _pipeline is not None:
-        del _pipeline
-        _pipeline = None
+    global _pipeline, _mv_pipeline
+    if _pipeline is not None or _mv_pipeline is not None:
+        if _pipeline is not None:
+            del _pipeline
+            _pipeline = None
+        if _mv_pipeline is not None:
+            del _mv_pipeline
+            _mv_pipeline = None
         gc.collect()
         try:
             import torch
@@ -129,6 +135,67 @@ def _ensure_pipeline_loaded() -> Any:
     _pipeline = pipe
     _last_used_at = time.time()
     return _pipeline
+
+
+def _ensure_mv_pipeline_loaded() -> Any:
+    """Lazily load offline Zero123++ v1.2 multi-view diffusion pipeline onto CUDA."""
+    global _mv_pipeline, _last_used_at
+    if _mv_pipeline is not None:
+        _last_used_at = time.time()
+        return _mv_pipeline
+
+    if not os.path.isdir(ZERO123_MODEL_DIR):
+        return None
+
+    import sys
+    import diffusers
+    if ZERO123_MODEL_DIR not in sys.path:
+        sys.path.insert(0, ZERO123_MODEL_DIR)
+    from pipeline import Zero123PlusPipeline  # type: ignore
+
+    mv = Zero123PlusPipeline.from_pretrained(
+        ZERO123_MODEL_DIR,
+        torch_dtype=torch.float16,
+        local_files_only=True,
+    )
+    mv.scheduler = diffusers.EulerAncestralDiscreteScheduler.from_config(
+        mv.scheduler.config, timestep_spacing="trailing"
+    )
+    mv.to("cuda")
+    _mv_pipeline = mv
+    _last_used_at = time.time()
+    return _mv_pipeline
+
+
+def _synthesize_multiviews(hero_img: Any, seed: int = 42, steps: int = 36):
+    """Generate 6 consistent views (3x2 grid) via Zero123++ and return (grid_img, 4_selected_views)."""
+    from PIL import Image
+
+    mv = _ensure_mv_pipeline_loaded()
+    if mv is None:
+        return None, [hero_img]
+
+    # Zero123++ expects square RGB image on clean white/neutral background
+    rgba = hero_img.convert("RGBA")
+    bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
+    comp = Image.alpha_composite(bg, rgba).convert("RGB")
+    side = max(comp.size)
+    square = Image.new("RGB", (side, side), (255, 255, 255))
+    square.paste(comp, ((side - comp.width) // 2, (side - comp.height) // 2))
+    cond = square.resize((512, 512), Image.Resampling.LANCZOS)
+
+    gen = torch.Generator(device="cuda").manual_seed(int(seed))
+    grid = mv(cond, num_inference_steps=steps, generator=gen).images[0]
+    w, h = grid.size
+    cw, ch = w // 2, h // 3
+    tiles = [
+        grid.crop((col * cw, row * ch, (col + 1) * cw, (row + 1) * ch))
+        for row in range(3)
+        for col in range(2)
+    ]
+    # Combine crisp 1024px hero front view + 3 well-spaced Zero123++ angles (90°, 210°, 270°)
+    selected = [hero_img, tiles[1], tiles[3], tiles[4]]
+    return grid, selected
 
 
 @app.get("/health")
@@ -188,6 +255,7 @@ def generate_3d(
     slat_cfg: float = Form(3.5),
     segment_parts: bool = Form(False),
     num_parts: int = Form(4),
+    auto_multiview: bool = Form(True),
 ) -> Dict[str, Any]:
     global _is_generating, _last_used_at
     from PIL import Image
@@ -223,10 +291,22 @@ def generate_3d(
 
     t0 = time.time()
     parts_info: Optional[Dict[str, Any]] = None
+    multiview_png = OUTPUT_DIR / f"{model_id}_multiview.png"
+    used_zero123 = False
     with _lock:
         _is_generating = True
         try:
             pipe = _ensure_pipeline_loaded()
+            if len(images) == 1 and auto_multiview and os.path.isdir(ZERO123_MODEL_DIR):
+                try:
+                    mv_grid, mv_views = _synthesize_multiviews(images[0], seed=seed)
+                    if mv_grid is not None and len(mv_views) > 1:
+                        mv_grid.save(str(multiview_png))
+                        images = mv_views
+                        used_zero123 = True
+                except Exception as mv_exc:
+                    print(f"[Zero123++] Multiview synthesis skipped: {mv_exc}")
+
             cutouts = [pipe.preprocess_image(im) for im in images]
             cutouts[0].save(str(cutout_png))
 
@@ -238,7 +318,11 @@ def generate_3d(
                     sparse_structure_sampler_params=ss_params,
                     slat_sampler_params=slat_params,
                 )
-                input_mode = f"multi_image ({len(cutouts)} views)"
+                input_mode = (
+                    f"zero123plus_multiview ({len(cutouts)} views)"
+                    if used_zero123
+                    else f"multi_image ({len(cutouts)} views)"
+                )
             else:
                 outputs = pipe.run(
                     cutouts[0],
@@ -307,6 +391,14 @@ async def preview_input(model_id: str):
     path = OUTPUT_DIR / f"{model_id}_input.png"
     if not path.is_file():
         raise HTTPException(404, "Input reference image not found")
+    return FileResponse(str(path), media_type="image/png")
+
+
+@app.get("/preview/{model_id}/multiview")
+async def preview_multiview(model_id: str):
+    path = OUTPUT_DIR / f"{model_id}_multiview.png"
+    if not path.is_file():
+        raise HTTPException(404, "Multi-view sheet not found")
     return FileResponse(str(path), media_type="image/png")
 
 

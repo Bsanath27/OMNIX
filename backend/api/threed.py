@@ -268,6 +268,8 @@ async def _dispatch_to_trellis(
             data = resp.json()
             data["download_url"] = f"/api/tools/3d/download/{data['id']}"
             data["cutout_url"] = f"/api/tools/3d/preview/{data['id']}/cutout"
+            if "zero123plus" in str(data.get("input_mode", "")):
+                data["multiview_url"] = f"/api/tools/3d/preview/{data['id']}/multiview"
             data["route"] = decision.to_dict()
             return data
         except httpx.ConnectError:
@@ -290,6 +292,7 @@ async def generate_3d_model(
     slat_steps: int = Form(25),
     segment_parts: bool = Form(False),
     num_parts: int = Form(4),
+    auto_multiview: bool = Form(True),
 ):
     uploads: List[UploadFile] = []
     if files:
@@ -316,6 +319,7 @@ async def generate_3d_model(
             "slat_steps": slat_steps,
             "segment_parts": str(segment_parts).lower(),
             "num_parts": num_parts,
+            "auto_multiview": str(auto_multiview).lower(),
         },
         model_label=f"TRELLIS-image-large ({len(image_tuples)}v, A40)",
     )
@@ -350,6 +354,7 @@ async def generate_text_to_3d(req: TextTo3DRequest):
             "slat_steps": req.slat_steps,
             "segment_parts": str(req.segment_parts).lower(),
             "num_parts": req.num_parts,
+            "auto_multiview": str(req.auto_multiview).lower(),
         },
         model_label="Cloud FLUX -> TRELLIS-image-large (A40)",
     )
@@ -387,6 +392,20 @@ async def preview_3d_cutout(model_id: str):
     return StreamingResponse(iter([resp.content]), media_type="image/png")
 
 
+@router.get("/preview/{model_id}/multiview")
+async def preview_3d_multiview(model_id: str):
+    trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
+    try:
+        async with httpx.AsyncClient(timeout=30) as client:
+            resp = await client.get(f"{trellis_url}/preview/{model_id}/multiview")
+            if resp.status_code == 404:
+                raise HTTPException(404, "Multi-view sheet not found")
+            resp.raise_for_status()
+    except httpx.ConnectError:
+        raise HTTPException(503, "TRELLIS GPU worker not reachable.")
+    return StreamingResponse(iter([resp.content]), media_type="image/png")
+
+
 class PreviewReferenceRequest(BaseModel):
     prompt: str
     previous_model_id: Optional[str] = None
@@ -405,6 +424,7 @@ class BuildFromPreviewRequest(BaseModel):
     slat_steps: int = 25
     segment_parts: bool = False
     num_parts: int = 4
+    auto_multiview: bool = True
 
 
 @router.post("/preview-reference")
@@ -503,6 +523,7 @@ async def build_3d_from_preview(req: BuildFromPreviewRequest):
             "slat_steps": req.slat_steps,
             "segment_parts": str(req.segment_parts).lower(),
             "num_parts": req.num_parts,
+            "auto_multiview": str(req.auto_multiview).lower(),
         },
         model_label="Approved FLUX Preview -> TRELLIS (A40)",
     )
@@ -577,6 +598,7 @@ async def edit_3d_model(req: Edit3DRequest):
             "slat_steps": req.slat_steps,
             "segment_parts": str(req.segment_parts).lower(),
             "num_parts": req.num_parts,
+            "auto_multiview": str(req.auto_multiview).lower(),
         },
         model_label=f"3D Edit ({edit_mode}) -> TRELLIS (A40)",
     )
