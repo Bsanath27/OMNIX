@@ -140,8 +140,8 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
   if (allSims.length === 0) {
     return (
       <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#151413] flex flex-col items-center justify-center gap-6 p-8 text-[#18181B] dark:text-[#F5F2EB]">
-        <div className="w-16 h-16 rounded-2xl bg-[#FF5C00]/10 flex items-center justify-center">
-          <FlaskConical className="w-8 h-8 text-[#FF5C00]" />
+        <div className="w-16 h-16 rounded-2xl bg-brand/10 flex items-center justify-center">
+          <FlaskConical className="w-8 h-8 text-brand" />
         </div>
         <div className="text-center space-y-1">
           <p className="text-xl font-bold">No simulations attached</p>
@@ -161,7 +161,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
           {onOpenLibrary && (
             <button
               onClick={onOpenLibrary}
-              className="px-4 py-2 rounded-lg bg-[#FF5C00] text-white text-sm font-semibold hover:bg-[#E04E00] transition-colors"
+              className="px-4 py-2 rounded-lg bg-brand text-white text-sm font-semibold hover:bg-[#E04E00] transition-colors"
             >
               Browse Library
             </button>
@@ -182,7 +182,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
           {onBack && (
             <button
               onClick={onBack}
-              className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-[#FF5C00] transition-colors shrink-0"
+              className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-brand transition-colors shrink-0"
             >
               <ArrowLeft className="w-4 h-4" />
               <span className="hidden sm:inline">Back to Chapter</span>
@@ -190,7 +190,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
           )}
           <div className="w-px h-5 bg-slate-200 dark:bg-slate-700 shrink-0 hidden sm:block" />
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-[#FF5C00] text-white flex items-center justify-center shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center shrink-0">
               <FlaskConical className="w-4 h-4" />
             </div>
             <div className="min-w-0">
@@ -245,14 +245,14 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                     onClick={() => setActiveIdx(idx)}
                     className={`w-full flex items-center gap-2.5 px-3 py-2.5 text-left transition-colors group relative ${
                       isActive
-                        ? 'bg-[#FF5C00]/8 dark:bg-[#FF5C00]/10 border-r-2 border-[#FF5C00]'
+                        ? 'bg-brand/8 dark:bg-brand/10 border-r-2 border-brand'
                         : 'hover:bg-slate-50 dark:hover:bg-slate-800/50'
                     }`}
                   >
                     <SimThumbnail sim={sim} />
                     <div className="flex-1 min-w-0">
                       <p
-                        className={`text-xs font-medium leading-tight truncate ${isActive ? 'text-[#FF5C00]' : 'text-slate-700 dark:text-slate-200'}`}
+                        className={`text-xs font-medium leading-tight truncate ${isActive ? 'text-brand' : 'text-slate-700 dark:text-slate-200'}`}
                       >
                         {sim.title}
                       </p>
@@ -275,7 +275,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                         )}
                       </button>
                     )}
-                    {isActive && <ChevronRight className="w-3 h-3 text-[#FF5C00] shrink-0" />}
+                    {isActive && <ChevronRight className="w-3 h-3 text-brand shrink-0" />}
                   </button>
                 </li>
               );
@@ -287,7 +287,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
             <div className="p-3 border-t border-[#E8E2D8] dark:border-[#32302C]">
               <button
                 onClick={onOpenLibrary}
-                className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg border border-dashed border-slate-300 dark:border-slate-600 text-xs font-medium text-slate-500 hover:border-[#FF5C00] hover:text-[#FF5C00] transition-colors"
+                className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg border border-dashed border-slate-300 dark:border-slate-600 text-xs font-medium text-slate-500 hover:border-brand hover:text-brand transition-colors"
               >
                 <Plus className="w-3.5 h-3.5" />
                 Add from Library
@@ -304,7 +304,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
               <div className="relative flex-1 m-2 sm:m-3 rounded-xl overflow-hidden border border-[#E8E2D8] dark:border-[#32302C] shadow-sm bg-[#0B0F19]">
                 {iframeState === 'loading' && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#F4F1EC] dark:bg-[#111010] z-10">
-                    <Loader2 className="w-8 h-8 text-[#FF5C00] animate-spin" />
+                    <Loader2 className="w-8 h-8 text-brand animate-spin" />
                     <p className="text-sm text-slate-500">
                       Loading {activeSim.source === 'phet' ? 'PhET Interactive Simulation' : 'simulation'}…
                     </p>
@@ -318,7 +318,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                       href={resolveSimulationUrl(activeSim)}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-xs text-[#FF5C00] underline"
+                      className="text-xs text-brand underline"
                     >
                       Open in new tab ↗
                     </a>
@@ -377,7 +377,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                   href={resolveSimulationUrl(activeSim)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-1 text-slate-400 hover:text-[#FF5C00] transition-colors ml-auto"
+                  className="flex items-center gap-1 text-slate-400 hover:text-brand transition-colors ml-auto"
                   title="Open in new tab"
                 >
                   <ExternalLink className="w-3 h-3" />

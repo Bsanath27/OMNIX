@@ -119,13 +119,13 @@ export function SpeakerNotesDrawer({
         {/* ── HEADER ── */}
         <div className="p-5 border-b border-[#23211F] bg-[#181715] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#FF5C00]/15 text-[#FF5C00] ring-1 ring-[#FF5C00]/30">
+            <div className="p-2 rounded-xl bg-brand/15 text-brand ring-1 ring-[#FF5C00]/30">
               <Mic className="w-4 h-4" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h3 className="text-sm font-bold text-white tracking-tight">Speaker Delivery Drawer</h3>
-                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-[#FF5C00]/20 text-[#FF5C00] font-semibold">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-brand/20 text-brand font-semibold">
                   Slide {activeSlide?.slide_number || 1}
                 </span>
               </div>
@@ -149,7 +149,7 @@ export function SpeakerNotesDrawer({
           <div className="flex items-center gap-3">
             {/* Delivery time */}
             <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1B19] border border-[#2B2926] text-xs font-mono">
-              <Clock className="w-3.5 h-3.5 text-[#FF5C00]" />
+              <Clock className="w-3.5 h-3.5 text-brand" />
               <span className="text-slate-400">Est. Time:</span>
               <span className="font-bold text-white">{formattedDelivery}</span>
             </div>
@@ -178,7 +178,7 @@ export function SpeakerNotesDrawer({
             <button
               onClick={handleGenerateScript}
               disabled={isGenerating}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF5C00] text-white text-xs font-semibold hover:bg-orange-600 disabled:opacity-50 transition-all shadow-md shadow-[#FF5C00]/20"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-orange-600 disabled:opacity-50 transition-all shadow-md shadow-[#FF5C00]/20"
             >
               {isGenerating ? (
                 <>
@@ -210,7 +210,7 @@ export function SpeakerNotesDrawer({
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <label className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
-                <Volume2 className="w-3.5 h-3.5 text-[#FF5C00]" />
+                <Volume2 className="w-3.5 h-3.5 text-brand" />
                 Lecturer Delivery Speech Script
               </label>
               <span className="text-xs text-slate-500 font-mono">Spoken Verbatim or Guided Talking Points</span>
@@ -221,7 +221,7 @@ export function SpeakerNotesDrawer({
               value={currentNotes}
               onChange={(e) => onUpdateNotes(e.target.value)}
               placeholder="Enter your complete classroom verbal delivery script here, or click 'Generate AI Speech Script' above to synthesize a pedagogical explanation tailored to this slide..."
-              className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-[#FF5C00] rounded-2xl p-4 text-sm text-slate-100 placeholder-slate-600 focus:outline-none leading-relaxed resize-y font-normal"
+              className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-brand rounded-2xl p-4 text-sm text-slate-100 placeholder-slate-600 focus:outline-none leading-relaxed resize-y font-normal"
             />
 
             {/* Quick Insertion Delivery Cues */}
@@ -237,7 +237,7 @@ export function SpeakerNotesDrawer({
                 <button
                   key={tag}
                   onClick={() => handleInsertTag(tag)}
-                  className="px-2 py-0.5 rounded-md bg-[#22211E] border border-[#2F2D2A] text-slate-400 hover:text-white hover:border-[#FF5C00]/50 text-xs font-mono transition-all"
+                  className="px-2 py-0.5 rounded-md bg-[#22211E] border border-[#2F2D2A] text-slate-400 hover:text-white hover:border-brand/50 text-xs font-mono transition-all"
                 >
                   + {tag}
                 </button>
@@ -264,7 +264,7 @@ export function SpeakerNotesDrawer({
               value={discussionPrompt}
               onChange={(e) => onUpdateDiscussionPrompt && onUpdateDiscussionPrompt(e.target.value)}
               placeholder="e.g. Can someone explain why this reaction does not continue indefinitely?"
-              className="w-full bg-[#141312] border border-[#2B2926] focus:border-[#FF5C00] rounded-lg p-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none resize-none leading-relaxed"
+              className="w-full bg-[#141312] border border-[#2B2926] focus:border-brand rounded-lg p-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none resize-none leading-relaxed"
             />
           </div>
 

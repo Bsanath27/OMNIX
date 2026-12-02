@@ -359,7 +359,7 @@ export function MediaAssetPickerDrawer({
         {/* ── HEADER ── */}
         <div className="p-5 border-b border-[#23211F] bg-[#181715] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#FF5C00]/15 text-[#FF5C00] ring-1 ring-[#FF5C00]/30">
+            <div className="p-2 rounded-xl bg-brand/15 text-brand ring-1 ring-[#FF5C00]/30">
               <ImageIcon className="w-4 h-4" />
             </div>
             <div>
@@ -385,7 +385,7 @@ export function MediaAssetPickerDrawer({
             onClick={() => setActiveTab('photos')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               activeTab === 'photos'
-                ? 'bg-[#FF5C00] text-white shadow-md shadow-[#FF5C00]/20'
+                ? 'bg-brand text-white shadow-md shadow-[#FF5C00]/20'
                 : 'text-slate-400 hover:text-slate-200 hover:bg-[#201F1C]'
             }`}
           >
@@ -400,7 +400,7 @@ export function MediaAssetPickerDrawer({
             onClick={() => setActiveTab('icons')}
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               activeTab === 'icons'
-                ? 'bg-[#FF5C00] text-white shadow-md shadow-[#FF5C00]/20'
+                ? 'bg-brand text-white shadow-md shadow-[#FF5C00]/20'
                 : 'text-slate-400 hover:text-slate-200 hover:bg-[#201F1C]'
             }`}
           >
@@ -427,7 +427,7 @@ export function MediaAssetPickerDrawer({
                   value={photoSearchQuery}
                   onChange={(e) => setPhotoSearchQuery(e.target.value)}
                   placeholder="Search educational photos (e.g., cell, photosynthesis, mechanics)..."
-                  className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-[#FF5C00] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
+                  className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-brand rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
                 />
                 {photoSearchQuery && (
                   <button
@@ -447,7 +447,7 @@ export function MediaAssetPickerDrawer({
                     onClick={() => setPhotoCategory(cat)}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                       photoCategory === cat
-                        ? 'bg-[#FF5C00]/20 text-[#FF5C00] border border-[#FF5C00]/50'
+                        ? 'bg-brand/20 text-brand border border-brand/50'
                         : 'bg-[#1C1B19] text-slate-400 border border-[#2B2926] hover:text-slate-200 hover:bg-[#252421]'
                     }`}
                   >
@@ -473,7 +473,7 @@ export function MediaAssetPickerDrawer({
                         setPhotoSearchQuery('');
                         setPhotoCategory('All');
                       }}
-                      className="text-xs text-[#FF5C00] font-semibold hover:underline"
+                      className="text-xs text-brand font-semibold hover:underline"
                     >
                       Reset filters
                     </button>
@@ -491,8 +491,8 @@ export function MediaAssetPickerDrawer({
                           }}
                           className={`group relative rounded-xl overflow-hidden border cursor-pointer transition-all aspect-[4/3] bg-black/40 ${
                             isCurrent
-                              ? 'border-[#FF5C00] ring-2 ring-[#FF5C00]/50 shadow-lg'
-                              : 'border-[#2B2926] hover:border-[#FF5C00]/70 hover:scale-[1.02]'
+                              ? 'border-brand ring-2 ring-[#FF5C00]/50 shadow-lg'
+                              : 'border-[#2B2926] hover:border-brand/70 hover:scale-[1.02]'
                           }`}
                         >
                           <img
@@ -511,7 +511,7 @@ export function MediaAssetPickerDrawer({
                           </div>
 
                           {isCurrent && (
-                            <div className="absolute top-2 right-2 p-1 rounded-full bg-[#FF5C00] text-white shadow-md">
+                            <div className="absolute top-2 right-2 p-1 rounded-full bg-brand text-white shadow-md">
                               <Check className="w-3 h-3" />
                             </div>
                           )}
@@ -542,7 +542,7 @@ export function MediaAssetPickerDrawer({
                     value={customUrlInput}
                     onChange={(e) => setCustomUrlInput(e.target.value)}
                     placeholder="Paste direct HTTPS image URL..."
-                    className="w-full bg-[#141312] border border-[#2B2926] focus:border-[#FF5C00] rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none"
+                    className="w-full bg-[#141312] border border-[#2B2926] focus:border-brand rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none"
                   />
                   <div className="flex items-center gap-2">
                     <input
@@ -550,11 +550,11 @@ export function MediaAssetPickerDrawer({
                       value={customQueryInput}
                       onChange={(e) => setCustomQueryInput(e.target.value)}
                       placeholder="Prompt keyword (e.g. quantum entanglement diagram)..."
-                      className="flex-1 bg-[#141312] border border-[#2B2926] focus:border-[#FF5C00] rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none"
+                      className="flex-1 bg-[#141312] border border-[#2B2926] focus:border-brand rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none"
                     />
                     <button
                       onClick={handleGeneratePollinations}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/20 text-[#FF5C00] border border-orange-500/40 text-xs font-semibold hover:bg-[#FF5C00] hover:text-white transition-all whitespace-nowrap"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/20 text-brand border border-orange-500/40 text-xs font-semibold hover:bg-brand hover:text-white transition-all whitespace-nowrap"
                     >
                       <Sparkles className="w-3 h-3" />
                       <span>AI Render</span>
@@ -562,7 +562,7 @@ export function MediaAssetPickerDrawer({
                     {customUrlInput && (
                       <button
                         onClick={handleApplyCustomImage}
-                        className="px-3 py-1.5 rounded-lg bg-[#FF5C00] text-white text-xs font-semibold hover:bg-orange-600 transition-colors"
+                        className="px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-orange-600 transition-colors"
                       >
                         Apply
                       </button>
@@ -586,7 +586,7 @@ export function MediaAssetPickerDrawer({
                   value={iconSearchQuery}
                   onChange={(e) => setIconSearchQuery(e.target.value)}
                   placeholder="Search vector icons (e.g., atom, dna, arrow, book)..."
-                  className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-[#FF5C00] rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
+                  className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-brand rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
                 />
                 {iconSearchQuery && (
                   <button
@@ -606,7 +606,7 @@ export function MediaAssetPickerDrawer({
                     onClick={() => setIconCategory(cat)}
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                       iconCategory === cat
-                        ? 'bg-[#FF5C00]/20 text-[#FF5C00] border border-[#FF5C00]/50'
+                        ? 'bg-brand/20 text-brand border border-brand/50'
                         : 'bg-[#1C1B19] text-slate-400 border border-[#2B2926] hover:text-slate-200 hover:bg-[#252421]'
                     }`}
                   >
@@ -619,7 +619,7 @@ export function MediaAssetPickerDrawer({
               {activeSelectedIcon && (
                 <div className="flex items-center justify-between p-2.5 rounded-xl bg-orange-500/10 border border-orange-500/20 text-xs text-orange-200">
                   <div className="flex items-center gap-2">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#FF5C00]" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-brand" />
                     <span>
                       Selected Icon: <strong className="text-white font-mono">{activeSelectedIcon}</strong>
                     </span>
@@ -650,7 +650,7 @@ export function MediaAssetPickerDrawer({
                         setIconSearchQuery('');
                         setIconCategory('All');
                       }}
-                      className="text-xs text-[#FF5C00] font-semibold hover:underline"
+                      className="text-xs text-brand font-semibold hover:underline"
                     >
                       Reset filters
                     </button>
@@ -672,13 +672,13 @@ export function MediaAssetPickerDrawer({
                           }}
                           className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all text-center group ${
                             isSelected
-                              ? 'bg-[#FF5C00]/20 border-[#FF5C00] text-[#FF5C00] shadow-sm'
-                              : 'bg-[#1C1B19] border-[#2B2926] text-slate-300 hover:text-white hover:border-[#FF5C00]/50 hover:bg-[#252422]'
+                              ? 'bg-brand/20 border-brand text-brand shadow-sm'
+                              : 'bg-[#1C1B19] border-[#2B2926] text-slate-300 hover:text-white hover:border-brand/50 hover:bg-[#252422]'
                           }`}
                           title={`${item.name} (${item.category})`}
                         >
                           <IconComp className={`w-5 h-5 transition-transform group-hover:scale-110 ${
-                            isSelected ? 'text-[#FF5C00]' : 'text-slate-300 group-hover:text-white'
+                            isSelected ? 'text-brand' : 'text-slate-300 group-hover:text-white'
                           }`} />
                           <span className="text-xs font-mono text-slate-400 group-hover:text-slate-200 truncate max-w-full">
                             {item.name}

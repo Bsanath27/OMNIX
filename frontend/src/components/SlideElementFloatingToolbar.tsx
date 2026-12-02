@@ -117,7 +117,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
         <>
           <div
             onPointerDown={onStartDrag}
-            className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 text-slate-400 hover:text-[#FF5C00] cursor-grab active:cursor-grabbing transition-colors"
+            className="p-1 rounded hover:bg-black/10 dark:hover:bg-white/10 text-slate-400 hover:text-brand cursor-grab active:cursor-grabbing transition-colors"
             title="Drag to reposition card freely on canvas"
           >
             <GripVertical className="w-3.5 h-3.5" />
@@ -141,7 +141,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
           }`}
           title="Switch Slide Layout Archetype"
         >
-          <ArchIcon className="w-3.5 h-3.5 text-[#FF5C00]" />
+          <ArchIcon className="w-3.5 h-3.5 text-brand" />
           <span className="max-w-[110px] truncate">{currentArchMeta.label}</span>
           <ChevronDown className="w-3 h-3 text-slate-400" />
         </button>
@@ -168,17 +168,17 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
                   }}
                   className={`w-full flex items-center justify-between px-2 py-1.5 rounded-xl text-left text-xs transition-colors ${
                     isCurrent
-                      ? 'bg-[#FF5C00]/20 text-[#FF5C00] font-bold'
+                      ? 'bg-brand/20 text-brand font-bold'
                       : isDarkMode
                       ? 'text-slate-300 hover:bg-white/10 hover:text-white'
                       : 'text-slate-700 hover:bg-black/5 hover:text-black'
                   }`}
                 >
                   <div className="flex items-center gap-2 truncate">
-                    <ItemIcon className="w-3.5 h-3.5 text-[#FF5C00] shrink-0" />
+                    <ItemIcon className="w-3.5 h-3.5 text-brand shrink-0" />
                     <span className="truncate">{item.label}</span>
                   </div>
-                  {isCurrent && <Check className="w-3.5 h-3.5 text-[#FF5C00] shrink-0" />}
+                  {isCurrent && <Check className="w-3.5 h-3.5 text-brand shrink-0" />}
                 </button>
               );
             })}
@@ -197,7 +197,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
             setIsLayoutDropdownOpen(false);
             setTimeout(() => aiInputRef.current?.focus(), 50);
           }}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-[#FF5C00]/15 text-[#FF5C00] hover:bg-[#FF5C00]/25 border border-[#FF5C00]/30 transition-all"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-brand/15 text-brand hover:bg-brand/25 border border-brand/30 transition-all"
           title="Refine this card with AI"
         >
           <Sparkles className="w-3.5 h-3.5" />
@@ -211,7 +211,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
             }`}
           >
             <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400">
-              <span className="flex items-center gap-1 text-[#FF5C00]">
+              <span className="flex items-center gap-1 text-brand">
                 <Sparkles className="w-3 h-3" /> Refine Card #{cardIndex + 1}
               </span>
               <button
@@ -254,17 +254,17 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
                   }
                 }}
                 placeholder="Custom instruction..."
-                className={`flex-1 px-2 py-1 rounded-lg text-xs border focus:outline-none focus:border-[#FF5C00] ${
+                className={`flex-1 px-2 py-1 rounded-lg text-xs border focus:outline-none focus:border-brand ${
                   isDarkMode
                     ? 'bg-[#151413] border-[#2C2A26] text-white placeholder-slate-500'
-                    : 'bg-white border-slate-200 text-slate-900 placeholder-slate-400'
+                    : 'bg-white border-slate-200 text-slate-900 placeholder-content-muted'
                 }`}
               />
               <button
                 type="button"
                 onClick={() => handleApplyPrompt(customPrompt)}
                 disabled={!customPrompt.trim()}
-                className="p-1 rounded-lg bg-[#FF5C00] hover:bg-[#e05200] disabled:opacity-40 text-white transition-colors"
+                className="p-1 rounded-lg bg-brand hover:bg-brand-hover disabled:opacity-40 text-white transition-colors"
                 title="Submit Prompt"
               >
                 <ArrowRight className="w-3.5 h-3.5" />

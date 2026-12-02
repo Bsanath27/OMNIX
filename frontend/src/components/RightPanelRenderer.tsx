@@ -157,7 +157,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
     >
       {/* Toast Alert */}
       {toastMessage && (
-        <div className="absolute top-3 left-4 right-4 z-40 bg-[#FF5C00] text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
+        <div className="absolute top-3 left-4 right-4 z-40 bg-brand text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-lg flex items-center gap-2 animate-in fade-in slide-in-from-top-2">
           <Check className="w-4 h-4 shrink-0" />
           <span>{toastMessage}</span>
         </div>
@@ -170,14 +170,14 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
         }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
-          <div className="w-6 h-6 rounded-lg bg-[#FF5C00]/20 text-[#FF5C00] border border-[#FF5C00]/30 flex items-center justify-center shrink-0">
+          <div className="w-6 h-6 rounded-lg bg-brand/20 text-brand border border-brand/30 flex items-center justify-center shrink-0">
             <PanelIcon className="w-3.5 h-3.5" />
           </div>
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <h3 className="font-bold text-sm tracking-tight truncate">{panelMeta.title}</h3>
               {panelMeta.badge && (
-                <span className="text-xs font-mono px-1.5 py-0.2 rounded-full bg-[#FF5C00]/15 text-[#FF5C00] font-bold">
+                <span className="text-xs font-mono px-1.5 py-0.2 rounded-full bg-brand/15 text-brand font-bold">
                   {panelMeta.badge}
                 </span>
               )}
@@ -215,8 +215,8 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
               }`}
             >
               <div className="flex items-center gap-2 mb-1.5">
-                <Sparkles className="w-4 h-4 text-[#FF5C00]" />
-                <span className="text-xs font-bold text-[#FF5C00] uppercase tracking-wider">
+                <Sparkles className="w-4 h-4 text-brand" />
+                <span className="text-xs font-bold text-brand uppercase tracking-wider">
                   Instructional AI Assistant
                 </span>
               </div>
@@ -277,11 +277,11 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       disabled={isSuggesting}
                       className={`p-2.5 rounded-xl border text-left transition-all group flex flex-col justify-between ${
                         isDarkMode
-                          ? 'bg-[#201F1C] border-[#2E2C28] hover:border-[#FF5C00]/60 hover:bg-[#262421]'
-                          : 'bg-white border-slate-200 hover:border-[#FF5C00] hover:bg-orange-50/50'
+                          ? 'bg-[#201F1C] border-[#2E2C28] hover:border-brand/60 hover:bg-[#262421]'
+                          : 'bg-white border-slate-200 hover:border-brand hover:bg-orange-50/50'
                       }`}
                     >
-                      <div className="flex items-center gap-1.5 text-slate-200 group-hover:text-[#FF5C00] transition-colors">
+                      <div className="flex items-center gap-1.5 text-slate-200 group-hover:text-brand transition-colors">
                         <Icon className="w-3.5 h-3.5" />
                         <span className="text-xs font-bold truncate">{action.label}</span>
                       </div>
@@ -329,7 +329,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                     type="button"
                     onClick={onApplyCustomRefinement}
                     disabled={isSuggesting || !coPilotPrompt.trim()}
-                    className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF5C00] hover:bg-[#e05200] disabled:opacity-40 text-white font-bold text-xs transition-all"
+                    className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand hover:bg-brand-hover disabled:opacity-40 text-white font-bold text-xs transition-all"
                   >
                     {isSuggesting ? (
                       <>
@@ -354,11 +354,11 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
               return (
                 <div
                   className={`p-3.5 rounded-2xl border space-y-2.5 animate-in fade-in slide-in-from-bottom-2 ${
-                    isDarkMode ? 'bg-[#22201D] border-[#FF5C00]/40' : 'bg-orange-50 border-orange-300'
+                    isDarkMode ? 'bg-[#22201D] border-brand/40' : 'bg-orange-50 border-orange-300'
                   }`}
                 >
                   <div className="flex items-center justify-between">
-                    <span className="text-xs font-mono font-bold text-[#FF5C00] uppercase flex items-center gap-1">
+                    <span className="text-xs font-mono font-bold text-brand uppercase flex items-center gap-1">
                       <Sparkles className="w-3 h-3" />
                       AI Proposal Ready
                     </span>
@@ -366,7 +366,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       {onApplySuggestion && (
                         <button
                           onClick={onApplySuggestion}
-                          className="px-2.5 py-1 rounded-lg bg-[#FF5C00] text-white text-xs font-bold flex items-center gap-1 hover:bg-[#e05200] shadow-sm transition-all"
+                          className="px-2.5 py-1 rounded-lg bg-brand text-white text-xs font-bold flex items-center gap-1 hover:bg-brand-hover shadow-sm transition-all"
                         >
                           <Check className="w-3 h-3" /> Apply All
                         </button>
@@ -391,7 +391,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
 
                   {/* Proposed Layout Switch Banner */}
                   {hasLayoutChange && (
-                    <div className="flex items-center gap-2 p-2 rounded-lg bg-[#FF5C00]/20 border border-[#FF5C00]/40 text-[#FF5C00] text-xs font-bold">
+                    <div className="flex items-center gap-2 p-2 rounded-lg bg-brand/20 border border-brand/40 text-brand text-xs font-bold">
                       <LayoutGrid className="w-4 h-4 shrink-0" />
                       <span className="truncate">Layout switch: {activeSlide?.archetype || 'card_grid_3'} → {sug.archetype}</span>
                     </div>
@@ -406,7 +406,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       {sug.cards.map((c: any, i: number) => (
                         <div key={i} className="p-2 rounded-lg bg-black/20 border border-white/5">
                           <div className="flex items-center gap-1.5 mb-0.5">
-                            {c.badge && <span className="text-xs font-mono px-1 py-0.2 rounded bg-[#FF5C00]/20 text-[#FF5C00]">{c.badge}</span>}
+                            {c.badge && <span className="text-xs font-mono px-1 py-0.2 rounded bg-brand/20 text-brand">{c.badge}</span>}
                             <span className="font-semibold text-slate-100">{c.title}</span>
                           </div>
                           <div className="text-slate-300 text-xs leading-relaxed line-clamp-2">{c.body}</div>
@@ -417,7 +417,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
 
                   {sug.image_query && (
                     <div className="flex items-center gap-1.5 text-xs font-mono text-slate-400 p-1.5 rounded bg-black/20 border border-white/5">
-                      <ImageIcon className="w-3 h-3 text-[#FF5C00]" />
+                      <ImageIcon className="w-3 h-3 text-brand" />
                       <span className="truncate">Visual Query: {sug.image_query}</span>
                     </div>
                   )}
@@ -436,10 +436,10 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             <button
               type="button"
               onClick={onOpenTemplateLibrary}
-              className="w-full p-3 rounded-2xl bg-gradient-to-r from-[#FF5C00]/20 via-[#FF5C00]/10 to-transparent border border-[#FF5C00]/40 hover:border-[#FF5C00] text-left transition-all group flex items-center justify-between"
+              className="w-full p-3 rounded-2xl bg-gradient-to-r from-[#FF5C00]/20 via-[#FF5C00]/10 to-transparent border border-brand/40 hover:border-brand text-left transition-all group flex items-center justify-between"
             >
               <div>
-                <div className="flex items-center gap-1.5 text-xs font-black text-[#FF5C00] uppercase tracking-wider">
+                <div className="flex items-center gap-1.5 text-xs font-black text-brand uppercase tracking-wider">
                   <LayoutGrid className="w-4 h-4" />
                   <span>Browse 105+ Template Library</span>
                 </div>
@@ -447,7 +447,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   Explore categorized interactive layout presets with visual live previews.
                 </p>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#FF5C00] group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
+              <ArrowRight className="w-4 h-4 text-brand group-hover:translate-x-1 transition-transform shrink-0 ml-2" />
             </button>
 
             {/* Quick Archetype Category Pills */}
@@ -458,7 +458,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   onClick={() => setSelectedTemplateCat(cat.id)}
                   className={`px-2.5 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
                     selectedTemplateCat === cat.id
-                      ? 'bg-[#FF5C00] text-white'
+                      ? 'bg-brand text-white'
                       : isDarkMode
                       ? 'bg-[#22201D] text-slate-400 hover:text-white'
                       : 'bg-slate-200 text-slate-700 hover:text-black'
@@ -491,9 +491,9 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                         }}
                         className={`w-full p-2.5 rounded-xl border text-left transition-all flex items-start justify-between group ${
                           isCurrent
-                            ? 'bg-[#FF5C00]/15 border-[#FF5C00] text-[#FF5C00]'
+                            ? 'bg-brand/15 border-brand text-brand'
                             : isDarkMode
-                            ? 'bg-[#201F1C] border-[#2C2A26] hover:border-[#FF5C00]/50 hover:bg-[#252320] text-slate-200'
+                            ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/50 hover:bg-[#252320] text-slate-200'
                             : 'bg-white border-slate-200 hover:border-slate-300 text-slate-800'
                         }`}
                       >
@@ -501,7 +501,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                           <div className="flex items-center gap-1.5">
                             <span className="text-xs font-bold truncate">{tmpl.name}</span>
                             {isCurrent && (
-                              <Check className="w-3.5 h-3.5 text-[#FF5C00] shrink-0" />
+                              <Check className="w-3.5 h-3.5 text-brand shrink-0" />
                             )}
                           </div>
                           <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">
@@ -550,7 +550,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <BarChart3 className="w-4 h-4 text-[#FF5C00]" />
+                <BarChart3 className="w-4 h-4 text-brand" />
                 <span className="text-xs font-bold">Data & Chart Presets</span>
               </div>
               <p className="text-xs text-slate-400">
@@ -570,9 +570,9 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 }}
                 className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
                   activeSlide?.archetype === 'chart_data'
-                    ? 'bg-[#FF5C00]/15 border-[#FF5C00] text-[#FF5C00]'
+                    ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-[#FF5C00]/40'
+                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/40'
                     : 'bg-white border-slate-200'
                 }`}
               >
@@ -580,7 +580,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   <div className="text-xs font-bold">Data Chart Hero Slide</div>
                   <div className="text-xs text-slate-400">Full visual chart with key takeaway callouts</div>
                 </div>
-                <BarChart3 className="w-4 h-4 text-[#FF5C00]" />
+                <BarChart3 className="w-4 h-4 text-brand" />
               </button>
 
               <button
@@ -591,9 +591,9 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 }}
                 className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
                   activeSlide?.archetype === 'stats_grid'
-                    ? 'bg-[#FF5C00]/15 border-[#FF5C00] text-[#FF5C00]'
+                    ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-[#FF5C00]/40'
+                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/40'
                     : 'bg-white border-slate-200'
                 }`}
               >
@@ -601,7 +601,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   <div className="text-xs font-bold">KPI Stats & Metrics Grid</div>
                   <div className="text-xs text-slate-400">Oversized quantitative numbers & progress bars</div>
                 </div>
-                <TrendingUp className="w-4 h-4 text-[#FF5C00]" />
+                <TrendingUp className="w-4 h-4 text-brand" />
               </button>
             </div>
 
@@ -675,11 +675,11 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       }}
                       className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all text-center group ${
                         isDarkMode
-                          ? 'bg-[#201F1C] border-[#2C2A26] hover:border-[#FF5C00]/50 hover:bg-[#252320]'
+                          ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/50 hover:bg-[#252320]'
                           : 'bg-white border-slate-200 hover:border-slate-300'
                       }`}
                     >
-                      <Icon className="w-5 h-5 text-slate-400 group-hover:text-[#FF5C00] transition-colors" />
+                      <Icon className="w-5 h-5 text-slate-400 group-hover:text-brand transition-colors" />
                       <span className="text-xs font-bold">{item.label}</span>
                     </button>
                   );
@@ -697,7 +697,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             <button
               type="button"
               onClick={() => setIsMediaDrawerOpen(true)}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#FF5C00] hover:bg-orange-600 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-orange-600 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
             >
               <ImageIcon className="w-3.5 h-3.5" />
               <span>Open Unsplash & Lucide Media Picker</span>
@@ -709,7 +709,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <ImageIcon className="w-4 h-4 text-[#FF5C00]" />
+                <ImageIcon className="w-4 h-4 text-brand" />
                 <span className="text-xs font-bold">Curated Photographic Assets</span>
               </div>
               <p className="text-xs text-slate-400">
@@ -729,9 +729,9 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 }}
                 className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
                   activeSlide?.archetype === 'hero_visual_split'
-                    ? 'bg-[#FF5C00]/15 border-[#FF5C00] text-[#FF5C00]'
+                    ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-[#FF5C00]/40'
+                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/40'
                     : 'bg-white border-slate-200'
                 }`}
               >
@@ -739,7 +739,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   <div className="text-xs font-bold">Split Visual Hero (60% Content + 40% Visual)</div>
                   <div className="text-xs text-slate-400">Presenton signature photographic layout</div>
                 </div>
-                <ImageIcon className="w-4 h-4 text-[#FF5C00]" />
+                <ImageIcon className="w-4 h-4 text-brand" />
               </button>
             </div>
 
@@ -787,7 +787,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       showToast(`Added ${preset.name} visual card`);
                     }}
                     className={`relative rounded-xl overflow-hidden border group text-left transition-all ${
-                      isDarkMode ? 'border-[#2C2A26] hover:border-[#FF5C00]' : 'border-slate-200'
+                      isDarkMode ? 'border-[#2C2A26] hover:border-brand' : 'border-slate-200'
                     }`}
                   >
                     <div className="h-20 w-full overflow-hidden bg-black/40">
@@ -800,7 +800,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                     </div>
                     <div className="p-1.5 bg-[#1C1B19]">
                       <div className="text-xs font-bold text-white truncate">{preset.name}</div>
-                      <div className="text-xs text-[#FF5C00] font-mono">{preset.category}</div>
+                      <div className="text-xs text-brand font-mono">{preset.category}</div>
                     </div>
                   </button>
                 ))}
@@ -820,7 +820,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Palette className="w-4 h-4 text-[#FF5C00]" />
+                <Palette className="w-4 h-4 text-brand" />
                 <span className="text-xs font-bold">Presenton Studio Themes</span>
               </div>
               <p className="text-xs text-slate-400">
@@ -883,7 +883,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       </div>
 
                       {isSelected && (
-                        <div className="w-5 h-5 rounded-full bg-[#FF5C00] flex items-center justify-center text-white shrink-0 ml-2">
+                        <div className="w-5 h-5 rounded-full bg-brand flex items-center justify-center text-white shrink-0 ml-2">
                           <Check className="w-3 h-3 stroke-[3]" />
                         </div>
                       )}
@@ -903,7 +903,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             <button
               type="button"
               onClick={() => setIsNotesDrawerOpen(true)}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#FF5C00] hover:bg-orange-600 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-orange-600 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
             >
               <Mic className="w-3.5 h-3.5" />
               <span>Open Speaker Delivery Drawer (Full View)</span>
@@ -916,11 +916,11 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             >
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-2">
-                  <FileText className="w-4 h-4 text-[#FF5C00]" />
+                  <FileText className="w-4 h-4 text-brand" />
                   <span className="text-xs font-bold">Teacher Speaker Script</span>
                 </div>
                 {/* Delivery Time Estimation */}
-                <span className="text-xs font-mono text-[#FF5C00] bg-[#FF5C00]/10 px-2 py-0.5 rounded-full font-bold">
+                <span className="text-xs font-mono text-brand bg-brand/10 px-2 py-0.5 rounded-full font-bold">
                   ~
                   {Math.max(
                     1,
@@ -943,7 +943,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 type="button"
                 onClick={onGenerateScript}
                 disabled={isGeneratingScript}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] disabled:opacity-50 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-50 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
               >
                 {isGeneratingScript ? (
                   <>
@@ -972,10 +972,10 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 value={activeSlide?.speaker_notes || ''}
                 onChange={(e) => onUpdateSlideField('speaker_notes', e.target.value)}
                 placeholder="Write step-by-step teacher guidance, questions to ask students, or click 'Auto-Draft Script with LLM' above..."
-                className={`w-full p-3 rounded-xl border text-xs leading-relaxed focus:outline-none focus:border-[#FF5C00] resize-y ${
+                className={`w-full p-3 rounded-xl border text-xs leading-relaxed focus:outline-none focus:border-brand resize-y ${
                   isDarkMode
                     ? 'bg-[#1F1E1B] border-[#2C2A26] text-slate-200 placeholder-slate-500'
-                    : 'bg-white border-slate-200 text-slate-800 placeholder-slate-400'
+                    : 'bg-white border-slate-200 text-slate-800 placeholder-content-muted'
                 }`}
               />
             </div>
@@ -987,7 +987,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   isDarkMode ? 'bg-orange-500/10 border-orange-500/20 text-orange-200' : 'bg-orange-50 border-orange-200 text-orange-900'
                 }`}
               >
-                <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-[#FF5C00]">
+                <div className="flex items-center gap-1.5 font-bold text-xs uppercase tracking-wider text-brand">
                   <MessageSquare className="w-3 h-3" />
                   <span>Discussion Question</span>
                 </div>
@@ -1007,7 +1007,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
-                <Layers className="w-4 h-4 text-[#FF5C00]" />
+                <Layers className="w-4 h-4 text-brand" />
                 <span className="text-xs font-bold">Structural Elements & Cards</span>
               </div>
               <p className="text-xs text-slate-400">
@@ -1034,17 +1034,17 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 }}
                 className={`w-full text-left p-3 rounded-xl border transition-all group flex items-start gap-3 ${
                   isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-[#FF5C00]/60 hover:bg-[#252320]'
+                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/60 hover:bg-[#252320]'
                     : 'bg-white border-slate-200 hover:border-slate-300'
                 }`}
               >
-                <div className="p-2 rounded-lg bg-orange-500/10 text-[#FF5C00] shrink-0">
+                <div className="p-2 rounded-lg bg-orange-500/10 text-brand shrink-0">
                   <TrendingUp className="w-4 h-4" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
                     <h4 className="text-xs font-bold text-slate-100 group-hover:text-white">Metric Stat Card</h4>
-                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-orange-500/20 text-[#FF5C00]">1000 kg/m³</span>
+                    <span className="text-xs font-mono px-1.5 py-0.5 rounded bg-orange-500/20 text-brand">1000 kg/m³</span>
                   </div>
                   <p className="text-xs text-slate-400 mt-0.5">Big bold numeric callout with contextual definition.</p>
                 </div>

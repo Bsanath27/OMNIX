@@ -572,13 +572,13 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             {onBack && (
               <button
                 onClick={onBack}
-                className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-[#FF5C00] transition-colors"
+                className="flex items-center gap-1.5 text-sm text-slate-500 hover:text-brand transition-colors"
               >
                 <ArrowLeft className="w-4 h-4" />
                 Back
               </button>
             )}
-            <div className="w-9 h-9 rounded-xl bg-[#FF5C00] text-white flex items-center justify-center shadow-sm">
+            <div className="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center shadow-sm">
               <Box className="w-5 h-5" />
             </div>
             <div>
@@ -625,7 +625,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   onClick={() => setInputTab('image')}
                   className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                     inputTab === 'image'
-                      ? 'bg-white dark:bg-[#1E1D1B] text-[#FF5C00] shadow-sm'
+                      ? 'bg-white dark:bg-[#1E1D1B] text-brand shadow-sm'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -635,7 +635,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   onClick={() => setInputTab('text')}
                   className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                     inputTab === 'text'
-                      ? 'bg-white dark:bg-[#1E1D1B] text-[#FF5C00] shadow-sm'
+                      ? 'bg-white dark:bg-[#1E1D1B] text-brand shadow-sm'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -665,12 +665,12 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                     }}
                     className={`rounded-xl border-2 border-dashed transition-colors ${
                       isDragging
-                        ? 'border-[#FF5C00] bg-[#FF5C00]/10'
-                        : 'border-slate-300 dark:border-slate-700 hover:border-[#FF5C00]/70'
+                        ? 'border-brand bg-brand/10'
+                        : 'border-slate-300 dark:border-slate-700 hover:border-brand/70'
                     }`}
                   >
                     <label className="flex flex-col items-center justify-center gap-1 p-4 cursor-pointer text-center">
-                      <Upload className={`w-5 h-5 ${isDragging ? 'text-[#FF5C00]' : 'text-slate-400'}`} />
+                      <Upload className={`w-5 h-5 ${isDragging ? 'text-brand' : 'text-slate-400'}`} />
                       <span className="text-xs font-semibold">
                         {isDragging
                           ? 'Drop image(s) here'
@@ -741,7 +741,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                     value={textPrompt}
                     onChange={(e) => setTextPrompt(e.target.value)}
                     placeholder="e.g. Detailed anatomical human heart, 3D educational textbook model..."
-                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-2.5 text-xs focus:outline-none focus:border-[#FF5C00]"
+                    className="w-full rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 p-2.5 text-xs focus:outline-none focus:border-brand"
                   />
                   <p className="text-xs text-slate-400">
                     Generates a clean 3/4 white-background studio render first, then converts it to 3D on A40 TRELLIS.
@@ -762,8 +762,8 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                         onClick={() => setQuality(preset)}
                         className={`p-2 rounded-xl border text-left transition-colors ${
                           active
-                            ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
-                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#FF5C00]/60'
+                            ? 'bg-brand text-white border-brand'
+                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand/60'
                         }`}
                       >
                         <p className="text-xs font-bold leading-tight">{c.label}</p>
@@ -801,7 +801,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                       }
                     }}
                     disabled={previewingImg || generating}
-                    className="flex-1 py-2.5 rounded-xl border border-[#FF5C00] text-[#FF5C00] hover:bg-[#FF5C00]/10 disabled:opacity-50 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
+                    className="flex-1 py-2.5 rounded-xl border border-brand text-brand hover:bg-brand/10 disabled:opacity-50 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                   >
                     {previewingImg ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Eye className="w-3.5 h-3.5" />}
                     {previewingImg ? 'Rendering 2D…' : 'Preview 2D First'}
@@ -810,7 +810,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 <button
                   onClick={handleGenerate}
                   disabled={generating || previewingImg}
-                  className="flex-1 py-2.5 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                  className="flex-1 py-2.5 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
                 >
                   {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
                   {generating ? 'Running on A40 GPU…' : 'Generate 3D'}
@@ -819,9 +819,9 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
 
               {/* 2-Step Staged Reference Image Preview Card (Approve BEFORE running TRELLIS!) */}
               {stagedPreview && (
-                <div className="rounded-xl border-2 border-[#FF5C00]/60 bg-orange-50/40 dark:bg-[#FF5C00]/10 p-3 space-y-2.5">
+                <div className="rounded-xl border-2 border-brand/60 bg-orange-50/40 dark:bg-brand/10 p-3 space-y-2.5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="font-bold text-[#FF5C00]">Reference Image Preview</span>
+                    <span className="font-bold text-brand">Reference Image Preview</span>
                     <div className="flex items-center gap-1.5">
                       <span className="font-mono text-xs text-slate-500">{stagedPreview.mode}</span>
                       <button
@@ -907,7 +907,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               )}
 
               <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-xs">
-                <label className="text-[#FF5C00] hover:underline cursor-pointer font-medium">
+                <label className="text-brand hover:underline cursor-pointer font-medium">
                   Load local .glb file
                   <input type="file" accept=".glb,.gltf" className="hidden" onChange={handleLocalGlbPick} />
                 </label>
@@ -923,14 +923,14 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             {/* Viewport Inspection Controls */}
             <div className="rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] p-4 space-y-3">
               <h2 className="text-sm font-bold flex items-center gap-1.5">
-                <SlidersHorizontal className="w-4 h-4 text-[#FF5C00]" />
+                <SlidersHorizontal className="w-4 h-4 text-brand" />
                 Inspection & Cutaway
               </h2>
 
               <div className="space-y-1.5">
                 <div className="flex items-center justify-between text-xs">
                   <span className="font-medium flex items-center gap-1">
-                    <Scissors className="w-3.5 h-3.5 text-[#FF5C00]" /> Cross-Section Cutaway
+                    <Scissors className="w-3.5 h-3.5 text-brand" /> Cross-Section Cutaway
                   </span>
                   <div className="flex gap-1">
                     {(['off', 'x', 'y', 'z'] as ClipAxis[]).map((ax) => (
@@ -939,7 +939,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                         onClick={() => setClipAxis(ax)}
                         className={`px-2 py-0.5 rounded text-xs font-bold uppercase ${
                           clipAxis === ax
-                            ? 'bg-[#FF5C00] text-white'
+                            ? 'bg-brand text-white'
                             : 'bg-slate-100 dark:bg-slate-800 text-slate-500'
                         }`}
                       >
@@ -972,7 +972,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   onClick={() => setAutoRotate((v) => !v)}
                   className={`px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center gap-1 ${
                     autoRotate
-                      ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
+                      ? 'bg-brand text-white border-brand'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >
@@ -982,7 +982,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   onClick={() => setWireframe((v) => !v)}
                   className={`px-2.5 py-1 rounded-lg border text-xs font-medium flex items-center gap-1 ${
                     wireframe
-                      ? 'bg-[#FF5C00] text-white border-[#FF5C00]'
+                      ? 'bg-brand text-white border-brand'
                       : 'border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                   }`}
                 >
@@ -998,7 +998,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   <a
                     href={lastResult.download_url}
                     download
-                    className="px-2.5 py-1 rounded-lg bg-[#FF5C00] text-white text-xs font-semibold flex items-center gap-1"
+                    className="px-2.5 py-1 rounded-lg bg-brand text-white text-xs font-semibold flex items-center gap-1"
                   >
                     <Download className="w-3 h-3" /> .glb
                   </a>
@@ -1010,8 +1010,8 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               <div ref={mountRef} className="w-full h-full min-h-[480px] cursor-grab active:cursor-grabbing" />
               {(previewingImg || generating) && (
                 <div className="absolute inset-0 bg-black/35 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 z-20 text-white">
-                  <div className="bg-[#18181B]/90 border border-[#FF5C00]/50 rounded-2xl px-5 py-4 flex items-center gap-3 shadow-2xl">
-                    <Loader2 className="w-5 h-5 text-[#FF5C00] animate-spin shrink-0" />
+                  <div className="bg-[#18181B]/90 border border-brand/50 rounded-2xl px-5 py-4 flex items-center gap-3 shadow-2xl">
+                    <Loader2 className="w-5 h-5 text-brand animate-spin shrink-0" />
                     <div className="text-left">
                       <p className="text-xs font-bold">
                         {previewingImg

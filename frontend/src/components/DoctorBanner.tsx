@@ -80,7 +80,7 @@ export const DoctorBanner: React.FC = () => {
 
           {/* Live Active Model / Routing Indicator */}
           {activeRun ? (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-[#FF5C00]/15 text-[#FF5C00] border border-[#FF5C00]/30 animate-pulse">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-brand/15 text-brand border border-brand/30 animate-pulse">
               <Zap className="w-3 h-3" />
               Running: {activeRun.model} ({activeRun.target === 'gpu' ? 'A40 GPU' : 'Cloud API'}) · {activeRun.elapsed_seconds}s
             </span>

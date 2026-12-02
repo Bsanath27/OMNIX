@@ -180,9 +180,9 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
         <header className="h-12 px-4 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1E1D1B]/80 flex items-center justify-between shrink-0">
           <button
             onClick={onBack}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-[#FF5C00] transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-brand transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#FF5C00]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-brand" />
             <span>Back to OMNIX</span>
           </button>
           <span className="text-xs font-mono text-amber-600 dark:text-amber-400">
@@ -191,7 +191,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center gap-4 max-w-lg mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-[#FF5C00]/10 text-[#FF5C00] flex items-center justify-center">
+          <div className="w-14 h-14 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
             <Presentation className="w-7 h-7" />
           </div>
           <h2 className="text-lg font-bold">OMNIX Slide Studio (Presenton) is Offline</h2>
@@ -205,7 +205,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
           <div className="flex items-center gap-3 pt-2">
             <button
               onClick={initStudio}
-              className="px-4 py-2 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
+              className="px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold flex items-center gap-1.5 transition-colors"
             >
               <RefreshCw className="w-3.5 h-3.5" />
               Retry Connection
@@ -231,12 +231,12 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
             onClick={onBack}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors"
           >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#FF5C00]" />
+            <ArrowLeft className="w-3.5 h-3.5 text-brand" />
             <span>Back to OMNIX</span>
           </button>
           <div className="h-4 w-px bg-slate-800" />
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#FF5C00]" />
+            <span className="w-2 h-2 rounded-full bg-brand" />
             <h2 className="text-xs font-bold text-white truncate max-w-md">
               {topicTitle}
             </h2>
@@ -262,7 +262,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
       <div className="relative flex-1 w-full h-full bg-slate-950 overflow-hidden">
         {isLoading && (
           <div className="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center z-10 gap-3">
-            <Loader2 className="w-8 h-8 text-[#FF5C00] animate-spin" />
+            <Loader2 className="w-8 h-8 text-brand animate-spin" />
             <p className="text-xs text-slate-300 font-semibold">
               Loading OMNIX Slide Studio with prompt: &ldquo;{topicTitle}&rdquo;
             </p>

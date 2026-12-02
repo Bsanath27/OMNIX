@@ -206,7 +206,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
       <div className="relative w-full sm:max-w-[94vw] xl:max-w-[1520px] h-[92dvh] sm:h-[88vh] bg-white dark:bg-[#1C1A18] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-[#E8E2D8] dark:border-[#32302C]">
         {/* Header */}
         <div className="shrink-0 flex items-center gap-3 px-4 md:px-6 py-4 border-b border-[#E8E2D8] dark:border-[#32302C]">
-          <div className="w-9 h-9 rounded-xl bg-[#FF5C00] text-white flex items-center justify-center">
+          <div className="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center">
             <FlaskConical className="w-5 h-5" />
           </div>
           <div>
@@ -237,7 +237,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
               placeholder="Search simulations by title or topic…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111010] text-sm text-[#18181B] dark:text-[#F5F2EB] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-[#FF5C00]/30 focus:border-[#FF5C00]"
+              className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111010] text-sm text-[#18181B] dark:text-[#F5F2EB] placeholder-content-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
             />
           </div>
 
@@ -250,8 +250,8 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                   onClick={() => setSubjectTab(tab)}
                   className={`px-3 py-1 rounded-full text-xs font-medium transition-colors whitespace-nowrap ${
                     subjectTab === tab
-                      ? 'bg-[#FF5C00] text-white shadow-sm'
-                      : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-[#FF5C00]/50'
+                      ? 'bg-brand text-white shadow-sm'
+                      : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand/50'
                   }`}
                 >
                   {tab}
@@ -263,7 +263,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
             <div className="relative">
               <button
                 onClick={() => setSourceDropOpen((v) => !v)}
-                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-[#FF5C00]/50 transition-colors whitespace-nowrap"
+                className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-medium text-slate-600 dark:text-slate-300 hover:border-brand/50 transition-colors whitespace-nowrap"
               >
                 {sourceFilter}
                 <ChevronDown className={`w-3 h-3 transition-transform ${sourceDropOpen ? 'rotate-180' : ''}`} />
@@ -274,7 +274,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                     <button
                       key={src}
                       onClick={() => { setSourceFilter(src); setSourceDropOpen(false); }}
-                      className={`w-full text-left px-3 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors ${sourceFilter === src ? 'text-[#FF5C00] font-semibold' : 'text-slate-700 dark:text-slate-200'}`}
+                      className={`w-full text-left px-3 py-1.5 text-xs hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors ${sourceFilter === src ? 'text-brand font-semibold' : 'text-slate-700 dark:text-slate-200'}`}
                     >
                       {src}
                     </button>
@@ -291,7 +291,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
           <div className={`flex-1 overflow-y-auto p-4 md:p-6 ${previewSim ? 'hidden md:block md:w-1/2' : 'w-full'}`}>
             {loadState === 'loading' && (
               <div className="flex flex-col items-center justify-center h-48 gap-3 text-slate-400">
-                <Loader2 className="w-7 h-7 animate-spin text-[#FF5C00]" />
+                <Loader2 className="w-7 h-7 animate-spin text-brand" />
                 <p className="text-sm">Loading simulations catalog…</p>
               </div>
             )}
@@ -321,8 +321,8 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                         key={sim.id}
                         className={`group rounded-xl border overflow-hidden flex flex-col cursor-pointer transition-all hover:shadow-md ${
                           isPreviewActive
-                            ? 'border-[#FF5C00] shadow-md'
-                            : 'border-slate-200 dark:border-slate-700 hover:border-[#FF5C00]/60'
+                            ? 'border-brand shadow-md'
+                            : 'border-slate-200 dark:border-slate-700 hover:border-brand/60'
                         } bg-white dark:bg-[#111010]`}
                         onClick={() => {
                           setPreviewSim(sim);
@@ -353,7 +353,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                                 setPreviewSim(sim);
                                 setPreviewLoad('loading');
                               }}
-                              className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-500 hover:border-[#FF5C00]/60 hover:text-[#FF5C00] transition-colors"
+                              className="flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-500 hover:border-brand/60 hover:text-brand transition-colors"
                             >
                               <Eye className="w-3 h-3" />
                               Preview
@@ -367,7 +367,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                               className={`flex-1 flex items-center justify-center gap-1 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
                                 isAttached
                                   ? 'bg-emerald-50 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-700'
-                                  : 'bg-[#FF5C00] text-white hover:bg-[#E04E00]'
+                                  : 'bg-brand text-white hover:bg-[#E04E00]'
                               }`}
                             >
                               {attaching === sim.id ? (
@@ -404,7 +404,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                   href={resolveSimulationUrl(previewSim)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-[#FF5C00] transition-colors"
+                  className="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-400 hover:text-brand transition-colors"
                   title="Open in new tab"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -422,7 +422,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
               <div className="relative flex-1 m-2 rounded-xl overflow-hidden border border-[#E8E2D8] dark:border-[#32302C] bg-[#0B0F19]">
                 {previewLoad === 'loading' && (
                   <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 z-10 bg-[#F4F1EC] dark:bg-[#111010]">
-                    <Loader2 className="w-6 h-6 animate-spin text-[#FF5C00]" />
+                    <Loader2 className="w-6 h-6 animate-spin text-brand" />
                     <p className="text-xs text-slate-400">Loading preview…</p>
                   </div>
                 )}
@@ -457,7 +457,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                 <button
                   onClick={() => handleAttach(previewSim)}
                   disabled={attaching === previewSim.id}
-                  className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-[#FF5C00] text-white text-xs font-semibold hover:bg-[#E04E00] transition-colors"
+                  className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-[#E04E00] transition-colors"
                 >
                   {attaching === previewSim.id ? (
                     <Loader2 className="w-3 h-3 animate-spin" />

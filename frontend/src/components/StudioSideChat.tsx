@@ -124,7 +124,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
         >
           {/* Toast Notification (Presenton pattern) */}
           {toast && (
-            <div className="absolute top-3 left-4 right-4 z-30 bg-[#FF5C00] text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
+            <div className="absolute top-3 left-4 right-4 z-30 bg-brand text-white text-xs font-medium px-3 py-1.5 rounded-lg shadow-lg flex items-center gap-1.5">
               <Check className="w-3.5 h-3.5 shrink-0" />
               <span className="truncate">{toast}</span>
             </div>
@@ -137,7 +137,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
             }`}
           >
             <div className="flex items-center gap-2 min-w-0">
-              <div className="w-5 h-5 rounded-lg bg-[#FF5C00]/20 text-[#FF5C00] border border-[#FF5C00]/40 flex items-center justify-center shrink-0">
+              <div className="w-5 h-5 rounded-lg bg-brand/20 text-brand border border-brand/40 flex items-center justify-center shrink-0">
                 <Sparkles className="w-3.5 h-3.5" />
               </div>
               <h3 className="font-bold text-sm truncate">{activeCapabilityLabel}</h3>
@@ -195,11 +195,11 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                         }}
                         className={`px-2.5 py-2 rounded-xl border text-left flex items-center gap-1.5 transition-colors disabled:opacity-50 ${
                           isDarkMode
-                            ? 'bg-[#23211F] hover:bg-[#2F2C28] border-[#32302C] hover:border-[#FF5C00] text-slate-200'
-                            : 'bg-[#FAF7F2] hover:bg-orange-50/70 border-[#E8E2D8] hover:border-[#FF5C00] text-slate-800'
+                            ? 'bg-[#23211F] hover:bg-[#2F2C28] border-[#32302C] hover:border-brand text-slate-200'
+                            : 'bg-[#FAF7F2] hover:bg-orange-50/70 border-[#E8E2D8] hover:border-brand text-slate-800'
                         }`}
                       >
-                        <Icon className={`w-3.5 h-3.5 shrink-0 ${act.iconColorClass || 'text-[#FF5C00]'}`} />
+                        <Icon className={`w-3.5 h-3.5 shrink-0 ${act.iconColorClass || 'text-brand'}`} />
                         <span className="truncate font-medium">{act.label}</span>
                       </button>
                     );
@@ -212,7 +212,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
             <div className="space-y-2.5">
               {messages.length === 0 ? (
                 <div className="py-6 flex flex-col items-center justify-center text-center px-3 gap-1.5 text-slate-400">
-                  <MessageSquare className="w-5 h-5 text-[#FF5C00]/60" />
+                  <MessageSquare className="w-5 h-5 text-brand/60" />
                   <p className="text-xs leading-relaxed">
                     Your main chat carries here automatically. Prompt changes or click a quick refinement above.
                   </p>
@@ -226,7 +226,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                     <div
                       className={`max-w-[92%] rounded-xl px-2.5 py-2 text-xs leading-relaxed whitespace-pre-wrap ${
                         msg.role === 'user'
-                          ? 'bg-[#FF5C00] text-white'
+                          ? 'bg-brand text-white'
                           : isDarkMode
                             ? 'bg-[#201F1C] text-slate-200 border border-[#2B2926]'
                             : 'bg-[#FAF7F2] text-slate-800 border border-[#E8E2D8]'
@@ -236,7 +236,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                     </div>
                     <span className="text-xs text-slate-400 px-1 flex items-center gap-1">
                       {msg.capability && (
-                        <span className="uppercase font-mono text-[#FF5C00]/80">{msg.capability}</span>
+                        <span className="uppercase font-mono text-brand/80">{msg.capability}</span>
                       )}
                       <span>{msg.timestamp}</span>
                     </span>
@@ -245,7 +245,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
               )}
 
               {isBusy && (
-                <div className="flex items-center gap-2 text-xs font-semibold text-[#FF5C00] bg-[#FF5C00]/10 border border-[#FF5C00]/30 rounded-xl px-2.5 py-2 animate-pulse">
+                <div className="flex items-center gap-2 text-xs font-semibold text-brand bg-brand/10 border border-brand/30 rounded-xl px-2.5 py-2 animate-pulse">
                   <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
                   <span>{busyLabel}</span>
                 </div>
@@ -275,10 +275,10 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                   }
                 }}
                 placeholder={placeholder}
-                className={`w-full rounded-xl p-2.5 pr-8 text-xs focus:outline-none focus:border-[#FF5C00] resize-none border ${
+                className={`w-full rounded-xl p-2.5 pr-8 text-xs focus:outline-none focus:border-brand resize-none border ${
                   isDarkMode
                     ? 'bg-[#201F1C] border-[#2B2926] text-slate-100 placeholder-slate-500'
-                    : 'bg-white border-[#E8E2D8] text-[#18181B] placeholder-slate-400'
+                    : 'bg-white border-[#E8E2D8] text-[#18181B] placeholder-content-muted'
                 }`}
               />
               <button
@@ -286,7 +286,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                 className={`absolute right-2 bottom-2.5 p-1 rounded-lg transition-colors ${
                   isListening
                     ? 'bg-red-500/20 text-red-500 animate-pulse'
-                    : 'text-slate-400 hover:text-[#FF5C00]'
+                    : 'text-slate-400 hover:text-brand'
                 }`}
                 title={isListening ? 'Listening...' : 'Voice input'}
               >
@@ -307,7 +307,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
               <button
                 disabled={isBusy || !draft.trim()}
                 onClick={() => handleSubmit()}
-                className="px-3 py-1.5 rounded-xl bg-[#FF5C00] hover:bg-[#E05200] disabled:opacity-40 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-40 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-colors"
               >
                 {isBusy ? (
                   <>
@@ -340,16 +340,16 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
             onClick={() => setIsOpen((v) => !v)}
             className={`relative p-2.5 rounded-xl border transition-all ${
               isOpen
-                ? 'bg-[#FF5C00]/20 border-[#FF5C00]/60 text-[#FF5C00] shadow-sm'
+                ? 'bg-brand/20 border-brand/60 text-brand shadow-sm'
                 : isDarkMode
                   ? 'bg-[#1C1B19] border-[#2B2926] text-slate-400 hover:text-white hover:border-slate-500'
-                  : 'bg-white border-[#E8E2D8] text-slate-500 hover:text-[#FF5C00] hover:border-[#FF5C00]/50'
+                  : 'bg-white border-[#E8E2D8] text-slate-500 hover:text-brand hover:border-brand/50'
             }`}
             title={`${activeCapabilityLabel} (AI)`}
           >
             <Sparkles className="w-4 h-4" />
             <span
-              className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#FF5C00] ring-2 ${
+              className={`absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-brand ring-2 ${
                 isDarkMode ? 'ring-[#141312]' : 'ring-[#FAF7F2]'
               }`}
             />
@@ -368,7 +368,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                 className={`p-2.5 rounded-xl border transition-all ${
                   isDarkMode
                     ? 'bg-[#1C1B19] border-[#2B2926] text-slate-400 hover:text-white hover:border-slate-500 hover:bg-[#252422]'
-                    : 'bg-white border-[#E8E2D8] text-slate-500 hover:text-[#FF5C00] hover:border-[#FF5C00]/50'
+                    : 'bg-white border-[#E8E2D8] text-slate-500 hover:text-brand hover:border-brand/50'
                 }`}
                 title={tool.label}
               >

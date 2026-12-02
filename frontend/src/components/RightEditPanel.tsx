@@ -90,7 +90,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
                 onClick={() => handleToggle(item.id)}
                 className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-150 relative ${
                   isActive
-                    ? 'bg-[#FF5C00]/20 text-[#FF5C00] border border-[#FF5C00]/60 shadow-sm shadow-orange-500/20'
+                    ? 'bg-brand/20 text-brand border border-brand/60 shadow-sm shadow-orange-500/20'
                     : isDarkMode
                     ? 'bg-transparent text-slate-400 hover:text-white hover:bg-white/5 border border-transparent hover:border-[#383531]'
                     : 'bg-transparent text-slate-500 hover:text-slate-900 hover:bg-black/5 border border-transparent hover:border-slate-300'
@@ -101,7 +101,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
                 <Icon className={`w-4 h-4 transition-transform group-hover:scale-110 ${isActive ? 'scale-105' : ''}`} />
 
                 {item.badge && (
-                  <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 px-1 rounded-full bg-[#FF5C00] text-white text-xs font-black font-mono flex items-center justify-center ring-2 ring-[#141312]">
+                  <span className="absolute -top-1 -right-1 min-w-[14px] h-3.5 px-1 rounded-full bg-brand text-white text-xs font-black font-mono flex items-center justify-center ring-2 ring-[#141312]">
                     {item.badge}
                   </span>
                 )}
@@ -172,7 +172,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
             role="tooltip"
             className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium bg-[#1C1B19] text-slate-100 border border-[#383531] shadow-xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1"
           >
-            <RotateCcw className="w-3 h-3 text-[#FF5C00]" />
+            <RotateCcw className="w-3 h-3 text-brand" />
             <span>Reset Zoom (100%)</span>
           </div>
         </div>

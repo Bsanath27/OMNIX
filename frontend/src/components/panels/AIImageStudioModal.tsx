@@ -184,7 +184,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
           <div className="space-y-2">
             <div className="flex items-center justify-between text-xs">
               <label className="font-semibold text-slate-300 flex items-center gap-1.5">
-                <Sparkles className="w-3.5 h-3.5 text-[#FF5C00]" />
+                <Sparkles className="w-3.5 h-3.5 text-brand" />
                 Visual Prompt & Subject
               </label>
               <span className="text-xs text-slate-500 font-mono">Tailored for educational accuracy</span>
@@ -197,8 +197,8 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                 placeholder="e.g. Chloroplast thylakoid light absorption mechanism"
                 className={`w-full px-4 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
                   isDarkMode
-                    ? 'bg-black/40 border-white/15 text-white focus:border-[#FF5C00] focus:ring-1 focus:ring-[#FF5C00]'
-                    : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-[#FF5C00]'
+                    ? 'bg-black/40 border-white/15 text-white focus:border-brand focus:ring-1 focus:ring-brand'
+                    : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-brand'
                 }`}
               />
             </div>
@@ -215,7 +215,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                   key={i}
                   type="button"
                   onClick={() => setPrompt(pill)}
-                  className="text-xs px-2.5 py-1 rounded-full bg-white/5 hover:bg-[#FF5C00]/20 hover:text-[#FF5C00] border border-white/10 text-slate-300 transition-colors"
+                  className="text-xs px-2.5 py-1 rounded-full bg-white/5 hover:bg-brand/20 hover:text-brand border border-white/10 text-slate-300 transition-colors"
                 >
                   {pill}
                 </button>
@@ -237,7 +237,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                     onClick={() => setSelectedStyle(style.id)}
                     className={`p-3 rounded-xl border text-left flex flex-col justify-between transition-all ${
                       isSelected
-                        ? 'border-[#FF5C00] bg-[#FF5C00]/10 ring-1 ring-[#FF5C00]'
+                        ? 'border-brand bg-brand/10 ring-1 ring-[#FF5C00]'
                         : isDarkMode
                         ? 'border-white/10 bg-white/[0.03] hover:bg-white/[0.06]'
                         : 'border-slate-200 bg-slate-50 hover:bg-slate-100'
@@ -246,7 +246,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                     <div className="flex items-center justify-between w-full mb-2">
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center ${
-                          isSelected ? 'bg-[#FF5C00] text-white' : 'bg-white/10 text-slate-300'
+                          isSelected ? 'bg-brand text-white' : 'bg-white/10 text-slate-300'
                         }`}
                       >
                         <Icon className="w-4 h-4" />
@@ -285,7 +285,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
             >
               {isLoading ? (
                 <div className="flex flex-col items-center gap-2 text-center p-4">
-                  <Loader2 className="w-7 h-7 animate-spin text-[#FF5C00]" />
+                  <Loader2 className="w-7 h-7 animate-spin text-brand" />
                   <span className="text-xs font-medium text-slate-200">
                     {loadingMode === 'ai'
                       ? 'Generating visual with AI Diffusion Engine (~4s)...'

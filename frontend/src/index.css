@@ -3,28 +3,28 @@
 @tailwind utilities;
 
 :root {
-  --omnix-canvas: #FAF7F2;
-  --omnix-surface: #FFFFFF;
-  --omnix-surface-subtle: #F4F1EC;
-  --omnix-border: #E8E2D8;
-  --omnix-border-strong: #D6CEC2;
-  --omnix-content: #1C1B19;
-  --omnix-content-muted: #5C5852;
-  --omnix-content-subtle: #757068;
-  --omnix-brand: #D94800;
-  --omnix-brand-hover: #BF3E00;
-  --omnix-brand-glow: #FF5C00;
+  --omnix-canvas: 250 247 242;
+  --omnix-surface: 255 255 255;
+  --omnix-surface-subtle: 244 241 236;
+  --omnix-border: 232 226 216;
+  --omnix-border-strong: 214 206 194;
+  --omnix-content: 28 27 25;
+  --omnix-content-muted: 92 88 82;
+  --omnix-content-subtle: 117 112 104;
+  --omnix-brand: 217 72 0;
+  --omnix-brand-hover: 191 62 0;
+  --omnix-brand-glow: 255 92 0;
 }
 
 .dark {
-  --omnix-canvas: #151413;
-  --omnix-surface: #1C1B19;
-  --omnix-surface-subtle: #201F1C;
-  --omnix-border: #2B2926;
-  --omnix-border-strong: #3A3733;
-  --omnix-content: #F5F2EC;
-  --omnix-content-muted: #A39E93;
-  --omnix-content-subtle: #8A8479;
+  --omnix-canvas: 21 20 19;
+  --omnix-surface: 28 27 25;
+  --omnix-surface-subtle: 32 31 28;
+  --omnix-border: 43 41 38;
+  --omnix-border-strong: 58 55 51;
+  --omnix-content: 245 242 236;
+  --omnix-content-muted: 163 158 147;
+  --omnix-content-subtle: 138 132 121;
 }
 
 body {
@@ -34,8 +34,8 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background-color: var(--omnix-canvas);
-  color: var(--omnix-content);
+  background-color: rgb(var(--omnix-canvas));
+  color: rgb(var(--omnix-content));
 }
 
 /* Warm Cream & Espresso Stone Canvas (ADR-001) */

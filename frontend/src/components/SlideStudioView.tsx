@@ -532,7 +532,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
       dragHandle: (
         <div
           onPointerDown={(e) => handleStartCardDrag(cIdx, e)}
-          className="cursor-grab active:cursor-grabbing p-1 rounded hover:bg-black/15 dark:hover:bg-white/15 text-slate-400 hover:text-[#FF5C00] transition-colors"
+          className="cursor-grab active:cursor-grabbing p-1 rounded hover:bg-black/15 dark:hover:bg-white/15 text-slate-400 hover:text-brand transition-colors"
           title="Drag to freely reposition on canvas"
         >
           <GripVertical className="w-3.5 h-3.5" />
@@ -1147,7 +1147,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             className="p-1.5 rounded-lg bg-[#23211F] hover:bg-[#2F2C28] border border-[#32302C] text-slate-400 hover:text-white transition-colors"
             title={isSidebarOpen ? "Collapse Filmstrip (⌘B)" : "Show Filmstrip"}
           >
-            {isSidebarOpen ? <PanelLeftClose className="w-3.5 h-3.5" /> : <PanelLeftOpen className="w-3.5 h-3.5 text-[#FF5C00]" />}
+            {isSidebarOpen ? <PanelLeftClose className="w-3.5 h-3.5" /> : <PanelLeftOpen className="w-3.5 h-3.5 text-brand" />}
           </button>
 
           {/* Inline Editable Presentation Title (Presenton Header Parity) */}
@@ -1156,7 +1156,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               type="text"
               value={presentationTitle}
               onChange={(e) => setPresentationTitle(e.target.value)}
-              className="bg-transparent hover:bg-white/5 focus:bg-white/10 border border-transparent hover:border-[#383531] focus:border-[#FF5C00]/60 rounded-lg px-2.5 py-1 text-sm font-semibold text-slate-100 focus:outline-none transition-all max-w-xs sm:max-w-md truncate"
+              className="bg-transparent hover:bg-white/5 focus:bg-white/10 border border-transparent hover:border-[#383531] focus:border-brand/60 rounded-lg px-2.5 py-1 text-sm font-semibold text-slate-100 focus:outline-none transition-all max-w-xs sm:max-w-md truncate"
               placeholder="Presentation Title"
               title="Click to rename presentation"
             />
@@ -1173,11 +1173,11 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             title="Save and compile changes to presentation"
           >
             {isSaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#FF5C00]" />
+              <Loader2 className="w-3.5 h-3.5 animate-spin text-brand" />
             ) : saveSuccess ? (
               <Check className="w-3.5 h-3.5 text-emerald-400" />
             ) : (
-              <Save className="w-3.5 h-3.5 text-[#FF5C00]" />
+              <Save className="w-3.5 h-3.5 text-brand" />
             )}
             <span className="hidden sm:inline">{isSaving ? 'Compiling...' : saveSuccess ? 'Saved' : 'Save'}</span>
           </button>
@@ -1205,7 +1205,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#23211F] hover:bg-[#2F2C28] border border-[#32302C] text-xs font-semibold text-slate-200 hover:text-white transition-colors"
             title="Present Presentation (Fullscreen)"
           >
-            <Play className="w-3.5 h-3.5 text-[#FF5C00] fill-current" />
+            <Play className="w-3.5 h-3.5 text-brand fill-current" />
             <span className="hidden sm:inline">Present</span>
           </button>
 
@@ -1213,7 +1213,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           <button
             onClick={handleExportPptx}
             disabled={isExporting}
-            className="bg-[#FF5C00] hover:bg-[#e05200] active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm shadow-orange-500/20 transition-all cursor-pointer"
+            className="bg-brand hover:bg-brand-hover active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm shadow-orange-500/20 transition-all cursor-pointer"
             title="Compile and download high-fidelity 16:9 PowerPoint presentation"
           >
             {isExporting ? (
@@ -1242,7 +1242,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               <div className="flex items-center gap-0.5">
                 <button
                   onClick={handleAddNewSlide}
-                  className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/10 text-[#FF5C00] transition-colors"
+                  className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/10 text-brand transition-colors"
                   title="Add New Slide"
                 >
                   <Plus className="w-3.5 h-3.5" />
@@ -1275,7 +1275,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     <div className="flex items-center justify-between gap-1 mb-1">
                       <div className="flex items-center gap-1.5 flex-1 min-w-0">
                         <span className={`text-xs font-mono font-bold px-1 rounded shrink-0 ${
-                          isSelected ? 'bg-[#FF5C00] text-white' : 'bg-black/10 dark:bg-white/10 text-slate-500'
+                          isSelected ? 'bg-brand text-white' : 'bg-black/10 dark:bg-white/10 text-slate-500'
                         }`}>
                           {formattedNumber}
                         </span>
@@ -1307,7 +1307,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       {slide.archetype === 'hero_visual_split' ? (
                         <div className="flex gap-1 h-4">
                           <div className="w-7/12 rounded border" style={{ backgroundColor: activeTheme.cardBg, borderColor: activeTheme.cardBorder }} />
-                          <div className="w-5/12 rounded bg-[#FF5C00]/30 border border-[#FF5C00]/50" />
+                          <div className="w-5/12 rounded bg-brand/30 border border-brand/50" />
                         </div>
                       ) : slide.archetype === 'chart_data' ? (
                         <div className="grid grid-cols-2 gap-1 h-4">
@@ -1325,7 +1325,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         </div>
                       ) : slide.archetype === 'pyramid_hierarchy' ? (
                         <div className="flex flex-col items-center justify-between h-4 py-0.5">
-                          <div className="w-1/3 h-0.5 bg-[#FF5C00] rounded" />
+                          <div className="w-1/3 h-0.5 bg-brand rounded" />
                           <div className="w-2/3 h-0.5 bg-white/40 rounded" />
                           <div className="w-full h-0.5 bg-white/20 rounded" />
                         </div>
@@ -1333,7 +1333,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         <div className="flex items-end gap-0.5 h-4">
                           <div className="w-1/3 h-1.5 rounded-t bg-white/20" />
                           <div className="w-1/3 h-2.5 rounded-t bg-white/40" />
-                          <div className="w-1/3 h-full rounded-t bg-[#FF5C00]" />
+                          <div className="w-1/3 h-full rounded-t bg-brand" />
                         </div>
                       ) : slide.archetype === 'bento_4' ? (
                         <div className="grid grid-cols-2 grid-rows-2 gap-0.5 h-4">
@@ -1371,7 +1371,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           e.stopPropagation();
                           handleDuplicateSlide(idx);
                         }}
-                        className="text-white hover:text-[#FF5C00] p-0.5"
+                        className="text-white hover:text-brand p-0.5"
                         title="Duplicate"
                       >
                         <Copy className="w-2.5 h-2.5" />
@@ -1419,12 +1419,12 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
               title="Expand Slides Filmstrip"
             >
-              <PanelLeftOpen className="w-4 h-4 text-[#FF5C00]" />
+              <PanelLeftOpen className="w-4 h-4 text-brand" />
             </button>
             <span className="text-xs font-mono text-slate-500 [writing-mode:vertical-lr] rotate-180 tracking-wider uppercase font-semibold">
               Slides ({editableSlides.length})
             </span>
-            <div className="w-1.5 h-1.5 rounded-full bg-[#FF5C00]/40" />
+            <div className="w-1.5 h-1.5 rounded-full bg-brand/40" />
           </div>
         )}
 
@@ -1443,8 +1443,8 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           {/* Canvas Subheader Strip */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2 mb-2 text-xs border-b border-black/5 dark:border-white/10">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#FF5C00] animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider text-[#FF5C00]">
+              <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+              <span className="text-xs font-bold uppercase tracking-wider text-brand">
                 CURRICULUM MODE: ACTIVE
               </span>
               <span className="text-slate-400 dark:text-slate-600">|</span>
@@ -1463,12 +1463,12 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
             <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-xs font-mono">
               <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] shadow-xs">
-                <Maximize2 className="w-3 h-3 text-[#FF5C00]" />
+                <Maximize2 className="w-3 h-3 text-brand" />
                 <span>16:9 Widescreen</span>
               </div>
               <div className="flex items-center gap-1">
-                <button onClick={() => setZoomLevel(prev => Math.max(50, prev - 10))} className="p-1 hover:text-[#FF5C00] transition-colors"><RotateCcw className="w-3 h-3" /></button>
-                <button onClick={() => setZoomLevel(prev => Math.min(150, prev + 10))} className="p-1 hover:text-[#FF5C00] transition-colors"><RotateCw className="w-3 h-3" /></button>
+                <button onClick={() => setZoomLevel(prev => Math.max(50, prev - 10))} className="p-1 hover:text-brand transition-colors"><RotateCcw className="w-3 h-3" /></button>
+                <button onClick={() => setZoomLevel(prev => Math.min(150, prev + 10))} className="p-1 hover:text-brand transition-colors"><RotateCw className="w-3 h-3" /></button>
               </div>
               <div className="flex items-center gap-1">
                 <span>{zoomLevel}%</span>
@@ -1485,7 +1485,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   onClick={() => setIsLayoutMenuOpen(!isLayoutMenuOpen)}
                   className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 font-semibold text-slate-800 dark:text-slate-200 transition-colors"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#FF5C00]" />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-brand" />
                   <span>
                     {activeSlide?.archetype === 'hero_visual_split' ? 'Split Visual Hero' :
                      activeSlide?.archetype === 'chart_data' ? 'Data Chart Hero' :
@@ -1548,11 +1548,11 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           onClick={() => handleSwitchLayout(archetype.id)}
                           className={`w-full flex items-start gap-2.5 p-2 rounded-xl text-left transition-colors ${
                             isCurrent
-                              ? 'bg-[#FF5C00]/15 text-[#FF5C00] font-bold'
+                              ? 'bg-brand/15 text-brand font-bold'
                               : 'hover:bg-black/5 dark:hover:bg-white/5 text-slate-700 dark:text-slate-300'
                           }`}
                         >
-                          <ArchIcon className="w-4 h-4 text-[#FF5C00] mt-0.5 shrink-0" />
+                          <ArchIcon className="w-4 h-4 text-brand mt-0.5 shrink-0" />
                           <div>
                             <div className="font-bold text-xs">{archetype.label}</div>
                             <div className="text-xs text-slate-400">{archetype.desc}</div>
@@ -1569,7 +1569,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   <div className="h-4 w-px bg-black/10 dark:bg-white/10" />
                   <button
                     onClick={handleResetCardOffsets}
-                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FF5C00]/15 text-[#FF5C00] hover:bg-[#FF5C00]/25 border border-[#FF5C00]/30 text-xs font-mono font-bold transition-all shadow-xs"
+                    className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand/15 text-brand hover:bg-brand/25 border border-brand/30 text-xs font-mono font-bold transition-all shadow-xs"
                     title="Reset moved cards back to original layout grid"
                   >
                     <RotateCcw className="w-3 h-3" />
@@ -1586,7 +1586,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   onClick={() => setSlideViewMode('bespoke')}
                   className={`px-2.5 py-1 rounded-md font-bold text-xs transition-all flex items-center gap-1.5 ${
                     slideViewMode === 'bespoke'
-                      ? 'bg-[#FF5C00] text-white shadow-xs'
+                      ? 'bg-brand text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white'
                   }`}
                   title="View authentic Presenton 1280x720 Direct Template HTML"
@@ -1598,7 +1598,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   onClick={() => setSlideViewMode('cards')}
                   className={`px-2.5 py-1 rounded-md font-bold text-xs transition-all flex items-center gap-1.5 ${
                     slideViewMode === 'cards'
-                      ? 'bg-[#FF5C00] text-white shadow-xs'
+                      ? 'bg-brand text-white shadow-xs'
                       : 'text-slate-600 dark:text-slate-400 hover:text-black dark:hover:text-white'
                   }`}
                   title="View interactive card archetype layout editor"
@@ -1614,10 +1614,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               <button
                 onClick={handleRegenerateActiveSlide}
                 disabled={isRegeneratingSlide}
-                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-[#FF5C00]/15 text-slate-700 dark:text-slate-300 hover:text-[#FF5C00] text-xs font-semibold border border-black/5 dark:border-white/5 transition-all"
+                className="flex items-center gap-1 px-2 py-1 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-brand/15 text-slate-700 dark:text-slate-300 hover:text-brand text-xs font-semibold border border-black/5 dark:border-white/5 transition-all"
                 title="Regenerate full slide with Dual-Engine (Direct HTML + Structured Cards)"
               >
-                <RefreshCw className={`w-3.5 h-3.5 ${isRegeneratingSlide ? 'animate-spin text-[#FF5C00]' : ''}`} />
+                <RefreshCw className={`w-3.5 h-3.5 ${isRegeneratingSlide ? 'animate-spin text-brand' : ''}`} />
                 <span>{isRegeneratingSlide ? 'Regen...' : 'Regen'}</span>
               </button>
 
@@ -1625,7 +1625,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
               <button
                 onClick={() => setIsAIStudioOpen(true)}
-                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#FF5C00]/15 to-amber-500/15 hover:from-[#FF5C00]/25 hover:to-amber-500/25 text-[#FF5C00] font-semibold text-xs border border-[#FF5C00]/25 transition-all shadow-xs"
+                className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-gradient-to-r from-[#FF5C00]/15 to-amber-500/15 hover:from-[#FF5C00]/25 hover:to-amber-500/25 text-brand font-semibold text-xs border border-brand/25 transition-all shadow-xs"
                 title="Open AI Image Studio (Diffusion, Wikimedia, Styles)"
               >
                 <Sparkles className="w-3.5 h-3.5" />
@@ -1635,10 +1635,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               {(activeSlide?.image_url || activeSlide?.image_prompt || activeSlide?.image_query) && (
                 <button
                   onClick={() => setIsPromptInspectorOpen(true)}
-                  className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-[#FF5C00] font-mono text-xs border border-orange-500/20 transition-all max-w-[210px] truncate"
+                  className="hidden md:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 text-brand font-mono text-xs border border-orange-500/20 transition-all max-w-[210px] truncate"
                   title={`Click to inspect & edit image prompt: ${activeSlide.image_prompt || activeSlide.image_query || activeSlide.title}`}
                 >
-                  <span className="px-1 py-0.2 rounded bg-[#FF5C00] text-white text-xs font-bold uppercase shrink-0">
+                  <span className="px-1 py-0.2 rounded bg-brand text-white text-xs font-bold uppercase shrink-0">
                     {activeSlide.image_role || 'Visual'}
                   </span>
                   <span className="truncate">
@@ -1651,7 +1651,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
               <button
                 onClick={() => handleDuplicateSlide(currentSlideIndex)}
-                className="p-1.5 hover:text-[#FF5C00] text-slate-500 dark:text-slate-400 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
+                className="p-1.5 hover:text-brand text-slate-500 dark:text-slate-400 rounded-lg hover:bg-black/5 dark:hover:bg-white/10 transition-colors"
                 title="Duplicate Current Slide"
               >
                 <Copy className="w-3.5 h-3.5" />
@@ -1670,7 +1670,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
               <button
                 onClick={handleAddNewSlide}
-                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#FF5C00] hover:bg-[#e05200] text-white font-bold text-xs shadow-sm transition-all"
+                className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand hover:bg-brand-hover text-white font-bold text-xs shadow-sm transition-all"
                 title="Add New Slide"
               >
                 <Plus className="w-3.5 h-3.5" />
@@ -2037,7 +2037,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         className="flex items-center gap-1.5 px-2 py-1 rounded-lg bg-black/60 backdrop-blur-md border border-white/10 text-xs text-white font-mono flex-1 min-w-0 cursor-pointer hover:border-orange-500/40 transition"
                         title="Click to view and edit full AI diffusion prompt"
                       >
-                        <ImageIcon className="w-3 h-3 text-[#FF5C00] shrink-0" />
+                        <ImageIcon className="w-3 h-3 text-brand shrink-0" />
                         <span className="truncate text-xs text-slate-200">
                           {activeSlide.image_prompt || activeSlide.image_query || `${activeSlide.title} diagram`}
                         </span>
@@ -2047,7 +2047,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         className="px-2 py-1 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 transition-colors shadow-sm shrink-0 flex items-center gap-1 text-xs font-semibold"
                         title="View and edit image diffusion prompt"
                       >
-                        <Sparkles className="w-3 h-3 text-[#FF5C00]" />
+                        <Sparkles className="w-3 h-3 text-brand" />
                         <span>Prompt</span>
                       </button>
                       <button
@@ -2068,7 +2068,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       </button>
                       <button
                         onClick={() => setIsPromptInspectorOpen(true)}
-                        className="p-1 rounded-lg bg-black/60 hover:bg-[#FF5C00] text-white border border-white/10 transition-colors shadow-sm shrink-0"
+                        className="p-1 rounded-lg bg-black/60 hover:bg-brand text-white border border-white/10 transition-colors shadow-sm shrink-0"
                         title="Regenerate / Synthesize with AI"
                       >
                         <RefreshCw className="w-3 h-3" />
@@ -2102,7 +2102,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         <div className="flex items-center gap-2">
                           <button
                             onClick={() => setIsChartStudioOpen(true)}
-                            className="flex items-center gap-1 text-xs font-mono font-bold px-2 py-0.5 rounded border border-[#FF5C00]/40 text-[#FF5C00] bg-[#FF5C00]/10 hover:bg-[#FF5C00] hover:text-white transition-all shadow-sm"
+                            className="flex items-center gap-1 text-xs font-mono font-bold px-2 py-0.5 rounded border border-brand/40 text-brand bg-brand/10 hover:bg-brand hover:text-white transition-all shadow-sm"
                             title="Open Interactive Chart & Data Studio"
                           >
                             <BarChart3 className="w-3 h-3" />
@@ -2809,10 +2809,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   >
                     <div>
                       <div className="flex items-center justify-between">
-                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF5C00] text-white">
+                        <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand text-white">
                           {activeSlide?.cards?.[2]?.badge || '03 Peak Mastery'}
                         </span>
-                        <ArrowUpRight className="w-4 h-4 text-[#FF5C00]" />
+                        <ArrowUpRight className="w-4 h-4 text-brand" />
                       </div>
                       <textarea
                         rows={1}
@@ -3184,7 +3184,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                   <div className="relative z-10 w-full bg-black/60 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-white space-y-1.5" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-[#FF5C00] text-white inline-block">
+                      <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand text-white inline-block">
                         Visual Feature Insight
                       </span>
                       <div className="flex items-center gap-1.5">
@@ -3193,15 +3193,15 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           className="px-2 py-0.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 text-orange-300 border border-orange-500/30 text-xs font-semibold flex items-center gap-1 transition-colors"
                           title="View and edit image diffusion prompt"
                         >
-                          <Sparkles className="w-3 h-3 text-[#FF5C00]" />
+                          <Sparkles className="w-3 h-3 text-brand" />
                           <span>Prompt</span>
                         </button>
                         <button
                           onClick={() => setIsAIStudioOpen(true)}
-                          className="px-2 py-0.5 rounded-lg bg-black/60 hover:bg-[#FF5C00] text-white border border-white/20 text-xs font-semibold flex items-center gap-1 transition-colors"
+                          className="px-2 py-0.5 rounded-lg bg-black/60 hover:bg-brand text-white border border-white/20 text-xs font-semibold flex items-center gap-1 transition-colors"
                           title="Open AI Image Studio"
                         >
-                          <Sparkles className="w-3 h-3 text-[#FF5C00]" />
+                          <Sparkles className="w-3 h-3 text-brand" />
                           <span>AI Studio</span>
                         </button>
                       </div>
@@ -3364,7 +3364,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   {/* Add Card / Element Action Button */}
                   <button
                     onClick={() => setActiveToolPanel('elements')}
-                    className="w-full py-2 rounded-xl border border-dashed border-slate-400/30 hover:border-[#FF5C00]/60 hover:bg-[#FF5C00]/5 text-slate-400 hover:text-[#FF5C00] text-xs font-semibold flex items-center justify-center gap-1.5 transition-all mt-3"
+                    className="w-full py-2 rounded-xl border border-dashed border-slate-400/30 hover:border-brand/60 hover:bg-brand/5 text-slate-400 hover:text-brand text-xs font-semibold flex items-center justify-center gap-1.5 transition-all mt-3"
                   >
                     <Plus className="w-3.5 h-3.5" />
                     <span>Add Card / Element</span>
@@ -3413,7 +3413,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 onClick={() => setIsNotesOpen(!isNotesOpen)}
                 className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
               >
-                <Lightbulb className="w-3.5 h-3.5 text-[#FF5C00]" />
+                <Lightbulb className="w-3.5 h-3.5 text-brand" />
                 <span className="font-semibold text-xs">Speaker Notes</span>
                 <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-emerald-950/60 text-emerald-400 border border-emerald-500/30">
                   Grounded
@@ -3430,24 +3430,24 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   className="text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#252422] hover:bg-[#2e2d2a] border border-[#383531] transition-all cursor-pointer"
                   title="Open Dedicated Presenter Delivery Guide Drawer"
                 >
-                  <Mic className="w-3 h-3 text-[#FF5C00]" />
+                  <Mic className="w-3 h-3 text-brand" />
                   <span>Delivery Drawer</span>
                 </button>
 
                 <button
                   disabled={isGeneratingScript}
                   onClick={handleGenerateLiveScript}
-                  className="text-xs font-semibold text-[#FF5C00] hover:text-orange-400 disabled:opacity-50 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 transition-all cursor-pointer"
+                  className="text-xs font-semibold text-brand hover:text-orange-400 disabled:opacity-50 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 transition-all cursor-pointer"
                   title="Use LLM to generate an authentic classroom teacher lecture script"
                 >
                   {isGeneratingScript ? (
                     <>
-                      <Loader2 className="w-3 h-3 animate-spin text-[#FF5C00]" />
+                      <Loader2 className="w-3 h-3 animate-spin text-brand" />
                       <span>Synthesizing...</span>
                     </>
                   ) : (
                     <>
-                      <Sparkles className="w-3 h-3 text-[#FF5C00]" />
+                      <Sparkles className="w-3 h-3 text-brand" />
                       <span>AI Generate Script</span>
                     </>
                   )}
@@ -3463,13 +3463,13 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   value={activeSlide?.speaker_notes || ''}
                   onChange={(e) => handleUpdateSlideField('speaker_notes', e.target.value)}
                   placeholder="Enter teacher lecture notes or click 'AI Generate Script' above..."
-                  className="w-full text-xs text-slate-800 dark:text-slate-200 bg-black/5 dark:bg-[#151413] p-3 rounded-xl border border-black/10 dark:border-[#2B2926] focus:border-[#FF5C00] focus:outline-none leading-relaxed resize-y"
+                  className="w-full text-xs text-slate-800 dark:text-slate-200 bg-black/5 dark:bg-[#151413] p-3 rounded-xl border border-black/10 dark:border-[#2B2926] focus:border-brand focus:outline-none leading-relaxed resize-y"
                 />
                 {activeSlide?.discussion_prompt && (
                   <div className="flex items-start gap-2 p-2 rounded-xl bg-orange-500/10 border border-orange-500/20 text-xs text-orange-200">
-                    <MessageSquare className="w-3.5 h-3.5 text-[#FF5C00] shrink-0 mt-0.5" />
+                    <MessageSquare className="w-3.5 h-3.5 text-brand shrink-0 mt-0.5" />
                     <div className="flex-1 min-w-0">
-                      <span className="font-bold text-xs uppercase tracking-wider text-[#FF5C00] block">
+                      <span className="font-bold text-xs uppercase tracking-wider text-brand block">
                         Formative Discussion Prompt
                       </span>
                       <p className="text-xs text-slate-800 dark:text-slate-200">{activeSlide.discussion_prompt}</p>
@@ -3531,7 +3531,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           {/* Top Projector Toolbar */}
           <div className="flex items-center justify-between text-white/80">
             <div className="flex items-center gap-3">
-              <span className="font-mono text-sm bg-[#FF5C00] text-white px-3 py-0.5 rounded-full font-bold">
+              <span className="font-mono text-sm bg-brand text-white px-3 py-0.5 rounded-full font-bold">
                 {currentSlideIndex + 1} / {editableSlides.length}
               </span>
               <h2 className="text-sm font-semibold truncate max-w-md">{activeSlide?.title}</h2>
@@ -3581,7 +3581,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           </span>
                         )}
                         {c.stat && (
-                          <div className="text-4xl font-black text-[#FF5C00] font-mono my-2">{c.stat}</div>
+                          <div className="text-4xl font-black text-brand font-mono my-2">{c.stat}</div>
                         )}
                         <h4 className="text-lg font-bold text-white mb-2">{c.title}</h4>
                         <p className="text-sm text-slate-300 leading-relaxed">{c.body}</p>
@@ -3616,7 +3616,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   key={idx}
                   onClick={() => setCurrentSlideIndex(idx)}
                   className={`w-3 h-3 rounded-full transition-all ${
-                    idx === currentSlideIndex ? 'bg-[#FF5C00] scale-125' : 'bg-white/30 hover:bg-white/60'
+                    idx === currentSlideIndex ? 'bg-brand scale-125' : 'bg-white/30 hover:bg-white/60'
                   }`}
                 />
               ))}
@@ -3736,7 +3736,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             {/* Header */}
             <div className="flex items-center justify-between border-b pb-4 border-white/10">
               <div className="flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-[#FF5C00]">
+                <div className="w-8 h-8 rounded-xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center text-brand">
                   <Sparkles className="w-4 h-4" />
                 </div>
                 <div>
@@ -3764,7 +3764,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 />
               ) : (
                 <div className="text-center p-4 text-slate-500">
-                  <ImageIcon className="w-8 h-8 mx-auto mb-1 opacity-40 text-[#FF5C00]" />
+                  <ImageIcon className="w-8 h-8 mx-auto mb-1 opacity-40 text-brand" />
                   <span className="text-xs font-mono">No visual generated yet</span>
                 </div>
               )}
@@ -3775,7 +3775,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
             {/* Placeholder Role Selector */}
             <div className="space-y-1.5">
-              <label className="text-xs font-mono font-semibold text-[#FF5C00] uppercase tracking-wider block">
+              <label className="text-xs font-mono font-semibold text-brand uppercase tracking-wider block">
                 Image Placeholder Role
               </label>
               <div className="grid grid-cols-4 gap-1.5 text-xs">
@@ -3796,7 +3796,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                       onClick={() => handleUpdateSlideField('image_role', r.id)}
                       className={`p-2 rounded-xl border text-center transition-all ${
                         isSelected
-                          ? 'bg-[#FF5C00]/15 border-[#FF5C00] text-[#FF5C00] font-bold shadow-xs'
+                          ? 'bg-brand/15 border-brand text-brand font-bold shadow-xs'
                           : 'bg-black/20 border-white/10 text-slate-400 hover:text-white'
                       }`}
                       title={r.desc}
@@ -3812,7 +3812,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             {/* Image Diffusion Prompt Editor */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between">
-                <label className="text-xs font-mono font-semibold text-[#FF5C00] uppercase tracking-wider">
+                <label className="text-xs font-mono font-semibold text-brand uppercase tracking-wider">
                   AI Diffusion Prompt
                 </label>
                 <span className="text-xs text-slate-400 font-mono">
@@ -3826,7 +3826,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   handleUpdateSlideField('image_prompt', e.target.value);
                   handleUpdateSlideField('image_query', e.target.value);
                 }}
-                className={`w-full text-xs p-3 rounded-2xl border font-mono resize-none focus:outline-none focus:ring-1 focus:ring-[#FF5C00] ${
+                className={`w-full text-xs p-3 rounded-2xl border font-mono resize-none focus:outline-none focus:ring-1 focus:ring-brand ${
                   isDarkMode ? 'bg-black/40 border-white/10 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
                 }`}
                 placeholder="Enter diffusion prompt describing subject, lighting, angle, and details..."
@@ -3842,7 +3842,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 }}
                 className="px-3.5 py-2 rounded-xl border border-white/10 text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition flex items-center gap-1.5"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#FF5C00]" />
+                <Sparkles className="w-3.5 h-3.5 text-brand" />
                 Advanced AI Studio
               </button>
 
@@ -3871,7 +3871,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     }
                   }}
                   disabled={isRegeneratingImage}
-                  className="px-5 py-2 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white text-xs font-bold shadow-md shadow-orange-500/25 flex items-center gap-1.5 transition disabled:opacity-50"
+                  className="px-5 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold shadow-md shadow-orange-500/25 flex items-center gap-1.5 transition disabled:opacity-50"
                 >
                   {isRegeneratingImage ? (
                     <>

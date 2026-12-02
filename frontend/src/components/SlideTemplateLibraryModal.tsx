@@ -47,7 +47,7 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 flex gap-1.5 items-stretch bg-black/20 rounded">
         <div className="w-7/12 flex flex-col justify-between">
-          <div className="h-1.5 w-1/3 bg-[#FF5C00] rounded" />
+          <div className="h-1.5 w-1/3 bg-brand rounded" />
           <div className="h-2 w-3/4 bg-white/40 rounded mt-1" />
           <div className="space-y-1 mt-2">
             <div className="h-4 bg-white/10 rounded border border-white/5" />
@@ -70,7 +70,7 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full relative p-2 bg-gradient-to-br from-indigo-900/60 to-slate-900 rounded overflow-hidden flex items-end">
         <div className="w-full bg-black/70 backdrop-blur-md p-1.5 rounded border border-white/20 space-y-1">
-          <div className="h-1.5 w-1/4 bg-[#FF5C00] rounded" />
+          <div className="h-1.5 w-1/4 bg-brand rounded" />
           <div className="h-2 w-2/3 bg-white/60 rounded" />
           <div className="h-1.5 w-full bg-white/20 rounded" />
         </div>
@@ -137,12 +137,12 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 grid grid-cols-2 gap-1.5 bg-black/20 rounded">
         <div className="p-1.5 rounded bg-white/5 border border-white/10 space-y-1.5">
-          <div className="h-1.5 w-1/2 bg-[#FF5C00] rounded" />
+          <div className="h-1.5 w-1/2 bg-brand rounded" />
           <div className="h-2 w-3/4 bg-white/40 rounded" />
           <div className="h-1 w-full bg-white/20 rounded" />
         </div>
         <div className="p-1.5 rounded bg-white/5 border border-white/10 space-y-1.5">
-          <div className="h-1.5 w-1/2 bg-[#FF5C00] rounded" />
+          <div className="h-1.5 w-1/2 bg-brand rounded" />
           <div className="h-2 w-3/4 bg-white/40 rounded" />
           <div className="h-1 w-full bg-white/20 rounded" />
         </div>
@@ -161,17 +161,17 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 flex items-center justify-between gap-1 bg-black/20 rounded">
         <div className="flex-1 p-1 bg-white/5 rounded border border-white/10 text-center">
-          <div className="w-2.5 h-2.5 mx-auto bg-[#FF5C00] rounded-full mb-1" />
+          <div className="w-2.5 h-2.5 mx-auto bg-brand rounded-full mb-1" />
           <div className="h-1 w-3/4 mx-auto bg-white/40 rounded" />
         </div>
         <div className="w-2 h-0.5 bg-white/20" />
         <div className="flex-1 p-1 bg-white/5 rounded border border-white/10 text-center">
-          <div className="w-2.5 h-2.5 mx-auto bg-[#FF5C00] rounded-full mb-1" />
+          <div className="w-2.5 h-2.5 mx-auto bg-brand rounded-full mb-1" />
           <div className="h-1 w-3/4 mx-auto bg-white/40 rounded" />
         </div>
         <div className="w-2 h-0.5 bg-white/20" />
         <div className="flex-1 p-1 bg-white/5 rounded border border-white/10 text-center">
-          <div className="w-2.5 h-2.5 mx-auto bg-[#FF5C00] rounded-full mb-1" />
+          <div className="w-2.5 h-2.5 mx-auto bg-brand rounded-full mb-1" />
           <div className="h-1 w-3/4 mx-auto bg-white/40 rounded" />
         </div>
       </div>
@@ -189,7 +189,7 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
         <div className="h-0.5 w-full bg-white/20 absolute left-0 top-1/2 -translate-y-1/2" />
         <div className="flex justify-between relative z-10 px-2">
           <div className="flex flex-col items-center">
-            <div className="w-2.5 h-2.5 rounded-full bg-[#FF5C00] ring-2 ring-black" />
+            <div className="w-2.5 h-2.5 rounded-full bg-brand ring-2 ring-black" />
             <div className="h-1 w-6 bg-white/30 rounded mt-1" />
           </div>
           <div className="flex flex-col items-center">
@@ -216,11 +216,11 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
         <div className="flex-1 h-1/3 bg-white/10 rounded-t border-t border-white/20 flex flex-col justify-end p-1">
           <div className="h-1 w-full bg-white/30 rounded" />
         </div>
-        <div className="flex-1 h-2/3 bg-white/15 rounded-t border-t border-[#FF5C00]/40 flex flex-col justify-end p-1">
+        <div className="flex-1 h-2/3 bg-white/15 rounded-t border-t border-brand/40 flex flex-col justify-end p-1">
           <div className="h-1 w-full bg-white/40 rounded" />
         </div>
-        <div className="flex-1 h-full bg-[#FF5C00]/20 rounded-t border-t border-[#FF5C00] flex flex-col justify-end p-1">
-          <div className="h-1 w-full bg-[#FF5C00] rounded" />
+        <div className="flex-1 h-full bg-brand/20 rounded-t border-t border-brand flex flex-col justify-end p-1">
+          <div className="h-1 w-full bg-brand rounded" />
         </div>
       </div>
     ),
@@ -239,7 +239,7 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
             <div className="w-4 h-3 bg-white/15 rounded border border-white/10" />
             <div className="w-4 h-3 bg-white/15 rounded border border-white/10" />
           </div>
-          <div className="h-0.5 w-full bg-dashed border-t border-dashed border-[#FF5C00]/50" />
+          <div className="h-0.5 w-full bg-dashed border-t border-dashed border-brand/50" />
           <div className="flex justify-around">
             <div className="w-4 h-3 bg-white/15 rounded border border-white/10 translate-x-3" />
             <div className="w-4 h-3 bg-white/15 rounded border border-white/10 translate-x-3" />
@@ -257,8 +257,8 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     tag: 'Continuous',
     previewSvg: (
       <div className="w-full h-full p-2 flex items-center justify-center bg-black/20 rounded relative">
-        <div className="w-12 h-12 rounded-full border border-dashed border-[#FF5C00]/50 flex items-center justify-center">
-          <Repeat className="w-3.5 h-3.5 text-[#FF5C00]" />
+        <div className="w-12 h-12 rounded-full border border-dashed border-brand/50 flex items-center justify-center">
+          <Repeat className="w-3.5 h-3.5 text-brand" />
         </div>
         <div className="absolute top-1 left-2 w-3 h-3 bg-white/10 rounded-full" />
         <div className="absolute top-1 right-2 w-3 h-3 bg-white/10 rounded-full" />
@@ -278,8 +278,8 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     tag: 'Hierarchy',
     previewSvg: (
       <div className="w-full h-full p-2 flex flex-col items-center justify-between gap-1 bg-black/20 rounded">
-        <div className="w-1/3 h-3 bg-[#FF5C00]/30 rounded border border-[#FF5C00] flex items-center justify-center">
-          <div className="h-1 w-1/2 bg-[#FF5C00] rounded" />
+        <div className="w-1/3 h-3 bg-brand/30 rounded border border-brand flex items-center justify-center">
+          <div className="h-1 w-1/2 bg-brand rounded" />
         </div>
         <div className="w-2/3 h-3 bg-white/15 rounded border border-white/20 flex items-center justify-center">
           <div className="h-1 w-1/2 bg-white/50 rounded" />
@@ -299,8 +299,8 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     tag: 'Network',
     previewSvg: (
       <div className="w-full h-full p-1.5 flex items-center justify-center bg-black/20 rounded relative">
-        <div className="w-6 h-6 rounded-full bg-[#FF5C00]/20 border border-[#FF5C00] flex items-center justify-center">
-          <div className="w-2 h-2 rounded-full bg-[#FF5C00]" />
+        <div className="w-6 h-6 rounded-full bg-brand/20 border border-brand flex items-center justify-center">
+          <div className="w-2 h-2 rounded-full bg-brand" />
         </div>
         <div className="absolute top-1 left-2 w-4 h-2.5 bg-white/10 rounded border border-white/10" />
         <div className="absolute top-1 right-2 w-4 h-2.5 bg-white/10 rounded border border-white/10" />
@@ -321,7 +321,7 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 grid grid-cols-2 gap-1.5 bg-black/20 rounded">
         <div className="p-1 rounded bg-white/5 border border-white/10 space-y-1">
-          <div className="h-1.5 w-1/2 bg-[#FF5C00] rounded" />
+          <div className="h-1.5 w-1/2 bg-brand rounded" />
           <div className="h-1 w-full bg-white/20 rounded" />
           <div className="h-1 w-3/4 bg-white/20 rounded" />
         </div>
@@ -344,8 +344,8 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 grid grid-cols-3 gap-1 bg-black/20 rounded items-center">
         <div className="p-1 bg-white/5 rounded border border-white/10 text-center space-y-0.5">
-          <div className="text-xs font-black text-[#FF5C00]">94%</div>
-          <div className="h-0.5 w-full bg-[#FF5C00] rounded" />
+          <div className="text-xs font-black text-brand">94%</div>
+          <div className="h-0.5 w-full bg-brand rounded" />
         </div>
         <div className="p-1 bg-white/5 rounded border border-white/10 text-center space-y-0.5">
           <div className="text-xs font-black text-white">3.2x</div>
@@ -368,7 +368,7 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 grid grid-cols-2 gap-1.5 bg-black/20 rounded">
         <div className="p-1.5 bg-white/5 rounded border border-white/10 flex flex-col justify-between">
-          <div className="text-xs font-black text-[#FF5C00]">94.8%</div>
+          <div className="text-xs font-black text-brand">94.8%</div>
           <div className="h-1 w-3/4 bg-white/30 rounded" />
         </div>
         <div className="p-1.5 bg-white/5 rounded border border-white/10 flex flex-col justify-between">
@@ -390,17 +390,17 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 grid grid-cols-3 gap-1 bg-black/20 rounded">
         <div className="p-1 rounded bg-white/5 border border-white/10 space-y-1">
-          <div className="h-1 w-1/2 bg-[#FF5C00] rounded" />
+          <div className="h-1 w-1/2 bg-brand rounded" />
           <div className="h-1.5 w-3/4 bg-white/40 rounded" />
           <div className="h-1 w-full bg-white/20 rounded" />
         </div>
         <div className="p-1 rounded bg-white/5 border border-white/10 space-y-1">
-          <div className="h-1 w-1/2 bg-[#FF5C00] rounded" />
+          <div className="h-1 w-1/2 bg-brand rounded" />
           <div className="h-1.5 w-3/4 bg-white/40 rounded" />
           <div className="h-1 w-full bg-white/20 rounded" />
         </div>
         <div className="p-1 rounded bg-white/5 border border-white/10 space-y-1">
-          <div className="h-1 w-1/2 bg-[#FF5C00] rounded" />
+          <div className="h-1 w-1/2 bg-brand rounded" />
           <div className="h-1.5 w-3/4 bg-white/40 rounded" />
           <div className="h-1 w-full bg-white/20 rounded" />
         </div>
@@ -416,7 +416,7 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     tag: 'Grid',
     previewSvg: (
       <div className="w-full h-full p-2 grid grid-cols-2 grid-rows-2 gap-1 bg-black/20 rounded">
-        <div className="p-1 rounded bg-white/5 border border-white/10"><div className="h-1 w-1/2 bg-[#FF5C00] rounded" /></div>
+        <div className="p-1 rounded bg-white/5 border border-white/10"><div className="h-1 w-1/2 bg-brand rounded" /></div>
         <div className="p-1 rounded bg-white/5 border border-white/10"><div className="h-1 w-1/2 bg-white/40 rounded" /></div>
         <div className="p-1 rounded bg-white/5 border border-white/10"><div className="h-1 w-1/2 bg-white/40 rounded" /></div>
         <div className="p-1 rounded bg-white/5 border border-white/10"><div className="h-1 w-1/2 bg-white/40 rounded" /></div>
@@ -433,15 +433,15 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 space-y-1 bg-black/20 rounded flex flex-col justify-center">
         <div className="h-2.5 w-full bg-white/5 rounded border border-white/10 px-1 flex items-center gap-1">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#FF5C00]" />
+          <div className="w-1.5 h-1.5 rounded-full bg-brand" />
           <div className="h-1 w-2/3 bg-white/30 rounded" />
         </div>
         <div className="h-2.5 w-full bg-white/5 rounded border border-white/10 px-1 flex items-center gap-1">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#FF5C00]" />
+          <div className="w-1.5 h-1.5 rounded-full bg-brand" />
           <div className="h-1 w-3/4 bg-white/30 rounded" />
         </div>
         <div className="h-2.5 w-full bg-white/5 rounded border border-white/10 px-1 flex items-center gap-1">
-          <div className="w-1.5 h-1.5 rounded-full bg-[#FF5C00]" />
+          <div className="w-1.5 h-1.5 rounded-full bg-brand" />
           <div className="h-1 w-1/2 bg-white/30 rounded" />
         </div>
       </div>
@@ -459,7 +459,7 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     previewSvg: (
       <div className="w-full h-full p-2 grid grid-cols-12 gap-1 bg-black/20 rounded items-stretch">
         <div className="col-span-7 bg-white/5 rounded border border-white/10 p-1 flex flex-col justify-between">
-          <div className="h-1.5 w-1/3 bg-[#FF5C00] rounded" />
+          <div className="h-1.5 w-1/3 bg-brand rounded" />
           <div className="h-2 w-3/4 bg-white/60 rounded" />
           <div className="h-1 w-full bg-white/20 rounded" />
         </div>
@@ -479,11 +479,11 @@ export const TEMPLATE_LIBRARY: TemplateItem[] = [
     tag: 'Quote',
     previewSvg: (
       <div className="w-full h-full p-2 bg-black/20 rounded flex flex-col justify-between">
-        <div className="text-sm font-serif italic text-[#FF5C00] leading-none">“</div>
+        <div className="text-sm font-serif italic text-brand leading-none">“</div>
         <div className="h-2 w-4/5 mx-auto bg-white/60 rounded" />
         <div className="h-1.5 w-2/3 mx-auto bg-white/30 rounded" />
         <div className="flex justify-between items-center pt-1 border-t border-white/10">
-          <div className="h-1 w-1/4 bg-[#FF5C00] rounded" />
+          <div className="h-1 w-1/4 bg-brand rounded" />
           <div className="h-1 w-1/3 bg-white/20 rounded" />
         </div>
       </div>
@@ -567,13 +567,13 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
           }`}
         >
           <div className="flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-[#FF5C00]/15 text-[#FF5C00] border border-[#FF5C00]/30">
+            <div className="p-2 rounded-xl bg-brand/15 text-brand border border-brand/30">
               <LayoutGrid className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-2">
                 <h2 className="text-base font-bold tracking-tight">Presenton Template Library</h2>
-                <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-[#FF5C00] text-white">
+                <span className="px-2 py-0.5 rounded-full text-xs font-mono font-bold bg-brand text-white">
                   383+ Layouts
                 </span>
               </div>
@@ -589,7 +589,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
               onClick={() => { setMainTab('packs'); setSelectedPack(null); }}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 ${
                 mainTab === 'packs'
-                  ? 'bg-[#FF5C00] text-white shadow-sm'
+                  ? 'bg-brand text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -600,7 +600,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
               onClick={() => setMainTab('archetypes')}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 ${
                 mainTab === 'archetypes'
-                  ? 'bg-[#FF5C00] text-white shadow-sm'
+                  ? 'bg-brand text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
               }`}
             >
@@ -620,8 +620,8 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className={`w-full pl-8 pr-3 py-1.5 rounded-xl text-xs border focus:outline-none transition-colors ${
                   isDarkMode
-                    ? 'bg-[#23211F] border-[#32302C] text-white placeholder-slate-500 focus:border-[#FF5C00]'
-                    : 'bg-slate-100 border-slate-200 text-slate-900 placeholder-slate-400 focus:border-[#FF5C00]'
+                    ? 'bg-[#23211F] border-[#32302C] text-white placeholder-slate-500 focus:border-brand'
+                    : 'bg-slate-100 border-slate-200 text-slate-900 placeholder-content-muted focus:border-brand'
                 }`}
               />
               {searchQuery && (
@@ -664,7 +664,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                     <div>
                       <h3 className="text-base font-bold flex items-center gap-2">
                         <span>{selectedPack.name}</span>
-                        <span className="text-xs px-2 py-0.5 rounded-full bg-[#FF5C00]/20 text-[#FF5C00] font-mono">
+                        <span className="text-xs px-2 py-0.5 rounded-full bg-brand/20 text-brand font-mono">
                           {selectedPack.layout_count} Layouts
                         </span>
                       </h3>
@@ -675,7 +675,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
 
                 {isLoadingPack ? (
                   <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-400">
-                    <Loader2 className="w-8 h-8 animate-spin text-[#FF5C00]" />
+                    <Loader2 className="w-8 h-8 animate-spin text-brand" />
                     <span className="text-xs">Loading {selectedPack.name} layout geometries...</span>
                   </div>
                 ) : (
@@ -683,11 +683,11 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                     {(selectedPackData?.layouts || []).map((layout: any, idx: number) => (
                       <div
                         key={layout.id || idx}
-                        className="rounded-2xl border border-white/10 p-4 bg-white/[0.03] hover:border-[#FF5C00]/50 hover:bg-white/[0.05] transition-all flex flex-col justify-between space-y-3 group"
+                        className="rounded-2xl border border-white/10 p-4 bg-white/[0.03] hover:border-brand/50 hover:bg-white/[0.05] transition-all flex flex-col justify-between space-y-3 group"
                       >
                         <div>
                           <div className="flex items-center justify-between text-xs mb-1">
-                            <span className="font-mono text-[#FF5C00] text-xs uppercase font-bold">
+                            <span className="font-mono text-brand text-xs uppercase font-bold">
                               Layout 0{idx + 1}
                             </span>
                             <span className="text-xs text-slate-400 font-mono">
@@ -707,7 +707,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                               onSelectTemplate(layout.id, selectedPack?.id, layout);
                               onClose();
                             }}
-                            className="flex-1 py-1.5 px-3 rounded-xl bg-[#FF5C00] hover:bg-[#e05200] text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                            className="flex-1 py-1.5 px-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>Apply Layout</span>
@@ -730,7 +730,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                     <div
                       key={pack.id}
                       onClick={() => handleSelectPack(pack)}
-                      className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.03] hover:border-[#FF5C00]/60 hover:bg-white/[0.06] p-4 flex flex-col justify-between transition-all shadow-lg hover:shadow-2xl"
+                      className="group cursor-pointer rounded-2xl border border-white/10 bg-white/[0.03] hover:border-brand/60 hover:bg-white/[0.06] p-4 flex flex-col justify-between transition-all shadow-lg hover:shadow-2xl"
                     >
                       <div className="space-y-2.5">
                         {/* Thumbnail / Header Preview */}
@@ -744,13 +744,13 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                               (e.target as HTMLElement).style.display = 'none';
                             }}
                           />
-                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-xs font-mono font-bold text-[#FF5C00]">
+                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-black/70 backdrop-blur-md border border-white/10 text-xs font-mono font-bold text-brand">
                             {pack.layout_count} Layouts
                           </div>
                         </div>
 
                         <div>
-                          <h3 className="font-bold text-sm text-white group-hover:text-[#FF5C00] transition-colors">
+                          <h3 className="font-bold text-sm text-white group-hover:text-brand transition-colors">
                             {pack.name}
                           </h3>
                           <p className="text-xs text-slate-400 line-clamp-2 mt-1 leading-snug">
@@ -784,7 +784,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                             />
                           )}
                         </div>
-                        <span className="text-xs font-semibold text-[#FF5C00] group-hover:underline flex items-center gap-1">
+                        <span className="text-xs font-semibold text-brand group-hover:underline flex items-center gap-1">
                           <span>Explore</span>
                           <span>→</span>
                         </span>
@@ -815,7 +815,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                   onClick={() => setSelectedCategory(cat.id)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
                     isActive
-                      ? 'bg-[#FF5C00] text-white shadow-sm'
+                      ? 'bg-brand text-white shadow-sm'
                       : isDarkMode
                       ? 'text-slate-300 hover:bg-white/5 hover:text-white'
                       : 'text-slate-700 hover:bg-slate-200 hover:text-black'
@@ -853,10 +853,10 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                     key={template.id}
                     className={`group relative rounded-2xl border p-3 flex flex-col justify-between transition-all ${
                       isCurrent
-                        ? 'border-[#FF5C00] ring-2 ring-[#FF5C00]/30 shadow-lg'
+                        ? 'border-brand ring-2 ring-[#FF5C00]/30 shadow-lg'
                         : isDarkMode
-                        ? 'bg-[#1C1B19] border-[#2E2C28] hover:border-[#FF5C00]/50 hover:shadow-xl'
-                        : 'bg-white border-slate-200 hover:border-[#FF5C00]/50 hover:shadow-md'
+                        ? 'bg-[#1C1B19] border-[#2E2C28] hover:border-brand/50 hover:shadow-xl'
+                        : 'bg-white border-slate-200 hover:border-brand/50 hover:shadow-md'
                     }`}
                   >
                     <div>
@@ -864,7 +864,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                       <div className="w-full aspect-[16/10] rounded-xl overflow-hidden mb-3 border border-black/10 dark:border-white/10 relative">
                         {template.previewSvg}
                         {isCurrent && (
-                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-[#FF5C00] text-white text-xs font-bold flex items-center gap-1 shadow-md">
+                          <div className="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-brand text-white text-xs font-bold flex items-center gap-1 shadow-md">
                             <Check className="w-3 h-3" />
                             <span>Active</span>
                           </div>
@@ -874,7 +874,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                       {/* Title & Tag */}
                       <div className="flex items-center justify-between gap-2 mb-1">
                         <h3 className="font-bold text-xs truncate">{template.name}</h3>
-                        <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-[#FF5C00]/15 text-[#FF5C00] border border-[#FF5C00]/30 shrink-0">
+                        <span className="text-xs font-mono font-bold px-1.5 py-0.5 rounded bg-brand/15 text-brand border border-brand/30 shrink-0">
                           {template.tag}
                         </span>
                       </div>
@@ -894,8 +894,8 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                         }}
                         className={`flex-1 py-1.5 px-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1.5 ${
                           isCurrent
-                            ? 'bg-[#FF5C00] text-white'
-                            : 'bg-[#FF5C00]/15 hover:bg-[#FF5C00] text-[#FF5C00] hover:text-white'
+                            ? 'bg-brand text-white'
+                            : 'bg-brand/15 hover:bg-brand text-brand hover:text-white'
                         }`}
                       >
                         <Sparkles className="w-3.5 h-3.5" />
