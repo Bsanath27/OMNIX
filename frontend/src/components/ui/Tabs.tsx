@@ -28,7 +28,7 @@ export const Tabs: React.FC<TabsProps> = ({
           <button
             key={tab.id}
             onClick={() => onChange(tab.id)}
-            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-body-sm font-medium transition-all duration-150 whitespace-nowrap min-h-[38px] select-none ${
+            className={`flex items-center gap-2 px-3.5 py-2 rounded-lg text-body-sm font-medium transition-colors duration-150 whitespace-nowrap min-h-[38px] select-none ${
               isActive
                 ? 'bg-surface-light dark:bg-surface-dark text-content-light dark:text-content-dark shadow-subtle border border-border-light dark:border-border-dark'
                 : 'text-content-light-muted dark:text-content-dark-muted hover:text-content-light dark:hover:text-content-dark hover:bg-surface-light/40 dark:hover:bg-surface-dark/40 border border-transparent'

@@ -383,7 +383,7 @@ export function MediaAssetPickerDrawer({
         <div className="flex items-center gap-2 px-5 pt-4 pb-2 border-b border-[#23211F] bg-[#161513] shrink-0">
           <button
             onClick={() => setActiveTab('photos')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
               activeTab === 'photos'
                 ? 'bg-brand text-white shadow-md shadow-[#FF5C00]/20'
                 : 'text-slate-400 hover:text-slate-200 hover:bg-surface-subtle'
@@ -398,7 +398,7 @@ export function MediaAssetPickerDrawer({
 
           <button
             onClick={() => setActiveTab('icons')}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
+            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-colors ${
               activeTab === 'icons'
                 ? 'bg-brand text-white shadow-md shadow-[#FF5C00]/20'
                 : 'text-slate-400 hover:text-slate-200 hover:bg-surface-subtle'
@@ -445,7 +445,7 @@ export function MediaAssetPickerDrawer({
                   <button
                     key={cat}
                     onClick={() => setPhotoCategory(cat)}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-colors ${
                       photoCategory === cat
                         ? 'bg-brand/20 text-brand border border-brand/50'
                         : 'bg-surface text-slate-400 border border-border hover:text-slate-200 hover:bg-[#252421]'
@@ -489,7 +489,7 @@ export function MediaAssetPickerDrawer({
                             onSelectImage(photo.url, photo.title);
                             onClose();
                           }}
-                          className={`group relative rounded-xl overflow-hidden border cursor-pointer transition-all aspect-[4/3] bg-black/40 ${
+                          className={`group relative rounded-xl overflow-hidden border cursor-pointer transition-colors aspect-[4/3] bg-black/40 ${
                             isCurrent
                               ? 'border-brand ring-2 ring-[#FF5C00]/50 shadow-lg'
                               : 'border-border hover:border-brand/70 hover:scale-[1.02]'
@@ -554,7 +554,7 @@ export function MediaAssetPickerDrawer({
                     />
                     <button
                       onClick={handleGeneratePollinations}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/20 text-brand border border-orange-500/40 text-xs font-semibold hover:bg-brand hover:text-white transition-all whitespace-nowrap"
+                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-500/20 text-brand border border-orange-500/40 text-xs font-semibold hover:bg-brand hover:text-white transition-colors whitespace-nowrap"
                     >
                       <Sparkles className="w-3 h-3" />
                       <span>AI Render</span>
@@ -604,7 +604,7 @@ export function MediaAssetPickerDrawer({
                   <button
                     key={cat}
                     onClick={() => setIconCategory(cat)}
-                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
+                    className={`px-3 py-1 rounded-lg text-xs font-semibold transition-colors ${
                       iconCategory === cat
                         ? 'bg-brand/20 text-brand border border-brand/50'
                         : 'bg-surface text-slate-400 border border-border hover:text-slate-200 hover:bg-[#252421]'
@@ -670,7 +670,7 @@ export function MediaAssetPickerDrawer({
                             }
                             onClose();
                           }}
-                          className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all text-center group ${
+                          className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-colors text-center group ${
                             isSelected
                               ? 'bg-brand/20 border-brand text-brand shadow-sm'
                               : 'bg-surface border-border text-slate-300 hover:text-white hover:border-brand/50 hover:bg-surface-subtle'

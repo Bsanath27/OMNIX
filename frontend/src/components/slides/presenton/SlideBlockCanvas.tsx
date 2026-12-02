@@ -298,7 +298,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
                       className="h-full flex flex-col"
                     >
                       <div
-                        className="h-full rounded-xl p-6 border shadow-xl flex flex-col justify-between transition-all duration-200 hover:shadow-2xl relative"
+                        className="h-full rounded-xl p-6 border shadow-xl flex flex-col justify-between transition-colors duration-200 hover:shadow-2xl relative"
                         style={{
                           backgroundColor: cardBgColor,
                           borderColor: cardBorderColor,

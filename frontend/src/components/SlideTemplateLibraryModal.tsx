@@ -554,7 +554,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 backdrop-blur-md bg-black/60 animate-in fade-in duration-200">
       <div
-        className={`w-full max-w-5xl h-[88vh] rounded-xl border shadow-2xl flex flex-col overflow-hidden transition-all ${
+        className={`w-full max-w-5xl h-[88vh] rounded-xl border shadow-2xl flex flex-col overflow-hidden transition-colors ${
           isDarkMode
             ? 'bg-[#181715] border-[#2B2926] text-[#F5F2EB]'
             : 'bg-white border-[#E8E2D8] text-[#18181B]'
@@ -587,7 +587,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
           <div className="flex items-center gap-1 p-1 rounded-xl bg-black/20 dark:bg-white/5 border border-white/10 text-xs">
             <button
               onClick={() => { setMainTab('packs'); setSelectedPack(null); }}
-              className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg font-semibold transition-colors flex items-center gap-1.5 ${
                 mainTab === 'packs'
                   ? 'bg-brand text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -598,7 +598,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
             </button>
             <button
               onClick={() => setMainTab('archetypes')}
-              className={`px-3 py-1.5 rounded-lg font-semibold transition-all flex items-center gap-1.5 ${
+              className={`px-3 py-1.5 rounded-lg font-semibold transition-colors flex items-center gap-1.5 ${
                 mainTab === 'archetypes'
                   ? 'bg-brand text-white shadow-sm'
                   : 'text-slate-400 hover:text-white'
@@ -683,7 +683,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                     {(selectedPackData?.layouts || []).map((layout: any, idx: number) => (
                       <div
                         key={layout.id || idx}
-                        className="rounded-xl border border-white/10 p-4 bg-white/[0.03] hover:border-brand/50 hover:bg-white/[0.05] transition-all flex flex-col justify-between space-y-3 group"
+                        className="rounded-xl border border-white/10 p-4 bg-white/[0.03] hover:border-brand/50 hover:bg-white/[0.05] transition-colors flex flex-col justify-between space-y-3 group"
                       >
                         <div>
                           <div className="flex items-center justify-between text-xs mb-1">
@@ -707,7 +707,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                               onSelectTemplate(layout.id, selectedPack?.id, layout);
                               onClose();
                             }}
-                            className="flex-1 py-1.5 px-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-all"
+                            className="flex-1 py-1.5 px-3 rounded-xl bg-brand hover:bg-brand-hover text-white font-bold text-xs flex items-center justify-center gap-1.5 shadow-sm transition-colors"
                           >
                             <Sparkles className="w-3.5 h-3.5" />
                             <span>Apply Layout</span>
@@ -730,7 +730,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                     <div
                       key={pack.id}
                       onClick={() => handleSelectPack(pack)}
-                      className="group cursor-pointer rounded-xl border border-white/10 bg-white/[0.03] hover:border-brand/60 hover:bg-white/[0.06] p-4 flex flex-col justify-between transition-all shadow-lg hover:shadow-2xl"
+                      className="group cursor-pointer rounded-xl border border-white/10 bg-white/[0.03] hover:border-brand/60 hover:bg-white/[0.06] p-4 flex flex-col justify-between transition-colors shadow-lg hover:shadow-2xl"
                     >
                       <div className="space-y-2.5">
                         {/* Thumbnail / Header Preview */}
@@ -813,7 +813,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                 <button
                   key={cat.id}
                   onClick={() => setSelectedCategory(cat.id)}
-                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-all ${
+                  className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs font-semibold transition-colors ${
                     isActive
                       ? 'bg-brand text-white shadow-sm'
                       : isDarkMode
@@ -851,7 +851,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                 return (
                   <div
                     key={template.id}
-                    className={`group relative rounded-xl border p-3 flex flex-col justify-between transition-all ${
+                    className={`group relative rounded-xl border p-3 flex flex-col justify-between transition-colors ${
                       isCurrent
                         ? 'border-brand ring-2 ring-[#FF5C00]/30 shadow-lg'
                         : isDarkMode
@@ -892,7 +892,7 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                           onSelectTemplate(template.archetype);
                           onClose();
                         }}
-                        className={`flex-1 py-1.5 px-3 rounded-xl font-bold text-xs transition-all flex items-center justify-center gap-1.5 ${
+                        className={`flex-1 py-1.5 px-3 rounded-xl font-bold text-xs transition-colors flex items-center justify-center gap-1.5 ${
                           isCurrent
                             ? 'bg-brand text-white'
                             : 'bg-brand/15 hover:bg-brand text-brand hover:text-white'

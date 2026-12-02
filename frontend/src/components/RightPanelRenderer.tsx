@@ -275,7 +275,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       key={action.id}
                       onClick={() => onTriggerRefinement(action.id as any)}
                       disabled={isSuggesting}
-                      className={`p-2.5 rounded-xl border text-left transition-all group flex flex-col justify-between ${
+                      className={`p-2.5 rounded-xl border text-left transition-colors group flex flex-col justify-between ${
                         isDarkMode
                           ? 'bg-surface-subtle border-[#2E2C28] hover:border-brand/60 hover:bg-[#262421]'
                           : 'bg-white border-slate-200 hover:border-brand hover:bg-orange-50/50'
@@ -329,7 +329,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                     type="button"
                     onClick={onApplyCustomRefinement}
                     disabled={isSuggesting || !coPilotPrompt.trim()}
-                    className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand hover:bg-brand-hover disabled:opacity-40 text-white font-bold text-xs transition-all"
+                    className="ml-auto flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand hover:bg-brand-hover disabled:opacity-40 text-white font-bold text-xs transition-colors"
                   >
                     {isSuggesting ? (
                       <>
@@ -366,7 +366,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       {onApplySuggestion && (
                         <button
                           onClick={onApplySuggestion}
-                          className="px-2.5 py-1 rounded-lg bg-brand text-white text-xs font-bold flex items-center gap-1 hover:bg-brand-hover shadow-sm transition-all"
+                          className="px-2.5 py-1 rounded-lg bg-brand text-white text-xs font-bold flex items-center gap-1 hover:bg-brand-hover shadow-sm transition-colors"
                         >
                           <Check className="w-3 h-3" /> Apply All
                         </button>
@@ -436,7 +436,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             <button
               type="button"
               onClick={onOpenTemplateLibrary}
-              className="w-full p-3 rounded-xl bg-gradient-to-r from-[#FF5C00]/20 via-[#FF5C00]/10 to-transparent border border-brand/40 hover:border-brand text-left transition-all group flex items-center justify-between"
+              className="w-full p-3 rounded-xl bg-gradient-to-r from-[#FF5C00]/20 via-[#FF5C00]/10 to-transparent border border-brand/40 hover:border-brand text-left transition-colors group flex items-center justify-between"
             >
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-black text-brand uppercase tracking-wider">
@@ -489,7 +489,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                           onSetArchetype(tmpl.archetype);
                           showToast(`Applied ${tmpl.name}`);
                         }}
-                        className={`w-full p-2.5 rounded-xl border text-left transition-all flex items-start justify-between group ${
+                        className={`w-full p-2.5 rounded-xl border text-left transition-colors flex items-start justify-between group ${
                           isCurrent
                             ? 'bg-brand/15 border-brand text-brand'
                             : isDarkMode
@@ -568,7 +568,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   onSetArchetype('chart_data');
                   showToast('Converted to Data Chart Hero archetype');
                 }}
-                className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
+                className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-colors ${
                   activeSlide?.archetype === 'chart_data'
                     ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
@@ -589,7 +589,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   onSetArchetype('stats_grid');
                   showToast('Converted to KPI Stats Grid');
                 }}
-                className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
+                className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-colors ${
                   activeSlide?.archetype === 'stats_grid'
                     ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
@@ -673,7 +673,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                         }
                         showToast(`Inserted ${item.label}`);
                       }}
-                      className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all text-center group ${
+                      className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-colors text-center group ${
                         isDarkMode
                           ? 'bg-surface-subtle border-[#2C2A26] hover:border-brand/50 hover:bg-[#252320]'
                           : 'bg-white border-slate-200 hover:border-slate-300'
@@ -697,7 +697,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             <button
               type="button"
               onClick={() => setIsMediaDrawerOpen(true)}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-orange-600 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-orange-600 text-white font-bold text-xs transition-colors shadow-md shadow-orange-500/20"
             >
               <ImageIcon className="w-3.5 h-3.5" />
               <span>Open Unsplash & Lucide Media Picker</span>
@@ -727,7 +727,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   onSetArchetype('hero_visual_split');
                   showToast('Applied Split Visual Hero (60/40)');
                 }}
-                className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-all ${
+                className={`w-full p-2.5 rounded-xl border flex items-center justify-between text-left transition-colors ${
                   activeSlide?.archetype === 'hero_visual_split'
                     ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
@@ -786,7 +786,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       });
                       showToast(`Added ${preset.name} visual card`);
                     }}
-                    className={`relative rounded-xl overflow-hidden border group text-left transition-all ${
+                    className={`relative rounded-xl overflow-hidden border group text-left transition-colors ${
                       isDarkMode ? 'border-[#2C2A26] hover:border-brand' : 'border-slate-200'
                     }`}
                   >
@@ -843,7 +843,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                         setActiveThemeKey(key);
                         showToast(`Theme changed to ${t.name}`);
                       }}
-                      className={`w-full p-3 rounded-xl border text-left transition-all flex items-center justify-between group ${
+                      className={`w-full p-3 rounded-xl border text-left transition-colors flex items-center justify-between group ${
                         isSelected
                           ? 'ring-2 ring-[#FF5C00] border-transparent shadow-lg shadow-orange-500/10'
                           : isDarkMode
@@ -903,7 +903,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             <button
               type="button"
               onClick={() => setIsNotesDrawerOpen(true)}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-orange-600 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
+              className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-orange-600 text-white font-bold text-xs transition-colors shadow-md shadow-orange-500/20"
             >
               <Mic className="w-3.5 h-3.5" />
               <span>Open Speaker Delivery Drawer (Full View)</span>
@@ -943,7 +943,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 type="button"
                 onClick={onGenerateScript}
                 disabled={isGeneratingScript}
-                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-50 text-white font-bold text-xs transition-all shadow-md shadow-orange-500/20"
+                className="w-full flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-50 text-white font-bold text-xs transition-colors shadow-md shadow-orange-500/20"
               >
                 {isGeneratingScript ? (
                   <>
@@ -1032,7 +1032,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   });
                   showToast('Added Metric Stat Card');
                 }}
-                className={`w-full text-left p-3 rounded-xl border transition-all group flex items-start gap-3 ${
+                className={`w-full text-left p-3 rounded-xl border transition-colors group flex items-start gap-3 ${
                   isDarkMode
                     ? 'bg-surface-subtle border-[#2C2A26] hover:border-brand/60 hover:bg-[#252320]'
                     : 'bg-white border-slate-200 hover:border-slate-300'
@@ -1061,7 +1061,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   });
                   showToast('Added Pros & Cons Card');
                 }}
-                className={`w-full text-left p-3 rounded-xl border transition-all group flex items-start gap-3 ${
+                className={`w-full text-left p-3 rounded-xl border transition-colors group flex items-start gap-3 ${
                   isDarkMode
                     ? 'bg-surface-subtle border-[#2C2A26] hover:border-emerald-500/60 hover:bg-[#252320]'
                     : 'bg-white border-slate-200 hover:border-slate-300'
@@ -1088,7 +1088,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   });
                   showToast('Added Mathematical Formula Card');
                 }}
-                className={`w-full text-left p-3 rounded-xl border transition-all group flex items-start gap-3 ${
+                className={`w-full text-left p-3 rounded-xl border transition-colors group flex items-start gap-3 ${
                   isDarkMode
                     ? 'bg-surface-subtle border-[#2C2A26] hover:border-amber-500/60 hover:bg-[#252320]'
                     : 'bg-white border-slate-200 hover:border-slate-300'

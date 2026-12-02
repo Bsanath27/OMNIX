@@ -91,7 +91,7 @@ export const ToolsPage: React.FC = () => {
             return (
               <Card
                 key={t.id}
-                className="p-6 flex flex-col justify-between hover:border-brand/60 transition-all group"
+                className="p-6 flex flex-col justify-between hover:border-brand/60 transition-colors group"
               >
                 <div className="space-y-4">
                   <div className="flex items-center justify-between">

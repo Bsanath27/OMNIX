@@ -338,7 +338,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
           {/* Primary Co-Pilot AI Button with orange badge */}
           <button
             onClick={() => setIsOpen((v) => !v)}
-            className={`relative p-2.5 rounded-xl border transition-all ${
+            className={`relative p-2.5 rounded-xl border transition-colors ${
               isOpen
                 ? 'bg-brand/20 border-brand/60 text-brand shadow-sm'
                 : isDarkMode
@@ -365,7 +365,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                   tool.onClick();
                   triggerToast(tool.label);
                 }}
-                className={`p-2.5 rounded-xl border transition-all ${
+                className={`p-2.5 rounded-xl border transition-colors ${
                   isDarkMode
                     ? 'bg-surface border-border text-slate-400 hover:text-white hover:border-slate-500 hover:bg-surface-subtle'
                     : 'bg-white border-border text-slate-500 hover:text-brand hover:border-brand/50'

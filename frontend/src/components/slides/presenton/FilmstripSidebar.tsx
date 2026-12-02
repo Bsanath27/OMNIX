@@ -80,7 +80,7 @@ const FilmstripItem: React.FC<FilmstripItemProps> = ({
     <div
       ref={setNodeRef}
       style={style}
-      className={`group/thumb relative rounded-xl transition-all duration-150 p-2 cursor-pointer border ${
+      className={`group/thumb relative rounded-xl transition-colors duration-150 p-2 cursor-pointer border ${
         isActive
           ? 'bg-slate-800/90 border-emerald-500 shadow-lg shadow-emerald-950/30 ring-1 ring-emerald-500/50'
           : 'bg-slate-900/60 hover:bg-slate-800/60 border-slate-800 hover:border-slate-700'
@@ -321,7 +321,7 @@ export const FilmstripSidebar: React.FC<FilmstripSidebarProps> = ({
         <button
           type="button"
           onClick={onAddSlide}
-          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-dashed border-slate-700 hover:border-emerald-500/60 bg-slate-800/40 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 text-xs font-semibold transition-all duration-150"
+          className="w-full flex items-center justify-center gap-2 py-2 px-3 rounded-lg border border-dashed border-slate-700 hover:border-emerald-500/60 bg-slate-800/40 hover:bg-emerald-950/20 text-slate-300 hover:text-emerald-300 text-xs font-semibold transition-colors duration-150"
         >
           <Plus className="w-4 h-4" />
           <span>New Slide</span>

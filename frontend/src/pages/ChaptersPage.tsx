@@ -183,7 +183,7 @@ export const ChaptersPage: React.FC = () => {
                     setSelectedProject(p);
                     navigate(`/c/${p.project_id}`);
                   }}
-                  className={`group relative p-5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`group relative p-5 rounded-xl border transition-colors cursor-pointer flex flex-col justify-between ${
                     isSelected
                       ? 'bg-surface-light dark:bg-surface-dark border-brand shadow-sm ring-1 ring-brand'
                       : 'bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark hover:border-brand/60 hover:shadow-sm'

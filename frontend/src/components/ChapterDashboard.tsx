@@ -723,7 +723,7 @@ export const ChapterDashboard: React.FC = () => {
             <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-[#FF5C00]/20 via-amber-500/15 to-orange-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10" />
 
             <div
-              className={`p-3 sm:p-4 rounded-xl border shadow-2xl transition-all ${isDarkMode
+              className={`p-3 sm:p-4 rounded-xl border shadow-2xl transition-colors ${isDarkMode
                 ? "bg-slate-900/90 border-slate-700/80 backdrop-blur-xl"
                 : "bg-white/95 border-slate-200/90 backdrop-blur-xl shadow-slate-200/50"
                 }`}
@@ -742,7 +742,7 @@ export const ChapterDashboard: React.FC = () => {
                   }}
                   key={placeholderKey}
                   placeholder={PLACEHOLDERS[placeholderIdx]}
-                  className="w-full bg-transparent text-sm sm:text-base focus:outline-none placeholder:text-content-muted placeholder:transition-all placeholder:duration-500 resize-none leading-relaxed placeholder-animate"
+                  className="w-full bg-transparent text-sm sm:text-base focus:outline-none placeholder:text-content-muted placeholder:transition-colors placeholder:duration-500 resize-none leading-relaxed placeholder-animate"
                 />
               </div>
 
@@ -870,7 +870,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("slides");
                   setPromptText("Create a 6-slide classroom lecture presentation with clear learning objectives, core concepts, and teacher speaker notes for each slide.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-brand/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-brand/50 hover:bg-orange-50/40 shadow-xs"
                   }`}
@@ -881,7 +881,7 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-brand">Slides</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-colors shrink-0" />
                   </div>
                   <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Classroom Lecture Deck</h4>
                   <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">6 slides with speaker notes & textbook citations.</p>
@@ -894,7 +894,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("video");
                   setPromptText("Generate a 2D Manim physics animation with synchronized Kokoro TTS voiceover explaining key equations.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-blue-500/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-blue-500/50 hover:bg-blue-50/30 shadow-xs"
                   }`}
@@ -905,7 +905,7 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-blue-500">Video</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-colors shrink-0" />
                   </div>
                   <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">STEM Animated Explainer</h4>
                   <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">2D Manim animations with synchronized voiceover.</p>
@@ -918,7 +918,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("quizzes");
                   setPromptText("Create a 4-question formative assessment with multiple choice, true/false, and flashcard revision cards.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-emerald-500/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-emerald-500/50 hover:bg-emerald-50/30 shadow-xs"
                   }`}
@@ -929,7 +929,7 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-emerald-500">Quizzes</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-colors shrink-0" />
                   </div>
                   <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Interactive Quiz & Cards</h4>
                   <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Offline MCQs, true/false, and revision flashcards.</p>
@@ -942,7 +942,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("diagrams");
                   setPromptText("Build a structured concept flowchart organizing the main topics and subordinate definitions.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-purple-500/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-purple-500/50 hover:bg-purple-50/30 shadow-xs"
                   }`}
@@ -953,7 +953,7 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-purple-500">Diagrams</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-colors shrink-0" />
                   </div>
                   <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Concept Mind Map</h4>
                   <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Visual flowchart linking key domain concepts.</p>
@@ -966,7 +966,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("simulations");
                   setPromptText("Find interactive STEM simulations for this chapter so students can explore concepts with adjustable parameters.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-brand/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-brand/50 hover:bg-orange-50/40 shadow-xs"
                   }`}
@@ -977,7 +977,7 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-brand">Simulations</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-colors shrink-0" />
                   </div>
                   <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Interactive STEM Lab</h4>
                   <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Adjustable classroom labs for physics & math.</p>
@@ -987,7 +987,7 @@ export const ChapterDashboard: React.FC = () => {
               {/* 3D STUDIO */}
               <button
                 onClick={() => setActiveView("model3d")}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-all ${isDarkMode
+                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-amber-500/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-amber-500/50 hover:bg-amber-50/40 shadow-xs"
                   }`}
@@ -998,7 +998,7 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">3D Models</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-all shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-colors shrink-0" />
                   </div>
                   <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">3D Studio (FLUX + TRELLIS)</h4>
                   <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Preview images & build interactive 3D models.</p>
@@ -1232,7 +1232,7 @@ export const ChapterDashboard: React.FC = () => {
                             card.onClick();
                           }
                         }}
-                        className={`group rounded-xl border overflow-hidden text-left flex flex-col cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+                        className={`group rounded-xl border overflow-hidden text-left flex flex-col cursor-pointer transition-colors duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
                           isDarkMode
                             ? 'bg-surface border-border hover:border-brand/60'
                             : 'bg-white border-border hover:border-brand/60 shadow-sm'
@@ -1519,7 +1519,7 @@ export const ChapterDashboard: React.FC = () => {
             return (
               <div
                 key={tool.id}
-                className={`p-5 rounded-xl border transition-all flex flex-col justify-between ${isDarkMode
+                className={`p-5 rounded-xl border transition-colors flex flex-col justify-between ${isDarkMode
                   ? 'bg-surface/70 border-border hover:border-brand/50'
                   : 'bg-white/80 border-border hover:border-brand/50 shadow-sm'
                   }`}
@@ -1677,7 +1677,7 @@ export const ChapterDashboard: React.FC = () => {
             <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
               <button
                 onClick={() => setLibraryFilter('all')}
-                className={`flex-1 py-1 rounded-lg transition-all ${libraryFilter === 'all'
+                className={`flex-1 py-1 rounded-lg transition-colors ${libraryFilter === 'all'
                   ? 'bg-white dark:bg-slate-800 shadow-sm text-brand'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
@@ -1686,7 +1686,7 @@ export const ChapterDashboard: React.FC = () => {
               </button>
               <button
                 onClick={() => setLibraryFilter('slides')}
-                className={`flex-1 py-1 rounded-lg transition-all flex items-center justify-center gap-1 ${libraryFilter === 'slides'
+                className={`flex-1 py-1 rounded-lg transition-colors flex items-center justify-center gap-1 ${libraryFilter === 'slides'
                   ? 'bg-white dark:bg-slate-800 shadow-sm text-brand'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
@@ -1696,7 +1696,7 @@ export const ChapterDashboard: React.FC = () => {
               </button>
               <button
                 onClick={() => setLibraryFilter('grounded')}
-                className={`flex-1 py-1 rounded-lg transition-all flex items-center justify-center gap-1 ${libraryFilter === 'grounded'
+                className={`flex-1 py-1 rounded-lg transition-colors flex items-center justify-center gap-1 ${libraryFilter === 'grounded'
                   ? 'bg-white dark:bg-slate-800 shadow-sm text-brand'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
@@ -1706,7 +1706,7 @@ export const ChapterDashboard: React.FC = () => {
               </button>
               <button
                 onClick={() => setLibraryFilter('quizzes')}
-                className={`flex-1 py-1 rounded-lg transition-all flex items-center justify-center gap-1 ${libraryFilter === 'quizzes'
+                className={`flex-1 py-1 rounded-lg transition-colors flex items-center justify-center gap-1 ${libraryFilter === 'quizzes'
                   ? 'bg-white dark:bg-slate-800 shadow-sm text-brand'
                   : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
                   }`}
@@ -1773,7 +1773,7 @@ export const ChapterDashboard: React.FC = () => {
                     <div
                       key={p.project_id}
                       onClick={() => setSelectedProject(p)}
-                      className={`p-3 rounded-xl border cursor-pointer transition-all group ${isSelected
+                      className={`p-3 rounded-xl border cursor-pointer transition-colors group ${isSelected
                         ? 'bg-brand/10 border-brand shadow-sm'
                         : isDarkMode
                           ? 'bg-surface-canvas/50 border-border hover:border-slate-500'
@@ -1928,7 +1928,7 @@ export const ChapterDashboard: React.FC = () => {
                           <div
                             key={pId}
                             onClick={() => copyPassageRef(pId)}
-                            className={`p-3 rounded-xl border text-left cursor-pointer transition-all ${isDarkMode
+                            className={`p-3 rounded-xl border text-left cursor-pointer transition-colors ${isDarkMode
                               ? 'bg-surface-canvas/60 border-border hover:border-brand'
                               : 'bg-surface-canvas/60 border-border hover:border-brand'
                               }`}
@@ -2067,7 +2067,7 @@ export const ChapterDashboard: React.FC = () => {
             type="button"
             disabled={isSwitchingLlm || !llmMode?.google_configured}
             onClick={() => handleSwitchLlm('google')}
-            className={`p-3.5 rounded-xl border text-left cursor-pointer transition-all flex items-center justify-between disabled:opacity-50 ${llmMode?.active_provider === 'google'
+            className={`p-3.5 rounded-xl border text-left cursor-pointer transition-colors flex items-center justify-between disabled:opacity-50 ${llmMode?.active_provider === 'google'
               ? isDarkMode ? 'border-brand bg-brand/10 shadow-sm' : 'border-brand bg-orange-50/50 shadow-sm'
               : isDarkMode ? 'border-border hover:border-slate-500' : 'border-border hover:border-slate-400'
               }`}
@@ -2083,7 +2083,7 @@ export const ChapterDashboard: React.FC = () => {
 
           <div
             onClick={() => !isSwitchingLlm && llmMode?.ollama_running && handleSwitchLlm('ollama', llmMode?.ollama_model)}
-            className={`p-3.5 rounded-xl border transition-all flex flex-col gap-2 ${llmMode?.ollama_running ? 'cursor-pointer' : 'opacity-60'} ${llmMode?.active_provider === 'ollama'
+            className={`p-3.5 rounded-xl border transition-colors flex flex-col gap-2 ${llmMode?.ollama_running ? 'cursor-pointer' : 'opacity-60'} ${llmMode?.active_provider === 'ollama'
               ? isDarkMode ? 'border-brand bg-brand/10 shadow-sm' : 'border-brand bg-orange-50/50 shadow-sm'
               : isDarkMode ? 'border-border hover:border-slate-500' : 'border-border hover:border-slate-400'
               }`}
@@ -2129,7 +2129,7 @@ export const ChapterDashboard: React.FC = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
           <div
             onClick={() => setIsDarkMode(false)}
-            className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${!isDarkMode
+            className={`p-3.5 rounded-xl border cursor-pointer transition-colors flex items-center justify-between ${!isDarkMode
               ? 'border-brand bg-orange-50/50 shadow-sm'
               : 'border-border hover:border-slate-500'
               }`}
@@ -2146,7 +2146,7 @@ export const ChapterDashboard: React.FC = () => {
 
           <div
             onClick={() => setIsDarkMode(true)}
-            className={`p-3.5 rounded-xl border cursor-pointer transition-all flex items-center justify-between ${isDarkMode
+            className={`p-3.5 rounded-xl border cursor-pointer transition-colors flex items-center justify-between ${isDarkMode
               ? 'border-brand bg-brand/10 shadow-sm'
               : 'border-border hover:border-slate-400'
               }`}
@@ -2461,7 +2461,7 @@ export const ChapterDashboard: React.FC = () => {
                           setActiveView(item.id);
                           setIsMobileNavOpen(false);
                         }}
-                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${isActive
+                        className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-colors ${isActive
                           ? 'bg-brand/15 text-brand font-semibold border border-brand/30'
                           : isDarkMode
                             ? 'text-content-muted hover:text-white hover:bg-surface-subtle'

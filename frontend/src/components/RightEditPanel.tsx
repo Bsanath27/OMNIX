@@ -88,7 +88,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
               <button
                 type="button"
                 onClick={() => handleToggle(item.id)}
-                className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-150 relative ${
+                className={`w-9 h-9 rounded-xl flex items-center justify-center transition-colors duration-150 relative ${
                   isActive
                     ? 'bg-brand/20 text-brand border border-brand/60 shadow-sm shadow-orange-500/20'
                     : isDarkMode

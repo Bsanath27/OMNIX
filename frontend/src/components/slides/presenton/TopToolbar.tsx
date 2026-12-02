@@ -96,7 +96,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
           <button
             type="button"
             onClick={() => onSwitchMode('pro')}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold transition-colors ${
               currentMode === 'pro'
                 ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
@@ -108,7 +108,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
           <button
             type="button"
             onClick={() => onSwitchMode('classic')}
-            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold transition-all ${
+            className={`flex items-center gap-1.5 px-3 py-1 rounded-md text-xs font-bold transition-colors ${
               currentMode === 'classic'
                 ? 'bg-slate-800 text-white shadow-sm'
                 : 'text-slate-400 hover:text-slate-200'
@@ -201,7 +201,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
           type="button"
           onClick={onSave}
           disabled={isSaving}
-          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold shadow-sm transition-all ${
+          className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold shadow-sm transition-colors ${
             saveSuccess
               ? 'bg-emerald-900/60 text-emerald-300 border border-emerald-500/40'
               : hasUnsavedChanges

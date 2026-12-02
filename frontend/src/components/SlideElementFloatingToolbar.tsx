@@ -197,7 +197,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
             setIsLayoutDropdownOpen(false);
             setTimeout(() => aiInputRef.current?.focus(), 50);
           }}
-          className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-brand/15 text-brand hover:bg-brand/25 border border-brand/30 transition-all"
+          className="flex items-center gap-1.5 px-2.5 py-1 rounded-xl text-xs font-bold bg-brand/15 text-brand hover:bg-brand/25 border border-brand/30 transition-colors"
           title="Refine this card with AI"
         >
           <Sparkles className="w-3.5 h-3.5" />

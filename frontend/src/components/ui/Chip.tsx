@@ -21,7 +21,7 @@ export const Chip: React.FC<ChipProps> = ({
     <button
       type="button"
       onClick={onClick}
-      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-body-sm font-medium transition-all duration-150 min-h-[36px] select-none ${
+      className={`inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-body-sm font-medium transition-colors duration-150 min-h-[36px] select-none ${
         active
           ? 'bg-brand/10 border border-brand text-brand shadow-sm'
           : 'bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-content-light-muted dark:text-content-dark-muted hover:text-content-light dark:hover:text-content-dark hover:border-border-light-strong dark:hover:border-border-dark-strong shadow-subtle'

@@ -72,7 +72,7 @@ export const SettingsModal: React.FC = () => {
                   <button
                     key={item.id}
                     onClick={() => setTheme(item.id)}
-                    className={`flex items-center justify-center gap-2 py-3 px-3 rounded-xl border text-body-sm font-medium transition-all ${
+                    className={`flex items-center justify-center gap-2 py-3 px-3 rounded-xl border text-body-sm font-medium transition-colors ${
                       isSelected
                         ? 'border-brand bg-brand/10 text-brand font-semibold shadow-subtle'
                         : 'border-border-light dark:border-border-dark hover:border-border-light-strong dark:hover:border-border-dark-strong text-content-light-muted dark:text-content-dark-muted'

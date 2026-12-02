@@ -283,7 +283,7 @@ export const PresentonSlideStudio: React.FC<PresentonSlideStudioProps> = ({
           className="flex-1 bg-slate-950/95 overflow-auto flex flex-col items-center justify-center p-8 relative custom-scrollbar"
         >
           {/* 16:9 Canvas Container with Scale */}
-          <div className="flex items-center justify-center transition-all duration-200">
+          <div className="flex items-center justify-center transition-colors duration-200">
             <SlideBlockCanvas
               slide={activeSlide}
               themeKey={activeThemeKey}

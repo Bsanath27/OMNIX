@@ -438,7 +438,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
               <React.Fragment key={item.step}>
                 {idx > 0 && <span className="text-slate-500">›</span>}
                 <div
-                  className={`px-3 py-1 rounded-full text-xs font-mono transition-all ${
+                  className={`px-3 py-1 rounded-full text-xs font-mono transition-colors ${
                     isCurrent
                       ? 'bg-brand text-white shadow-sm'
                       : 'text-slate-400 bg-black/10 dark:bg-white/5'
@@ -511,7 +511,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 value={promptText}
                 onChange={(e) => setPromptText(e.target.value)}
                 placeholder={project?.outline?.title ? `e.g. In-depth lecture module on ${project.outline.title}...` : "e.g. Foundational principles, key mechanisms, and real-world applications..."}
-                className={`w-full p-4 rounded-xl border text-sm focus:outline-none transition-all ${
+                className={`w-full p-4 rounded-xl border text-sm focus:outline-none transition-colors ${
                   isDarkMode
                     ? 'bg-surface-canvas border-border text-white focus:border-brand'
                     : 'bg-surface-canvas border-border text-black focus:border-brand'
@@ -530,7 +530,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                     key={num}
                     type="button"
                     onClick={() => setSlideCount(num)}
-                    className={`py-2.5 rounded-xl border text-xs font-bold font-mono transition-all ${
+                    className={`py-2.5 rounded-xl border text-xs font-bold font-mono transition-colors ${
                       slideCount === num
                         ? 'bg-brand border-brand text-white shadow-md'
                         : isDarkMode
@@ -560,7 +560,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                     key={lang.code}
                     type="button"
                     onClick={() => setLanguage(lang.code)}
-                    className={`py-2 rounded-xl border text-xs font-semibold transition-all ${
+                    className={`py-2 rounded-xl border text-xs font-semibold transition-colors ${
                       language === lang.code
                         ? 'bg-brand border-brand text-white shadow-md'
                         : isDarkMode
@@ -581,7 +581,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                   setCurrentStep('outline');
                   handleGenerateOutline();
                 }}
-                className="w-full py-4 rounded-xl bg-brand hover:bg-brand-hover active:scale-98 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all"
+                className="w-full py-4 rounded-xl bg-brand hover:bg-brand-hover active:scale-98 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-colors"
               >
                 <span>Generate Structured Outline</span>
                 <ChevronRight className="w-4 h-4" />
@@ -658,7 +658,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className={`group relative p-5 rounded-xl border transition-all ${
+                    className={`group relative p-5 rounded-xl border transition-colors ${
                       isDarkMode
                         ? 'bg-[#181715] border-border hover:border-slate-500 shadow-md'
                         : 'bg-white border-border hover:border-slate-400 shadow-sm'
@@ -775,7 +775,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
 
           {/* Floating Bottom Action Dock: Back & Next */}
           <div className="fixed bottom-6 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
-            <div className={`pointer-events-auto flex items-center gap-2 p-1.5 pl-3 rounded-full border shadow-2xl backdrop-blur-xl transition-all ${
+            <div className={`pointer-events-auto flex items-center gap-2 p-1.5 pl-3 rounded-full border shadow-2xl backdrop-blur-xl transition-colors ${
               isDarkMode
                 ? 'bg-[#181715]/90 border-white/10 text-white shadow-black/50'
                 : 'bg-white/95 border-slate-200/90 text-slate-800 shadow-slate-900/10'
@@ -797,7 +797,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
               <button
                 onClick={() => setCurrentStep('theme')}
                 disabled={outlines.length === 0}
-                className="px-6 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-tight text-white flex items-center gap-2 bg-brand hover:bg-brand-hover active:scale-95 shadow-md shadow-orange-500/25 transition-all disabled:opacity-50"
+                className="px-6 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-tight text-white flex items-center gap-2 bg-brand hover:bg-brand-hover active:scale-95 shadow-md shadow-orange-500/25 transition-colors disabled:opacity-50"
               >
                 <span>Next: Choose Template ({outlines.length} Slides)</span>
                 <ChevronRight className="w-4 h-4" />
@@ -880,7 +880,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
               <button
                 type="button"
                 onClick={() => setUseRealPreviewContent(!useRealPreviewContent)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all ${
+                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-colors ${
                   useRealPreviewContent
                     ? 'bg-brand/20 border-brand/60 text-brand'
                     : 'bg-black/10 dark:bg-white/5 border-black/10 dark:border-white/10 text-slate-400 hover:text-white'
@@ -920,7 +920,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 <div
                   key={tpl.id}
                   onClick={() => setSelectedTemplateId(tpl.id)}
-                  className={`group relative p-4 rounded-xl border text-left cursor-pointer transition-all ${
+                  className={`group relative p-4 rounded-xl border text-left cursor-pointer transition-colors ${
                     isSelected
                       ? 'border-brand ring-2 ring-[#FF5C00] shadow-xl shadow-orange-950/20'
                       : isDarkMode
@@ -1016,7 +1016,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
 
           {/* Floating Bottom Action Dock: Back & Generate */}
           <div className="fixed bottom-6 left-0 right-0 z-40 flex justify-center px-4 pointer-events-none">
-            <div className={`pointer-events-auto flex items-center gap-2 p-1.5 pl-3 rounded-full border shadow-2xl backdrop-blur-xl transition-all ${
+            <div className={`pointer-events-auto flex items-center gap-2 p-1.5 pl-3 rounded-full border shadow-2xl backdrop-blur-xl transition-colors ${
               isDarkMode
                 ? 'bg-[#181715]/90 border-white/10 text-white shadow-black/50'
                 : 'bg-white/95 border-slate-200/90 text-slate-800 shadow-slate-900/10'
@@ -1038,7 +1038,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
               <button
                 onClick={handleCompilePresentation}
                 disabled={isCompiling}
-                className="px-6 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-tight text-white flex items-center gap-2 bg-brand hover:bg-brand-hover active:scale-95 shadow-md shadow-orange-500/25 transition-all disabled:opacity-50"
+                className="px-6 py-2.5 rounded-full font-bold text-xs sm:text-sm tracking-tight text-white flex items-center gap-2 bg-brand hover:bg-brand-hover active:scale-95 shadow-md shadow-orange-500/25 transition-colors disabled:opacity-50"
               >
                 {isCompiling ? (
                   <>

@@ -13,7 +13,7 @@ export const Card: React.FC<CardProps> = ({
   const variantStyles = {
     default: 'bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark shadow-card',
     subtle: 'bg-surface-light-subtle dark:bg-surface-dark-subtle border-border-light dark:border-border-dark',
-    interactive: 'bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark shadow-subtle hover:border-brand/50 hover:shadow-card cursor-pointer transition-all duration-200',
+    interactive: 'bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark shadow-subtle hover:border-brand/50 hover:shadow-card cursor-pointer transition-colors duration-200',
   };
 
   return (

@@ -178,7 +178,7 @@ export function SpeakerNotesDrawer({
             <button
               onClick={handleGenerateScript}
               disabled={isGenerating}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-orange-600 disabled:opacity-50 transition-all shadow-md shadow-[#FF5C00]/20"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand text-white text-xs font-semibold hover:bg-orange-600 disabled:opacity-50 transition-colors shadow-md shadow-[#FF5C00]/20"
             >
               {isGenerating ? (
                 <>
@@ -237,7 +237,7 @@ export function SpeakerNotesDrawer({
                 <button
                   key={tag}
                   onClick={() => handleInsertTag(tag)}
-                  className="px-2 py-0.5 rounded-md bg-[#22211E] border border-[#2F2D2A] text-slate-400 hover:text-white hover:border-brand/50 text-xs font-mono transition-all"
+                  className="px-2 py-0.5 rounded-md bg-[#22211E] border border-[#2F2D2A] text-slate-400 hover:text-white hover:border-brand/50 text-xs font-mono transition-colors"
                 >
                   + {tag}
                 </button>

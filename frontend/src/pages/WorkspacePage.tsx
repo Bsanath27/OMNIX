@@ -221,7 +221,7 @@ export const WorkspacePage: React.FC = () => {
         )}
 
         {/* Right Artifact Panel (~60% normally, 100% in Focus Projection Mode) */}
-        <section className={`flex-1 flex flex-col bg-surface-light dark:bg-surface-dark overflow-hidden transition-all duration-200`}>
+        <section className={`flex-1 flex flex-col bg-surface-light dark:bg-surface-dark overflow-hidden transition-colors duration-200`}>
           {/* Panel Header with Tabs and Actions */}
           <div className="px-6 py-3 border-b border-border-light dark:border-border-dark flex items-center justify-between gap-4 shrink-0">
             <Tabs items={tabs} activeId={activeTab} onChange={setActiveTab} />
@@ -271,7 +271,7 @@ export const WorkspacePage: React.FC = () => {
                         <div
                           key={pid}
                           id={`passage-${pid}`}
-                          className={`p-4 rounded-xl border text-left transition-all duration-200 ${
+                          className={`p-4 rounded-xl border text-left transition-colors duration-200 ${
                             isHighlighted
                               ? 'border-brand bg-brand-muted/20 ring-2 ring-brand/40 shadow-sm'
                               : 'border-border-light dark:border-border-dark bg-surface-light dark:bg-surface-dark hover:border-border-light-strong dark:hover:border-border-dark-strong'

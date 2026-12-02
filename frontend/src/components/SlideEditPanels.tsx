@@ -97,7 +97,7 @@ export function RightEditDock({
             <button
               key={t.id}
               onClick={() => setActiveToolPanel(isActive ? null : t.id)}
-              className={`relative p-2.5 rounded-xl border transition-all ${
+              className={`relative p-2.5 rounded-xl border transition-colors ${
                 isActive
                   ? 'bg-brand/20 border-brand/60 text-brand shadow-sm'
                   : 'bg-surface border-border text-slate-400 hover:text-white hover:border-slate-500 hover:bg-surface-subtle'
@@ -244,7 +244,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Explanation Block');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-slate-300 group-hover:text-brand shrink-0">
                   <Heading className="w-4 h-4" />
@@ -267,7 +267,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Bullet List Block');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-slate-300 group-hover:text-brand shrink-0">
                   <List className="w-4 h-4" />
@@ -291,7 +291,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Formula Block');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-amber-400 group-hover:text-amber-300 shrink-0">
                   <Sigma className="w-4 h-4" />
@@ -314,7 +314,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Callout Block');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-amber-500/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-amber-500/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-amber-500/10 text-amber-400 group-hover:text-amber-300 shrink-0">
                   <AlertCircle className="w-4 h-4" />
@@ -337,7 +337,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Quote Block');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-slate-300 group-hover:text-brand shrink-0">
                   <Quote className="w-4 h-4" />
@@ -372,7 +372,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Stat Metric Card');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-orange-500/10 text-orange-400 group-hover:text-orange-300 shrink-0">
                   <TrendingUp className="w-4 h-4" />
@@ -394,7 +394,7 @@ export function RightToolDrawer({
                   onSetArchetype('split_comparison');
                   triggerToast('Switched to 2-Column Split');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-slate-300 group-hover:text-brand shrink-0">
                   <Columns className="w-4 h-4" />
@@ -413,7 +413,7 @@ export function RightToolDrawer({
                   onSetArchetype('card_grid_3');
                   triggerToast('Switched to 3-Card Bento');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-slate-300 group-hover:text-brand shrink-0">
                   <LayoutGrid className="w-4 h-4" />
@@ -436,7 +436,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Pros/Cons Card');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-emerald-500/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-emerald-500/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:text-emerald-300 shrink-0">
                   <CheckCircle2 className="w-4 h-4" />
@@ -478,7 +478,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Bar Chart Card');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-sky-500/10 text-sky-400 group-hover:text-sky-300 shrink-0">
                   <BarChart3 className="w-4 h-4" />
@@ -507,7 +507,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Donut Breakdown Card');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400 group-hover:text-indigo-300 shrink-0">
                   <PieChart className="w-4 h-4" />
@@ -531,7 +531,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Gauge Card');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-emerald-500/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-emerald-500/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400 group-hover:text-emerald-300 shrink-0">
                   <Gauge className="w-4 h-4" />
@@ -565,7 +565,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Process Flow Card');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-slate-300 group-hover:text-brand shrink-0">
                   <ArrowRight className="w-4 h-4" />
@@ -588,7 +588,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Cycle Diagram');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-slate-300 group-hover:text-brand shrink-0">
                   <Repeat className="w-4 h-4" />
@@ -611,7 +611,7 @@ export function RightToolDrawer({
                   });
                   triggerToast('Added Hierarchy Card');
                 }}
-                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-all group flex items-start gap-3"
+                className="w-full text-left p-3 rounded-xl bg-surface-subtle border border-border hover:border-brand/60 hover:bg-[#252421] transition-colors group flex items-start gap-3"
               >
                 <div className="p-2 rounded-lg bg-[#2A2824] text-slate-300 group-hover:text-brand shrink-0">
                   <Layers className="w-4 h-4" />
@@ -644,7 +644,7 @@ export function RightToolDrawer({
                       setActiveThemeKey(key);
                       triggerToast(`Applied ${t.name || key} Palette`);
                     }}
-                    className={`p-2.5 rounded-xl border text-left transition-all relative ${
+                    className={`p-2.5 rounded-xl border text-left transition-colors relative ${
                       isSelected
                         ? 'border-brand bg-[#2A2420] ring-1 ring-[#FF5C00]/50'
                         : 'border-[#2E2C28] bg-[#1E1D1A] hover:border-slate-500 hover:bg-[#24231F]'

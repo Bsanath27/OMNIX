@@ -195,7 +195,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                 value={prompt}
                 onChange={(e) => setPrompt(e.target.value)}
                 placeholder="e.g. Chloroplast thylakoid light absorption mechanism"
-                className={`w-full px-4 py-2.5 rounded-xl text-sm border focus:outline-none transition-all ${
+                className={`w-full px-4 py-2.5 rounded-xl text-sm border focus:outline-none transition-colors ${
                   isDarkMode
                     ? 'bg-black/40 border-white/15 text-white focus:border-brand focus:ring-1 focus:ring-brand'
                     : 'bg-slate-50 border-slate-300 text-slate-900 focus:border-brand'
@@ -235,7 +235,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                     key={style.id}
                     type="button"
                     onClick={() => setSelectedStyle(style.id)}
-                    className={`p-3 rounded-xl border text-left flex flex-col justify-between transition-all ${
+                    className={`p-3 rounded-xl border text-left flex flex-col justify-between transition-colors ${
                       isSelected
                         ? 'border-brand bg-brand/10 ring-1 ring-[#FF5C00]'
                         : isDarkMode
@@ -370,7 +370,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
               type="button"
               onClick={handleGenerateAI}
               disabled={isLoading}
-              className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#FF5C00] to-orange-600 hover:from-orange-500 hover:to-orange-600 shadow-lg shadow-[#FF5C00]/25 flex items-center gap-2 transition-all disabled:opacity-50"
+              className="px-5 py-2 rounded-xl text-xs font-semibold text-white bg-gradient-to-r from-[#FF5C00] to-orange-600 hover:from-orange-500 hover:to-orange-600 shadow-lg shadow-[#FF5C00]/25 flex items-center gap-2 transition-colors disabled:opacity-50"
             >
               {isLoading && loadingMode === 'ai' ? (
                 <>

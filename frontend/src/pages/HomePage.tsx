@@ -187,7 +187,7 @@ export const HomePage: React.FC = () => {
 
         {/* Reverted Prompt Bar: Sleek Lovable Floating Pill Capsule */}
         <div className="w-full max-w-2xl mx-auto mb-5 relative">
-          <div className="relative rounded-full p-2 flex items-center justify-between border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark shadow-lg shadow-black/5 dark:shadow-black/20 focus-within:ring-2 focus-within:ring-brand/30 focus-within:border-brand transition-all">
+          <div className="relative rounded-full p-2 flex items-center justify-between border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark shadow-lg shadow-black/5 dark:shadow-black/20 focus-within:ring-2 focus-within:ring-brand/30 focus-within:border-brand transition-colors">
             {/* Left '+' Attachment Button with Relocated Chapter & File Popover */}
             <div className="relative shrink-0" ref={attachmentPopoverRef}>
               <button
@@ -382,7 +382,7 @@ export const HomePage: React.FC = () => {
                 key={tool.id}
                 type="button"
                 onClick={() => setSelectedTool(tool.id)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-all ${
+                className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors ${
                   isSelected
                     ? 'bg-brand/10 text-brand border-brand/40 shadow-sm'
                     : 'bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark text-content-light-muted dark:text-content-dark-muted hover:border-brand/40 hover:text-content-light dark:hover:text-content-dark'
@@ -411,7 +411,7 @@ export const HomePage: React.FC = () => {
               <div
                 key={tmpl.id}
                 onClick={() => handleTemplateClick(tmpl)}
-                className="group p-5 rounded-xl border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark hover:border-brand/60 hover:shadow-sm cursor-pointer transition-all duration-200"
+                className="group p-5 rounded-xl border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark hover:border-brand/60 hover:shadow-sm cursor-pointer transition-colors duration-200"
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-brand">

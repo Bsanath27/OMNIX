@@ -203,7 +203,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-xl shadow-md overflow-hidden mb-6 transition-all">
+    <div className="bg-white border border-slate-200 rounded-xl shadow-md overflow-hidden mb-6 transition-colors">
       {/* Card Header */}
       <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
@@ -374,7 +374,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
             {isSlide && slidesData.length > 0 && (
               <div>
                 {/* 16:9 Presentation Canvas Container */}
-                <div className="relative bg-[#18181B] text-white rounded-xl p-6 min-h-[380px] flex flex-col justify-between shadow-xl border border-slate-800 transition-all overflow-hidden">
+                <div className="relative bg-[#18181B] text-white rounded-xl p-6 min-h-[380px] flex flex-col justify-between shadow-xl border border-slate-800 transition-colors overflow-hidden">
                   {/* Atmospheric Glow */}
                   <div className="absolute top-0 right-0 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
                   <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20"></div>
@@ -407,7 +407,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                               }
                               setIsEditing(true);
                             }}
-                            className="bg-white/10 hover:bg-white/20 text-white text-xs px-2.5 py-1 rounded-lg border border-white/10 flex items-center gap-1 transition-all"
+                            className="bg-white/10 hover:bg-white/20 text-white text-xs px-2.5 py-1 rounded-lg border border-white/10 flex items-center gap-1 transition-colors"
                             title="Edit this slide"
                           >
                             <Edit3 className="w-3 h-3 text-orange-400" />
@@ -432,7 +432,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                           {activeSlide.cards?.map((card: any, cIdx: number) => (
                             <div
                               key={cIdx}
-                              className="bg-slate-900/90 border border-slate-700/70 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-slate-600 transition-all backdrop-blur-sm"
+                              className="bg-slate-900/90 border border-slate-700/70 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-slate-600 transition-colors backdrop-blur-sm"
                             >
                               <div>
                                 {card.badge && (
@@ -485,7 +485,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                         {activeSlide.cards.map((card: any, cIdx: number) => (
                           <div
                             key={cIdx}
-                            className="bg-slate-900/90 border border-slate-700/70 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-slate-600 transition-all backdrop-blur-sm"
+                            className="bg-slate-900/90 border border-slate-700/70 rounded-xl p-4 flex flex-col justify-between shadow-sm hover:border-slate-600 transition-colors backdrop-blur-sm"
                           >
                             <div>
                               {card.badge && (
@@ -730,7 +730,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                       <button
                         key={idx}
                         onClick={() => setCurrentSlideIndex(idx)}
-                        className={`w-2.5 h-2.5 rounded-full transition-all ${idx === currentSlideIndex
+                        className={`w-2.5 h-2.5 rounded-full transition-colors ${idx === currentSlideIndex
                           ? 'bg-brand scale-125'
                           : 'bg-slate-300 hover:bg-slate-400'
                           }`}
@@ -848,7 +848,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
                         <div
                           key={sim.id}
                           onClick={() => onOpenSimulationStudio?.(currentArtifact, sim.id)}
-                          className={`group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden flex flex-col justify-between transition-all hover:border-brand/60 hover:shadow-md ${onOpenSimulationStudio ? 'cursor-pointer' : ''}`}
+                          className={`group rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/60 overflow-hidden flex flex-col justify-between transition-colors hover:border-brand/60 hover:shadow-md ${onOpenSimulationStudio ? 'cursor-pointer' : ''}`}
                         >
                           <div>
                             <div className="aspect-video w-full relative overflow-hidden bg-slate-100 dark:bg-slate-800 border-b border-slate-200/70 dark:border-slate-700/70">

@@ -290,7 +290,7 @@ export function ChartStudioPanel({
                 <button
                   key={type.id}
                   onClick={() => handleTypeSelect(type.id)}
-                  className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between ${
+                  className={`p-3 rounded-xl border text-left transition-colors flex flex-col justify-between ${
                     isSelected
                       ? 'bg-brand/15 border-brand text-white shadow-sm ring-1 ring-[#FF5C00]/40'
                       : 'bg-surface border-border text-slate-400 hover:text-slate-200 hover:border-slate-600 hover:bg-[#242320]'
@@ -338,7 +338,7 @@ export function ChartStudioPanel({
                     </div>
                     <div className="w-full h-2 rounded-full bg-black/40 overflow-hidden relative border border-white/5">
                       <div
-                        className="h-full rounded-full transition-all duration-500"
+                        className="h-full rounded-full transition-colors duration-500"
                         style={{
                           width: `${Math.max(6, pct)}%`,
                           backgroundColor: color,
@@ -376,7 +376,7 @@ export function ChartStudioPanel({
                       strokeDasharray={`${arc.strokeLength} 402.12`}
                       strokeDashoffset={arc.strokeOffset}
                       strokeLinecap="round"
-                      className="transition-all duration-700 hover:opacity-90 cursor-pointer"
+                      className="transition-colors duration-700 hover:opacity-90 cursor-pointer"
                     />
                   ))}
                 </svg>
@@ -482,7 +482,7 @@ export function ChartStudioPanel({
             </span>
             <button
               onClick={handleAddDataPoint}
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand/20 border border-brand/50 text-brand text-xs font-semibold hover:bg-brand hover:text-white transition-all shadow-sm"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brand/20 border border-brand/50 text-brand text-xs font-semibold hover:bg-brand hover:text-white transition-colors shadow-sm"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Add Data Point</span>
@@ -495,7 +495,7 @@ export function ChartStudioPanel({
               return (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-surface border border-border hover:border-slate-600 transition-all flex flex-col gap-2"
+                  className="p-3 rounded-xl bg-surface border border-border hover:border-slate-600 transition-colors flex flex-col gap-2"
                 >
                   <div className="flex items-center gap-2">
                     {/* Color chip */}
@@ -592,7 +592,7 @@ export function ChartStudioPanel({
               <button
                 key={pIdx}
                 onClick={() => handleApplyPreset(pIdx)}
-                className={`p-2.5 rounded-xl border text-left transition-all ${
+                className={`p-2.5 rounded-xl border text-left transition-colors ${
                   activePresetIndex === pIdx
                     ? 'bg-brand/10 border-brand/60 text-white'
                     : 'bg-surface border-border text-slate-300 hover:text-white hover:border-slate-500 hover:bg-[#23221F]'

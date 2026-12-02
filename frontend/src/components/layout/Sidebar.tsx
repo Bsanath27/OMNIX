@@ -213,7 +213,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onNewChapter }) => {
         <button
           type="button"
           onClick={onNewChapter}
-          className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover active:bg-brand-active text-white text-xs sm:text-sm font-semibold shadow-sm shadow-brand/20 transition-all active:scale-[0.98]"
+          className="w-full flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover active:bg-brand-active text-white text-xs sm:text-sm font-semibold shadow-sm shadow-brand/20 transition-colors active:scale-[0.98]"
         >
           <Plus className="w-4 h-4" />
           <span>New chapter</span>
@@ -248,7 +248,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onNewChapter }) => {
                 key={mode.id}
                 type="button"
                 onClick={() => setTheme(mode.id)}
-                className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium transition-all ${
+                className={`flex-1 flex items-center justify-center gap-1.5 py-1.5 rounded-lg text-xs font-medium transition-colors ${
                   isSelected
                     ? 'bg-surface-light dark:bg-surface-dark text-content-light dark:text-content-dark shadow-sm font-semibold'
                     : 'text-content-light-subtle dark:text-content-dark-subtle hover:text-content-light dark:hover:text-content-dark'

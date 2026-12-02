@@ -651,7 +651,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                 return (
                   <div
                     key={scene.id}
-                    className={`rounded-xl border transition-all flex flex-col justify-between overflow-hidden ${
+                    className={`rounded-xl border transition-colors flex flex-col justify-between overflow-hidden ${
                       isApproved
                         ? isDarkMode
                           ? 'bg-slate-900 border-slate-800'
@@ -698,7 +698,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                       {/* Center Play Button Overlay for Single Shot Inspection */}
                       <button
                         onClick={() => handleInspectSingleShot(scene)}
-                        className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-brand/90 hover:bg-brand active:scale-90 text-white flex items-center justify-center shadow-xl shadow-orange-500/40 transition-all transform scale-90 opacity-0 group-hover/thumb:opacity-100 group-hover/thumb:scale-100 z-20 cursor-pointer"
+                        className="absolute inset-0 m-auto w-12 h-12 rounded-full bg-brand/90 hover:bg-brand active:scale-90 text-white flex items-center justify-center shadow-xl shadow-orange-500/40 transition-colors transform scale-90 opacity-0 group-hover/thumb:opacity-100 group-hover/thumb:scale-100 z-20 cursor-pointer"
                         title="Inspect Single-Shot Video Cut"
                       >
                         <Play className="w-5 h-5 fill-current ml-0.5" />
@@ -892,7 +892,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                 <div className="max-w-md mx-auto space-y-2">
                   <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
                     <div
-                      className="bg-gradient-to-r from-[#FF5C00] to-amber-500 h-2.5 rounded-full transition-all duration-500"
+                      className="bg-gradient-to-r from-[#FF5C00] to-amber-500 h-2.5 rounded-full transition-colors duration-500"
                       style={{ width: `${jobStatus?.progress || 10}%` }}
                     />
                   </div>

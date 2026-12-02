@@ -265,7 +265,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                           handleRemoveSim(sim.id);
                         }}
                         disabled={removing === sim.id}
-                        className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:text-red-500 transition-all"
+                        className="opacity-0 group-hover:opacity-100 p-0.5 rounded hover:text-red-500 transition-colors"
                         title="Remove"
                       >
                         {removing === sim.id ? (

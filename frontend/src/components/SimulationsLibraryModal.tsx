@@ -319,7 +319,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                     return (
                       <div
                         key={sim.id}
-                        className={`group rounded-xl border overflow-hidden flex flex-col cursor-pointer transition-all hover:shadow-md ${
+                        className={`group rounded-xl border overflow-hidden flex flex-col cursor-pointer transition-colors hover:shadow-md ${
                           isPreviewActive
                             ? 'border-brand shadow-md'
                             : 'border-slate-200 dark:border-slate-700 hover:border-brand/60'
