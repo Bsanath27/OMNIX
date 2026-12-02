@@ -1177,19 +1177,20 @@ export const ChapterDashboard: React.FC = () => {
                   <h3 className="text-base sm:text-lg font-bold tracking-tight text-content dark:text-[#F5F2EB]">
                     Get started with ready assets
                   </h3>
-                  <div className="flex items-center gap-1.5 flex-wrap">
+                  <div className="flex items-center gap-1.5 flex-wrap" role="tablist" aria-label="Asset categories">
                     {tabs.map((tab) => {
                       const active = showcaseTab === tab.id;
                       return (
                         <button
                           key={tab.id}
+                          type="button"
+                          role="tab"
+                          aria-selected={active}
                           onClick={() => setShowcaseTab(tab.id)}
-                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all border ${
+                          className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors border focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
                             active
-                              ? 'bg-[#18181B] text-white border-[#18181B] dark:bg-[#F5F2EB] dark:text-[#151413] dark:border-[#F5F2EB] shadow-sm'
-                              : isDarkMode
-                                ? 'bg-surface text-slate-300 border-border hover:border-brand/60'
-                                : 'bg-white text-content-muted border-border hover:border-[#18181B]/40 hover:text-content'
+                              ? 'bg-surface text-content border-brand ring-1 ring-brand/40 shadow-subtle'
+                              : 'bg-surface text-content-muted border-border hover:border-border-strong hover:text-content'
                           }`}
                         >
                           {tab.label}

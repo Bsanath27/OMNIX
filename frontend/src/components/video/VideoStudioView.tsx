@@ -426,19 +426,22 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                 ))}
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-slate-800/40">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-border">
                 {/* Level Toggle */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
+                  <label className="text-xs font-semibold text-content-muted flex items-center gap-1.5">
                     <Sliders className="w-3.5 h-3.5 text-brand" /> Explanation Level
                   </label>
-                  <div className="grid grid-cols-3 gap-1 p-1 rounded-xl border border-slate-800 bg-slate-950 text-xs">
+                  <div className="grid grid-cols-3 gap-1 p-1 rounded-lg border border-border bg-surface-subtle text-xs">
                     {(['ELI5', 'normal', 'advanced'] as const).map((lvl) => (
                       <button
                         key={lvl}
+                        type="button"
                         onClick={() => setLevel(lvl)}
-                        className={`py-1.5 rounded-lg font-semibold capitalize transition ${
-                          level === lvl ? 'bg-brand text-white shadow-sm' : `${mutedText} hover:text-white`
+                        className={`py-1.5 rounded-md font-semibold capitalize transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                          level === lvl
+                            ? 'bg-surface text-content ring-1 ring-brand/50 shadow-subtle'
+                            : 'text-content-muted hover:text-content'
                         }`}
                       >
                         {lvl}
@@ -449,22 +452,28 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
 
                 {/* Style Toggle */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
-                    <Film className="w-3.5 h-3.5 text-amber-500" /> Visual Style
+                  <label className="text-xs font-semibold text-content-muted flex items-center gap-1.5">
+                    <Film className="w-3.5 h-3.5 text-brand" /> Visual Style
                   </label>
-                  <div className="grid grid-cols-2 gap-1 p-1 rounded-xl border border-slate-800 bg-slate-950 text-xs">
+                  <div className="grid grid-cols-2 gap-1 p-1 rounded-lg border border-border bg-surface-subtle text-xs">
                     <button
+                      type="button"
                       onClick={() => setStyle('diffusion')}
-                      className={`py-1.5 rounded-lg font-semibold transition ${
-                        style === 'diffusion' ? 'bg-brand text-white shadow-sm' : `${mutedText} hover:text-white`
+                      className={`py-1.5 rounded-md font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                        style === 'diffusion'
+                          ? 'bg-surface text-content ring-1 ring-brand/50 shadow-subtle'
+                          : 'text-content-muted hover:text-content'
                       }`}
                     >
                       Diffusion DiT
                     </button>
                     <button
+                      type="button"
                       onClick={() => setStyle('manim')}
-                      className={`py-1.5 rounded-lg font-semibold transition ${
-                        style === 'manim' ? 'bg-brand text-white shadow-sm' : `${mutedText} hover:text-white`
+                      className={`py-1.5 rounded-md font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                        style === 'manim'
+                          ? 'bg-surface text-content ring-1 ring-brand/50 shadow-subtle'
+                          : 'text-content-muted hover:text-content'
                       }`}
                     >
                       Manim STEM
@@ -474,16 +483,19 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
 
                 {/* Duration */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-semibold text-slate-400 flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-emerald-400" /> Target Duration
+                  <label className="text-xs font-semibold text-content-muted flex items-center gap-1.5">
+                    <Clock className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" /> Target Duration
                   </label>
-                  <div className="grid grid-cols-3 gap-1 p-1 rounded-xl border border-slate-800 bg-slate-950 text-xs">
+                  <div className="grid grid-cols-3 gap-1 p-1 rounded-lg border border-border bg-surface-subtle text-xs">
                     {[30, 60, 90].map((dur) => (
                       <button
                         key={dur}
+                        type="button"
                         onClick={() => setDuration(dur)}
-                        className={`py-1.5 rounded-lg font-semibold transition ${
-                          duration === dur ? 'bg-brand text-white shadow-sm' : `${mutedText} hover:text-white`
+                        className={`py-1.5 rounded-md font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                          duration === dur
+                            ? 'bg-surface text-content ring-1 ring-brand/50 shadow-subtle'
+                            : 'text-content-muted hover:text-content'
                         }`}
                       >
                         {dur}s
