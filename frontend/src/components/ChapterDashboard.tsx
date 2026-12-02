@@ -63,6 +63,7 @@ import { SimulationStudioView } from './SimulationStudioView';
 import { SimulationsLibraryModal } from './SimulationsLibraryModal';
 import { Model3DStudioView } from './Model3DStudioView';
 import { StudioSideChat, StudioChatMessage } from './StudioSideChat';
+import { MediaThumb } from './ui/MediaThumb';
 import { FlaskConical, Box, Scissors, RefreshCw, Eye, Library } from 'lucide-react';
 
 type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations' | 'model3d';
@@ -1187,7 +1188,7 @@ export const ChapterDashboard: React.FC = () => {
                         : card.category === '3d'
                           ? 'A40 TRELLIS'
                           : card.category === 'slides'
-                            ? 'Presenton'
+                            ? 'Slide Studio'
                             : card.category === 'video'
                               ? 'Manim + Kokoro'
                               : 'H5P Offline';
@@ -1229,13 +1230,13 @@ export const ChapterDashboard: React.FC = () => {
                             {card.badge}
                           </span>
                           {card.imageUrl ? (
-                            <img
+                            <MediaThumb
                               src={card.imageUrl}
                               alt={card.title}
-                              className={`w-full h-full transition-transform duration-300 group-hover:scale-105 ${
-                                card.category === '3d' ? 'object-contain p-2.5' : 'object-cover'
-                              }`}
-                              loading="lazy"
+                              fit={card.category === '3d' ? 'contain' : 'cover'}
+                              className="w-full h-full"
+                              imgClassName="transition-transform duration-200 group-hover:scale-105"
+                              fallbackLabel={card.title}
                             />
                           ) : (
                             /* Crisp Miniature App-Frame Preview for Slides / Video / Quiz */

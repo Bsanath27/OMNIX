@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { MediaThumb } from '../ui/MediaThumb';
 import {
   Sparkles,
   ArrowRight,
@@ -649,23 +650,16 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                     }`}
                   >
                     {/* Visual Shot Concept Thumbnail */}
-                    <div className="relative aspect-video w-full bg-slate-950 overflow-hidden flex items-center justify-center border-b border-slate-800/60 select-none group/thumb">
-                      {/* Actual Visual Thumbnail */}
-                      {scene.image_url ? (
-                        <img
-                          src={scene.image_url}
-                          alt={scene.title}
-                          className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover/thumb:scale-105"
-                          onError={(e) => {
-                            (e.target as HTMLElement).style.display = 'none';
-                          }}
-                        />
-                      ) : (
-                        <div className="absolute inset-0 bg-gradient-to-br from-slate-950 via-orange-950/20 to-amber-950/20 flex flex-col items-center justify-center p-4 text-center">
-                          <ImageIcon className="w-8 h-8 text-brand/40 mb-1" />
-                          <span className="text-xs font-mono text-slate-400">Visual diagram queued</span>
-                        </div>
-                      )}
+                    <div className="relative aspect-video w-full bg-surface-subtle overflow-hidden flex items-center justify-center border-b border-border select-none group/thumb">
+                      <MediaThumb
+                        src={scene.image_url}
+                        alt={scene.title}
+                        fit="cover"
+                        className="absolute inset-0 w-full h-full"
+                        imgClassName="transition-transform duration-300 group-hover/thumb:scale-105"
+                        fallbackIcon={<ImageIcon className="w-5 h-5" />}
+                        fallbackLabel="Visual shot queued"
+                      />
 
                       {/* Vignette Gradient Overlay */}
                       <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/20 to-black/60 pointer-events-none" />
