@@ -54,7 +54,7 @@ export const MiniSlidePreview: React.FC<MiniSlidePreviewProps> = ({
 
   return (
     <div
-      className="w-full aspect-video rounded-2xl mb-3 border overflow-hidden p-3 flex flex-col justify-between relative shadow-inner select-none transition-transform group-hover:scale-[1.02]"
+      className="w-full aspect-video rounded-xl mb-3 border overflow-hidden p-3 flex flex-col justify-between relative shadow-inner select-none transition-transform group-hover:scale-[1.02]"
       style={{
         background: previewBg,
         borderColor: cardBorder,

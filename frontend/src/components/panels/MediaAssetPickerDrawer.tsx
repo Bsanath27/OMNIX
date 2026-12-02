@@ -466,7 +466,7 @@ export function MediaAssetPickerDrawer({
                 </div>
 
                 {filteredPhotos.length === 0 ? (
-                  <div className="p-8 text-center rounded-2xl bg-surface border border-border text-slate-400">
+                  <div className="p-8 text-center rounded-xl bg-surface border border-border text-slate-400">
                     <p className="text-xs mb-2">No matching photos found for "{photoSearchQuery}".</p>
                     <button
                       onClick={() => {
@@ -643,7 +643,7 @@ export function MediaAssetPickerDrawer({
                 </div>
 
                 {filteredIcons.length === 0 ? (
-                  <div className="p-8 text-center rounded-2xl bg-surface border border-border text-slate-400">
+                  <div className="p-8 text-center rounded-xl bg-surface border border-border text-slate-400">
                     <p className="text-xs mb-2">No matching icons found for "{iconSearchQuery}".</p>
                     <button
                       onClick={() => {

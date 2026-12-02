@@ -140,7 +140,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
   if (allSims.length === 0) {
     return (
       <div className="min-h-screen bg-surface-canvas dark:bg-surface-canvas flex flex-col items-center justify-center gap-6 p-8 text-content dark:text-[#F5F2EB]">
-        <div className="w-16 h-16 rounded-2xl bg-brand/10 flex items-center justify-center">
+        <div className="w-16 h-16 rounded-xl bg-brand/10 flex items-center justify-center">
           <FlaskConical className="w-8 h-8 text-brand" />
         </div>
         <div className="text-center space-y-1">

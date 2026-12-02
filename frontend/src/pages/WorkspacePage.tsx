@@ -164,7 +164,7 @@ export const WorkspacePage: React.FC = () => {
                   className={`flex flex-col ${msg.role === 'user' ? 'items-end' : 'items-start'}`}
                 >
                   <div
-                    className={`max-w-[85%] rounded-2xl p-4 text-body ${
+                    className={`max-w-[85%] rounded-xl p-4 text-body ${
                       msg.role === 'user'
                         ? 'bg-brand text-white font-medium shadow-sm'
                         : 'bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark text-content-light dark:text-content-dark shadow-subtle'
@@ -306,7 +306,7 @@ export const WorkspacePage: React.FC = () => {
             {/* 2. Slides Tab */}
             {activeTab === 'slides' && (
               <div className="max-w-4xl mx-auto space-y-6">
-                <div className="aspect-[16/9] w-full rounded-2xl bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark shadow-card p-8 flex flex-col justify-between">
+                <div className="aspect-[16/9] w-full rounded-xl bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark shadow-card p-8 flex flex-col justify-between">
                   <div className="space-y-4">
                     <div className="flex items-center justify-between">
                       <span className="text-caption font-bold uppercase tracking-wider text-brand">
@@ -362,9 +362,9 @@ export const WorkspacePage: React.FC = () => {
             {/* 3. Video Tab */}
             {activeTab === 'video' && (
               <div className="max-w-4xl mx-auto space-y-6">
-                <div className="aspect-[16/9] w-full rounded-2xl bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark shadow-card flex items-center justify-center p-8 text-center">
+                <div className="aspect-[16/9] w-full rounded-xl bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark shadow-card flex items-center justify-center p-8 text-center">
                   <div className="space-y-3 max-w-md">
-                    <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto">
+                    <div className="w-12 h-12 rounded-xl bg-brand/10 text-brand flex items-center justify-center mx-auto">
                       <Video className="w-6 h-6" />
                     </div>
                     <h3 className="text-h3 font-bold">STEM Explainer Animation</h3>
@@ -383,7 +383,7 @@ export const WorkspacePage: React.FC = () => {
             {activeTab === 'quiz' && (
               <div className="max-w-4xl mx-auto space-y-6">
                 <div className="space-y-4">
-                  <div className="p-5 rounded-2xl bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark space-y-3">
+                  <div className="p-5 rounded-xl bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark space-y-3">
                     <div className="flex items-center justify-between">
                       <span className="text-caption font-semibold uppercase tracking-wider text-brand">
                         Question 1 · Multiple Choice
@@ -427,7 +427,7 @@ export const WorkspacePage: React.FC = () => {
             {/* 5. Diagram Tab */}
             {activeTab === 'diagram' && (
               <div className="max-w-4xl mx-auto space-y-6">
-                <div className="p-8 rounded-2xl bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark text-center">
+                <div className="p-8 rounded-xl bg-surface-light-subtle dark:bg-surface-dark-subtle border border-border-light dark:border-border-dark text-center">
                   <Network className="w-10 h-10 text-brand mx-auto mb-3" />
                   <h3 className="text-h3 font-bold mb-1">Concept Flowchart & Mind Map</h3>
                   <p className="text-body text-content-light-muted dark:text-content-dark-muted max-w-md mx-auto mb-5">

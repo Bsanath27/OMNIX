@@ -1512,7 +1512,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 </button>
 
                 {isLayoutMenuOpen && (
-                  <div className="absolute left-0 top-full mt-2 w-64 max-h-96 overflow-y-auto rounded-2xl bg-white dark:bg-surface border border-black/10 dark:border-[#383531] shadow-2xl p-2 z-50 space-y-1">
+                  <div className="absolute left-0 top-full mt-2 w-64 max-h-96 overflow-y-auto rounded-xl bg-white dark:bg-surface border border-black/10 dark:border-[#383531] shadow-2xl p-2 z-50 space-y-1">
                     <div className="px-2 py-1 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
                       Layout Archetypes
                     </div>
@@ -1828,7 +1828,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         e.stopPropagation();
                         setSelectedCardIndex(cIdx);
                       }}
-                      className={`relative p-5 rounded-2xl border flex flex-col justify-between transition-colors shadow-xs cursor-pointer ${
+                      className={`relative p-5 rounded-xl border flex flex-col justify-between transition-colors shadow-xs cursor-pointer ${
                         selectedCardIndex === cIdx ? 'ring-2 ring-[#FF5C00] shadow-lg shadow-orange-500/10' : ''
                       }`}
                       style={{
@@ -2000,7 +2000,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                   {/* Right Column: 5 cols (approx 40%) - Topic Visual Photographic Card */}
                   <div
-                    className="lg:col-span-5 relative rounded-2xl overflow-hidden border flex flex-col justify-between group shadow-lg min-h-[220px] cursor-pointer"
+                    className="lg:col-span-5 relative rounded-xl overflow-hidden border flex flex-col justify-between group shadow-lg min-h-[220px] cursor-pointer"
                     style={{
                       borderColor: activeTheme.cardBorder,
                       borderRadius: activeTheme.cardRadius,
@@ -2397,7 +2397,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 <div className="pt-1 relative">
                   {/* Animated outer ring */}
                   <div
-                    className="absolute inset-0 rounded-3xl pointer-events-none animate-pulse"
+                    className="absolute inset-0 rounded-xl pointer-events-none animate-pulse"
                     style={{ boxShadow: `0 0 0 2px ${activeTheme.accentColor}30, 0 0 40px ${activeTheme.accentColor}10` }}
                   />
 
@@ -2483,7 +2483,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1 items-stretch">
                   {/* Before Side (Problem State) */}
                   <div
-                    className="p-5 rounded-2xl border flex flex-col justify-between shadow-xs relative overflow-hidden transition-all"
+                    className="p-5 rounded-xl border flex flex-col justify-between shadow-xs relative overflow-hidden transition-all"
                     style={{
                       backgroundColor: activeTheme.cardBg,
                       borderColor: 'rgba(244, 63, 94, 0.4)',
@@ -2523,7 +2523,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                   {/* After Side (Transformed State) */}
                   <div
-                    className="p-5 rounded-2xl border flex flex-col justify-between shadow-xs relative overflow-hidden transition-all"
+                    className="p-5 rounded-xl border flex flex-col justify-between shadow-xs relative overflow-hidden transition-all"
                     style={{
                       backgroundColor: activeTheme.cardBg,
                       borderColor: 'rgba(16, 185, 129, 0.5)',
@@ -2568,7 +2568,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1 items-stretch">
                   {/* Pros */}
                   <div
-                    className="p-5 rounded-2xl border flex flex-col justify-between shadow-xs"
+                    className="p-5 rounded-xl border flex flex-col justify-between shadow-xs"
                     style={{ backgroundColor: activeTheme.cardBg, borderColor: 'rgba(16, 185, 129, 0.4)' }}
                   >
                     <div>
@@ -2607,7 +2607,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                   {/* Cons */}
                   <div
-                    className="p-5 rounded-2xl border flex flex-col justify-between shadow-xs"
+                    className="p-5 rounded-xl border flex flex-col justify-between shadow-xs"
                     style={{ backgroundColor: activeTheme.cardBg, borderColor: 'rgba(245, 158, 11, 0.4)' }}
                   >
                     <div>
@@ -2748,7 +2748,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 items-end">
                   {/* Step 1 */}
                   <div
-                    className="p-4 rounded-2xl border flex flex-col justify-between shadow-xs transition-all h-36"
+                    className="p-4 rounded-xl border flex flex-col justify-between shadow-xs transition-all h-36"
                     style={{ backgroundColor: activeTheme.cardBg, borderColor: activeTheme.cardBorder }}
                   >
                     <div>
@@ -2774,7 +2774,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                   {/* Step 2 */}
                   <div
-                    className="p-4 rounded-2xl border flex flex-col justify-between shadow-xs transition-all h-48"
+                    className="p-4 rounded-xl border flex flex-col justify-between shadow-xs transition-all h-48"
                     style={{ backgroundColor: activeTheme.cardBg, borderColor: activeTheme.cardBorder }}
                   >
                     <div>
@@ -2800,7 +2800,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
                   {/* Step 3 */}
                   <div
-                    className="p-4 rounded-2xl border flex flex-col justify-between shadow-md transition-all h-60 relative"
+                    className="p-4 rounded-xl border flex flex-col justify-between shadow-md transition-all h-60 relative"
                     style={{
                       backgroundColor: activeTheme.cardBg,
                       borderColor: activeTheme.accentColor,
@@ -2854,7 +2854,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             e.stopPropagation();
                             setSelectedCardIndex(idx);
                           }}
-                          className={`p-3.5 rounded-2xl border flex flex-col justify-between shadow-xs transition-all cursor-pointer ${
+                          className={`p-3.5 rounded-xl border flex flex-col justify-between shadow-xs transition-all cursor-pointer ${
                             idx % 2 === 1 ? 'md:translate-y-4' : ''
                           } ${selectedCardIndex === idx ? 'ring-2 ring-[#FF5C00] shadow-lg shadow-orange-500/10' : ''}`}
                           style={{
@@ -2915,7 +2915,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             e.stopPropagation();
                             setSelectedCardIndex(idx);
                           }}
-                          className={`relative p-3.5 rounded-2xl border shadow-xs cursor-pointer transition-all ${
+                          className={`relative p-3.5 rounded-xl border shadow-xs cursor-pointer transition-all ${
                             selectedCardIndex === idx ? 'ring-2 ring-[#FF5C00] shadow-lg shadow-orange-500/10' : ''
                           }`}
                           style={{
@@ -2981,7 +2981,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                             e.stopPropagation();
                             setSelectedCardIndex(idx);
                           }}
-                          className={`relative p-3.5 rounded-2xl border shadow-xs cursor-pointer transition-all ${
+                          className={`relative p-3.5 rounded-xl border shadow-xs cursor-pointer transition-all ${
                             selectedCardIndex === idx ? 'ring-2 ring-[#FF5C00] shadow-lg shadow-orange-500/10' : ''
                           }`}
                           style={{
@@ -3018,7 +3018,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               {/* ── PRESENTON SMART LAYOUT: EDITORIAL PULLQUOTE ── */}
               {activeSlide?.archetype === 'editorial_quote' && (
                 <div
-                  className="p-8 sm:p-10 rounded-3xl border flex flex-col justify-between shadow-xl my-auto min-h-[280px]"
+                  className="p-8 sm:p-10 rounded-xl border flex flex-col justify-between shadow-xl my-auto min-h-[280px]"
                   style={{ backgroundColor: activeTheme.cardBg, borderColor: activeTheme.cardBorder }}
                 >
                   <div className="text-5xl sm:text-6xl font-serif leading-none italic opacity-40 select-none" style={{ color: activeTheme.accentColor }}>
@@ -3054,7 +3054,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                         e.stopPropagation();
                         setSelectedCardIndex(cIdx);
                       }}
-                      className={`relative p-4 rounded-2xl border flex flex-col justify-between shadow-xs transition-all hover:shadow-md cursor-pointer ${
+                      className={`relative p-4 rounded-xl border flex flex-col justify-between shadow-xs transition-all hover:shadow-md cursor-pointer ${
                         selectedCardIndex === cIdx ? 'ring-2 ring-[#FF5C00] shadow-lg shadow-orange-500/10' : ''
                       }`}
                       style={{
@@ -3107,7 +3107,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           e.stopPropagation();
                           setSelectedCardIndex(idx);
                         }}
-                        className={`group relative p-5 rounded-2xl border flex flex-col justify-between text-center shadow-xs transition-all hover:shadow-md cursor-pointer ${
+                        className={`group relative p-5 rounded-xl border flex flex-col justify-between text-center shadow-xs transition-all hover:shadow-md cursor-pointer ${
                           selectedCardIndex === idx ? 'ring-2 ring-[#FF5C00] shadow-lg shadow-orange-500/10' : ''
                         }`}
                         style={{
@@ -3159,7 +3159,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               {/* ── PRESENTON SMART LAYOUT: FULL-BLEED IMAGE HERO ── */}
               {activeSlide?.archetype === 'image_hero_full' && (
                 <div
-                  className="relative w-full h-[300px] rounded-3xl overflow-hidden border shadow-xl flex items-end p-6 cursor-pointer group"
+                  className="relative w-full h-[300px] rounded-xl overflow-hidden border shadow-xl flex items-end p-6 cursor-pointer group"
                   style={{ borderColor: activeTheme.cardBorder }}
                   onClick={() => setIsPromptInspectorOpen(true)}
                   title="Click to view & edit AI diffusion prompt"
@@ -3182,7 +3182,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     </span>
                   </div>
 
-                  <div className="relative z-10 w-full bg-black/60 backdrop-blur-xl p-4 rounded-2xl border border-white/20 text-white space-y-1.5" onClick={(e) => e.stopPropagation()}>
+                  <div className="relative z-10 w-full bg-black/60 backdrop-blur-xl p-4 rounded-xl border border-white/20 text-white space-y-1.5" onClick={(e) => e.stopPropagation()}>
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-brand text-white inline-block">
                         Visual Feature Insight
@@ -3253,7 +3253,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                           e.stopPropagation();
                           setSelectedCardIndex(cIdx);
                         }}
-                        className={`group relative p-4 rounded-2xl border flex flex-col justify-between transition-all shadow-xs hover:shadow-md cursor-pointer ${
+                        className={`group relative p-4 rounded-xl border flex flex-col justify-between transition-all shadow-xs hover:shadow-md cursor-pointer ${
                           selectedCardIndex === cIdx ? 'ring-2 ring-[#FF5C00] shadow-lg shadow-orange-500/10' : ''
                         }`}
                         style={{
@@ -3457,7 +3457,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
             {/* Expandable Notes Drawer */}
             {isNotesOpen && (
-              <div className="mt-2 p-3.5 rounded-2xl bg-white dark:bg-surface border border-black/10 dark:border-border shadow-lg space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
+              <div className="mt-2 p-3.5 rounded-xl bg-white dark:bg-surface border border-black/10 dark:border-border shadow-lg space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
                 <textarea
                   rows={3}
                   value={activeSlide?.speaker_notes || ''}
@@ -3551,7 +3551,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           </div>
 
           {/* 16:9 Cinema Projection Stage */}
-          <div className="my-auto max-w-5xl w-full mx-auto aspect-video bg-[#18181B] border border-white/10 rounded-3xl p-8 sm:p-14 flex flex-col justify-between shadow-2xl relative overflow-hidden">
+          <div className="my-auto max-w-5xl w-full mx-auto aspect-video bg-[#18181B] border border-white/10 rounded-xl p-8 sm:p-14 flex flex-col justify-between shadow-2xl relative overflow-hidden">
             <div className="relative z-10 space-y-4">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold uppercase tracking-widest text-orange-400">
@@ -3573,7 +3573,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   activeSlide.cards.length === 1 ? 'grid-cols-1' : activeSlide.cards.length === 2 ? 'grid-cols-2' : 'grid-cols-3'
                 }`}>
                   {activeSlide.cards.map((c: any, i: number) => (
-                    <div key={i} className="bg-slate-900/90 border border-slate-700 rounded-2xl p-6 flex flex-col justify-between">
+                    <div key={i} className="bg-slate-900/90 border border-slate-700 rounded-xl p-6 flex flex-col justify-between">
                       <div>
                         {c.badge && (
                           <span className="text-xs font-bold uppercase tracking-wider text-sky-400 bg-sky-950/80 px-2 py-0.5 rounded mb-2 inline-block">
@@ -3729,7 +3729,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
       {isPromptInspectorOpen && activeSlide && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in duration-200">
           <div
-            className={`relative w-full max-w-xl rounded-3xl border shadow-2xl overflow-hidden p-6 space-y-5 ${
+            className={`relative w-full max-w-xl rounded-xl border shadow-2xl overflow-hidden p-6 space-y-5 ${
               isDarkMode ? 'bg-[#121316] border-white/10 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
@@ -3755,7 +3755,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             </div>
 
             {/* Visual Preview Banner */}
-            <div className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-black/80 flex items-center justify-center shadow-inner group">
+            <div className="relative aspect-video rounded-xl overflow-hidden border border-white/10 bg-black/80 flex items-center justify-center shadow-inner group">
               {activeSlide.image_url ? (
                 <img
                   src={activeSlide.image_url}
@@ -3826,7 +3826,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   handleUpdateSlideField('image_prompt', e.target.value);
                   handleUpdateSlideField('image_query', e.target.value);
                 }}
-                className={`w-full text-xs p-3 rounded-2xl border font-mono resize-none focus:outline-none focus:ring-1 focus:ring-brand ${
+                className={`w-full text-xs p-3 rounded-xl border font-mono resize-none focus:outline-none focus:ring-1 focus:ring-brand ${
                   isDarkMode ? 'bg-black/40 border-white/10 text-white' : 'bg-slate-50 border-slate-300 text-slate-900'
                 }`}
                 placeholder="Enter diffusion prompt describing subject, lighting, angle, and details..."

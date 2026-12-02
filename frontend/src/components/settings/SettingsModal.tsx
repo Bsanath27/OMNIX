@@ -30,7 +30,7 @@ export const SettingsModal: React.FC = () => {
       />
 
       {/* Modal Dialog */}
-      <div className="relative w-full max-w-lg bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl shadow-2xl p-6 sm:p-8 z-10 text-content-light dark:text-content-dark transition-colors">
+      <div className="relative w-full max-w-lg bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl shadow-2xl p-6 sm:p-8 z-10 text-content-light dark:text-content-dark transition-colors">
         {/* Header */}
         <div className="flex items-center justify-between pb-4 border-b border-border-light dark:border-border-dark mb-6">
           <div className="flex items-center gap-3">

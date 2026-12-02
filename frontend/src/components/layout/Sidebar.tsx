@@ -107,7 +107,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ onNewChapter }) => {
 
         {/* Dropdown Menu */}
         {isDropdownOpen && (
-          <div className="absolute left-3 right-3 top-full mt-1.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-2xl shadow-xl z-50 p-2 text-xs space-y-1.5 animate-in fade-in zoom-in-95 duration-100">
+          <div className="absolute left-3 right-3 top-full mt-1.5 bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark rounded-xl shadow-xl z-50 p-2 text-xs space-y-1.5 animate-in fade-in zoom-in-95 duration-100">
             {/* Quick search if > 3 projects */}
             {projects.length > 3 && (
               <div className="relative mb-1">

@@ -203,7 +203,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
       />
 
       {/* Panel */}
-      <div className="relative w-full sm:max-w-[94vw] xl:max-w-[1520px] h-[92dvh] sm:h-[88vh] bg-white dark:bg-surface rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-border dark:border-border">
+      <div className="relative w-full sm:max-w-[94vw] xl:max-w-[1520px] h-[92dvh] sm:h-[88vh] bg-white dark:bg-surface rounded-t-2xl sm:rounded-xl shadow-2xl flex flex-col overflow-hidden border border-border dark:border-border">
         {/* Header */}
         <div className="shrink-0 flex items-center gap-3 px-4 md:px-6 py-4 border-b border-border dark:border-border">
           <div className="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center">

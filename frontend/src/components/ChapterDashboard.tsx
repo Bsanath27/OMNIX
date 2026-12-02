@@ -719,10 +719,10 @@ export const ChapterDashboard: React.FC = () => {
             className="relative w-full max-w-2xl xl:max-w-3xl mx-auto group"
           >
             {/* Ambient Backlight Glow behind Capsule */}
-            <div className="absolute -inset-1 rounded-3xl bg-gradient-to-r from-[#FF5C00]/20 via-amber-500/15 to-orange-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10" />
+            <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-[#FF5C00]/20 via-amber-500/15 to-orange-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10" />
 
             <div
-              className={`p-3 sm:p-4 rounded-3xl border shadow-2xl transition-all ${isDarkMode
+              className={`p-3 sm:p-4 rounded-xl border shadow-2xl transition-all ${isDarkMode
                 ? "bg-slate-900/90 border-slate-700/80 backdrop-blur-xl"
                 : "bg-white/95 border-slate-200/90 backdrop-blur-xl shadow-slate-200/50"
                 }`}
@@ -1230,7 +1230,7 @@ export const ChapterDashboard: React.FC = () => {
                             card.onClick();
                           }
                         }}
-                        className={`group rounded-2xl border overflow-hidden text-left flex flex-col cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+                        className={`group rounded-xl border overflow-hidden text-left flex flex-col cursor-pointer transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
                           isDarkMode
                             ? 'bg-surface border-border hover:border-brand/60'
                             : 'bg-white border-border hover:border-brand/60 shadow-sm'
@@ -1355,7 +1355,7 @@ export const ChapterDashboard: React.FC = () => {
                   return (
                     <div
                       key={art.id}
-                      className={`p-3.5 rounded-2xl border flex items-center justify-between gap-3 bolt-card ${isDarkMode ? "bg-slate-900/80 border-slate-800" : "bg-white border-slate-200 shadow-sm"
+                      className={`p-3.5 rounded-xl border flex items-center justify-between gap-3 bolt-card ${isDarkMode ? "bg-slate-900/80 border-slate-800" : "bg-white border-slate-200 shadow-sm"
                         }`}
                     >
                       <div className="flex items-center gap-3 truncate">
@@ -1517,7 +1517,7 @@ export const ChapterDashboard: React.FC = () => {
             return (
               <div
                 key={tool.id}
-                className={`p-5 rounded-2xl border transition-all flex flex-col justify-between ${isDarkMode
+                className={`p-5 rounded-xl border transition-all flex flex-col justify-between ${isDarkMode
                   ? 'bg-surface/70 border-border hover:border-brand/50'
                   : 'bg-white/80 border-border hover:border-brand/50 shadow-sm'
                   }`}
@@ -1577,7 +1577,7 @@ export const ChapterDashboard: React.FC = () => {
         </div>
 
         {/* Browse Simulations CTA */}
-        <div className={`flex items-center justify-between p-5 rounded-2xl border mt-4 ${isDarkMode ? 'bg-surface border-border' : 'bg-white border-slate-200 shadow-sm'}`}>
+        <div className={`flex items-center justify-between p-5 rounded-xl border mt-4 ${isDarkMode ? 'bg-surface border-border' : 'bg-white border-slate-200 shadow-sm'}`}>
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center">
               <FlaskConical className="w-5 h-5 text-brand" />
@@ -1663,7 +1663,7 @@ export const ChapterDashboard: React.FC = () => {
         {/* 2-Column Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
           {/* Column 1: Projects Management (Left 4 cols) */}
-          <div className={`lg:col-span-4 rounded-2xl border p-5 space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
+          <div className={`lg:col-span-4 rounded-xl border p-5 space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
             }`}>
             <div className="flex items-center justify-between">
               <span className={`text-xs font-bold uppercase tracking-wider ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
@@ -1829,7 +1829,7 @@ export const ChapterDashboard: React.FC = () => {
             {selectedProject ? (
               <>
                 {/* Selected Project Header Card */}
-                <div className={`p-5 rounded-2xl border ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
+                <div className={`p-5 rounded-xl border ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
                   }`}>
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div>
@@ -1893,7 +1893,7 @@ export const ChapterDashboard: React.FC = () => {
 
                 {/* Searchable Passages Explorer (if document was uploaded) */}
                 {selectedProject.source_filename && (
-                  <div className={`p-5 rounded-2xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
+                  <div className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
                     }`}>
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                       <div>
@@ -1955,7 +1955,7 @@ export const ChapterDashboard: React.FC = () => {
 
                 {/* Deliverables Section for Selected Project */}
                 {artifacts.length > 0 ? (
-                  <div className={`p-5 rounded-2xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
+                  <div className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
                     }`}>
                     <h4 className="text-sm font-bold tracking-tight">
                       Project Deliverables ({artifacts.length})
@@ -1974,7 +1974,7 @@ export const ChapterDashboard: React.FC = () => {
                     </div>
                   </div>
                 ) : (
-                  <div className={`p-8 text-center rounded-2xl border border-dashed ${isDarkMode ? 'border-border text-slate-400' : 'border-border text-slate-500'
+                  <div className={`p-8 text-center rounded-xl border border-dashed ${isDarkMode ? 'border-border text-slate-400' : 'border-border text-slate-500'
                     }`}>
                     <Presentation className="w-8 h-8 mx-auto text-slate-400 mb-2 opacity-50" />
                     <p className="font-semibold text-xs">Ready for Deliverable Generation</p>
@@ -1996,7 +1996,7 @@ export const ChapterDashboard: React.FC = () => {
                 )}
               </>
             ) : (
-              <div className={`p-12 text-center rounded-2xl border border-dashed ${isDarkMode ? 'border-border text-slate-400' : 'border-border text-slate-500'
+              <div className={`p-12 text-center rounded-xl border border-dashed ${isDarkMode ? 'border-border text-slate-400' : 'border-border text-slate-500'
                 }`}>
                 <BookOpen className="w-10 h-10 mx-auto text-slate-400 mb-3 opacity-40" />
                 <p className="font-semibold text-sm">No project selected</p>
@@ -2023,7 +2023,7 @@ export const ChapterDashboard: React.FC = () => {
 
       {/* System Health Diagnostics */}
       <div
-        className={`rounded-2xl border overflow-hidden ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
+        className={`rounded-xl border overflow-hidden ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
           }`}
       >
         <div
@@ -2045,7 +2045,7 @@ export const ChapterDashboard: React.FC = () => {
 
       {/* AI Model Provider Switcher (Cloud API vs Local Model) */}
       <div
-        className={`p-5 rounded-2xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
+        className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
           }`}
       >
         <div className="flex items-center justify-between gap-2">
@@ -2114,7 +2114,7 @@ export const ChapterDashboard: React.FC = () => {
 
       {/* Appearance & Themes */}
       <div
-        className={`p-5 rounded-2xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
+        className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
           }`}
       >
         <div className="flex items-center gap-2">
@@ -2163,7 +2163,7 @@ export const ChapterDashboard: React.FC = () => {
 
       {/* Educational & Pipeline Parameters */}
       <div
-        className={`p-5 rounded-2xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
+        className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
           }`}
       >
         <div className="flex items-center gap-2">

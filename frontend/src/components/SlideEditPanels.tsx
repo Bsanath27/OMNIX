@@ -726,7 +726,7 @@ export function RightToolDrawer({
 
             {/* AI Suggestion Diff / Merge Card */}
             {activeSuggestion && (
-              <div className="p-3 rounded-2xl bg-orange-950/30 border border-brand/50 space-y-2 animate-in fade-in">
+              <div className="p-3 rounded-xl bg-orange-950/30 border border-brand/50 space-y-2 animate-in fade-in">
                 <div className="flex items-center justify-between text-xs font-bold text-brand">
                   <span>AI Recommendation</span>
                   <div className="flex items-center gap-1.5">

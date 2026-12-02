@@ -25,7 +25,7 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   return (
     <div className={`flex flex-col items-center justify-center text-center p-8 sm:p-12 border-2 border-dashed border-border-light dark:border-border-dark rounded-card bg-surface-light-subtle/40 dark:bg-surface-dark-subtle/40 ${className}`}>
       {icon && (
-        <div className="w-14 h-14 rounded-2xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-subtle flex items-center justify-center text-content-light-muted dark:text-content-dark-muted mb-4">
+        <div className="w-14 h-14 rounded-xl bg-surface-light dark:bg-surface-dark border border-border-light dark:border-border-dark shadow-subtle flex items-center justify-center text-content-light-muted dark:text-content-dark-muted mb-4">
           {icon}
         </div>
       )}

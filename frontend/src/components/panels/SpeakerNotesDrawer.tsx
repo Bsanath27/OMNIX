@@ -221,7 +221,7 @@ export function SpeakerNotesDrawer({
               value={currentNotes}
               onChange={(e) => onUpdateNotes(e.target.value)}
               placeholder="Enter your complete classroom verbal delivery script here, or click 'Generate AI Speech Script' above to synthesize a pedagogical explanation tailored to this slide..."
-              className="w-full bg-surface border border-border focus:border-brand rounded-2xl p-4 text-sm text-slate-100 placeholder-slate-600 focus:outline-none leading-relaxed resize-y font-normal"
+              className="w-full bg-surface border border-border focus:border-brand rounded-xl p-4 text-sm text-slate-100 placeholder-slate-600 focus:outline-none leading-relaxed resize-y font-normal"
             />
 
             {/* Quick Insertion Delivery Cues */}

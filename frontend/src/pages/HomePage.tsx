@@ -205,7 +205,7 @@ export const HomePage: React.FC = () => {
 
               {/* Attachment Popover (drops down cleanly below the + button) */}
               {isAttachmentOpen && (
-                <div className="absolute top-full mt-2.5 left-0 w-72 sm:w-80 rounded-2xl shadow-2xl z-50 p-4 border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark text-left space-y-3 animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute top-full mt-2.5 left-0 w-72 sm:w-80 rounded-xl shadow-2xl z-50 p-4 border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark text-left space-y-3 animate-in fade-in zoom-in-95 duration-100">
                   <div className="flex items-center justify-between pb-2 border-b border-border-light dark:border-border-dark">
                     <div className="flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-brand">
                       <Paperclip className="w-3.5 h-3.5" />
@@ -320,7 +320,7 @@ export const HomePage: React.FC = () => {
 
               {/* Tool Dropdown Menu */}
               {showToolDropdown && (
-                <div className="absolute right-0 top-full mt-2.5 py-1.5 w-44 rounded-2xl border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark shadow-xl z-50 text-left text-xs animate-in fade-in zoom-in-95 duration-100">
+                <div className="absolute right-0 top-full mt-2.5 py-1.5 w-44 rounded-xl border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark shadow-xl z-50 text-left text-xs animate-in fade-in zoom-in-95 duration-100">
                   {[
                     { id: 'all' as ToolCapability, label: '✨ Complete package' },
                     { id: 'slides' as ToolCapability, label: 'Slide deck' },
@@ -411,7 +411,7 @@ export const HomePage: React.FC = () => {
               <div
                 key={tmpl.id}
                 onClick={() => handleTemplateClick(tmpl)}
-                className="group p-5 rounded-2xl border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark hover:border-brand/60 hover:shadow-sm cursor-pointer transition-all duration-200"
+                className="group p-5 rounded-xl border bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark hover:border-brand/60 hover:shadow-sm cursor-pointer transition-all duration-200"
               >
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-bold uppercase tracking-wider text-brand">

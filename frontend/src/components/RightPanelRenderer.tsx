@@ -208,7 +208,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
         {activePanel === 'copilot' && (
           <div className="space-y-4">
             <div
-              className={`p-3 rounded-2xl border ${
+              className={`p-3 rounded-xl border ${
                 isDarkMode
                   ? 'bg-gradient-to-br from-[#24211D] to-[#1C1A18] border-[#38332E]'
                   : 'bg-gradient-to-br from-amber-50 to-orange-50 border-orange-200'
@@ -353,7 +353,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
               const hasLayoutChange = sug.archetype && sug.archetype !== activeSlide?.archetype;
               return (
                 <div
-                  className={`p-3.5 rounded-2xl border space-y-2.5 animate-in fade-in slide-in-from-bottom-2 ${
+                  className={`p-3.5 rounded-xl border space-y-2.5 animate-in fade-in slide-in-from-bottom-2 ${
                     isDarkMode ? 'bg-[#22201D] border-brand/40' : 'bg-orange-50 border-orange-300'
                   }`}
                 >
@@ -436,7 +436,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             <button
               type="button"
               onClick={onOpenTemplateLibrary}
-              className="w-full p-3 rounded-2xl bg-gradient-to-r from-[#FF5C00]/20 via-[#FF5C00]/10 to-transparent border border-brand/40 hover:border-brand text-left transition-all group flex items-center justify-between"
+              className="w-full p-3 rounded-xl bg-gradient-to-r from-[#FF5C00]/20 via-[#FF5C00]/10 to-transparent border border-brand/40 hover:border-brand text-left transition-all group flex items-center justify-between"
             >
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-black text-brand uppercase tracking-wider">
@@ -545,7 +545,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             />
 
             <div
-              className={`p-3 rounded-2xl border ${
+              className={`p-3 rounded-xl border ${
                 isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
@@ -704,7 +704,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             </button>
 
             <div
-              className={`p-3 rounded-2xl border ${
+              className={`p-3 rounded-xl border ${
                 isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
@@ -815,7 +815,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
         {activePanel === 'theme' && (
           <div className="space-y-4">
             <div
-              className={`p-3 rounded-2xl border ${
+              className={`p-3 rounded-xl border ${
                 isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
@@ -843,7 +843,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                         setActiveThemeKey(key);
                         showToast(`Theme changed to ${t.name}`);
                       }}
-                      className={`w-full p-3 rounded-2xl border text-left transition-all flex items-center justify-between group ${
+                      className={`w-full p-3 rounded-xl border text-left transition-all flex items-center justify-between group ${
                         isSelected
                           ? 'ring-2 ring-[#FF5C00] border-transparent shadow-lg shadow-orange-500/10'
                           : isDarkMode
@@ -910,7 +910,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
             </button>
 
             <div
-              className={`p-3 rounded-2xl border ${
+              className={`p-3 rounded-xl border ${
                 isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
@@ -1002,7 +1002,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
         {activePanel === 'elements' && (
           <div className="space-y-4">
             <div
-              className={`p-3 rounded-2xl border ${
+              className={`p-3 rounded-xl border ${
                 isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >

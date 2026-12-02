@@ -343,7 +343,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
           </div>
 
           {/* Step Progress Pill Bar */}
-          <div className={`hidden md:flex items-center space-x-1 p-1 rounded-2xl border ${isDarkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-slate-100 border-slate-200'} text-xs font-medium`}>
+          <div className={`hidden md:flex items-center space-x-1 p-1 rounded-xl border ${isDarkMode ? 'bg-slate-900/90 border-slate-800' : 'bg-slate-100 border-slate-200'} text-xs font-medium`}>
             {[
               { id: 'prompt', label: '1. Prompt', icon: Sparkles },
               { id: 'script', label: '2. Script', icon: Edit3 },
@@ -375,7 +375,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
       {/* Main Body Content */}
       <main className="max-w-6xl w-full mx-auto p-6 flex-1 space-y-6">
         {errorMessage && (
-          <div className="p-4 rounded-2xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm flex items-center gap-3">
+          <div className="p-4 rounded-xl bg-red-500/10 border border-red-500/20 text-red-500 text-sm flex items-center gap-3">
             <AlertCircle className="w-5 h-5 flex-shrink-0" />
             <p>{errorMessage}</p>
           </div>
@@ -393,7 +393,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
               </p>
             </div>
 
-            <div className={`p-6 rounded-3xl border ${cardBg} space-y-6 shadow-xl`}>
+            <div className={`p-6 rounded-xl border ${cardBg} space-y-6 shadow-xl`}>
               <div className="space-y-2">
                 <label className="text-xs font-semibold uppercase tracking-wider text-brand">Video Topic or Question</label>
                 <textarea
@@ -401,7 +401,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
                   placeholder="e.g. Why doesn't the Moon crash into Earth? Explain Newton's cannonball and orbital velocity..."
-                  className={`w-full p-4 rounded-2xl border text-sm focus:outline-none focus:ring-2 focus:ring-brand transition resize-none ${inputBg}`}
+                  className={`w-full p-4 rounded-xl border text-sm focus:outline-none focus:ring-2 focus:ring-brand transition resize-none ${inputBg}`}
                 />
               </div>
 
@@ -496,7 +496,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
               <button
                 onClick={() => handlePlanScript()}
                 disabled={isPlanning || !topic.trim()}
-                className="w-full py-3.5 rounded-2xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2 disabled:opacity-50"
+                className="w-full py-3.5 rounded-xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition flex items-center justify-center gap-2 disabled:opacity-50"
               >
                 {isPlanning ? (
                   <>
@@ -528,7 +528,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
               </div>
               <button
                 onClick={() => setCurrentStep('storyboard')}
-                className="px-5 py-2.5 rounded-2xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-sm shadow-md shadow-orange-500/25 transition flex items-center gap-2"
+                className="px-5 py-2.5 rounded-xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-sm shadow-md shadow-orange-500/25 transition flex items-center gap-2"
               >
                 Confirm Script & Build Storyboard
                 <ArrowRight className="w-4 h-4" />
@@ -539,7 +539,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
               {scenes.map((scene, idx) => (
                 <div
                   key={scene.id}
-                  className={`p-4 rounded-2xl border ${cardBg} flex flex-col md:flex-row gap-4 items-start justify-between transition`}
+                  className={`p-4 rounded-xl border ${cardBg} flex flex-col md:flex-row gap-4 items-start justify-between transition`}
                 >
                   <div className="flex items-start gap-3 w-full md:w-1/3">
                     <span className="w-7 h-7 rounded-xl bg-orange-500/10 text-brand border border-orange-500/20 flex items-center justify-center font-mono font-bold text-xs flex-shrink-0">
@@ -621,7 +621,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                 <button
                   onClick={handleStartGeneration}
                   disabled={approvedCount === 0 || isGenerating}
-                  className="px-6 py-2.5 rounded-2xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition flex items-center gap-2 disabled:opacity-50"
+                  className="px-6 py-2.5 rounded-xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-sm shadow-lg shadow-orange-500/25 transition flex items-center gap-2 disabled:opacity-50"
                 >
                   <Sparkles className="w-4 h-4" />
                   Generate Videos All Together
@@ -639,7 +639,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                 return (
                   <div
                     key={scene.id}
-                    className={`rounded-2xl border transition-all flex flex-col justify-between overflow-hidden ${
+                    className={`rounded-xl border transition-all flex flex-col justify-between overflow-hidden ${
                       isApproved
                         ? isDarkMode
                           ? 'bg-slate-900 border-slate-800'
@@ -867,7 +867,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
         {currentStep === 'output' && (
           <div className="max-w-4xl mx-auto space-y-8 py-4">
             {isGenerating ? (
-              <div className={`p-10 rounded-3xl border ${cardBg} text-center space-y-6 shadow-xl`}>
+              <div className={`p-10 rounded-xl border ${cardBg} text-center space-y-6 shadow-xl`}>
                 <div className="w-16 h-16 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mx-auto text-brand">
                   <Loader2 className="w-8 h-8 animate-spin" />
                 </div>
@@ -899,7 +899,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                   <div className="flex items-center gap-3">
                     <button
                       onClick={() => setCurrentStep('storyboard')}
-                      className={`px-4 py-2 rounded-2xl border text-sm font-semibold transition ${
+                      className={`px-4 py-2 rounded-xl border text-sm font-semibold transition ${
                         isDarkMode ? 'border-slate-800 hover:bg-slate-900 text-slate-200' : 'border-slate-200 hover:bg-slate-100 text-slate-700'
                       }`}
                     >
@@ -909,7 +909,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                       <a
                         href={jobStatus.video_url}
                         download
-                        className="px-5 py-2 rounded-2xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-sm shadow-md shadow-orange-500/25 transition flex items-center gap-2"
+                        className="px-5 py-2 rounded-xl bg-brand hover:bg-brand-hover active:scale-95 text-white font-bold text-sm shadow-md shadow-orange-500/25 transition flex items-center gap-2"
                       >
                         <Download className="w-4 h-4" /> Download MP4
                       </a>
@@ -918,7 +918,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                 </div>
 
                 {/* Master Video Player */}
-                <div className="bg-black rounded-3xl overflow-hidden shadow-2xl border border-slate-800 aspect-video flex items-center justify-center">
+                <div className="bg-black rounded-xl overflow-hidden shadow-2xl border border-slate-800 aspect-video flex items-center justify-center">
                   {jobStatus?.video_url ? (
                     <video
                       src={jobStatus.video_url}
@@ -935,23 +935,23 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
 
                 {/* Video Info Cards */}
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-xs font-mono">
-                  <div className={`p-4 rounded-2xl border ${cardBg}`}>
+                  <div className={`p-4 rounded-xl border ${cardBg}`}>
                     <span className={mutedText}>Duration</span>
                     <p className="text-base font-bold text-slate-900 dark:text-white mt-1">
                       {jobStatus?.duration ? `${jobStatus.duration.toFixed(1)}s` : `${duration}s`}
                     </p>
                   </div>
-                  <div className={`p-4 rounded-2xl border ${cardBg}`}>
+                  <div className={`p-4 rounded-xl border ${cardBg}`}>
                     <span className={mutedText}>Total Shots</span>
                     <p className="text-base font-bold text-brand mt-1">
                       {jobStatus?.shots_count ?? approvedCount} Unique Cuts
                     </p>
                   </div>
-                  <div className={`p-4 rounded-2xl border ${cardBg}`}>
+                  <div className={`p-4 rounded-xl border ${cardBg}`}>
                     <span className={mutedText}>Resolution</span>
                     <p className="text-base font-bold text-amber-500 mt-1">704x512 @ 25fps</p>
                   </div>
-                  <div className={`p-4 rounded-2xl border ${cardBg}`}>
+                  <div className={`p-4 rounded-xl border ${cardBg}`}>
                     <span className={mutedText}>Looping</span>
                     <p className="text-base font-bold text-emerald-400 mt-1">0% (Zero Loops)</p>
                   </div>
@@ -968,7 +968,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
       {inspectingScene && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-in fade-in">
           <div
-            className={`w-full max-w-2xl rounded-3xl border shadow-2xl overflow-hidden p-6 space-y-5 ${
+            className={`w-full max-w-2xl rounded-xl border shadow-2xl overflow-hidden p-6 space-y-5 ${
               isDarkMode ? 'bg-slate-900 border-slate-800 text-white' : 'bg-white border-slate-200 text-slate-900'
             }`}
           >
@@ -998,7 +998,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
             </div>
 
             {/* Video Inspection Stage */}
-            <div className="relative aspect-video rounded-2xl bg-black overflow-hidden border border-slate-800 flex items-center justify-center shadow-inner">
+            <div className="relative aspect-video rounded-xl bg-black overflow-hidden border border-slate-800 flex items-center justify-center shadow-inner">
               {isRenderingSingleId === inspectingScene.id ? (
                 <div className="text-center p-6 space-y-3">
                   <Loader2 className="w-8 h-8 animate-spin text-brand mx-auto" />
@@ -1039,7 +1039,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
             </div>
 
             {/* Narration Transcript */}
-            <div className="p-3.5 rounded-2xl bg-slate-950/70 border border-slate-800/80 space-y-1">
+            <div className="p-3.5 rounded-xl bg-slate-950/70 border border-slate-800/80 space-y-1">
               <span className="text-xs font-mono text-brand font-bold uppercase tracking-wider flex items-center gap-1.5">
                 <Volume2 className="w-3.5 h-3.5" /> Spoken Voiceover Narration
               </span>
@@ -1050,7 +1050,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
 
             {/* Re-prompt inline inside modal if desired */}
             {editingPromptSceneId === inspectingScene.id && (
-              <div className="space-y-2 p-3 rounded-2xl bg-orange-500/10 border border-orange-500/25">
+              <div className="space-y-2 p-3 rounded-xl bg-orange-500/10 border border-orange-500/25">
                 <span className="text-xs font-bold text-brand flex items-center gap-1.5">
                   <Wand2 className="w-3.5 h-3.5" /> Re-prompt Visual & Re-render Shot
                 </span>

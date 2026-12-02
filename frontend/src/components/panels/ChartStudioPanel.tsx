@@ -225,7 +225,7 @@ export function ChartStudioPanel({
 
   return (
     <div
-      className={`w-full bg-[#141312] border border-border text-slate-200 rounded-2xl flex flex-col shadow-2xl overflow-hidden ${className}`}
+      className={`w-full bg-[#141312] border border-border text-slate-200 rounded-xl flex flex-col shadow-2xl overflow-hidden ${className}`}
     >
       {/* ── HEADER ── */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-[#23211F] bg-[#181715]">

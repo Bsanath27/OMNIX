@@ -483,13 +483,13 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
           </div>
 
           <div
-            className={`p-6 rounded-3xl border shadow-xl space-y-6 ${
+            className={`p-6 rounded-xl border shadow-xl space-y-6 ${
               isDarkMode ? 'bg-[#181715] border-border' : 'bg-white border-border'
             }`}
           >
             {/* Chapter context badge - only shown when document is attached */}
             {project?.source_filename && (
-              <div className="flex items-center justify-between p-3 rounded-2xl bg-emerald-950/20 border border-emerald-500/30 text-xs">
+              <div className="flex items-center justify-between p-3 rounded-xl bg-emerald-950/20 border border-emerald-500/30 text-xs">
                 <div className="flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                   <span className="font-semibold text-emerald-400">Grounded Document:</span>
@@ -511,7 +511,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 value={promptText}
                 onChange={(e) => setPromptText(e.target.value)}
                 placeholder={project?.outline?.title ? `e.g. In-depth lecture module on ${project.outline.title}...` : "e.g. Foundational principles, key mechanisms, and real-world applications..."}
-                className={`w-full p-4 rounded-2xl border text-sm focus:outline-none transition-all ${
+                className={`w-full p-4 rounded-xl border text-sm focus:outline-none transition-all ${
                   isDarkMode
                     ? 'bg-surface-canvas border-border text-white focus:border-brand'
                     : 'bg-surface-canvas border-border text-black focus:border-brand'
@@ -581,7 +581,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                   setCurrentStep('outline');
                   handleGenerateOutline();
                 }}
-                className="w-full py-4 rounded-2xl bg-brand hover:bg-brand-hover active:scale-98 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all"
+                className="w-full py-4 rounded-xl bg-brand hover:bg-brand-hover active:scale-98 text-white font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-orange-500/20 transition-all"
               >
                 <span>Generate Structured Outline</span>
                 <ChevronRight className="w-4 h-4" />
@@ -598,7 +598,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
         <main className="max-w-4xl w-full mx-auto px-6 py-8 pb-32 space-y-6 flex-1">
           {/* Top Prompt Configuration Bar */}
           <div
-            className={`p-4 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm ${
+            className={`p-4 rounded-xl border flex flex-col sm:flex-row items-center justify-between gap-4 shadow-sm ${
               isDarkMode ? 'bg-[#181715] border-border' : 'bg-white border-border'
             }`}
           >
@@ -658,7 +658,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className={`group relative p-5 rounded-2xl border transition-all ${
+                    className={`group relative p-5 rounded-xl border transition-all ${
                       isDarkMode
                         ? 'bg-[#181715] border-border hover:border-slate-500 shadow-md'
                         : 'bg-white border-border hover:border-slate-400 shadow-sm'
@@ -765,7 +765,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
               {/* Add New Slide Button */}
               <button
                 onClick={handleAddSlide}
-                className="w-full py-3 rounded-2xl border border-dashed border-brand/50 hover:border-brand bg-brand/10 text-brand text-xs font-bold flex items-center justify-center gap-2 transition-colors"
+                className="w-full py-3 rounded-xl border border-dashed border-brand/50 hover:border-brand bg-brand/10 text-brand text-xs font-bold flex items-center justify-center gap-2 transition-colors"
               >
                 <Plus className="w-4 h-4" />
                 <span>Add Another Slide to Outline</span>
@@ -920,7 +920,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 <div
                   key={tpl.id}
                   onClick={() => setSelectedTemplateId(tpl.id)}
-                  className={`group relative p-4 rounded-3xl border text-left cursor-pointer transition-all ${
+                  className={`group relative p-4 rounded-xl border text-left cursor-pointer transition-all ${
                     isSelected
                       ? 'border-brand ring-2 ring-[#FF5C00] shadow-xl shadow-orange-950/20'
                       : isDarkMode
@@ -933,7 +933,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 >
                   {/* Official Rendered Design System Thumbnail or Dynamic Mini-Canvas */}
                   {isMasterPack ? (
-                    <div className="w-full aspect-video rounded-2xl mb-3 border overflow-hidden relative shadow-md bg-black/40 border-black/10 dark:border-white/10 group-hover:scale-[1.02] transition-transform">
+                    <div className="w-full aspect-video rounded-xl mb-3 border overflow-hidden relative shadow-md bg-black/40 border-black/10 dark:border-white/10 group-hover:scale-[1.02] transition-transform">
                       <img
                         src={`/templates/${tpl.id}/static/thumbnail.png`}
                         alt={tpl.name}

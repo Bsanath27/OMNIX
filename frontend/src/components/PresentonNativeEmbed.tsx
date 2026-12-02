@@ -191,7 +191,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
         </header>
 
         <div className="flex-1 flex flex-col items-center justify-center p-8 text-center gap-4 max-w-lg mx-auto">
-          <div className="w-14 h-14 rounded-2xl bg-brand/10 text-brand flex items-center justify-center">
+          <div className="w-14 h-14 rounded-xl bg-brand/10 text-brand flex items-center justify-center">
             <Presentation className="w-7 h-7" />
           </div>
           <h2 className="text-lg font-bold">OMNIX Slide Studio (Presenton) is Offline</h2>

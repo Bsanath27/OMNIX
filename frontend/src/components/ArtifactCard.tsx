@@ -203,7 +203,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-2xl shadow-md overflow-hidden mb-6 transition-all">
+    <div className="bg-white border border-slate-200 rounded-xl shadow-md overflow-hidden mb-6 transition-all">
       {/* Card Header */}
       <div className="p-4 bg-slate-50 border-b border-slate-200 flex items-center justify-between flex-wrap gap-3">
         <div className="flex items-center gap-3">
@@ -374,7 +374,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
             {isSlide && slidesData.length > 0 && (
               <div>
                 {/* 16:9 Presentation Canvas Container */}
-                <div className="relative bg-[#18181B] text-white rounded-2xl p-6 min-h-[380px] flex flex-col justify-between shadow-xl border border-slate-800 transition-all overflow-hidden">
+                <div className="relative bg-[#18181B] text-white rounded-xl p-6 min-h-[380px] flex flex-col justify-between shadow-xl border border-slate-800 transition-all overflow-hidden">
                   {/* Atmospheric Glow */}
                   <div className="absolute top-0 right-0 w-80 h-80 bg-orange-500/10 rounded-full blur-3xl pointer-events-none -mr-20 -mt-20"></div>
                   <div className="absolute bottom-0 left-0 w-80 h-80 bg-sky-500/10 rounded-full blur-3xl pointer-events-none -ml-20 -mb-20"></div>
@@ -535,7 +535,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
 
                 {/* Inline Slide Editor Mode */}
                 {isEditing && (
-                  <div className="mt-4 p-5 rounded-2xl border-2 border-orange-500/30 bg-orange-50/20 dark:bg-slate-900/40 backdrop-blur-sm animate-fade-in">
+                  <div className="mt-4 p-5 rounded-xl border-2 border-orange-500/30 bg-orange-50/20 dark:bg-slate-900/40 backdrop-blur-sm animate-fade-in">
                     <div className="flex justify-between items-center mb-4 pb-2 border-b border-orange-200/40">
                       <div className="flex items-center gap-2">
                         <Edit3 className="w-4 h-4 text-brand" />
@@ -754,7 +754,7 @@ export const ArtifactCard: React.FC<ArtifactCardProps> = ({
 
             {isVideo && (
               <div className="space-y-4">
-                <div className="rounded-2xl overflow-hidden bg-black aspect-video max-w-4xl 2xl:max-w-5xl mx-auto shadow-xl border border-slate-800 flex items-center justify-center">
+                <div className="rounded-xl overflow-hidden bg-black aspect-video max-w-4xl 2xl:max-w-5xl mx-auto shadow-xl border border-slate-800 flex items-center justify-center">
                   {currentArtifact.source_data?.video_url ? (
                     <video
                       src={currentArtifact.source_data.video_url}

@@ -140,7 +140,7 @@ export const ChaptersPage: React.FC = () => {
           </div>
         ) : filteredProjects.length === 0 ? (
           <Card className="p-12 text-center max-w-lg mx-auto space-y-4">
-            <div className="w-12 h-12 rounded-2xl bg-brand/10 text-brand flex items-center justify-center mx-auto">
+            <div className="w-12 h-12 rounded-xl bg-brand/10 text-brand flex items-center justify-center mx-auto">
               <BookOpen className="w-6 h-6" />
             </div>
             <div>
@@ -183,7 +183,7 @@ export const ChaptersPage: React.FC = () => {
                     setSelectedProject(p);
                     navigate(`/c/${p.project_id}`);
                   }}
-                  className={`group relative p-5 rounded-2xl border transition-all cursor-pointer flex flex-col justify-between ${
+                  className={`group relative p-5 rounded-xl border transition-all cursor-pointer flex flex-col justify-between ${
                     isSelected
                       ? 'bg-surface-light dark:bg-surface-dark border-brand shadow-sm ring-1 ring-brand'
                       : 'bg-surface-light dark:bg-surface-dark border-border-light dark:border-border-dark hover:border-brand/60 hover:shadow-sm'

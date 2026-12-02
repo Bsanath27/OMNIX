@@ -618,7 +618,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
           {/* Left Controls Column */}
           <aside className="lg:col-span-5 xl:col-span-4 2xl:col-span-3 space-y-4">
             {/* Generator Card */}
-            <div className="rounded-2xl border border-border dark:border-border bg-white dark:bg-surface p-4 space-y-3">
+            <div className="rounded-xl border border-border dark:border-border bg-white dark:bg-surface p-4 space-y-3">
               {/* Mode Tabs: Image(s) vs Text-to-3D */}
               <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900">
                 <button
@@ -921,7 +921,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             </div>
 
             {/* Viewport Inspection Controls */}
-            <div className="rounded-2xl border border-border dark:border-border bg-white dark:bg-surface p-4 space-y-3">
+            <div className="rounded-xl border border-border dark:border-border bg-white dark:bg-surface p-4 space-y-3">
               <h2 className="text-sm font-bold flex items-center gap-1.5">
                 <SlidersHorizontal className="w-4 h-4 text-brand" />
                 Inspection & Cutaway
@@ -964,7 +964,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
           </aside>
 
           {/* Right Three.js Studio Viewport */}
-          <section className="lg:col-span-7 xl:col-span-8 2xl:col-span-9 rounded-2xl border border-border dark:border-border bg-gradient-to-b from-[#f3efe8] via-[#eae4da] to-[#dcd4c7] dark:from-[#22201d] dark:via-[#191816] dark:to-[#111010] flex flex-col overflow-hidden min-h-[60vh] lg:min-h-[calc(100vh-140px)]">
+          <section className="lg:col-span-7 xl:col-span-8 2xl:col-span-9 rounded-xl border border-border dark:border-border bg-gradient-to-b from-[#f3efe8] via-[#eae4da] to-[#dcd4c7] dark:from-[#22201d] dark:via-[#191816] dark:to-[#111010] flex flex-col overflow-hidden min-h-[60vh] lg:min-h-[calc(100vh-140px)]">
             <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-border dark:border-border bg-white/80 dark:bg-surface/80 text-xs">
               <span className="font-semibold truncate">{activeModelLabel}</span>
               <div className="flex items-center gap-1.5">
@@ -1010,7 +1010,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               <div ref={mountRef} className="w-full h-full min-h-[480px] cursor-grab active:cursor-grabbing" />
               {(previewingImg || generating) && (
                 <div className="absolute inset-0 bg-black/35 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 z-20 text-white">
-                  <div className="bg-[#18181B]/90 border border-brand/50 rounded-2xl px-5 py-4 flex items-center gap-3 shadow-2xl">
+                  <div className="bg-[#18181B]/90 border border-brand/50 rounded-xl px-5 py-4 flex items-center gap-3 shadow-2xl">
                     <Loader2 className="w-5 h-5 text-brand animate-spin shrink-0" />
                     <div className="text-left">
                       <p className="text-xs font-bold">

@@ -184,7 +184,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
 
   return (
     <div
-      className="relative transition-transform duration-150 ease-out select-none shadow-2xl rounded-2xl overflow-hidden border border-slate-700/50"
+      className="relative transition-transform duration-150 ease-out select-none shadow-2xl rounded-xl overflow-hidden border border-slate-700/50"
       style={{
         width: '1280px',
         height: '720px',
@@ -298,7 +298,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
                       className="h-full flex flex-col"
                     >
                       <div
-                        className="h-full rounded-2xl p-6 border shadow-xl flex flex-col justify-between transition-all duration-200 hover:shadow-2xl relative"
+                        className="h-full rounded-xl p-6 border shadow-xl flex flex-col justify-between transition-all duration-200 hover:shadow-2xl relative"
                         style={{
                           backgroundColor: cardBgColor,
                           borderColor: cardBorderColor,
@@ -442,7 +442,7 @@ export const SlideBlockCanvas: React.FC<SlideBlockCanvasProps> = ({
         {/* 3. FALLBACK / STANDALONE BULLETS OR EMPTY CARDS */}
         {/* ================================================================= */}
         {cardCount === 0 && (
-          <div className="flex-1 my-6 flex flex-col items-center justify-center border-2 border-dashed border-slate-700/50 rounded-2xl p-8 bg-slate-900/20 text-center">
+          <div className="flex-1 my-6 flex flex-col items-center justify-center border-2 border-dashed border-slate-700/50 rounded-xl p-8 bg-slate-900/20 text-center">
             <Sparkles className="w-8 h-8 text-emerald-400 mb-3 opacity-60" />
             <h4 className="text-base font-semibold text-slate-200">
               Structured Interactive Block Slide

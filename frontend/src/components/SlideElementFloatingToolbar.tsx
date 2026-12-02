@@ -105,7 +105,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
   return (
     <div
       ref={dropdownRef}
-      className={`absolute z-40 -top-11 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-2xl border shadow-2xl backdrop-blur-md select-none animate-in fade-in zoom-in-95 duration-150 ${
+      className={`absolute z-40 -top-11 left-1/2 -translate-x-1/2 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border shadow-2xl backdrop-blur-md select-none animate-in fade-in zoom-in-95 duration-150 ${
         isDarkMode
           ? 'bg-[#181715]/95 border-[#383531] text-slate-100'
           : 'bg-white/95 border-slate-300 text-slate-800'
@@ -148,7 +148,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
 
         {isLayoutDropdownOpen && (
           <div
-            className={`absolute left-0 top-full mt-2 w-56 max-h-72 overflow-y-auto rounded-2xl border shadow-2xl p-1.5 z-50 space-y-0.5 animate-in fade-in slide-in-from-top-2 ${
+            className={`absolute left-0 top-full mt-2 w-56 max-h-72 overflow-y-auto rounded-xl border shadow-2xl p-1.5 z-50 space-y-0.5 animate-in fade-in slide-in-from-top-2 ${
               isDarkMode ? 'bg-surface border-[#383531]' : 'bg-white border-slate-200'
             }`}
           >
@@ -206,7 +206,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
 
         {isAIPromptOpen && (
           <div
-            className={`absolute left-0 top-full mt-2 w-72 rounded-2xl border shadow-2xl p-2.5 z-50 space-y-2 animate-in fade-in slide-in-from-top-2 ${
+            className={`absolute left-0 top-full mt-2 w-72 rounded-xl border shadow-2xl p-2.5 z-50 space-y-2 animate-in fade-in slide-in-from-top-2 ${
               isDarkMode ? 'bg-surface border-[#383531]' : 'bg-white border-slate-200'
             }`}
           >
