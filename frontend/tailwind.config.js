@@ -9,9 +9,9 @@ export default {
     extend: {
       colors: {
         brand: {
-          DEFAULT: '#D94800',
-          hover: '#BF3E00',
-          active: '#A63600',
+          DEFAULT: '#CC4200',
+          hover: '#B53A00',
+          active: '#9E3300',
           muted: '#FFF1E8',
           glow: '#FF5C00',
         },
