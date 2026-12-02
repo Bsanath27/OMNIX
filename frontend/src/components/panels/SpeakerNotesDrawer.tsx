@@ -115,7 +115,7 @@ export function SpeakerNotesDrawer({
       <div className="flex-1" onClick={onClose} />
 
       {/* Slide Drawer */}
-      <div className="w-full max-w-xl h-full bg-[#141312] border-l border-[#2B2926] text-slate-200 flex flex-col shadow-2xl animate-in slide-in-from-right duration-300">
+      <div className="w-full max-w-xl h-full bg-[#141312] border-l border-border text-slate-200 flex flex-col shadow-2xl animate-in slide-in-from-right duration-300">
         {/* ── HEADER ── */}
         <div className="p-5 border-b border-[#23211F] bg-[#181715] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -137,7 +137,7 @@ export function SpeakerNotesDrawer({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#252422] transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surface-subtle transition-colors"
             title="Close Drawer"
           >
             <X className="w-4 h-4" />
@@ -148,14 +148,14 @@ export function SpeakerNotesDrawer({
         <div className="px-5 py-3 border-b border-[#23211F] bg-[#161513] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
             {/* Delivery time */}
-            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1B19] border border-[#2B2926] text-xs font-mono">
+            <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border text-xs font-mono">
               <Clock className="w-3.5 h-3.5 text-brand" />
               <span className="text-slate-400">Est. Time:</span>
               <span className="font-bold text-white">{formattedDelivery}</span>
             </div>
 
             {/* Word count & pacing */}
-            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#1C1B19] border border-[#2B2926] text-xs font-mono">
+            <div className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-surface border border-border text-xs font-mono">
               <span className="text-slate-400">Words:</span>
               <span className="font-bold text-white">{wordCount}</span>
               <span className="text-slate-500 text-xs">(~130 wpm)</span>
@@ -167,7 +167,7 @@ export function SpeakerNotesDrawer({
             <button
               onClick={handleCopyScript}
               disabled={!currentNotes}
-              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-[#1C1B19] border border-[#2B2926] text-xs text-slate-300 hover:text-white hover:bg-[#242320] disabled:opacity-40 transition-colors"
+              className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface border border-border text-xs text-slate-300 hover:text-white hover:bg-[#242320] disabled:opacity-40 transition-colors"
               title="Copy to Clipboard"
             >
               {copiedScript ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
@@ -221,7 +221,7 @@ export function SpeakerNotesDrawer({
               value={currentNotes}
               onChange={(e) => onUpdateNotes(e.target.value)}
               placeholder="Enter your complete classroom verbal delivery script here, or click 'Generate AI Speech Script' above to synthesize a pedagogical explanation tailored to this slide..."
-              className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-brand rounded-2xl p-4 text-sm text-slate-100 placeholder-slate-600 focus:outline-none leading-relaxed resize-y font-normal"
+              className="w-full bg-surface border border-border focus:border-brand rounded-2xl p-4 text-sm text-slate-100 placeholder-slate-600 focus:outline-none leading-relaxed resize-y font-normal"
             />
 
             {/* Quick Insertion Delivery Cues */}
@@ -246,7 +246,7 @@ export function SpeakerNotesDrawer({
           </div>
 
           {/* 2. Formative Discussion Prompt */}
-          <div className="p-4 rounded-xl bg-[#1C1B19] border border-[#2B2926] space-y-2">
+          <div className="p-4 rounded-xl bg-surface border border-border space-y-2">
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-2">
                 <div className="p-1.5 rounded-lg bg-orange-500/10 text-orange-400">
@@ -264,7 +264,7 @@ export function SpeakerNotesDrawer({
               value={discussionPrompt}
               onChange={(e) => onUpdateDiscussionPrompt && onUpdateDiscussionPrompt(e.target.value)}
               placeholder="e.g. Can someone explain why this reaction does not continue indefinitely?"
-              className="w-full bg-[#141312] border border-[#2B2926] focus:border-brand rounded-lg p-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none resize-none leading-relaxed"
+              className="w-full bg-[#141312] border border-border focus:border-brand rounded-lg p-2.5 text-xs text-slate-200 placeholder-slate-600 focus:outline-none resize-none leading-relaxed"
             />
           </div>
 

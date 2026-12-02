@@ -176,8 +176,8 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
   // Pure Presenton default — never fall back to the legacy SlideStudioView
   if (serviceStatus === 'offline') {
     return (
-      <div className="relative h-full w-full flex flex-col bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] overflow-hidden">
-        <header className="h-12 px-4 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1E1D1B]/80 flex items-center justify-between shrink-0">
+      <div className="relative h-full w-full flex flex-col bg-surface-canvas dark:bg-surface-canvas text-content dark:text-[#F5F2EB] overflow-hidden">
+        <header className="h-12 px-4 border-b border-border dark:border-border bg-white/80 dark:bg-surface/80 flex items-center justify-between shrink-0">
           <button
             onClick={onBack}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:border-brand transition-colors"
@@ -225,7 +225,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
   return (
     <div className="relative h-full w-full flex flex-col bg-slate-950 text-slate-100 overflow-hidden font-sans select-none">
       {/* Top Header Bar */}
-      <header className="h-12 px-4 border-b border-slate-800 bg-[#111318] flex items-center justify-between shrink-0 z-30">
+      <header className="h-12 px-4 border-b border-slate-800 bg-surface-canvas flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}

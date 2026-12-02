@@ -225,7 +225,7 @@ export function ChartStudioPanel({
 
   return (
     <div
-      className={`w-full bg-[#141312] border border-[#2B2926] text-slate-200 rounded-2xl flex flex-col shadow-2xl overflow-hidden ${className}`}
+      className={`w-full bg-[#141312] border border-border text-slate-200 rounded-2xl flex flex-col shadow-2xl overflow-hidden ${className}`}
     >
       {/* ── HEADER ── */}
       <div className="flex items-center justify-between px-5 py-4 border-b border-[#23211F] bg-[#181715]">
@@ -249,7 +249,7 @@ export function ChartStudioPanel({
         {onClose && (
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#252422] transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surface-subtle transition-colors"
             title="Close Panel"
           >
             <X className="w-4 h-4" />
@@ -293,7 +293,7 @@ export function ChartStudioPanel({
                   className={`p-3 rounded-xl border text-left transition-all flex flex-col justify-between ${
                     isSelected
                       ? 'bg-brand/15 border-brand text-white shadow-sm ring-1 ring-[#FF5C00]/40'
-                      : 'bg-[#1C1B19] border-[#2B2926] text-slate-400 hover:text-slate-200 hover:border-slate-600 hover:bg-[#242320]'
+                      : 'bg-surface border-border text-slate-400 hover:text-slate-200 hover:border-slate-600 hover:bg-[#242320]'
                   }`}
                 >
                   <div className="flex items-center justify-between mb-1">
@@ -311,7 +311,7 @@ export function ChartStudioPanel({
         </div>
 
         {/* ── 2. LIVE INTERACTIVE VISUAL PREVIEW ── */}
-        <div className="p-4 rounded-xl bg-[#171614] border border-[#2B2926] space-y-3">
+        <div className="p-4 rounded-xl bg-[#171614] border border-border space-y-3">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase font-bold text-slate-400 tracking-wider flex items-center gap-1.5">
               <Sparkles className="w-3 h-3 text-brand" />
@@ -495,7 +495,7 @@ export function ChartStudioPanel({
               return (
                 <div
                   key={idx}
-                  className="p-3 rounded-xl bg-[#1C1B19] border border-[#2B2926] hover:border-slate-600 transition-all flex flex-col gap-2"
+                  className="p-3 rounded-xl bg-surface border border-border hover:border-slate-600 transition-all flex flex-col gap-2"
                 >
                   <div className="flex items-center gap-2">
                     {/* Color chip */}
@@ -510,7 +510,7 @@ export function ChartStudioPanel({
                       value={pt.label}
                       onChange={(e) => handleUpdateLabel(idx, e.target.value)}
                       placeholder="Variable or condition name..."
-                      className="flex-1 bg-[#141312] border border-[#2B2926] focus:border-brand rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-600 focus:outline-none"
+                      className="flex-1 bg-[#141312] border border-border focus:border-brand rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-600 focus:outline-none"
                     />
 
                     {/* Numerical Value Input */}
@@ -519,7 +519,7 @@ export function ChartStudioPanel({
                         type="number"
                         value={pt.value}
                         onChange={(e) => handleUpdateValue(idx, e.target.value)}
-                        className="w-full bg-[#141312] border border-[#2B2926] focus:border-brand rounded-lg px-2 py-1 text-xs text-white font-mono text-right focus:outline-none"
+                        className="w-full bg-[#141312] border border-border focus:border-brand rounded-lg px-2 py-1 text-xs text-white font-mono text-right focus:outline-none"
                       />
                       <span className="text-slate-500 text-xs font-mono">%</span>
                     </div>
@@ -595,7 +595,7 @@ export function ChartStudioPanel({
                 className={`p-2.5 rounded-xl border text-left transition-all ${
                   activePresetIndex === pIdx
                     ? 'bg-brand/10 border-brand/60 text-white'
-                    : 'bg-[#1C1B19] border-[#2B2926] text-slate-300 hover:text-white hover:border-slate-500 hover:bg-[#23221F]'
+                    : 'bg-surface border-border text-slate-300 hover:text-white hover:border-slate-500 hover:bg-[#23221F]'
                 }`}
               >
                 <div className="text-xs font-semibold truncate">{preset.name}</div>

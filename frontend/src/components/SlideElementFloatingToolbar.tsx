@@ -149,7 +149,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
         {isLayoutDropdownOpen && (
           <div
             className={`absolute left-0 top-full mt-2 w-56 max-h-72 overflow-y-auto rounded-2xl border shadow-2xl p-1.5 z-50 space-y-0.5 animate-in fade-in slide-in-from-top-2 ${
-              isDarkMode ? 'bg-[#1C1B19] border-[#383531]' : 'bg-white border-slate-200'
+              isDarkMode ? 'bg-surface border-[#383531]' : 'bg-white border-slate-200'
             }`}
           >
             <div className="text-xs font-mono uppercase tracking-wider text-slate-400 px-2 py-1">
@@ -207,7 +207,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
         {isAIPromptOpen && (
           <div
             className={`absolute left-0 top-full mt-2 w-72 rounded-2xl border shadow-2xl p-2.5 z-50 space-y-2 animate-in fade-in slide-in-from-top-2 ${
-              isDarkMode ? 'bg-[#1C1B19] border-[#383531]' : 'bg-white border-slate-200'
+              isDarkMode ? 'bg-surface border-[#383531]' : 'bg-white border-slate-200'
             }`}
           >
             <div className="flex items-center justify-between text-xs font-mono uppercase tracking-wider text-slate-400">
@@ -256,7 +256,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
                 placeholder="Custom instruction..."
                 className={`flex-1 px-2 py-1 rounded-lg text-xs border focus:outline-none focus:border-brand ${
                   isDarkMode
-                    ? 'bg-[#151413] border-[#2C2A26] text-white placeholder-slate-500'
+                    ? 'bg-surface-canvas border-[#2C2A26] text-white placeholder-slate-500'
                     : 'bg-white border-slate-200 text-slate-900 placeholder-content-muted'
                 }`}
               />

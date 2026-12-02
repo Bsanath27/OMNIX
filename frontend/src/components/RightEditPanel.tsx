@@ -73,7 +73,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
     <aside
       className={`w-12 h-full flex flex-col items-center justify-between py-3.5 select-none z-30 shrink-0 border-l transition-colors duration-200 ${
         isDarkMode
-          ? 'bg-[#141312] border-[#2B2926] text-slate-300'
+          ? 'bg-[#141312] border-border text-slate-300'
           : 'bg-[#F7F5F0] border-[#E5E0D8] text-slate-600'
       }`}
       aria-label="Presentation Edit Dock"
@@ -112,7 +112,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
                 role="tooltip"
                 className={`pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap rounded-lg px-2.5 py-1 text-xs font-medium shadow-xl opacity-0 group-hover:opacity-100 transition-opacity duration-150 border ${
                   isDarkMode
-                    ? 'bg-[#1C1B19] text-slate-100 border-[#383531]'
+                    ? 'bg-surface text-slate-100 border-[#383531]'
                     : 'bg-white text-slate-800 border-slate-200'
                 }`}
               >
@@ -143,7 +143,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
             onClick={() => setZoomLevel((prev) => Math.min(150, prev + 10))}
             className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors text-xs font-mono ${
               isDarkMode
-                ? 'bg-[#1C1B19] border border-[#2B2926] text-slate-300 hover:text-white hover:border-[#444]'
+                ? 'bg-surface border border-border text-slate-300 hover:text-white hover:border-[#444]'
                 : 'bg-white border border-slate-200 text-slate-700 hover:text-black hover:border-slate-400'
             }`}
             aria-label="Zoom In"
@@ -152,7 +152,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
           </button>
           <div
             role="tooltip"
-            className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium bg-[#1C1B19] text-slate-100 border border-[#383531] shadow-xl opacity-0 group-hover:opacity-100 transition-opacity"
+            className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium bg-surface text-slate-100 border border-[#383531] shadow-xl opacity-0 group-hover:opacity-100 transition-opacity"
           >
             Zoom In (+)
           </div>
@@ -170,7 +170,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
           </button>
           <div
             role="tooltip"
-            className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium bg-[#1C1B19] text-slate-100 border border-[#383531] shadow-xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1"
+            className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium bg-surface text-slate-100 border border-[#383531] shadow-xl opacity-0 group-hover:opacity-100 transition-opacity flex items-center gap-1"
           >
             <RotateCcw className="w-3 h-3 text-brand" />
             <span>Reset Zoom (100%)</span>
@@ -184,7 +184,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
             onClick={() => setZoomLevel((prev) => Math.max(50, prev - 10))}
             className={`w-8 h-8 rounded-lg flex items-center justify-center transition-colors text-xs font-mono ${
               isDarkMode
-                ? 'bg-[#1C1B19] border border-[#2B2926] text-slate-300 hover:text-white hover:border-[#444]'
+                ? 'bg-surface border border-border text-slate-300 hover:text-white hover:border-[#444]'
                 : 'bg-white border border-slate-200 text-slate-700 hover:text-black hover:border-slate-400'
             }`}
             aria-label="Zoom Out"
@@ -193,7 +193,7 @@ export const RightEditPanel: React.FC<RightEditPanelProps> = ({
           </button>
           <div
             role="tooltip"
-            className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium bg-[#1C1B19] text-slate-100 border border-[#383531] shadow-xl opacity-0 group-hover:opacity-100 transition-opacity"
+            className="pointer-events-none absolute right-12 top-1/2 -translate-y-1/2 z-50 whitespace-nowrap rounded-lg px-2 py-1 text-xs font-medium bg-surface text-slate-100 border border-[#383531] shadow-xl opacity-0 group-hover:opacity-100 transition-opacity"
           >
             Zoom Out (-)
           </div>

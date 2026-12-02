@@ -118,8 +118,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
         <aside
           className={`relative omnix-sidechat-enter w-72 xl:w-80 border-l flex flex-col justify-between h-full overflow-hidden ${
             isDarkMode
-              ? 'bg-[#181715] border-[#2B2926] text-slate-100'
-              : 'bg-white border-[#E8E2D8] text-[#18181B]'
+              ? 'bg-[#181715] border-border text-slate-100'
+              : 'bg-white border-border text-content'
           }`}
         >
           {/* Toast Notification (Presenton pattern) */}
@@ -133,7 +133,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
           {/* Drawer Header */}
           <div
             className={`p-3.5 border-b flex items-center justify-between shrink-0 ${
-              isDarkMode ? 'border-[#2B2926]' : 'border-[#E8E2D8]'
+              isDarkMode ? 'border-border' : 'border-border'
             }`}
           >
             <div className="flex items-center gap-2 min-w-0">
@@ -169,7 +169,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
           <div className="flex-1 overflow-y-auto p-3.5 space-y-4">
             <div
               className={`flex items-center justify-between pb-2 border-b text-xs text-slate-400 ${
-                isDarkMode ? 'border-[#2B2926]' : 'border-[#E8E2D8]'
+                isDarkMode ? 'border-border' : 'border-border'
               }`}
             >
               <span>Context Synced</span>
@@ -195,8 +195,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                         }}
                         className={`px-2.5 py-2 rounded-xl border text-left flex items-center gap-1.5 transition-colors disabled:opacity-50 ${
                           isDarkMode
-                            ? 'bg-[#23211F] hover:bg-[#2F2C28] border-[#32302C] hover:border-brand text-slate-200'
-                            : 'bg-[#FAF7F2] hover:bg-orange-50/70 border-[#E8E2D8] hover:border-brand text-slate-800'
+                            ? 'bg-[#23211F] hover:bg-[#2F2C28] border-border hover:border-brand text-slate-200'
+                            : 'bg-surface-canvas hover:bg-orange-50/70 border-border hover:border-brand text-slate-800'
                         }`}
                       >
                         <Icon className={`w-3.5 h-3.5 shrink-0 ${act.iconColorClass || 'text-brand'}`} />
@@ -228,8 +228,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                         msg.role === 'user'
                           ? 'bg-brand text-white'
                           : isDarkMode
-                            ? 'bg-[#201F1C] text-slate-200 border border-[#2B2926]'
-                            : 'bg-[#FAF7F2] text-slate-800 border border-[#E8E2D8]'
+                            ? 'bg-surface-subtle text-slate-200 border border-border'
+                            : 'bg-surface-canvas text-slate-800 border border-border'
                       }`}
                     >
                       {msg.content}
@@ -257,7 +257,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
           {/* Custom AI Refinement Prompt (exact SlideEditPanels footer + View Transition morph target) */}
           <div
             className={`p-3.5 border-t space-y-2 shrink-0 ${
-              isDarkMode ? 'border-[#2B2926] bg-[#161513]' : 'border-[#E8E2D8] bg-[#FAF7F2]/60'
+              isDarkMode ? 'border-border bg-[#161513]' : 'border-border bg-surface-canvas/60'
             }`}
           >
             <div
@@ -277,8 +277,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                 placeholder={placeholder}
                 className={`w-full rounded-xl p-2.5 pr-8 text-xs focus:outline-none focus:border-brand resize-none border ${
                   isDarkMode
-                    ? 'bg-[#201F1C] border-[#2B2926] text-slate-100 placeholder-slate-500'
-                    : 'bg-white border-[#E8E2D8] text-[#18181B] placeholder-content-muted'
+                    ? 'bg-surface-subtle border-border text-slate-100 placeholder-slate-500'
+                    : 'bg-white border-border text-content placeholder-content-muted'
                 }`}
               />
               <button
@@ -330,8 +330,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
       <div
         className={`w-12 border-l flex flex-col items-center justify-between py-3.5 shrink-0 ${
           isDarkMode
-            ? 'bg-[#141312] border-[#2B2926]'
-            : 'bg-[#FAF7F2] border-[#E8E2D8]'
+            ? 'bg-[#141312] border-border'
+            : 'bg-surface-canvas border-border'
         }`}
       >
         <div className="flex flex-col items-center gap-2">
@@ -342,8 +342,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
               isOpen
                 ? 'bg-brand/20 border-brand/60 text-brand shadow-sm'
                 : isDarkMode
-                  ? 'bg-[#1C1B19] border-[#2B2926] text-slate-400 hover:text-white hover:border-slate-500'
-                  : 'bg-white border-[#E8E2D8] text-slate-500 hover:text-brand hover:border-brand/50'
+                  ? 'bg-surface border-border text-slate-400 hover:text-white hover:border-slate-500'
+                  : 'bg-white border-border text-slate-500 hover:text-brand hover:border-brand/50'
             }`}
             title={`${activeCapabilityLabel} (AI)`}
           >
@@ -367,8 +367,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                 }}
                 className={`p-2.5 rounded-xl border transition-all ${
                   isDarkMode
-                    ? 'bg-[#1C1B19] border-[#2B2926] text-slate-400 hover:text-white hover:border-slate-500 hover:bg-[#252422]'
-                    : 'bg-white border-[#E8E2D8] text-slate-500 hover:text-brand hover:border-brand/50'
+                    ? 'bg-surface border-border text-slate-400 hover:text-white hover:border-slate-500 hover:bg-surface-subtle'
+                    : 'bg-white border-border text-slate-500 hover:text-brand hover:border-brand/50'
                 }`}
                 title={tool.label}
               >

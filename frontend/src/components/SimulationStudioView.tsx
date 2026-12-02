@@ -139,7 +139,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
   // ── Empty state ────────────────────────────────────────────────────────────
   if (allSims.length === 0) {
     return (
-      <div className="min-h-screen bg-[#FAF7F2] dark:bg-[#151413] flex flex-col items-center justify-center gap-6 p-8 text-[#18181B] dark:text-[#F5F2EB]">
+      <div className="min-h-screen bg-surface-canvas dark:bg-surface-canvas flex flex-col items-center justify-center gap-6 p-8 text-content dark:text-[#F5F2EB]">
         <div className="w-16 h-16 rounded-2xl bg-brand/10 flex items-center justify-center">
           <FlaskConical className="w-8 h-8 text-brand" />
         </div>
@@ -174,10 +174,10 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
   // ── Main Studio ───────────────────────────────────────────────────────────
   return (
     <div
-      className={`h-screen flex flex-col bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] transition-colors overflow-hidden ${isDarkMode ? 'dark' : ''}`}
+      className={`h-screen flex flex-col bg-surface-canvas dark:bg-surface-canvas text-content dark:text-[#F5F2EB] transition-colors overflow-hidden ${isDarkMode ? 'dark' : ''}`}
     >
       {/* ── Header ── */}
-      <header className="shrink-0 flex items-center justify-between gap-3 px-4 md:px-6 py-3 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1C1A18]/80 backdrop-blur-sm">
+      <header className="shrink-0 flex items-center justify-between gap-3 px-4 md:px-6 py-3 border-b border-border dark:border-border bg-white/80 dark:bg-surface/80 backdrop-blur-sm">
         <div className="flex items-center gap-3 min-w-0">
           {onBack && (
             <button
@@ -229,8 +229,8 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
       {/* ── Body: sidebar + viewport ── */}
       <div className="flex flex-1 overflow-hidden">
         {/* Left sidebar */}
-        <aside className="w-56 md:w-64 xl:w-72 2xl:w-80 shrink-0 border-r border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1C1A18] flex flex-col overflow-hidden">
-          <div className="px-3 py-2 border-b border-[#E8E2D8] dark:border-[#32302C]">
+        <aside className="w-56 md:w-64 xl:w-72 2xl:w-80 shrink-0 border-r border-border dark:border-border bg-white dark:bg-surface flex flex-col overflow-hidden">
+          <div className="px-3 py-2 border-b border-border dark:border-border">
             <p className="text-xs font-semibold text-slate-400 uppercase tracking-wide">
               {allSims.length} Simulation{allSims.length !== 1 ? 's' : ''}
             </p>
@@ -284,7 +284,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
 
           {/* Add from Library CTA */}
           {onOpenLibrary && (
-            <div className="p-3 border-t border-[#E8E2D8] dark:border-[#32302C]">
+            <div className="p-3 border-t border-border dark:border-border">
               <button
                 onClick={onOpenLibrary}
                 className="w-full flex items-center justify-center gap-1.5 py-2 rounded-lg border border-dashed border-slate-300 dark:border-slate-600 text-xs font-medium text-slate-500 hover:border-brand hover:text-brand transition-colors"
@@ -297,13 +297,13 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
         </aside>
 
         {/* Main iframe viewport */}
-        <main className="flex-1 flex flex-col overflow-hidden bg-[#F4F1EC] dark:bg-[#111010]">
+        <main className="flex-1 flex flex-col overflow-hidden bg-surface-subtle dark:bg-surface-canvas">
           {activeSim ? (
             <>
               {/* Rounded lab stage container avoids edge/chrome clash with external sims like PhET */}
-              <div className="relative flex-1 m-2 sm:m-3 rounded-xl overflow-hidden border border-[#E8E2D8] dark:border-[#32302C] shadow-sm bg-[#0B0F19]">
+              <div className="relative flex-1 m-2 sm:m-3 rounded-xl overflow-hidden border border-border dark:border-border shadow-sm bg-[#0B0F19]">
                 {iframeState === 'loading' && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#F4F1EC] dark:bg-[#111010] z-10">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface-subtle dark:bg-surface-canvas z-10">
                     <Loader2 className="w-8 h-8 text-brand animate-spin" />
                     <p className="text-sm text-slate-500">
                       Loading {activeSim.source === 'phet' ? 'PhET Interactive Simulation' : 'simulation'}…
@@ -311,7 +311,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
                   </div>
                 )}
                 {iframeState === 'error' && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[#F4F1EC] dark:bg-[#111010] z-10">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-surface-subtle dark:bg-surface-canvas z-10">
                     <AlertCircle className="w-8 h-8 text-red-400" />
                     <p className="text-sm text-slate-500">Failed to load simulation.</p>
                     <a
@@ -338,7 +338,7 @@ export const SimulationStudioView: React.FC<SimulationStudioViewProps> = ({
               </div>
 
               {/* Compact bottom metadata strip (minimal height so it doesn't compete with PhET's bottom bar) */}
-              <footer className="shrink-0 flex flex-wrap items-center gap-2 px-4 py-1.5 border-t border-[#E8E2D8] dark:border-[#32302C] bg-white/90 dark:bg-[#1C1A18]/90 text-xs">
+              <footer className="shrink-0 flex flex-wrap items-center gap-2 px-4 py-1.5 border-t border-border dark:border-border bg-white/90 dark:bg-surface/90 text-xs">
                 <span
                   className={`px-2 py-0.5 rounded-full font-medium text-xs ${subjectColor(activeSim.subject as string)}`}
                 >

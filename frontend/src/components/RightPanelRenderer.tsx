@@ -150,7 +150,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
     <aside
       className={`w-80 sm:w-96 h-full flex flex-col justify-between shrink-0 select-none z-20 border-l animate-in slide-in-from-right duration-200 transition-colors shadow-2xl relative ${
         isDarkMode
-          ? 'bg-[#181715] border-[#2B2926] text-slate-100'
+          ? 'bg-[#181715] border-border text-slate-100'
           : 'bg-[#FCFAF7] border-[#E8E3DA] text-slate-800'
       }`}
       aria-label={`${panelMeta.title} Panel`}
@@ -166,7 +166,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
       {/* ── Top Header ── */}
       <div
         className={`p-3.5 border-b shrink-0 flex items-center justify-between ${
-          isDarkMode ? 'border-[#282624] bg-[#1C1B19]/50' : 'border-[#E8E3DA] bg-white/50'
+          isDarkMode ? 'border-[#282624] bg-surface/50' : 'border-[#E8E3DA] bg-white/50'
         }`}
       >
         <div className="flex items-center gap-2.5 min-w-0">
@@ -277,7 +277,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       disabled={isSuggesting}
                       className={`p-2.5 rounded-xl border text-left transition-all group flex flex-col justify-between ${
                         isDarkMode
-                          ? 'bg-[#201F1C] border-[#2E2C28] hover:border-brand/60 hover:bg-[#262421]'
+                          ? 'bg-surface-subtle border-[#2E2C28] hover:border-brand/60 hover:bg-[#262421]'
                           : 'bg-white border-slate-200 hover:border-brand hover:bg-orange-50/50'
                       }`}
                     >
@@ -493,7 +493,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                           isCurrent
                             ? 'bg-brand/15 border-brand text-brand'
                             : isDarkMode
-                            ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/50 hover:bg-[#252320] text-slate-200'
+                            ? 'bg-surface-subtle border-[#2C2A26] hover:border-brand/50 hover:bg-[#252320] text-slate-200'
                             : 'bg-white border-slate-200 hover:border-slate-300 text-slate-800'
                         }`}
                       >
@@ -546,7 +546,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
 
             <div
               className={`p-3 rounded-2xl border ${
-                isDarkMode ? 'bg-[#201F1C] border-[#2E2C28]' : 'bg-white border-slate-200'
+                isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
@@ -572,7 +572,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   activeSlide?.archetype === 'chart_data'
                     ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/40'
+                    ? 'bg-surface-subtle border-[#2C2A26] hover:border-brand/40'
                     : 'bg-white border-slate-200'
                 }`}
               >
@@ -593,7 +593,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   activeSlide?.archetype === 'stats_grid'
                     ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/40'
+                    ? 'bg-surface-subtle border-[#2C2A26] hover:border-brand/40'
                     : 'bg-white border-slate-200'
                 }`}
               >
@@ -675,7 +675,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                       }}
                       className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all text-center group ${
                         isDarkMode
-                          ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/50 hover:bg-[#252320]'
+                          ? 'bg-surface-subtle border-[#2C2A26] hover:border-brand/50 hover:bg-[#252320]'
                           : 'bg-white border-slate-200 hover:border-slate-300'
                       }`}
                     >
@@ -705,7 +705,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
 
             <div
               className={`p-3 rounded-2xl border ${
-                isDarkMode ? 'bg-[#201F1C] border-[#2E2C28]' : 'bg-white border-slate-200'
+                isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
@@ -731,7 +731,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   activeSlide?.archetype === 'hero_visual_split'
                     ? 'bg-brand/15 border-brand text-brand'
                     : isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/40'
+                    ? 'bg-surface-subtle border-[#2C2A26] hover:border-brand/40'
                     : 'bg-white border-slate-200'
                 }`}
               >
@@ -798,7 +798,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                         loading="lazy"
                       />
                     </div>
-                    <div className="p-1.5 bg-[#1C1B19]">
+                    <div className="p-1.5 bg-surface">
                       <div className="text-xs font-bold text-white truncate">{preset.name}</div>
                       <div className="text-xs text-brand font-mono">{preset.category}</div>
                     </div>
@@ -816,7 +816,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
           <div className="space-y-4">
             <div
               className={`p-3 rounded-2xl border ${
-                isDarkMode ? 'bg-[#201F1C] border-[#2E2C28]' : 'bg-white border-slate-200'
+                isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
@@ -847,7 +847,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                         isSelected
                           ? 'ring-2 ring-[#FF5C00] border-transparent shadow-lg shadow-orange-500/10'
                           : isDarkMode
-                          ? 'bg-[#201F1C] border-[#2C2A26] hover:border-slate-500'
+                          ? 'bg-surface-subtle border-[#2C2A26] hover:border-slate-500'
                           : 'bg-white border-slate-200 hover:border-slate-300'
                       }`}
                       style={{
@@ -911,7 +911,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
 
             <div
               className={`p-3 rounded-2xl border ${
-                isDarkMode ? 'bg-[#201F1C] border-[#2E2C28]' : 'bg-white border-slate-200'
+                isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
@@ -1003,7 +1003,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
           <div className="space-y-4">
             <div
               className={`p-3 rounded-2xl border ${
-                isDarkMode ? 'bg-[#201F1C] border-[#2E2C28]' : 'bg-white border-slate-200'
+                isDarkMode ? 'bg-surface-subtle border-[#2E2C28]' : 'bg-white border-slate-200'
               }`}
             >
               <div className="flex items-center gap-2 mb-1">
@@ -1034,7 +1034,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 }}
                 className={`w-full text-left p-3 rounded-xl border transition-all group flex items-start gap-3 ${
                   isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-brand/60 hover:bg-[#252320]'
+                    ? 'bg-surface-subtle border-[#2C2A26] hover:border-brand/60 hover:bg-[#252320]'
                     : 'bg-white border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -1063,7 +1063,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 }}
                 className={`w-full text-left p-3 rounded-xl border transition-all group flex items-start gap-3 ${
                   isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-emerald-500/60 hover:bg-[#252320]'
+                    ? 'bg-surface-subtle border-[#2C2A26] hover:border-emerald-500/60 hover:bg-[#252320]'
                     : 'bg-white border-slate-200 hover:border-slate-300'
                 }`}
               >
@@ -1090,7 +1090,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                 }}
                 className={`w-full text-left p-3 rounded-xl border transition-all group flex items-start gap-3 ${
                   isDarkMode
-                    ? 'bg-[#201F1C] border-[#2C2A26] hover:border-amber-500/60 hover:bg-[#252320]'
+                    ? 'bg-surface-subtle border-[#2C2A26] hover:border-amber-500/60 hover:bg-[#252320]'
                     : 'bg-white border-slate-200 hover:border-slate-300'
                 }`}
               >

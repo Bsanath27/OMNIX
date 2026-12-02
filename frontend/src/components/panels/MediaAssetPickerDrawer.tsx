@@ -355,7 +355,7 @@ export function MediaAssetPickerDrawer({
       <div className="flex-1" onClick={onClose} />
 
       {/* Drawer Container */}
-      <div className="w-full max-w-xl h-full bg-[#141312] border-l border-[#2B2926] text-slate-200 flex flex-col shadow-2xl animate-in slide-in-from-right duration-300">
+      <div className="w-full max-w-xl h-full bg-[#141312] border-l border-border text-slate-200 flex flex-col shadow-2xl animate-in slide-in-from-right duration-300">
         {/* ── HEADER ── */}
         <div className="p-5 border-b border-[#23211F] bg-[#181715] flex items-center justify-between shrink-0">
           <div className="flex items-center gap-3">
@@ -372,7 +372,7 @@ export function MediaAssetPickerDrawer({
 
           <button
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-[#252422] transition-colors"
+            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surface-subtle transition-colors"
             title="Close Drawer"
           >
             <X className="w-4 h-4" />
@@ -386,7 +386,7 @@ export function MediaAssetPickerDrawer({
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               activeTab === 'photos'
                 ? 'bg-brand text-white shadow-md shadow-[#FF5C00]/20'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-[#201F1C]'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-surface-subtle'
             }`}
           >
             <ImageIcon className="w-3.5 h-3.5" />
@@ -401,7 +401,7 @@ export function MediaAssetPickerDrawer({
             className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold transition-all ${
               activeTab === 'icons'
                 ? 'bg-brand text-white shadow-md shadow-[#FF5C00]/20'
-                : 'text-slate-400 hover:text-slate-200 hover:bg-[#201F1C]'
+                : 'text-slate-400 hover:text-slate-200 hover:bg-surface-subtle'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
@@ -427,7 +427,7 @@ export function MediaAssetPickerDrawer({
                   value={photoSearchQuery}
                   onChange={(e) => setPhotoSearchQuery(e.target.value)}
                   placeholder="Search educational photos (e.g., cell, photosynthesis, mechanics)..."
-                  className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-brand rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
+                  className="w-full bg-surface border border-border focus:border-brand rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
                 />
                 {photoSearchQuery && (
                   <button
@@ -448,7 +448,7 @@ export function MediaAssetPickerDrawer({
                     className={`px-3 py-1 rounded-lg text-xs font-semibold whitespace-nowrap transition-all ${
                       photoCategory === cat
                         ? 'bg-brand/20 text-brand border border-brand/50'
-                        : 'bg-[#1C1B19] text-slate-400 border border-[#2B2926] hover:text-slate-200 hover:bg-[#252421]'
+                        : 'bg-surface text-slate-400 border border-border hover:text-slate-200 hover:bg-[#252421]'
                     }`}
                   >
                     {cat}
@@ -466,7 +466,7 @@ export function MediaAssetPickerDrawer({
                 </div>
 
                 {filteredPhotos.length === 0 ? (
-                  <div className="p-8 text-center rounded-2xl bg-[#1C1B19] border border-[#2B2926] text-slate-400">
+                  <div className="p-8 text-center rounded-2xl bg-surface border border-border text-slate-400">
                     <p className="text-xs mb-2">No matching photos found for "{photoSearchQuery}".</p>
                     <button
                       onClick={() => {
@@ -492,7 +492,7 @@ export function MediaAssetPickerDrawer({
                           className={`group relative rounded-xl overflow-hidden border cursor-pointer transition-all aspect-[4/3] bg-black/40 ${
                             isCurrent
                               ? 'border-brand ring-2 ring-[#FF5C00]/50 shadow-lg'
-                              : 'border-[#2B2926] hover:border-brand/70 hover:scale-[1.02]'
+                              : 'border-border hover:border-brand/70 hover:scale-[1.02]'
                           }`}
                         >
                           <img
@@ -536,13 +536,13 @@ export function MediaAssetPickerDrawer({
                   Custom Visual Link or AI Generation
                 </span>
 
-                <div className="space-y-2 p-3.5 rounded-xl bg-[#1C1B19] border border-[#2B2926]">
+                <div className="space-y-2 p-3.5 rounded-xl bg-surface border border-border">
                   <input
                     type="text"
                     value={customUrlInput}
                     onChange={(e) => setCustomUrlInput(e.target.value)}
                     placeholder="Paste direct HTTPS image URL..."
-                    className="w-full bg-[#141312] border border-[#2B2926] focus:border-brand rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none"
+                    className="w-full bg-[#141312] border border-border focus:border-brand rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none"
                   />
                   <div className="flex items-center gap-2">
                     <input
@@ -550,7 +550,7 @@ export function MediaAssetPickerDrawer({
                       value={customQueryInput}
                       onChange={(e) => setCustomQueryInput(e.target.value)}
                       placeholder="Prompt keyword (e.g. quantum entanglement diagram)..."
-                      className="flex-1 bg-[#141312] border border-[#2B2926] focus:border-brand rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none"
+                      className="flex-1 bg-[#141312] border border-border focus:border-brand rounded-lg px-3 py-1.5 text-xs text-white placeholder-slate-600 focus:outline-none"
                     />
                     <button
                       onClick={handleGeneratePollinations}
@@ -586,7 +586,7 @@ export function MediaAssetPickerDrawer({
                   value={iconSearchQuery}
                   onChange={(e) => setIconSearchQuery(e.target.value)}
                   placeholder="Search vector icons (e.g., atom, dna, arrow, book)..."
-                  className="w-full bg-[#1C1B19] border border-[#2B2926] focus:border-brand rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
+                  className="w-full bg-surface border border-border focus:border-brand rounded-xl pl-10 pr-4 py-2.5 text-xs text-white placeholder-slate-500 focus:outline-none transition-colors"
                 />
                 {iconSearchQuery && (
                   <button
@@ -607,7 +607,7 @@ export function MediaAssetPickerDrawer({
                     className={`px-3 py-1 rounded-lg text-xs font-semibold transition-all ${
                       iconCategory === cat
                         ? 'bg-brand/20 text-brand border border-brand/50'
-                        : 'bg-[#1C1B19] text-slate-400 border border-[#2B2926] hover:text-slate-200 hover:bg-[#252421]'
+                        : 'bg-surface text-slate-400 border border-border hover:text-slate-200 hover:bg-[#252421]'
                     }`}
                   >
                     {cat}
@@ -643,7 +643,7 @@ export function MediaAssetPickerDrawer({
                 </div>
 
                 {filteredIcons.length === 0 ? (
-                  <div className="p-8 text-center rounded-2xl bg-[#1C1B19] border border-[#2B2926] text-slate-400">
+                  <div className="p-8 text-center rounded-2xl bg-surface border border-border text-slate-400">
                     <p className="text-xs mb-2">No matching icons found for "{iconSearchQuery}".</p>
                     <button
                       onClick={() => {
@@ -673,7 +673,7 @@ export function MediaAssetPickerDrawer({
                           className={`p-3 rounded-xl border flex flex-col items-center justify-center gap-1.5 transition-all text-center group ${
                             isSelected
                               ? 'bg-brand/20 border-brand text-brand shadow-sm'
-                              : 'bg-[#1C1B19] border-[#2B2926] text-slate-300 hover:text-white hover:border-brand/50 hover:bg-[#252422]'
+                              : 'bg-surface border-border text-slate-300 hover:text-white hover:border-brand/50 hover:bg-surface-subtle'
                           }`}
                           title={`${item.name} (${item.category})`}
                         >

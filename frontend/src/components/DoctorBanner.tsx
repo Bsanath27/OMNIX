@@ -57,7 +57,7 @@ export const DoctorBanner: React.FC = () => {
   };
 
   return (
-    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-[#1C1A18]/90 backdrop-blur-sm px-4 py-3 text-xs space-y-2.5">
+    <div className="rounded-xl border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-surface/90 backdrop-blur-sm px-4 py-3 text-xs space-y-2.5">
       {/* Row 1: System Health + Live A40 GPU & Running Model Pill */}
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex flex-wrap items-center gap-2">

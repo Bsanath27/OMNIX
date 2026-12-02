@@ -203,14 +203,14 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
       />
 
       {/* Panel */}
-      <div className="relative w-full sm:max-w-[94vw] xl:max-w-[1520px] h-[92dvh] sm:h-[88vh] bg-white dark:bg-[#1C1A18] rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-[#E8E2D8] dark:border-[#32302C]">
+      <div className="relative w-full sm:max-w-[94vw] xl:max-w-[1520px] h-[92dvh] sm:h-[88vh] bg-white dark:bg-surface rounded-t-2xl sm:rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-border dark:border-border">
         {/* Header */}
-        <div className="shrink-0 flex items-center gap-3 px-4 md:px-6 py-4 border-b border-[#E8E2D8] dark:border-[#32302C]">
+        <div className="shrink-0 flex items-center gap-3 px-4 md:px-6 py-4 border-b border-border dark:border-border">
           <div className="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center">
             <FlaskConical className="w-5 h-5" />
           </div>
           <div>
-            <h2 className="text-base font-bold text-[#18181B] dark:text-[#F5F2EB]">
+            <h2 className="text-base font-bold text-content dark:text-[#F5F2EB]">
               Simulations Library
             </h2>
             <p className="text-xs text-slate-400">
@@ -227,7 +227,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
         </div>
 
         {/* Filters */}
-        <div className="shrink-0 flex flex-col gap-2 px-4 md:px-6 py-3 border-b border-[#E8E2D8] dark:border-[#32302C] bg-slate-50/60 dark:bg-black/10">
+        <div className="shrink-0 flex flex-col gap-2 px-4 md:px-6 py-3 border-b border-border dark:border-border bg-slate-50/60 dark:bg-black/10">
           {/* Search */}
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none" />
@@ -237,7 +237,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
               placeholder="Search simulations by title or topic…"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#111010] text-sm text-[#18181B] dark:text-[#F5F2EB] placeholder-content-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
+              className="w-full pl-9 pr-4 py-2 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-surface-canvas text-sm text-content dark:text-[#F5F2EB] placeholder-content-muted focus:outline-none focus:ring-2 focus:ring-brand/30 focus:border-brand"
             />
           </div>
 
@@ -269,7 +269,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                 <ChevronDown className={`w-3 h-3 transition-transform ${sourceDropOpen ? 'rotate-180' : ''}`} />
               </button>
               {sourceDropOpen && (
-                <div className="absolute right-0 top-full mt-1 z-10 bg-white dark:bg-[#1C1A18] border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-1 min-w-[140px]">
+                <div className="absolute right-0 top-full mt-1 z-10 bg-white dark:bg-surface border border-slate-200 dark:border-slate-700 rounded-xl shadow-lg py-1 min-w-[140px]">
                   {availableSources.map((src) => (
                     <button
                       key={src}
@@ -323,7 +323,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                           isPreviewActive
                             ? 'border-brand shadow-md'
                             : 'border-slate-200 dark:border-slate-700 hover:border-brand/60'
-                        } bg-white dark:bg-[#111010]`}
+                        } bg-white dark:bg-surface-canvas`}
                         onClick={() => {
                           setPreviewSim(sim);
                           setPreviewLoad('loading');
@@ -335,7 +335,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                         </div>
                         {/* Info */}
                         <div className="p-3 flex flex-col gap-2 flex-1">
-                          <p className="text-xs font-semibold text-[#18181B] dark:text-[#F5F2EB] leading-tight line-clamp-2">
+                          <p className="text-xs font-semibold text-content dark:text-[#F5F2EB] leading-tight line-clamp-2">
                             {sim.title}
                           </p>
                           <div className="flex flex-wrap gap-1">
@@ -393,11 +393,11 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
 
           {/* Inline preview pane (desktop split) */}
           {previewSim && (
-            <div className="w-full md:w-1/2 border-l border-[#E8E2D8] dark:border-[#32302C] flex flex-col bg-[#F4F1EC] dark:bg-[#111010]">
+            <div className="w-full md:w-1/2 border-l border-border dark:border-border flex flex-col bg-surface-subtle dark:bg-surface-canvas">
               {/* Preview header */}
-              <div className="shrink-0 flex items-center gap-2 px-4 py-2.5 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1C1A18]">
+              <div className="shrink-0 flex items-center gap-2 px-4 py-2.5 border-b border-border dark:border-border bg-white dark:bg-surface">
                 <div className="flex-1 min-w-0">
-                  <p className="text-xs font-semibold text-[#18181B] dark:text-[#F5F2EB] truncate">{previewSim.title}</p>
+                  <p className="text-xs font-semibold text-content dark:text-[#F5F2EB] truncate">{previewSim.title}</p>
                   <p className="text-xs text-slate-400 capitalize">{previewSim.source} · {previewSim.license}</p>
                 </div>
                 <a
@@ -419,9 +419,9 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
               </div>
 
               {/* Rounded stage frame for seamless PhET/external embed */}
-              <div className="relative flex-1 m-2 rounded-xl overflow-hidden border border-[#E8E2D8] dark:border-[#32302C] bg-[#0B0F19]">
+              <div className="relative flex-1 m-2 rounded-xl overflow-hidden border border-border dark:border-border bg-[#0B0F19]">
                 {previewLoad === 'loading' && (
-                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 z-10 bg-[#F4F1EC] dark:bg-[#111010]">
+                  <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 z-10 bg-surface-subtle dark:bg-surface-canvas">
                     <Loader2 className="w-6 h-6 animate-spin text-brand" />
                     <p className="text-xs text-slate-400">Loading preview…</p>
                   </div>
@@ -439,7 +439,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
               </div>
 
               {/* Preview footer */}
-              <div className="shrink-0 flex items-center flex-wrap gap-2 px-4 py-2.5 border-t border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1C1A18]">
+              <div className="shrink-0 flex items-center flex-wrap gap-2 px-4 py-2.5 border-t border-border dark:border-border bg-white dark:bg-surface">
                 <span className={`text-xs px-2 py-0.5 rounded-full font-medium ${subjectColor(previewSim.subject as string)}`}>
                   {previewSim.subject}
                 </span>

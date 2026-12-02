@@ -1129,10 +1129,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
   return (
     <div className={`h-screen w-screen flex flex-col overflow-hidden select-none font-sans ${
-      isDarkMode ? 'bg-[#151413] text-[#F5F2EB]' : 'bg-[#FAF7F2] text-[#18181B]'
+      isDarkMode ? 'bg-surface-canvas text-[#F5F2EB]' : 'bg-surface-canvas text-content'
     }`}>
       {/* 1. TOP STUDIO HEADER */}
-      <header className="h-14 px-4 sm:px-6 bg-[#181715] border-b border-[#2B2926] flex items-center justify-between shrink-0 z-20">
+      <header className="h-14 px-4 sm:px-6 bg-[#181715] border-b border-border flex items-center justify-between shrink-0 z-20">
         {/* Left: Navigation & Clean Title */}
         <div className="flex items-center gap-3">
           <button
@@ -1144,7 +1144,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           </button>
           <button
             onClick={() => setIsSidebarOpen(!isSidebarOpen)}
-            className="p-1.5 rounded-lg bg-[#23211F] hover:bg-[#2F2C28] border border-[#32302C] text-slate-400 hover:text-white transition-colors"
+            className="p-1.5 rounded-lg bg-[#23211F] hover:bg-[#2F2C28] border border-border text-slate-400 hover:text-white transition-colors"
             title={isSidebarOpen ? "Collapse Filmstrip (⌘B)" : "Show Filmstrip"}
           >
             {isSidebarOpen ? <PanelLeftClose className="w-3.5 h-3.5" /> : <PanelLeftOpen className="w-3.5 h-3.5 text-brand" />}
@@ -1169,7 +1169,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           <button
             onClick={handleSaveAndRecompile}
             disabled={isSaving}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#23211F] hover:bg-[#2F2C28] border border-[#32302C] text-xs font-semibold text-slate-300 hover:text-white transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#23211F] hover:bg-[#2F2C28] border border-border text-xs font-semibold text-slate-300 hover:text-white transition-colors"
             title="Save and compile changes to presentation"
           >
             {isSaving ? (
@@ -1183,7 +1183,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           </button>
 
           {/* Presenton Theme Selector */}
-          <div className="flex items-center gap-1.5 bg-[#23211F] px-2.5 py-1 rounded-xl border border-[#32302C] text-xs">
+          <div className="flex items-center gap-1.5 bg-[#23211F] px-2.5 py-1 rounded-xl border border-border text-xs">
             <span className="w-2 h-2 rounded-full" style={{ backgroundColor: activeTheme.accentColor }} />
             <span className="text-slate-400 text-xs font-mono">Theme:</span>
             <select
@@ -1192,7 +1192,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               className="bg-transparent text-xs font-bold text-slate-200 focus:outline-none cursor-pointer max-w-[220px]"
             >
               {Object.entries(themes).map(([key, t]) => (
-                <option key={key} value={key} className="bg-[#1C1B19] text-slate-200">
+                <option key={key} value={key} className="bg-surface text-slate-200">
                   {t.name} ({t.fonts.heading} / {t.fonts.body}) {t.mode === 'dark' ? '• Dark' : '• Light'}
                 </option>
               ))}
@@ -1202,7 +1202,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           {/* Presenton-Style Fullscreen Present Mode */}
           <button
             onClick={() => setIsProjectorMode(true)}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#23211F] hover:bg-[#2F2C28] border border-[#32302C] text-xs font-semibold text-slate-200 hover:text-white transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#23211F] hover:bg-[#2F2C28] border border-border text-xs font-semibold text-slate-200 hover:text-white transition-colors"
             title="Present Presentation (Fullscreen)"
           >
             <Play className="w-3.5 h-3.5 text-brand fill-current" />
@@ -1232,10 +1232,10 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             PANE 1: SLIDES FILMSTRIP SIDEBAR (Presenton Parity)
         ======================================================== */}
         {isSidebarOpen ? (
-          <div className="w-44 bg-white/70 dark:bg-[#181715]/90 backdrop-blur-md border-r border-black/5 dark:border-[#2B2926] flex flex-col justify-between shrink-0 p-2 select-none transition-all duration-300">
+          <div className="w-44 bg-white/70 dark:bg-[#181715]/90 backdrop-blur-md border-r border-black/5 dark:border-border flex flex-col justify-between shrink-0 p-2 select-none transition-all duration-300">
           <div className="space-y-1.5 flex-1 flex flex-col overflow-hidden">
             {/* Filmstrip Header */}
-            <div className="flex items-center justify-between pb-1 px-1 border-b border-black/5 dark:border-[#2B2926]">
+            <div className="flex items-center justify-between pb-1 px-1 border-b border-black/5 dark:border-border">
               <span className="text-xs font-bold text-slate-700 dark:text-slate-200">
                 Slides <span className="text-slate-400 font-mono">({editableSlides.length})</span>
               </span>
@@ -1394,7 +1394,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           </div>
 
           {/* Filmstrip Footer: Drag to Order & Scale Slider */}
-          <div className="pt-3 border-t border-[#2B2926] space-y-2">
+          <div className="pt-3 border-t border-border space-y-2">
             <div className="flex items-center justify-between text-xs text-slate-500 font-mono">
               <span className="flex items-center gap-1">
                 <span className="font-bold">::</span> Drag to order
@@ -1413,7 +1413,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
         </div>
         ) : (
           /* Slim Collapsed Filmstrip Tab Bar */
-          <div className="w-9 bg-[#181715] border-r border-[#2B2926] flex flex-col items-center justify-between py-3 shrink-0 select-none z-10">
+          <div className="w-9 bg-[#181715] border-r border-border flex flex-col items-center justify-between py-3 shrink-0 select-none z-10">
             <button
               onClick={() => setIsSidebarOpen(true)}
               className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
@@ -1452,17 +1452,17 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 Grounding Sync: Verified Stable
               </span>
               <span className="text-slate-500 dark:text-slate-400 text-xs">|</span>
-              <span className="px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] text-xs font-mono font-bold text-slate-400">
+              <span className="px-2 py-0.5 rounded-md bg-white/70 dark:bg-surface border border-black/10 dark:border-border text-xs font-mono font-bold text-slate-400">
                 SLIDE {String(currentSlideIndex + 1).padStart(2, '0')} / {String(editableSlides.length).padStart(2, '0')}
               </span>
-              <span className="px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] text-xs font-mono font-bold text-emerald-500 flex items-center gap-1">
+              <span className="px-2 py-0.5 rounded-md bg-white/70 dark:bg-surface border border-black/10 dark:border-border text-xs font-mono font-bold text-emerald-500 flex items-center gap-1">
                 <ShieldCheck className="w-3 h-3" />
                 <span>{activeSlide?.standard || 'Curriculum Standard'}</span>
               </span>
             </div>
 
             <div className="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-xs font-mono">
-              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/70 dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] shadow-xs">
+              <div className="flex items-center gap-1.5 px-2 py-0.5 rounded-md bg-white/70 dark:bg-surface border border-black/10 dark:border-border shadow-xs">
                 <Maximize2 className="w-3 h-3 text-brand" />
                 <span>16:9 Widescreen</span>
               </div>
@@ -1478,7 +1478,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
           {/* Presenton Centered Floating Action Pill */}
           <div className="flex items-center justify-center mb-3 relative z-30">
-            <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 dark:bg-[#1C1B19]/90 backdrop-blur-md border border-black/10 dark:border-white/10 shadow-lg text-xs">
+            <div className="flex items-center gap-1 px-3 py-1 rounded-full bg-white/90 dark:bg-surface/90 backdrop-blur-md border border-black/10 dark:border-white/10 shadow-lg text-xs">
               {/* Left: Layout Switcher Button & Dropdown */}
               <div className="relative">
                 <button
@@ -1512,7 +1512,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 </button>
 
                 {isLayoutMenuOpen && (
-                  <div className="absolute left-0 top-full mt-2 w-64 max-h-96 overflow-y-auto rounded-2xl bg-white dark:bg-[#1C1B19] border border-black/10 dark:border-[#383531] shadow-2xl p-2 z-50 space-y-1">
+                  <div className="absolute left-0 top-full mt-2 w-64 max-h-96 overflow-y-auto rounded-2xl bg-white dark:bg-surface border border-black/10 dark:border-[#383531] shadow-2xl p-2 z-50 space-y-1">
                     <div className="px-2 py-1 text-xs font-mono uppercase tracking-wider text-slate-400 font-bold">
                       Layout Archetypes
                     </div>
@@ -3408,7 +3408,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
           {/* Teacher Speaker Notes Collapsible Drawer Bar (Presenton Uncluttered Stage Parity) */}
           <div className="mt-3 max-w-4xl lg:max-w-5xl w-full mx-auto">
-            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/80 dark:bg-[#1C1B19]/80 backdrop-blur-md border border-black/10 dark:border-[#2B2926] shadow-sm text-xs">
+            <div className="flex items-center justify-between px-3 py-1.5 rounded-xl bg-white/80 dark:bg-surface/80 backdrop-blur-md border border-black/10 dark:border-border shadow-sm text-xs">
               <button
                 onClick={() => setIsNotesOpen(!isNotesOpen)}
                 className="flex items-center gap-2 text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white transition-colors cursor-pointer"
@@ -3427,7 +3427,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setIsSpeakerNotesDrawerOpen(true)}
-                  className="text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg bg-[#252422] hover:bg-[#2e2d2a] border border-[#383531] transition-all cursor-pointer"
+                  className="text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1 px-2.5 py-1 rounded-lg bg-surface-subtle hover:bg-[#2e2d2a] border border-[#383531] transition-all cursor-pointer"
                   title="Open Dedicated Presenter Delivery Guide Drawer"
                 >
                   <Mic className="w-3 h-3 text-brand" />
@@ -3457,13 +3457,13 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
 
             {/* Expandable Notes Drawer */}
             {isNotesOpen && (
-              <div className="mt-2 p-3.5 rounded-2xl bg-white dark:bg-[#1C1B19] border border-black/10 dark:border-[#2B2926] shadow-lg space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
+              <div className="mt-2 p-3.5 rounded-2xl bg-white dark:bg-surface border border-black/10 dark:border-border shadow-lg space-y-2 animate-in fade-in slide-in-from-bottom-2 duration-200">
                 <textarea
                   rows={3}
                   value={activeSlide?.speaker_notes || ''}
                   onChange={(e) => handleUpdateSlideField('speaker_notes', e.target.value)}
                   placeholder="Enter teacher lecture notes or click 'AI Generate Script' above..."
-                  className="w-full text-xs text-slate-800 dark:text-slate-200 bg-black/5 dark:bg-[#151413] p-3 rounded-xl border border-black/10 dark:border-[#2B2926] focus:border-brand focus:outline-none leading-relaxed resize-y"
+                  className="w-full text-xs text-slate-800 dark:text-slate-200 bg-black/5 dark:bg-surface-canvas p-3 rounded-xl border border-black/10 dark:border-border focus:border-brand focus:outline-none leading-relaxed resize-y"
                 />
                 {activeSlide?.discussion_prompt && (
                   <div className="flex items-start gap-2 p-2 rounded-xl bg-orange-500/10 border border-orange-500/20 text-xs text-orange-200">

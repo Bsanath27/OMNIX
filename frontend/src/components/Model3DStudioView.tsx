@@ -563,11 +563,11 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
 
   return (
     <div
-      className={`min-h-screen flex flex-col bg-[#FAF7F2] dark:bg-[#151413] text-[#18181B] dark:text-[#F5F2EB] p-4 md:p-6 transition-colors ${isDarkMode ? 'dark' : ''}`}
+      className={`min-h-screen flex flex-col bg-surface-canvas dark:bg-surface-canvas text-content dark:text-[#F5F2EB] p-4 md:p-6 transition-colors ${isDarkMode ? 'dark' : ''}`}
     >
       <div className="max-w-[1800px] w-full mx-auto space-y-4 flex-1 flex flex-col">
         {/* Header + Live A40 VRAM Bar */}
-        <header className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#E8E2D8] dark:border-[#32302C]">
+        <header className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-border dark:border-border">
           <div className="flex items-center gap-3">
             {onBack && (
               <button
@@ -618,14 +618,14 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
           {/* Left Controls Column */}
           <aside className="lg:col-span-5 xl:col-span-4 2xl:col-span-3 space-y-4">
             {/* Generator Card */}
-            <div className="rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] p-4 space-y-3">
+            <div className="rounded-2xl border border-border dark:border-border bg-white dark:bg-surface p-4 space-y-3">
               {/* Mode Tabs: Image(s) vs Text-to-3D */}
               <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900">
                 <button
                   onClick={() => setInputTab('image')}
                   className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                     inputTab === 'image'
-                      ? 'bg-white dark:bg-[#1E1D1B] text-brand shadow-sm'
+                      ? 'bg-white dark:bg-surface text-brand shadow-sm'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -635,7 +635,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   onClick={() => setInputTab('text')}
                   className={`py-1.5 rounded-lg text-xs font-semibold flex items-center justify-center gap-1.5 transition-colors ${
                     inputTab === 'text'
-                      ? 'bg-white dark:bg-[#1E1D1B] text-brand shadow-sm'
+                      ? 'bg-white dark:bg-surface text-brand shadow-sm'
                       : 'text-slate-500 hover:text-slate-800 dark:hover:text-slate-200'
                   }`}
                 >
@@ -921,7 +921,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             </div>
 
             {/* Viewport Inspection Controls */}
-            <div className="rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-white dark:bg-[#1E1D1B] p-4 space-y-3">
+            <div className="rounded-2xl border border-border dark:border-border bg-white dark:bg-surface p-4 space-y-3">
               <h2 className="text-sm font-bold flex items-center gap-1.5">
                 <SlidersHorizontal className="w-4 h-4 text-brand" />
                 Inspection & Cutaway
@@ -964,8 +964,8 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
           </aside>
 
           {/* Right Three.js Studio Viewport */}
-          <section className="lg:col-span-7 xl:col-span-8 2xl:col-span-9 rounded-2xl border border-[#E8E2D8] dark:border-[#32302C] bg-gradient-to-b from-[#f3efe8] via-[#eae4da] to-[#dcd4c7] dark:from-[#22201d] dark:via-[#191816] dark:to-[#111010] flex flex-col overflow-hidden min-h-[60vh] lg:min-h-[calc(100vh-140px)]">
-            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-[#E8E2D8] dark:border-[#32302C] bg-white/80 dark:bg-[#1E1D1B]/80 text-xs">
+          <section className="lg:col-span-7 xl:col-span-8 2xl:col-span-9 rounded-2xl border border-border dark:border-border bg-gradient-to-b from-[#f3efe8] via-[#eae4da] to-[#dcd4c7] dark:from-[#22201d] dark:via-[#191816] dark:to-[#111010] flex flex-col overflow-hidden min-h-[60vh] lg:min-h-[calc(100vh-140px)]">
+            <div className="flex flex-wrap items-center justify-between gap-2 px-4 py-2.5 border-b border-border dark:border-border bg-white/80 dark:bg-surface/80 text-xs">
               <span className="font-semibold truncate">{activeModelLabel}</span>
               <div className="flex items-center gap-1.5">
                 <button
