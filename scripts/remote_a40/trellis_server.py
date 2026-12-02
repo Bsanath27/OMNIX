@@ -168,18 +168,20 @@ def _ensure_mv_pipeline_loaded() -> Any:
 
 
 def _synthesize_multiviews(hero_img: Any, seed: int = 42, steps: int = 36):
-    """Generate 6 consistent views (3x2 grid) via Zero123++ and return (grid_img, 4_selected_views)."""
+    """Generate 6 consistent views (3x2 grid) from a single input image via Zero123++."""
     from PIL import Image
+    from rembg import remove as rembg_remove  # type: ignore
 
     mv = _ensure_mv_pipeline_loaded()
     if mv is None:
-        return None, [hero_img]
+        return None, []
 
-    # Zero123++ expects square RGB image on clean white/neutral background
-    rgba = hero_img.convert("RGBA")
+    # Strip background cleanly to RGBA using rembg (NOT pipe.preprocess_image which outputs black RGB),
+    # then composite onto pure white with ~12% margin for Zero123++.
+    rgba = rembg_remove(hero_img.convert("RGBA")).convert("RGBA")
     bg = Image.new("RGBA", rgba.size, (255, 255, 255, 255))
     comp = Image.alpha_composite(bg, rgba).convert("RGB")
-    side = max(comp.size)
+    side = int(max(comp.size) * 1.15)
     square = Image.new("RGB", (side, side), (255, 255, 255))
     square.paste(comp, ((side - comp.width) // 2, (side - comp.height) // 2))
     cond = square.resize((512, 512), Image.Resampling.LANCZOS)
@@ -193,9 +195,27 @@ def _synthesize_multiviews(hero_img: Any, seed: int = 42, steps: int = 36):
         for row in range(3)
         for col in range(2)
     ]
-    # Combine crisp 1024px hero front view + 3 well-spaced Zero123++ angles (90°, 210°, 270°)
-    selected = [hero_img, tiles[1], tiles[3], tiles[4]]
-    return grid, selected
+    # Remove #808080 grey background on each tile with rembg and keep only clean cutouts
+    clean_tiles = []
+    for t in (tiles[1], tiles[3], tiles[4]):
+        t_rgba = rembg_remove(t.convert("RGBA")).convert("RGBA")
+        if _valid_cutout_mask(t_rgba):
+            clean_tiles.append(t_rgba)
+    return grid, clean_tiles
+
+
+def _valid_cutout_mask(cutout_img: Any) -> bool:
+    """Reject tiles where rembg failed to strip the background (prevents giant cube meshes)."""
+    import numpy as np
+
+    rgba = cutout_img.convert("RGBA")
+    alpha = np.array(rgba)[:, :, 3]
+    h, w = alpha.shape
+    corners = [alpha[0, 0], alpha[0, w - 1], alpha[h - 1, 0], alpha[h - 1, w - 1]]
+    if any(int(c) > 128 for c in corners):
+        return False
+    fg_ratio = float((alpha > 128).mean())
+    return 0.03 <= fg_ratio <= 0.85
 
 
 @app.get("/health")
@@ -299,10 +319,11 @@ def generate_3d(
             pipe = _ensure_pipeline_loaded()
             if len(images) == 1 and auto_multiview and os.path.isdir(ZERO123_MODEL_DIR):
                 try:
-                    mv_grid, mv_views = _synthesize_multiviews(images[0], seed=seed)
-                    if mv_grid is not None and len(mv_views) > 1:
+                    mv_grid, mv_clean_tiles = _synthesize_multiviews(images[0], seed=seed)
+                    if mv_grid is not None:
                         mv_grid.save(str(multiview_png))
-                        images = mv_views
+                    if mv_clean_tiles:
+                        images.extend(mv_clean_tiles)
                         used_zero123 = True
                 except Exception as mv_exc:
                     print(f"[Zero123++] Multiview synthesis skipped: {mv_exc}")

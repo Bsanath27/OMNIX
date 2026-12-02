@@ -95,7 +95,11 @@ def _ensure_pipes_loaded():
     from diffusers import FluxImg2ImgPipeline, FluxPipeline
 
     txt = FluxPipeline.from_pretrained(MODEL_DIR, torch_dtype=torch.bfloat16)
-    txt.to("cuda")
+    if free_mb < 31000:
+        # Coexist cleanly with Qwen (:9007) on GPU 1 without OOM
+        txt.enable_model_cpu_offload()
+    else:
+        txt.to("cuda")
     # Share exact same weights in VRAM between txt2img and img2img (zero extra VRAM!)
     i2i = FluxImg2ImgPipeline.from_pipe(txt)
     _txt_pipe = txt
@@ -145,7 +149,7 @@ def txt2img(
         _is_generating = True
         try:
             txt_pipe, _ = _ensure_pipes_loaded()
-            gen = torch.Generator(device="cuda").manual_seed(int(seed))
+            gen = torch.Generator(device="cpu").manual_seed(int(seed))
             out = txt_pipe(
                 prompt=prompt,
                 width=w,
@@ -212,7 +216,7 @@ def img2img(
         _is_generating = True
         try:
             _, i2i_pipe = _ensure_pipes_loaded()
-            gen = torch.Generator(device="cuda").manual_seed(int(seed))
+            gen = torch.Generator(device="cpu").manual_seed(int(seed))
             out = i2i_pipe(
                 prompt=prompt,
                 image=canvas,
