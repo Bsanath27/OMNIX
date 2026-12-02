@@ -10,12 +10,14 @@ import ssl
 import subprocess
 import tempfile
 import threading
+import time
 import urllib.parse
 import urllib.request
 from io import BytesIO
 from pathlib import Path
 from typing import Any, Dict, Optional
 import certifi
+import httpx
 from PIL import Image, ImageDraw
 
 from backend.core.config import settings
@@ -154,10 +156,54 @@ def fetch_from_ddg(query: str) -> Optional[bytes]:
     return None
 
 
+def fetch_from_a40_flux(prompt: str, width: int = 1024, height: int = 768) -> Optional[bytes]:
+    """Try remote A40 FLUX.1-schnell (:9005) first when VRAM is available."""
+    policy = (settings.GPU_OFFLOAD_POLICY or "auto").strip().lower()
+    flux_url = (settings.GPU_FLUX_ENDPOINT_URL or "").rstrip("/")
+    if policy == "cloud_only" or not flux_url:
+        return None
+    min_vram = int(settings.GPU_MIN_VRAM_FLUX_MB)
+    try:
+        with httpx.Client(timeout=2.0) as probe:
+            hr = probe.get(f"{flux_url}/health")
+            if hr.status_code != 200:
+                return None
+            hdata = hr.json()
+            if not hdata.get("model_loaded") and int(hdata.get("gpu_free_mb", 0)) < min_vram:
+                logger.info(
+                    f"[A40 FLUX] Insufficient free VRAM ({hdata.get('gpu_free_mb')} MB < {min_vram} MB); falling back."
+                )
+                return None
+
+        with httpx.Client(timeout=60.0) as client:
+            resp = client.post(
+                f"{flux_url}/txt2img",
+                data={
+                    "prompt": prompt,
+                    "width": str(width),
+                    "height": str(height),
+                    "steps": "4",
+                    "seed": str(int(time.time()) % 100000),
+                },
+            )
+            if resp.status_code == 200 and len(resp.content) > 5000:
+                logger.info(f"[A40 FLUX] Generated slide visual ({len(resp.content)} bytes)")
+                return resp.content
+            logger.warning(f"[A40 FLUX] HTTP {resp.status_code}; falling back.")
+    except Exception as e:
+        logger.debug(f"[A40 FLUX] Unavailable ({e}); falling back.")
+    return None
+
+
 def fetch_from_ai_diffusion(prompt: str, width: int = 1024, height: int = 768) -> Optional[bytes]:
-    """Generate high-quality AI visual via cloud open-source neural diffusion APIs (no local Mac MLX execution)."""
+    """Generate high-quality AI visual via A40 FLUX (:9005) first, with cloud open-source fallbacks."""
     clean_p = prompt.strip()
     ctx = get_ssl_context()
+
+    # Priority 0: Remote A40 FLUX.1-schnell (:9005) when tunnel & VRAM are available
+    a40_raw = fetch_from_a40_flux(clean_p, width=width, height=height)
+    if a40_raw:
+        return a40_raw
 
     # Priority 1: Together AI Cloud API (FLUX.1-schnell / SDXL) if key provided
     together_key = (settings.TOGETHER_API_KEY or os.getenv("TOGETHER_API_KEY", "")).strip()

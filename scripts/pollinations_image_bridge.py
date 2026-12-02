@@ -20,10 +20,14 @@ from typing import Optional, List, Dict, Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+import httpx
 from pydantic import BaseModel
 from PIL import Image
 
 app = FastAPI(title="Zero-Key High-Quality Image Bridge")
+
+FLUX_ENDPOINT_URL = os.getenv("GPU_FLUX_ENDPOINT_URL", "http://127.0.0.1:9005").rstrip("/")
+MIN_FLUX_VRAM_MB = int(os.getenv("GPU_MIN_VRAM_FLUX_MB", "24000"))
 
 app.add_middleware(
     CORSMiddleware,
@@ -125,6 +129,39 @@ def fetch_from_wikimedia(query: str, width: int = 1024) -> Optional[bytes]:
     return None
 
 
+def fetch_from_a40_flux(prompt: str, width: int = 1024, height: int = 768) -> Optional[bytes]:
+    """Try remote A40 FLUX.1-schnell (:9005) first when VRAM is available."""
+    if not FLUX_ENDPOINT_URL:
+        return None
+    try:
+        with httpx.Client(timeout=2.0) as probe:
+            hr = probe.get(f"{FLUX_ENDPOINT_URL}/health")
+            if hr.status_code != 200:
+                return None
+            hdata = hr.json()
+            if not hdata.get("model_loaded") and int(hdata.get("gpu_free_mb", 0)) < MIN_FLUX_VRAM_MB:
+                print(f"  [A40 FLUX] Insufficient free VRAM ({hdata.get('gpu_free_mb')} MB < {MIN_FLUX_VRAM_MB} MB); falling back.")
+                return None
+
+        with httpx.Client(timeout=60.0) as client:
+            resp = client.post(
+                f"{FLUX_ENDPOINT_URL}/txt2img",
+                data={
+                    "prompt": prompt,
+                    "width": str(width),
+                    "height": str(height),
+                    "steps": "4",
+                    "seed": str(int(time.time()) % 100000),
+                },
+            )
+            if resp.status_code == 200 and len(resp.content) > 5000:
+                return resp.content
+            print(f"  [A40 FLUX] HTTP {resp.status_code}; falling back.")
+    except Exception as e:
+        print(f"  [A40 FLUX] Unavailable ({e}); falling back.")
+    return None
+
+
 def fetch_from_pollinations(prompt: str, width: int = 1024, height: int = 768) -> Optional[bytes]:
     """Fallback to Pollinations.ai."""
     encoded_prompt = urllib.parse.quote(prompt[:80])
@@ -191,10 +228,14 @@ async def generate_images(request: ImageGenerationRequest):
             image_bytes = f.read()
     else:
         clean_q = clean_search_query(prompt)
-        print(f"  Searching DDG Images for: '{clean_q} diagram'...")
+        print(f"  Trying A40 FLUX (:9005) first for: '{prompt[:60]}...'")
         t0 = time.time()
-        raw = fetch_from_ddg(f"{clean_q} diagram")
-        
+        raw = fetch_from_a40_flux(prompt, width=width, height=height)
+
+        if not raw:
+            print(f"  A40 FLUX skipped/missed. Searching DDG Images for: '{clean_q} diagram'...")
+            raw = fetch_from_ddg(f"{clean_q} diagram")
+
         if not raw:
             print(f"  DDG missed. Trying Wikimedia Commons: '{clean_q}'...")
             raw = fetch_from_wikimedia(clean_q, width=width)
