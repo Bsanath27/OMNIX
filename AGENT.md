@@ -44,14 +44,11 @@ Whenever you design, refactor, or generate code in OMNIX, you **must adhere to t
    * **Dynamic Provider Adapters:** Provider endpoints, model IDs, rate limits, and headers must be defined in configuration or provider adapters, never hardcoded in endpoint handlers.
    * **Dynamic File Paths:** Always resolve paths relative to `settings.DATA_DIR`, `settings.PROJECTS_DIR`, or `project_id`. Never construct absolute paths with hardcoded usernames or machine folders.
    * **No Dummy/Mock Returns in Production:** Do not stub API endpoints with static fake data unless running under an explicit test suite.
-8. **Radical Component Minimization (Anti-Proliferation):**
-   * **Avoid creating components unless absolutely necessary.** Do not build micro-components, one-off wrapper elements, or tool-specific form components.
-   * **Strict 4-View Architecture:** The frontend UI is restricted to four generic, data-driven views:
-     1. `ChapterDashboard.tsx` — Project creation, project selection, document upload.
-     2. `SchemaFormModal.tsx` — **Single, universal schema-driven form** that dynamically renders inputs for *any* capability tool using the tool's Pydantic JSON schema (`/api/tools/{name}`). Never create `SlideForm.tsx`, `QuizForm.tsx`, `VideoForm.tsx`, etc.
-     3. `ArtifactCard.tsx` — **Single, universal artifact card** that renders status, preview, download buttons, and source grounding badges for any generated output.
-     4. `StoryboardGrid.tsx` — Visual card grid for parallel video scene drafts and clip reordering.
-   * **Inline over Abstraction:** If a visual element can be styled with standard HTML tags and Tailwind CSS classes, keep it inline. Do not wrap standard elements in superfluous single-use component files.
+8. **Radical Component Minimization (Anti-Proliferation) *(Amended by ADR-002 / T-000110)*:**
+   * **Avoid creating one-off components unnecessarily.** Do not build tool-specific form components (`SlideForm.tsx`, `QuizForm.tsx`, `VideoForm.tsx`).
+   * **Permitted Shared UI Primitives (`frontend/src/components/ui/*`):** Reusable primitives are allowed when used in ≥3 places or when enforcing accessibility/state contracts (`Button`, `IconButton`, `Card`, `Chip`, `Input`, `Tabs`, `EmptyState`, `StatusDot`, `MediaThumb`). Prefer `<Button>` / `<IconButton>` over raw `<button>`.
+   * **Permitted Internal Feature Decomposition (`frontend/src/components/<feature>/*`):** Large view files (>600 LOC, such as `SlideStudioView.tsx` and `ChapterDashboard.tsx`) may be split into cohesive internal modules (hooks + presentational regions) under a feature subfolder without adding new top-level navigation views.
+   * **Strict 4-View Architecture:** The frontend UI remains organized around four generic, data-driven views (`ChapterDashboard.tsx`, `SchemaFormModal.tsx`, `ArtifactCard.tsx`, `StoryboardGrid.tsx`) plus dedicated studio editors.
 
 ---
 
