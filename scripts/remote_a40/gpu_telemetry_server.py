@@ -17,6 +17,7 @@ app = FastAPI(title="OMNIX A40 GPU Telemetry", version="1.0.0")
 
 TRELLIS_LOCAL_URL = os.getenv("TRELLIS_LOCAL_URL", "http://127.0.0.1:9006")
 FLUX_LOCAL_URL = os.getenv("FLUX_LOCAL_URL", "http://127.0.0.1:9005")
+QWEN_SLIDES_LOCAL_URL = os.getenv("QWEN_SLIDES_LOCAL_URL", "http://127.0.0.1:9007")
 
 
 def query_nvidia_smi() -> Dict[str, Any]:
@@ -84,16 +85,38 @@ def query_nvidia_smi() -> Dict[str, Any]:
 async def probe_workers() -> Dict[str, Any]:
     """Check health & VRAM loaded state of on-demand OMNIX GPU workers."""
     workers: Dict[str, Any] = {}
-    for key, url in (("trellis_3d", TRELLIS_LOCAL_URL), ("flux_2d", FLUX_LOCAL_URL)):
-        try:
-            async with httpx.AsyncClient(timeout=2.0) as client:
+    async with httpx.AsyncClient(timeout=2.0) as client:
+        for key, url in (("trellis_3d", TRELLIS_LOCAL_URL), ("flux_2d", FLUX_LOCAL_URL)):
+            try:
                 r = await client.get(f"{url}/health")
                 if r.status_code == 200:
                     workers[key] = r.json()
                 else:
                     workers[key] = {"status": "error", "http_status": r.status_code}
+            except Exception:
+                workers[key] = {"status": "offline", "model_loaded": False}
+
+        # Probe OpenAI-compatible vLLM Qwen Slides worker (:9007)
+        try:
+            hr = await client.get(f"{QWEN_SLIDES_LOCAL_URL}/health")
+            if hr.status_code == 200:
+                models: List[str] = []
+                try:
+                    mr = await client.get(f"{QWEN_SLIDES_LOCAL_URL}/v1/models")
+                    if mr.status_code == 200:
+                        models = [m.get("id", "") for m in mr.json().get("data", []) if m.get("id")]
+                except Exception:
+                    pass
+                workers["qwen_slides"] = {
+                    "status": "ok",
+                    "model_loaded": True,
+                    "models": models,
+                    "endpoint": QWEN_SLIDES_LOCAL_URL,
+                }
+            else:
+                workers["qwen_slides"] = {"status": "error", "model_loaded": False, "http_status": hr.status_code}
         except Exception:
-            workers[key] = {"status": "offline", "model_loaded": False}
+            workers["qwen_slides"] = {"status": "offline", "model_loaded": False}
     return workers
 
 

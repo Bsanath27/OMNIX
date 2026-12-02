@@ -255,7 +255,14 @@ async def get_full_gpu_status() -> Dict[str, Any]:
         "policy": settings.GPU_OFFLOAD_POLICY,
         "idle_unload_seconds": settings.GPU_IDLE_UNLOAD_SECONDS,
         "min_vram_thresholds_mb": {
+            "2d_flux": settings.GPU_MIN_VRAM_FLUX_MB,
             "3d_trellis": settings.GPU_MIN_VRAM_TRELLIS_MB,
+        },
+        "endpoints": {
+            "flux_2d": settings.GPU_FLUX_ENDPOINT_URL,
+            "trellis_3d": settings.TRELLIS_ENDPOINT_URL,
+            "qwen_slides": settings.GPU_QWEN_SLIDES_URL,
+            "telemetry": settings.GPU_TELEMETRY_URL,
         },
         "tunnel_online": telemetry["tunnel_online"],
         "error": telemetry.get("error"),
