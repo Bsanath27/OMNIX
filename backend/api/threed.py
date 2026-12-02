@@ -292,7 +292,7 @@ async def generate_3d_model(
     slat_steps: int = Form(25),
     segment_parts: bool = Form(False),
     num_parts: int = Form(4),
-    auto_multiview: bool = Form(True),
+    auto_multiview: bool = Form(False),
 ):
     uploads: List[UploadFile] = []
     if files:
@@ -424,7 +424,7 @@ class BuildFromPreviewRequest(BaseModel):
     slat_steps: int = 25
     segment_parts: bool = False
     num_parts: int = 4
-    auto_multiview: bool = True
+    auto_multiview: bool = False
 
 
 @router.post("/preview-reference")

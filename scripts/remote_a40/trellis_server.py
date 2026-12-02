@@ -276,7 +276,7 @@ def generate_3d(
     slat_cfg: float = Form(3.5),
     segment_parts: bool = Form(False),
     num_parts: int = Form(4),
-    auto_multiview: bool = Form(True),
+    auto_multiview: bool = Form(False),
 ) -> Dict[str, Any]:
     global _is_generating, _last_used_at
     from PIL import Image

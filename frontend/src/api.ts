@@ -963,7 +963,7 @@ export async function generate3DModel(
   form.append('slat_steps', String(opts?.slatSteps ?? 25));
   form.append('segment_parts', String(opts?.segmentParts ?? false));
   form.append('num_parts', String(opts?.numParts ?? 4));
-  form.append('auto_multiview', String(opts?.autoMultiview ?? true));
+  form.append('auto_multiview', String(opts?.autoMultiview ?? false));
 
   const res = await fetch('/api/tools/3d/generate', {
     method: 'POST',
@@ -996,7 +996,7 @@ export async function generateTextTo3D(
       slat_steps: opts?.slatSteps ?? 25,
       segment_parts: opts?.segmentParts ?? false,
       num_parts: opts?.numParts ?? 4,
-      auto_multiview: opts?.autoMultiview ?? true,
+      auto_multiview: opts?.autoMultiview ?? false,
     }),
   });
   if (!res.ok) {
@@ -1146,7 +1146,7 @@ export async function build3DFromPreview(
       slat_steps: opts?.slatSteps ?? 25,
       segment_parts: opts?.segmentParts ?? false,
       num_parts: opts?.numParts ?? 4,
-      auto_multiview: opts?.autoMultiview ?? true,
+      auto_multiview: opts?.autoMultiview ?? false,
     }),
   });
   if (!res.ok) {
