@@ -64,7 +64,7 @@ import { SimulationsLibraryModal } from './SimulationsLibraryModal';
 import { Model3DStudioView } from './Model3DStudioView';
 import { StudioSideChat, StudioChatMessage } from './StudioSideChat';
 import { MediaThumb } from './ui/MediaThumb';
-import { FlaskConical, Box, Scissors, RefreshCw, Eye, Library } from 'lucide-react';
+import { FlaskConical, Box, Scissors, RefreshCw, Eye, Library, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 
 type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations' | 'model3d';
 type CapabilityType = 'all' | 'slides' | 'video' | 'quizzes' | 'diagrams' | 'simulations';
@@ -164,6 +164,26 @@ export const ChapterDashboard: React.FC = () => {
     }
   };
   const [isMobileNavOpen, setIsMobileNavOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    const saved = localStorage.getItem('omnix_sidebar_collapsed');
+    if (saved !== null) return saved === 'true';
+    return window.innerWidth >= 768 && window.innerWidth < 1024;
+  });
+
+  useEffect(() => {
+    if (typeof window === 'undefined') return;
+    localStorage.setItem('omnix_sidebar_collapsed', String(sidebarCollapsed));
+  }, [sidebarCollapsed]);
+
+  useEffect(() => {
+    if (!isMobileNavOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setIsMobileNavOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileNavOpen]);
   const [_selectedSlideArtifact, setSelectedSlideArtifact] = useState<Artifact | null>(null);
 
   // Sync theme with document element
@@ -841,8 +861,8 @@ export const ChapterDashboard: React.FC = () => {
               </button>
             </div>
 
-            {/* Compact 3-column template grid (fits cleanly above the asset gallery fold) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+            {/* Fluid responsive template grid (1/2/3 columns, line-clamp-2 titles) */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
               {/* SLIDES */}
               <button
                 onClick={() => {
@@ -862,8 +882,8 @@ export const ChapterDashboard: React.FC = () => {
                     <span className="text-xs font-bold uppercase tracking-wider text-brand">Slides</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
-                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Classroom Lecture Deck</h4>
-                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">6 slides with speaker notes & textbook citations.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Classroom Lecture Deck</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">6 slides with speaker notes & textbook citations.</p>
                 </div>
               </button>
 
@@ -886,8 +906,8 @@ export const ChapterDashboard: React.FC = () => {
                     <span className="text-xs font-bold uppercase tracking-wider text-blue-500">Video</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
-                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>STEM Animated Explainer</h4>
-                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">2D Manim animations with synchronized voiceover.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">STEM Animated Explainer</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">2D Manim animations with synchronized voiceover.</p>
                 </div>
               </button>
 
@@ -910,8 +930,8 @@ export const ChapterDashboard: React.FC = () => {
                     <span className="text-xs font-bold uppercase tracking-wider text-emerald-500">Quizzes</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
-                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Interactive Quiz & Cards</h4>
-                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">Offline MCQs, true/false, and revision flashcards.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Interactive Quiz & Cards</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Offline MCQs, true/false, and revision flashcards.</p>
                 </div>
               </button>
 
@@ -934,8 +954,8 @@ export const ChapterDashboard: React.FC = () => {
                     <span className="text-xs font-bold uppercase tracking-wider text-purple-500">Diagrams</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
-                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Concept Mind Map</h4>
-                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">Visual flowchart linking key domain concepts.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Concept Mind Map</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Visual flowchart linking key domain concepts.</p>
                 </div>
               </button>
 
@@ -958,8 +978,8 @@ export const ChapterDashboard: React.FC = () => {
                     <span className="text-xs font-bold uppercase tracking-wider text-brand">Simulations</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
-                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>Interactive STEM Lab</h4>
-                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">Adjustable classroom labs for physics & math.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Interactive STEM Lab</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Adjustable classroom labs for physics & math.</p>
                 </div>
               </button>
 
@@ -979,8 +999,8 @@ export const ChapterDashboard: React.FC = () => {
                     <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">3D Models</span>
                     <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-all shrink-0" />
                   </div>
-                  <h4 className={`text-[13px] font-semibold leading-snug truncate ${isDarkMode ? "text-white" : "text-slate-900"}`}>3D Studio (FLUX + TRELLIS)</h4>
-                  <p className="text-xs text-slate-500 leading-snug line-clamp-1 mt-0.5">Preview images & build interactive 3D models.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">3D Studio (FLUX + TRELLIS)</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Preview images & build interactive 3D models.</p>
                 </div>
               </button>
             </div>
@@ -2257,33 +2277,58 @@ export const ChapterDashboard: React.FC = () => {
       className={`relative min-h-screen transition-colors duration-300 flex flex-col md:flex-row font-sans overflow-x-clip ${isDarkMode ? 'dark textured-canvas-dark text-slate-100' : 'textured-canvas-light text-slate-900'
         }`}
     >
-      {/* Global Navigation Sidebar */}
+      {/* Global Navigation Sidebar (Responsive: full w-64 desktop, collapsible w-16 icon rail at md+) */}
       <aside
-        className={`hidden md:flex flex-col w-64 shrink-0 border-r z-20 min-h-screen sticky top-0 h-screen justify-between p-4 transition-colors duration-300 ${isDarkMode ? 'bg-[#0F172A] border-slate-800' : 'bg-white border-slate-200'
-          }`}
+        className={`hidden md:flex flex-col shrink-0 border-r border-border bg-surface z-20 min-h-screen sticky top-0 h-screen justify-between transition-[width,padding] duration-200 ${
+          sidebarCollapsed ? 'w-16 p-2.5 items-center' : 'w-64 p-4'
+        }`}
       >
-        {/* Top: Brand Header */}
-        <div className="space-y-6">
-          <div className="flex items-center gap-3 px-2 py-1">
-            <div className="w-8 h-8 rounded-xl bg-brand text-white flex items-center justify-center font-bold text-base shadow-sm">
-              Ω
-            </div>
-            <div>
-              <div className="flex items-center gap-1.5">
-                <span className="font-bold text-base tracking-tight">OMNIX</span>
-
+        {/* Top: Brand Header + Collapse Toggle */}
+        <div className="space-y-6 w-full">
+          <div className={`flex items-center ${sidebarCollapsed ? 'justify-center' : 'justify-between px-1.5'} py-1`}>
+            <div className="flex items-center gap-3 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-brand text-white flex items-center justify-center font-bold text-base shadow-subtle shrink-0">
+                Ω
               </div>
-              <p className="text-xs text-slate-400 font-medium tracking-tight">IIT Madras · COL</p>
+              {!sidebarCollapsed && (
+                <div className="min-w-0">
+                  <div className="font-bold text-base tracking-tight text-content truncate">OMNIX</div>
+                  <p className="text-xs text-content-muted font-medium tracking-tight truncate">IIT Madras · COL</p>
+                </div>
+              )}
             </div>
+            {!sidebarCollapsed && (
+              <button
+                type="button"
+                onClick={() => setSidebarCollapsed(true)}
+                aria-label="Collapse sidebar"
+                title="Collapse sidebar"
+                className="p-1.5 rounded-lg text-content-muted hover:text-content hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+              >
+                <PanelLeftClose className="w-4 h-4" />
+              </button>
+            )}
           </div>
 
+          {sidebarCollapsed && (
+            <button
+              type="button"
+              onClick={() => setSidebarCollapsed(false)}
+              aria-label="Expand sidebar"
+              title="Expand sidebar"
+              className="w-full flex items-center justify-center p-2 rounded-lg text-content-muted hover:text-content hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
+            >
+              <PanelLeftOpen className="w-4 h-4" />
+            </button>
+          )}
+
           {/* Primary Navigation Menu */}
-          <nav className="space-y-1.5" aria-label="Global Navigation">
+          <nav className="space-y-1" aria-label="Global Navigation">
             {[
               { id: 'home' as NavView, label: 'Home', icon: Home, desc: 'Conversational Studio' },
-              { id: 'studio' as NavView, label: 'Slide Studio', icon: Presentation, desc: 'Presenton 16:9 Stage' },
+              { id: 'studio' as NavView, label: 'Slide Studio', icon: Presentation, desc: 'Interactive 16:9 Stage' },
               { id: 'video' as NavView, label: 'Video Studio', icon: Film, desc: 'Diffusion & Manim Video' },
-              { id: 'model3d' as NavView, label: '3D Studio', icon: Box, desc: 'A40 TRELLIS & Split View' },
+              { id: 'model3d' as NavView, label: '3D Studio', icon: Box, desc: '3D Asset Generation' },
               { id: 'tools' as NavView, label: 'Tools', icon: Wrench, desc: 'Pedagogical Engines' },
               { id: 'library' as NavView, label: 'Library', icon: BookOpen, desc: 'Chapters & Passages' },
               { id: 'settings' as NavView, label: 'Settings', icon: Settings, desc: 'Diagnostics & System' },
@@ -2293,37 +2338,45 @@ export const ChapterDashboard: React.FC = () => {
               return (
                 <button
                   key={item.id}
+                  type="button"
                   onClick={() => setActiveView(item.id)}
-                  className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-xs font-medium transition-all ${isActive
-                    ? 'bg-brand/15 text-brand font-semibold border border-brand/30 shadow-sm'
-                    : isDarkMode
-                      ? 'text-[#9CA3AF] hover:text-white hover:bg-[#252422] border border-transparent'
-                      : 'text-[#716D64] hover:text-[#18181B] hover:bg-slate-100 border border-transparent'
-                    }`}
+                  title={sidebarCollapsed ? item.label : undefined}
+                  aria-label={sidebarCollapsed ? item.label : undefined}
+                  aria-current={isActive ? 'page' : undefined}
+                  className={`w-full flex items-center rounded-lg text-body-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+                    sidebarCollapsed ? 'justify-center p-2.5' : 'gap-3 px-3 py-2'
+                  } ${
+                    isActive
+                      ? 'bg-surface-subtle text-content font-semibold border-l-2 border-l-brand shadow-subtle'
+                      : 'text-content-muted hover:text-content hover:bg-surface-subtle/70 border-l-2 border-l-transparent'
+                  }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? 'text-brand' : 'opacity-70'}`} />
-                  <div className="text-left flex-1">
-                    <div className="font-medium">{item.label}</div>
-                  </div>
-                  {isActive && <div className="w-1.5 h-1.5 rounded-full bg-brand" />}
+                  <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-brand' : 'text-content-subtle'}`} />
+                  {!sidebarCollapsed && (
+                    <span className="text-left flex-1 truncate">{item.label}</span>
+                  )}
                 </button>
               );
             })}
           </nav>
         </div>
 
-        {/* Bottom: Clean White-Labeled Footer (service status lives in Settings > Services) */}
-        <div className="pt-3 border-t border-border">
+        {/* Bottom: Clean White-Labeled Footer */}
+        <div className="pt-3 border-t border-border w-full">
           <button
+            type="button"
             onClick={() => setActiveView('settings')}
-            className="w-full flex items-center justify-between px-2 py-1.5 rounded-lg text-caption text-content-muted hover:text-content hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
-            title="View system services and configuration in Settings"
+            aria-label="View system services and configuration in Settings"
+            title="Services online — open Settings"
+            className={`w-full flex items-center rounded-lg text-caption text-content-muted hover:text-content hover:bg-surface-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand ${
+              sidebarCollapsed ? 'justify-center p-2' : 'justify-between px-2 py-1.5'
+            }`}
           >
             <span className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-500" aria-hidden="true" />
-              <span>Services online</span>
+              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" aria-hidden="true" />
+              {!sidebarCollapsed && <span>Services online</span>}
             </span>
-            <span className="text-content-subtle">Settings</span>
+            {!sidebarCollapsed && <span className="text-content-subtle">Settings</span>}
           </button>
         </div>
       </aside>
