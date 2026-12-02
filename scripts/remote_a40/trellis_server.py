@@ -195,9 +195,10 @@ def _synthesize_multiviews(hero_img: Any, seed: int = 42, steps: int = 36):
         for row in range(3)
         for col in range(2)
     ]
-    # Remove #808080 grey background on each tile with rembg and keep only clean cutouts
+    # Remove #808080 grey background on each tile with rembg and keep only clean cutouts.
+    # Use 4 uniform Zero123++ views (30°, 90°, 210°, 270°) so all views share identical FOV/scale.
     clean_tiles = []
-    for t in (tiles[1], tiles[3], tiles[4]):
+    for t in (tiles[0], tiles[1], tiles[3], tiles[4]):
         t_rgba = rembg_remove(t.convert("RGBA")).convert("RGBA")
         if _valid_cutout_mask(t_rgba):
             clean_tiles.append(t_rgba)
@@ -322,8 +323,9 @@ def generate_3d(
                     mv_grid, mv_clean_tiles = _synthesize_multiviews(images[0], seed=seed)
                     if mv_grid is not None:
                         mv_grid.save(str(multiview_png))
-                    if mv_clean_tiles:
-                        images.extend(mv_clean_tiles)
+                    if len(mv_clean_tiles) >= 2:
+                        # Replace single input with uniform-FOV Zero123++ views for consistent alignment
+                        images = mv_clean_tiles
                         used_zero123 = True
                 except Exception as mv_exc:
                     print(f"[Zero123++] Multiview synthesis skipped: {mv_exc}")
@@ -338,6 +340,7 @@ def generate_3d(
                     preprocess_image=False,
                     sparse_structure_sampler_params=ss_params,
                     slat_sampler_params=slat_params,
+                    mode="multidiffusion",
                 )
                 input_mode = (
                     f"zero123plus_multiview ({len(cutouts)} views)"
