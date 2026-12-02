@@ -24,8 +24,6 @@ import {
   Artifact,
   ToolMetadata,
 } from '../api';
-import { ArtifactCard } from './ArtifactCard';
-import { DoctorBanner } from './DoctorBanner';
 import {
   Home,
   Wrench,
@@ -34,27 +32,19 @@ import {
   Menu,
   X,
   Plus,
-  Search,
-  CheckCircle2,
   Sun,
   Moon,
-  Copy,
   ChevronRight,
   Presentation,
   Video,
   FileQuestion,
   Network,
-  FileText,
   ExternalLink,
-  ShieldCheck,
-  Cpu,
-  Palette,
   ArrowRight,
   Sparkles,
   Loader2,
   Download,
   Paperclip,
-  Trash2,
   Film,
 } from 'lucide-react';
 import { PresentonNativeEmbed } from './PresentonNativeEmbed';
@@ -67,37 +57,12 @@ import { MediaThumb } from './ui/MediaThumb';
 import { IconButton } from './ui/IconButton';
 import { FlaskConical, Box, Scissors, RefreshCw, Eye, Library, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 
-type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations' | 'model3d';
-type CapabilityType = 'all' | 'slides' | 'video' | 'quizzes' | 'diagrams' | 'simulations';
+import { NavView, CapabilityType, parseNavFromLocation, navViewToPath } from './dashboard/dashboardRouting';
+import { ToolsCatalogView } from './dashboard/ToolsCatalogView';
+import { LibraryWorkspaceView } from './dashboard/LibraryWorkspaceView';
+import { SettingsWorkspaceView } from './dashboard/SettingsWorkspaceView';
+export { parseNavFromLocation };
 
-export function parseNavFromLocation(pathname: string, search: string = ''): { view: NavView; projectId?: string } {
-  const clean = pathname.replace(/\/+$/, '') || '/';
-  const params = new URLSearchParams(search);
-  if (params.get('view') === 'studio') return { view: 'studio' };
-  if (clean === '/tools') return { view: 'tools' };
-  if (clean === '/chapters' || clean === '/library') return { view: 'library' };
-  if (clean === '/settings') return { view: 'settings' };
-  if (clean === '/slides' || clean === '/studio') return { view: 'studio' };
-  if (clean === '/video') return { view: 'video' };
-  if (clean === '/3d' || clean === '/model3d') return { view: 'model3d' };
-  if (clean === '/simulations') return { view: 'simulations' };
-  const chapterMatch = clean.match(/^\/c\/([^/?#]+)/);
-  if (chapterMatch) return { view: 'library', projectId: chapterMatch[1] };
-  return { view: 'home' };
-}
-
-function navViewToPath(view: NavView): string {
-  switch (view) {
-    case 'tools': return '/tools';
-    case 'library': return '/library';
-    case 'settings': return '/settings';
-    case 'studio': return '/slides';
-    case 'video': return '/video';
-    case 'model3d': return '/3d';
-    case 'simulations': return '/simulations';
-    default: return '/';
-  }
-}
 
 export const ChapterDashboard: React.FC = () => {
   // Theme state: defaults to clean modern minimalist light mode (#F8FAFC / #FFFFFF)
@@ -1441,770 +1406,67 @@ export const ChapterDashboard: React.FC = () => {
 
 
   // Render Tools Catalog View
-  const renderToolsView = () => {
-    const coreTools = [
-      {
-        id: 'slides',
-        title: 'Slide Deck Generator',
-        badge: 'F5 · python-pptx',
-        icon: Presentation,
-        description:
-          'Transform textbook sections into academic 16:9 presentation decks with speaker notes, visual diagrams, and strict passage grounding citations.',
-        capability: 'slides' as CapabilityType,
-        features: ['6-Slide Academic Layout', 'Speaker Notes', 'Passage Grounding [Pxx-Sxx]'],
-      },
-      {
-        id: 'video',
-        title: 'STEM Explainer Video',
-        badge: 'F7 · Manim + Kokoro',
-        icon: Video,
-        description:
-          'Deterministic audio-synchronized 2D mathematical animations using the STEM scene template registry and zero-PyTorch CPU Kokoro-ONNX voiceover.',
-        capability: 'video' as CapabilityType,
-        features: ['STEM Scene Registry', 'Kokoro-ONNX CPU TTS', 'Audio-First Sync'],
-      },
-      {
-        id: 'quizzes',
-        title: 'Interactive Quizzes & Flashcards',
-        badge: 'F8 · Pure-Python H5P',
-        icon: FileQuestion,
-        description:
-          'Generate self-contained, offline-playable HTML5 classroom quizzes, formative checks, and flashcards directly grounded in textbook passages.',
-        capability: 'quizzes' as CapabilityType,
-        features: ['Multiple Choice', 'True/False', 'Flashcards', 'Offline HTML5 Player'],
-      },
-      {
-        id: 'diagrams',
-        title: 'Mermaid & Markmap Diagrams',
-        badge: 'F6 · Syntax Generator',
-        icon: Network,
-        description:
-          'Extract pedagogical concept maps, sequential process flows, and hierarchical taxonomies rendered deterministically via web diagram standards.',
-        capability: 'diagrams' as CapabilityType,
-        features: ['Concept Flowcharts', 'Hierarchical Mindmaps', 'SVG Export'],
-      },
-      {
-        id: 'ingestion',
-        title: 'Document Ingestion & Grounding',
-        badge: 'F1 · pypdf & docx',
-        icon: FileText,
-        description:
-          'Deterministic text chunking and passage indexing producing passages.json with zero vector-database overhead and instantaneous lookups.',
-        capability: 'all' as CapabilityType,
-        features: ['PDF/DOCX Extraction', 'Zero Vector-DB Overhead', 'Deterministic IDs'],
-      },
-    ];
-
-    return (
-      <div className="max-w-7xl 2xl:max-w-[1600px] w-full mx-auto px-6 lg:px-10 py-8 sm:py-12 space-y-8 flex-1">
-        <div>
-          <div className="flex items-center gap-2.5">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-              Capability <span className="text-brand">Tools</span> Catalog
-            </h2>
-            {registeredTools.length > 0 && (
-              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-brand/10 text-brand border border-brand/20">
-                {registeredTools.length} Dynamic Engines Online
-              </span>
-            )}
-          </div>
-          <p className={`text-xs sm:text-sm mt-1 max-w-xl ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
-            Deterministic pedagogical engines for transforming textbook chapters into interactive classroom packages.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
-          {coreTools.map((tool) => {
-            const Icon = tool.icon;
-            return (
-              <div
-                key={tool.id}
-                className={`p-5 rounded-xl border transition-colors flex flex-col justify-between ${isDarkMode
-                  ? 'bg-surface/70 border-border hover:border-brand/50'
-                  : 'bg-white/80 border-border hover:border-brand/50 shadow-sm'
-                  }`}
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between">
-                    <div className="w-9 h-9 rounded-xl bg-brand/10 text-brand flex items-center justify-center font-bold">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <span
-                      className={`text-xs font-mono px-2 py-0.5 rounded-full border ${isDarkMode
-                        ? 'bg-surface-canvas border-border text-content-muted'
-                        : 'bg-surface-canvas border-border text-content-muted'
-                        }`}
-                    >
-                      {tool.badge}
-                    </span>
-                  </div>
-                  <div>
-                    <h3 className="font-bold text-sm tracking-tight">{tool.title}</h3>
-                    <p className={`text-xs mt-1.5 leading-relaxed ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
-                      {tool.description}
-                    </p>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 pt-1">
-                    {tool.features.map((f, i) => (
-                      <span
-                        key={i}
-                        className={`text-xs px-2 py-0.5 rounded-md ${isDarkMode ? 'bg-surface-canvas text-content-muted' : 'bg-slate-100 text-slate-600'
-                          }`}
-                      >
-                        ✓ {f}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                <div
-                  className="pt-5 mt-4 border-t flex items-center justify-between"
-                  style={{ borderColor: isDarkMode ? '#32302C' : '#E8E2D8' }}
-                >
-                  <span className="text-xs text-slate-400 font-mono">Status: Ready</span>
-                  <button
-                    onClick={() => {
-                      setSelectedCapability(tool.capability);
-                      setActiveView('home');
-                    }}
-                    className="text-xs px-3 py-1.5 rounded-lg bg-brand hover:bg-brand-hover text-white font-medium flex items-center gap-1 transition-transform active:scale-95"
-                  >
-                    <span>Use in Prompt</span>
-                    <ExternalLink className="w-3 h-3" />
-                  </button>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Browse Simulations CTA */}
-        <div className={`flex items-center justify-between p-5 rounded-xl border mt-4 ${isDarkMode ? 'bg-surface border-border' : 'bg-white border-slate-200 shadow-sm'}`}>
-          <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-xl bg-brand/10 flex items-center justify-center">
-              <FlaskConical className="w-5 h-5 text-brand" />
-            </div>
-            <div>
-              <p className="text-sm font-bold">Interactive STEM Simulations</p>
-              <p className="text-xs text-slate-500">115+ science simulations · 8 math courses · MIT licensed</p>
-            </div>
-          </div>
-          <button
-            onClick={() => setShowSimLibrary(true)}
-            className="text-xs px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white font-semibold flex items-center gap-1.5 transition-colors"
-          >
-            <FlaskConical className="w-3.5 h-3.5" />
-            Browse Library
-          </button>
-        </div>
-
-        <SimulationsLibraryModal
-          isOpen={showSimLibrary}
-          onClose={() => setShowSimLibrary(false)}
-          artifact={simArtifact}
-          projectId={selectedProject?.project_id}
-          isDarkMode={isDarkMode}
-          onOpenInStudio={(sim, updated) => {
-            if (updated) setSimArtifact(updated);
-            setSimInitialId(sim.id);
-            setShowSimLibrary(false);
-            setActiveView('simulations');
-          }}
-          onArtifactUpdated={(updated) => setSimArtifact(updated)}
-        />
-      </div>
-    );
-  };
-
-  // Render Library View: Dedicated 2-Column Pedagogical Workspace for Projects & Deliverables
-  const renderLibraryView = () => {
-    const slideArtifact = selectedProject ? (
-      artifacts.find(a => a.tool_name === 'slides') ||
-      (selectedProject.artifacts && Object.values(selectedProject.artifacts).find(a => a.tool_name === 'slides'))
-    ) : null;
-    const presentonUrl = slideArtifact?.source_data?.presenton_url || (
-      slideArtifact?.source_data?.presentation_id
-        ? `http://localhost:5001/presentation?id=${slideArtifact.source_data.presentation_id}`
-        : null
-    );
-
-    return (
-      <div className="max-w-[1680px] w-full mx-auto px-4 sm:px-8 lg:px-10 py-6 sm:py-10 space-y-6 flex-1 flex flex-col">
-        {/* Header bar */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b" style={{ borderColor: isDarkMode ? '#32302C' : '#E8E2D8' }}>
-          <div>
-            <div className="flex items-center gap-2">
-              <BookOpen className="w-6 h-6 text-brand" />
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-                Projects & <span className="text-brand">Deliverables Library</span>
-              </h2>
-            </div>
-            <p className={`text-xs sm:text-sm mt-1 ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
-              Keep track of all created projects, launch slide presentations, inspect passages, and review learning materials.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <button
-              onClick={() => libraryFileInputRef.current?.click()}
-              className="text-xs px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-95"
-            >
-              <Plus className="w-4 h-4" />
-              <span>{isUploading ? 'Extracting File...' : 'Attach Document'}</span>
-            </button>
-            <input
-              type="file"
-              ref={libraryFileInputRef}
-              accept=".pdf,.docx,.txt"
-              onChange={handleFileUpload}
-              className="hidden"
-            />
-          </div>
-        </div>
-
-        {/* 2-Column Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 flex-1 items-start">
-          {/* Column 1: Projects Management (Left 4 cols) */}
-          <div className={`lg:col-span-4 rounded-xl border p-5 space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
-            }`}>
-            <div className="flex items-center justify-between">
-              <span className={`text-xs font-bold uppercase tracking-wider ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
-                All Projects ({projects.length})
-              </span>
-            </div>
-
-            {/* Quick Filter Tabs */}
-            <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-semibold">
-              <button
-                onClick={() => setLibraryFilter('all')}
-                className={`flex-1 py-1 rounded-lg transition-colors ${libraryFilter === 'all'
-                  ? 'bg-white dark:bg-slate-800 shadow-sm text-brand'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-              >
-                All
-              </button>
-              <button
-                onClick={() => setLibraryFilter('slides')}
-                className={`flex-1 py-1 rounded-lg transition-colors flex items-center justify-center gap-1 ${libraryFilter === 'slides'
-                  ? 'bg-white dark:bg-slate-800 shadow-sm text-brand'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-              >
-                <Presentation className="w-3 h-3" />
-                <span>Slides</span>
-              </button>
-              <button
-                onClick={() => setLibraryFilter('grounded')}
-                className={`flex-1 py-1 rounded-lg transition-colors flex items-center justify-center gap-1 ${libraryFilter === 'grounded'
-                  ? 'bg-white dark:bg-slate-800 shadow-sm text-brand'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-              >
-                <BookOpen className="w-3 h-3" />
-                <span>Docs</span>
-              </button>
-              <button
-                onClick={() => setLibraryFilter('quizzes')}
-                className={`flex-1 py-1 rounded-lg transition-colors flex items-center justify-center gap-1 ${libraryFilter === 'quizzes'
-                  ? 'bg-white dark:bg-slate-800 shadow-sm text-brand'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white'
-                  }`}
-              >
-                <FileQuestion className="w-3 h-3" />
-                <span>Quiz</span>
-              </button>
-            </div>
-
-            {/* New Project Title Input */}
-            <div className="flex gap-2">
-              <input
-                type="text"
-                placeholder="Create new project title..."
-                value={newProjectName}
-                onChange={(e) => setNewProjectName(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    handleCreateProject(newProjectName);
-                    setNewProjectName('');
-                  }
-                }}
-                className={`flex-1 text-xs px-3 py-2 rounded-xl border focus:outline-none focus:ring-1 focus:ring-brand ${isDarkMode ? 'bg-surface-canvas border-border' : 'bg-surface-canvas border-border'
-                  }`}
-              />
-              <button
-                onClick={() => {
-                  handleCreateProject(newProjectName);
-                  setNewProjectName('');
-                }}
-                className="px-3 py-2 bg-brand text-white rounded-xl hover:bg-brand-hover transition-colors"
-                title="Create Project"
-              >
-                <Plus className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Projects Search Filter */}
-            <div className="relative">
-              <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
-              <input
-                type="text"
-                placeholder="Search projects..."
-                value={projectSearch}
-                onChange={(e) => setProjectSearch(e.target.value)}
-                className={`w-full text-xs pl-8 pr-2.5 py-1.5 rounded-xl border focus:outline-none focus:ring-1 focus:ring-brand ${isDarkMode ? 'bg-surface-canvas border-border' : 'bg-surface-canvas border-border'
-                  }`}
-              />
-            </div>
-
-            {/* Projects List */}
-            <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
-              {filteredProjects.length === 0 ? (
-                <div className="py-8 text-center text-xs text-slate-400 border border-dashed rounded-xl">
-                  No projects match the selected filter.
-                </div>
-              ) : (
-                filteredProjects.map((p) => {
-                  const isSelected = selectedProject?.project_id === p.project_id;
-                  const hasSlides = p.project_id.startsWith('pres-') || (p.artifacts && Object.values(p.artifacts).some((a) => a.tool_name === 'slides'));
-                  const hasQuizzes = p.artifacts && Object.values(p.artifacts).some((a) => a.tool_name === 'quizzes');
-
-                  return (
-                    <div
-                      key={p.project_id}
-                      onClick={() => setSelectedProject(p)}
-                      className={`p-3 rounded-xl border cursor-pointer transition-colors group ${isSelected
-                        ? 'bg-brand/10 border-brand shadow-sm'
-                        : isDarkMode
-                          ? 'bg-surface-canvas/50 border-border hover:border-slate-500'
-                          : 'bg-surface-canvas/60 border-border hover:border-slate-400'
-                        }`}
-                    >
-                      <div className="flex items-start justify-between gap-2 mb-1.5">
-                        <h4 className={`text-xs font-bold truncate flex-1 ${isSelected ? 'text-brand' : ''
-                          }`}>
-                          {p.name}
-                        </h4>
-                        <button
-                          onClick={(e) => handleDeleteProject(p.project_id, e)}
-                          className="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-500 transition-opacity p-0.5 rounded"
-                          title="Delete Project"
-                        >
-                          <Trash2 className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-
-                      {/* Content Badges */}
-                      <div className="flex items-center gap-1.5 flex-wrap mb-1.5">
-                        {hasSlides && (
-                          <span className="text-xs px-1.5 py-0.5 rounded bg-orange-500/10 text-brand border border-brand/20 font-semibold flex items-center gap-0.5">
-                            <Presentation className="w-2.5 h-2.5" /> Slides
-                          </span>
-                        )}
-                        {p.source_filename && (
-                          <span className="text-xs px-1.5 py-0.5 rounded bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-mono flex items-center gap-0.5">
-                            <CheckCircle2 className="w-2.5 h-2.5" /> Grounded
-                          </span>
-                        )}
-                        {hasQuizzes && (
-                          <span className="text-xs px-1.5 py-0.5 rounded bg-blue-500/10 text-blue-500 border border-blue-500/20 font-semibold flex items-center gap-0.5">
-                            <FileQuestion className="w-2.5 h-2.5" /> Quiz
-                          </span>
-                        )}
-                      </div>
-
-                      <div className="flex items-center justify-between text-xs text-slate-400">
-                        <span className="truncate max-w-[150px] font-mono">
-                          {p.source_filename ? p.source_filename : hasSlides ? 'Slide Deck' : 'Curriculum Project'}
-                        </span>
-                        <span>{new Date(p.created_at).toLocaleDateString()}</span>
-                      </div>
-                    </div>
-                  );
-                })
-              )}
-            </div>
-          </div>
-
-          {/* Column 2: Selected Project Summary, Passages Explorer & Deliverables (Right 8 cols) */}
-          <div className="lg:col-span-8 space-y-6">
-            {selectedProject ? (
-              <>
-                {/* Selected Project Header Card */}
-                <div className={`p-5 rounded-xl border ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
-                  }`}>
-                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                      <div className="flex items-center gap-2">
-                        <h3 className="text-lg font-bold tracking-tight">{selectedProject.name}</h3>
-                        {selectedProject.source_filename && (
-                          <span className="px-2 py-0.5 rounded-full text-xs bg-emerald-500/10 text-emerald-500 border border-emerald-500/20 font-mono flex items-center gap-1">
-                            <CheckCircle2 className="w-3 h-3" /> Indexed & Grounded
-                          </span>
-                        )}
-                      </div>
-                      <div className="flex items-center gap-3 text-xs text-slate-400 mt-1 font-mono">
-                        <span>Source: {selectedProject.source_filename || 'Prompt-Created Project'}</span>
-                        <span>·</span>
-                        <span>{Object.keys(passages).length} Indexed Passages</span>
-                        <span>·</span>
-                        <span>{artifacts.length} Deliverables</span>
-                      </div>
-                    </div>
-
-                    <div className="flex items-center gap-2 flex-wrap">
-                      {slideArtifact && (
-                        <button
-                          onClick={() => {
-                            setSelectedSlideArtifact(slideArtifact);
-                            setActiveView('studio');
-                          }}
-                          className="text-xs px-3.5 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold flex items-center gap-1.5 transition-transform active:scale-95 shadow-sm"
-                        >
-                          <Presentation className="w-3.5 h-3.5" />
-                          <span>Open in Slide Studio</span>
-                        </button>
-                      )}
-
-                      {presentonUrl && (
-                        <a
-                          href={presentonUrl}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="text-xs px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 hover:border-brand text-slate-700 dark:text-slate-300 hover:text-brand flex items-center gap-1 transition-colors"
-                          title="Open directly in Presenton port 5001"
-                        >
-                          <ExternalLink className="w-3.5 h-3.5" />
-                          <span>Presenton (5001)</span>
-                        </a>
-                      )}
-
-                      <button
-                        onClick={() => {
-                          setPromptText(`Generate complete classroom deliverables for ${selectedProject.name}`);
-                          setActiveView('home');
-                        }}
-                        className="text-xs px-3 py-2 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-black dark:hover:text-white flex items-center gap-1.5 transition-colors"
-                      >
-                        <span>Use in Prompt</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Searchable Passages Explorer (if document was uploaded) */}
-                {selectedProject.source_filename && (
-                  <div className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
-                    }`}>
-                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                      <div>
-                        <h4 className="text-sm font-bold tracking-tight flex items-center gap-2">
-                          <FileText className="w-4 h-4 text-brand" />
-                          <span>Deterministic Grounded Passages</span>
-                        </h4>
-                        <p className={`text-xs mt-0.5 ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
-                          Passage citations cite exact sentences with zero vector-database overhead.
-                        </p>
-                      </div>
-
-                      {/* Passage Search */}
-                      <div className="relative w-full sm:w-64">
-                        <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-400" />
-                        <input
-                          type="text"
-                          placeholder="Filter passages by text or ID..."
-                          value={passageSearch}
-                          onChange={(e) => setPassageSearch(e.target.value)}
-                          className={`w-full text-xs pl-8 pr-3 py-1.5 rounded-xl border focus:outline-none focus:ring-1 focus:ring-brand ${isDarkMode ? 'bg-surface-canvas border-border' : 'bg-surface-canvas border-border'
-                            }`}
-                        />
-                      </div>
-                    </div>
-
-                    {Object.keys(passages).length > 0 ? (
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3 max-h-[360px] overflow-y-auto pr-1">
-                        {filteredPassages.map(([pId, text]) => (
-                          <div
-                            key={pId}
-                            onClick={() => copyPassageRef(pId)}
-                            className={`p-3 rounded-xl border text-left cursor-pointer transition-colors ${isDarkMode
-                              ? 'bg-surface-canvas/60 border-border hover:border-brand'
-                              : 'bg-surface-canvas/60 border-border hover:border-brand'
-                              }`}
-                            title="Click to copy citation tag [Pxx-Sxx]"
-                          >
-                            <div className="flex items-center justify-between mb-1.5">
-                              <span className="font-mono text-xs text-brand font-bold">{pId}</span>
-                              <span className="text-xs text-slate-400 flex items-center gap-1 font-mono">
-                                <Copy className="w-3 h-3" />
-                                {copiedPassageId === pId ? 'Copied Citation!' : 'Copy Tag'}
-                              </span>
-                            </div>
-                            <p className={`text-xs line-clamp-3 leading-relaxed ${isDarkMode ? 'text-content-muted' : 'text-slate-600'}`}>
-                              {text}
-                            </p>
-                          </div>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="py-8 text-center text-xs text-slate-400 border border-dashed rounded-xl">
-                        No passages extracted yet. Upload a PDF or DOCX file to extract grounded passages.
-                      </div>
-                    )}
-                  </div>
-                )}
-
-                {/* Deliverables Section for Selected Project */}
-                {artifacts.length > 0 ? (
-                  <div className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
-                    }`}>
-                    <h4 className="text-sm font-bold tracking-tight">
-                      Project Deliverables ({artifacts.length})
-                    </h4>
-                    <div className="space-y-4">
-                      {artifacts.map((art) => (
-                        <ArtifactCard key={art.id} artifact={art}
-                          onOpenSimulationStudio={(artifact, simId) => {
-                            setSimArtifact(artifact);
-                            setSimInitialId(simId);
-                            setActiveView('simulations');
-                          }}
-                          onBrowseSimulations={() => setShowSimLibrary(true)}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                ) : (
-                  <div className={`p-8 text-center rounded-xl border border-dashed ${isDarkMode ? 'border-border text-slate-400' : 'border-border text-slate-500'
-                    }`}>
-                    <Presentation className="w-8 h-8 mx-auto text-slate-400 mb-2 opacity-50" />
-                    <p className="font-semibold text-xs">Ready for Deliverable Generation</p>
-                    <p className="text-xs text-slate-400 mt-1">
-                      Use this project to generate structured presentation decks, interactive quizzes, or videos.
-                    </p>
-                    <div className="flex items-center justify-center gap-2 mt-4">
-                      <button
-                        onClick={() => {
-                          setPromptText(`Create a 6-slide presentation on ${selectedProject.name}`);
-                          setActiveView('home');
-                        }}
-                        className="text-xs px-3 py-1.5 rounded-xl bg-brand text-white font-medium hover:bg-brand-hover transition-colors"
-                      >
-                        Create Presentation
-                      </button>
-                    </div>
-                  </div>
-                )}
-              </>
-            ) : (
-              <div className={`p-12 text-center rounded-xl border border-dashed ${isDarkMode ? 'border-border text-slate-400' : 'border-border text-slate-500'
-                }`}>
-                <BookOpen className="w-10 h-10 mx-auto text-slate-400 mb-3 opacity-40" />
-                <p className="font-semibold text-sm">No project selected</p>
-                <p className="text-xs mt-1">Select an existing project on the left or create a new one to inspect its deliverables.</p>
-              </div>
-            )}
-          </div>
-        </div>
-      </div>
-    );
-  };
-
-  // Render Settings View
-  const renderSettingsView = () => (
-    <div className="max-w-5xl xl:max-w-6xl 2xl:max-w-7xl w-full mx-auto px-6 lg:px-10 py-8 sm:py-12 space-y-8 flex-1">
-      <div>
-        <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
-          Settings & <span className="text-brand">Diagnostics</span>
-        </h2>
-        <p className={`text-xs sm:text-sm mt-1 ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
-          System health inspection, visual theme preferences, and deterministic pipeline configuration.
-        </p>
-      </div>
-
-      {/* System Health Diagnostics */}
-      <div
-        className={`rounded-xl border overflow-hidden ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
-          }`}
-      >
-        <div
-          className="p-4 border-b flex items-center justify-between"
-          style={{ borderColor: isDarkMode ? '#32302C' : '#E8E2D8' }}
-        >
-          <div className="flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-brand" />
-            <h3 className="font-bold text-xs uppercase tracking-wider">System Capability Status</h3>
-          </div>
-          <span className="text-xs font-mono text-emerald-500 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
-            /api/doctor
-          </span>
-        </div>
-        <div>
-          <DoctorBanner />
-        </div>
-      </div>
-
-      {/* AI Model Provider Switcher (Cloud API vs Local Model) */}
-      <div
-        className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
-          }`}
-      >
-        <div className="flex items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <Cpu className="w-4 h-4 text-brand" />
-            <h3 className="font-bold text-xs uppercase tracking-wider">AI Model Provider (API vs Local)</h3>
-          </div>
-          {llmSwitchMsg && (
-            <span className="text-xs font-mono text-emerald-500">{llmSwitchMsg}</span>
-          )}
-        </div>
-        <p className={`text-xs ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
-          Choose between Cloud API (Google Gemini) and your Local Ollama model for OMNIX &amp; Presenton slide generation.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <button
-            type="button"
-            disabled={isSwitchingLlm || !llmMode?.google_configured}
-            onClick={() => handleSwitchLlm('google')}
-            className={`p-3.5 rounded-xl border text-left cursor-pointer transition-colors flex items-center justify-between disabled:opacity-50 ${llmMode?.active_provider === 'google'
-              ? isDarkMode ? 'border-brand bg-brand/10 shadow-sm' : 'border-brand bg-orange-50/50 shadow-sm'
-              : isDarkMode ? 'border-border hover:border-slate-500' : 'border-border hover:border-slate-400'
-              }`}
-          >
-            <div>
-              <p className="text-xs font-bold">Cloud API · Google Gemini</p>
-              <p className="text-xs text-slate-400 font-mono">
-                {llmMode?.google_model || 'gemini-3.1-flash-lite-preview'} · {llmMode?.google_configured ? 'Key Ready' : 'No Key'}
-              </p>
-            </div>
-            {llmMode?.active_provider === 'google' && <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />}
-          </button>
-
-          <div
-            onClick={() => !isSwitchingLlm && llmMode?.ollama_running && handleSwitchLlm('ollama', llmMode?.ollama_model)}
-            className={`p-3.5 rounded-xl border transition-colors flex flex-col gap-2 ${llmMode?.ollama_running ? 'cursor-pointer' : 'opacity-60'} ${llmMode?.active_provider === 'ollama'
-              ? isDarkMode ? 'border-brand bg-brand/10 shadow-sm' : 'border-brand bg-orange-50/50 shadow-sm'
-              : isDarkMode ? 'border-border hover:border-slate-500' : 'border-border hover:border-slate-400'
-              }`}
-          >
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-xs font-bold">Local Model · Ollama</p>
-                <p className="text-xs text-slate-400 font-mono">
-                  {llmMode?.ollama_running ? 'Running on :11434' : 'Ollama Offline'}
-                </p>
-              </div>
-              {llmMode?.active_provider === 'ollama' && <CheckCircle2 className="w-4 h-4 text-brand shrink-0" />}
-            </div>
-            {llmMode?.ollama_models && llmMode.ollama_models.length > 0 && (
-              <select
-                value={llmMode.ollama_model}
-                onClick={(e) => e.stopPropagation()}
-                onChange={(e) => handleSwitchLlm('ollama', e.target.value)}
-                disabled={isSwitchingLlm || !llmMode.ollama_running}
-                className={`text-xs font-mono px-2 py-1 rounded-lg border outline-none ${isDarkMode ? 'bg-surface-canvas border-border text-slate-200' : 'bg-surface-canvas border-border text-slate-800'}`}
-              >
-                {llmMode.ollama_models.map((m) => (
-                  <option key={m} value={m}>{m}</option>
-                ))}
-              </select>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* Appearance & Themes */}
-      <div
-        className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
-          }`}
-      >
-        <div className="flex items-center gap-2">
-          <Palette className="w-4 h-4 text-brand" />
-          <h3 className="font-bold text-xs uppercase tracking-wider">Appearance & Aesthetic Theme</h3>
-        </div>
-        <p className={`text-xs ${isDarkMode ? 'text-content-muted' : 'text-content-muted'}`}>
-          Select between Lovable Warm Creme and Warm Obsidian color palettes.
-        </p>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div
-            onClick={() => setIsDarkMode(false)}
-            className={`p-3.5 rounded-xl border cursor-pointer transition-colors flex items-center justify-between ${!isDarkMode
-              ? 'border-brand bg-orange-50/50 shadow-sm'
-              : 'border-border hover:border-slate-500'
-              }`}
-          >
-            <div className="flex items-center gap-3">
-              <Sun className="w-4 h-4 text-amber-500" />
-              <div>
-                <p className="text-xs font-bold text-black">Warm Creme (Light)</p>
-                <p className="text-xs text-slate-500 font-mono">#FAF7F2 · Solar Orange Mesh</p>
-              </div>
-            </div>
-            {!isDarkMode && <CheckCircle2 className="w-4 h-4 text-brand" />}
-          </div>
-
-          <div
-            onClick={() => setIsDarkMode(true)}
-            className={`p-3.5 rounded-xl border cursor-pointer transition-colors flex items-center justify-between ${isDarkMode
-              ? 'border-brand bg-brand/10 shadow-sm'
-              : 'border-border hover:border-slate-400'
-              }`}
-          >
-            <div className="flex items-center gap-3">
-              <Moon className="w-4 h-4 text-amber-400" />
-              <div>
-                <p className="text-xs font-bold">Warm Obsidian (Dark)</p>
-                <p className="text-xs text-slate-400 font-mono">#151413 · Deep Mesh Aura</p>
-              </div>
-            </div>
-            {isDarkMode && <CheckCircle2 className="w-4 h-4 text-brand" />}
-          </div>
-        </div>
-      </div>
-
-      {/* Educational & Pipeline Parameters */}
-      <div
-        className={`p-5 rounded-xl border space-y-4 ${isDarkMode ? 'bg-surface/70 border-border' : 'bg-white/80 border-border shadow-sm'
-          }`}
-      >
-        <div className="flex items-center gap-2">
-          <ShieldCheck className="w-4 h-4 text-brand" />
-          <h3 className="font-bold text-xs uppercase tracking-wider">Pedagogical Governance & Grounding</h3>
-        </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-          <div
-            className={`p-3 rounded-xl border ${isDarkMode ? 'bg-surface-canvas border-border' : 'bg-surface-canvas border-border'
-              }`}
-          >
-            <span className="text-xs uppercase text-slate-400 font-bold block mb-1">Target Audience</span>
-            <span className="font-semibold">IIT Madras / COL Master Trainers</span>
-          </div>
-          <div
-            className={`p-3 rounded-xl border ${isDarkMode ? 'bg-surface-canvas border-border' : 'bg-surface-canvas border-border'
-              }`}
-          >
-            <span className="text-xs uppercase text-slate-400 font-bold block mb-1">Passage Grounding</span>
-            <span className="font-semibold text-emerald-500">Zero Vector-DB Deterministic IDs [Pxx-Sxx]</span>
-          </div>
-          <div
-            className={`p-3 rounded-xl border ${isDarkMode ? 'bg-surface-canvas border-border' : 'bg-surface-canvas border-border'
-              }`}
-          >
-            <span className="text-xs uppercase text-slate-400 font-bold block mb-1">TTS Voice Model</span>
-            <span className="font-semibold">kokoro-onnx (CPU, Zero-PyTorch Footprint)</span>
-          </div>
-          <div
-            className={`p-3 rounded-xl border ${isDarkMode ? 'bg-surface-canvas border-border' : 'bg-surface-canvas border-border'
-              }`}
-          >
-            <span className="text-xs uppercase text-slate-400 font-bold block mb-1">Classroom Bundle Format</span>
-            <span className="font-semibold">Standalone Offline HTML + Media Assets</span>
-          </div>
-        </div>
-      </div>
-    </div>
+  const renderToolsView = () => (
+    <ToolsCatalogView
+      isDarkMode={isDarkMode}
+      setActiveView={setActiveView}
+      setSelectedCapability={setSelectedCapability}
+      setPromptText={setPromptText}
+      showSimLibrary={showSimLibrary}
+      setShowSimLibrary={setShowSimLibrary}
+      simArtifact={simArtifact}
+      setSimArtifact={setSimArtifact}
+      setSimInitialId={setSimInitialId}
+      selectedProject={selectedProject}
+      registeredTools={registeredTools}
+    />
   );
+
+  const renderLibraryView = () => (
+    <LibraryWorkspaceView
+      isDarkMode={isDarkMode}
+      projects={projects}
+      filteredProjects={filteredProjects}
+      selectedProject={selectedProject}
+      setSelectedProject={setSelectedProject}
+      newProjectName={newProjectName}
+      setNewProjectName={setNewProjectName}
+      projectSearch={projectSearch}
+      setProjectSearch={setProjectSearch}
+      libraryFilter={libraryFilter}
+      setLibraryFilter={setLibraryFilter}
+      isUploading={isUploading}
+      passages={passages}
+      filteredPassages={filteredPassages}
+      passageSearch={passageSearch}
+      setPassageSearch={setPassageSearch}
+      copiedPassageId={copiedPassageId}
+      copyPassageRef={copyPassageRef}
+      artifacts={artifacts}
+      libraryFileInputRef={libraryFileInputRef}
+      handleFileUpload={handleFileUpload}
+      handleCreateProject={handleCreateProject}
+      handleDeleteProject={handleDeleteProject}
+      setPromptText={setPromptText}
+      setActiveView={setActiveView}
+      setSelectedSlideArtifact={setSelectedSlideArtifact}
+      setSimArtifact={setSimArtifact}
+      setSimInitialId={setSimInitialId}
+      setShowSimLibrary={setShowSimLibrary}
+    />
+  );
+
+  const renderSettingsView = () => (
+    <SettingsWorkspaceView
+      isDarkMode={isDarkMode}
+      setIsDarkMode={setIsDarkMode}
+      llmMode={llmMode}
+      isSwitchingLlm={isSwitchingLlm}
+      llmSwitchMsg={llmSwitchMsg}
+      handleSwitchLlm={handleSwitchLlm}
+    />
+  );
+
 
   // Seamless Full-App Presenton Integration (full-width — uses Presenton's built-in right assistant linked via chatContext)
   if (activeView === 'studio') {
