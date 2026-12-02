@@ -251,7 +251,7 @@ export function ChartStudioPanel({
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surface-subtle transition-colors"
             title="Close Panel"
-          >
+           aria-label="Close Panel">
             <X className="w-4 h-4" />
           </button>
         )}

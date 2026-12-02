@@ -252,7 +252,7 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
             onClick={handleReload}
             className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
             title="Reload Studio Frame"
-          >
+           aria-label="Reload Studio Frame">
             <RotateCcw className="w-3.5 h-3.5" />
           </button>
         </div>

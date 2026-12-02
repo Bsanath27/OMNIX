@@ -323,7 +323,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                 isDarkMode ? 'border-slate-800 hover:bg-slate-900 text-slate-300' : 'border-slate-200 hover:bg-slate-100 text-slate-600'
               }`}
               title="Return to Dashboard"
-            >
+             aria-label="Return to Dashboard">
               <ArrowLeft className="w-4 h-4" />
             </button>
             <div className="flex items-center space-x-2.5">

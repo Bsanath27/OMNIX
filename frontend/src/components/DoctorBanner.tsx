@@ -113,7 +113,7 @@ export const DoctorBanner: React.FC = () => {
                   disabled={unloading}
                   title="Unload TRELLIS from A40 VRAM now"
                   className="ml-1 text-rose-500 hover:text-rose-600 inline-flex items-center"
-                >
+                 aria-label="Unload TRELLIS from A40 VRAM now">
                   <Trash2 className="w-3 h-3" />
                 </button>
               )}

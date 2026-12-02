@@ -1139,7 +1139,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             onClick={onBack}
             className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
             title="Return to Home / Chapters"
-          >
+           aria-label="Return to Home / Chapters">
             <ArrowLeft className="w-4 h-4" />
           </button>
           <button
@@ -1171,7 +1171,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             disabled={isSaving}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#23211F] hover:bg-[#2F2C28] border border-border text-xs font-semibold text-slate-300 hover:text-white transition-colors"
             title="Save and compile changes to presentation"
-          >
+           aria-label="Save and compile changes to presentation">
             {isSaving ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin text-brand" />
             ) : saveSuccess ? (
@@ -1215,7 +1215,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             disabled={isExporting}
             className="bg-brand hover:bg-brand-hover active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed text-white font-bold text-xs px-4 py-2 rounded-xl flex items-center gap-2 shadow-sm shadow-orange-500/20 transition-all cursor-pointer"
             title="Compile and download high-fidelity 16:9 PowerPoint presentation"
-          >
+           aria-label="Compile and download high-fidelity 16:9 PowerPoint presentation">
             {isExporting ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
@@ -1244,7 +1244,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   onClick={handleAddNewSlide}
                   className="p-1 rounded-md hover:bg-black/5 dark:hover:bg-white/10 text-brand transition-colors"
                   title="Add New Slide"
-                >
+                 aria-label="Add New Slide">
                   <Plus className="w-3.5 h-3.5" />
                 </button>
                 <button
@@ -1571,7 +1571,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                     onClick={handleResetCardOffsets}
                     className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand/15 text-brand hover:bg-brand/25 border border-brand/30 text-xs font-mono font-bold transition-all shadow-xs"
                     title="Reset moved cards back to original layout grid"
-                  >
+                   aria-label="Reset moved cards back to original layout grid">
                     <RotateCcw className="w-3 h-3" />
                     <span>Reset Grid</span>
                   </button>
@@ -1616,7 +1616,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 disabled={isRegeneratingSlide}
                 className="flex items-center gap-1 px-2 py-1 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-brand/15 text-slate-700 dark:text-slate-300 hover:text-brand text-xs font-semibold border border-black/5 dark:border-white/5 transition-all"
                 title="Regenerate full slide with Dual-Engine (Direct HTML + Structured Cards)"
-              >
+               aria-label="Regenerate full slide with Dual-Engine (Direct HTML + Structured Cards)">
                 <RefreshCw className={`w-3.5 h-3.5 ${isRegeneratingSlide ? 'animate-spin text-brand' : ''}`} />
                 <span>{isRegeneratingSlide ? 'Regen...' : 'Regen'}</span>
               </button>
@@ -1672,7 +1672,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 onClick={handleAddNewSlide}
                 className="flex items-center gap-1 px-2.5 py-1 rounded-lg bg-brand hover:bg-brand-hover text-white font-bold text-xs shadow-sm transition-all"
                 title="Add New Slide"
-              >
+               aria-label="Add New Slide">
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add</span>
               </button>
@@ -3439,7 +3439,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                   onClick={handleGenerateLiveScript}
                   className="text-xs font-semibold text-brand hover:text-orange-400 disabled:opacity-50 flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-500/10 hover:bg-orange-500/20 border border-orange-500/30 transition-all cursor-pointer"
                   title="Use LLM to generate an authentic classroom teacher lecture script"
-                >
+                 aria-label="Use LLM to generate an authentic classroom teacher lecture script">
                   {isGeneratingScript ? (
                     <>
                       <Loader2 className="w-3 h-3 animate-spin text-brand" />

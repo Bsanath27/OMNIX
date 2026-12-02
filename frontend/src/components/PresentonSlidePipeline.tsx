@@ -628,7 +628,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 disabled={isGeneratingOutline}
                 className="px-3 py-1.5 rounded-xl bg-[#23211F] hover:bg-[#2F2C28] border border-border text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors"
                 title="Regenerate outline with current prompt"
-              >
+               aria-label="Regenerate outline with current prompt">
                 <RotateCcw className={`w-3.5 h-3.5 ${isGeneratingOutline ? 'animate-spin text-brand' : ''}`} />
                 <span>{isGeneratingOutline ? 'Regenerating...' : 'Regenerate'}</span>
               </button>

@@ -38,6 +38,17 @@ body {
   color: rgb(var(--omnix-content));
 }
 
+/* Global WCAG 2.2 AA keyboard focus visibility (ADR-005 / T-000126) */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible,
+[role="button"]:focus-visible {
+  outline: 2px solid rgb(var(--omnix-brand));
+  outline-offset: 2px;
+}
+
 /* Warm Cream & Espresso Stone Canvas (ADR-001) */
 .canvas-light {
   background-color: #FAF7F2;

@@ -64,6 +64,7 @@ import { SimulationsLibraryModal } from './SimulationsLibraryModal';
 import { Model3DStudioView } from './Model3DStudioView';
 import { StudioSideChat, StudioChatMessage } from './StudioSideChat';
 import { MediaThumb } from './ui/MediaThumb';
+import { IconButton } from './ui/IconButton';
 import { FlaskConical, Box, Scissors, RefreshCw, Eye, Library, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 
 type NavView = 'home' | 'tools' | 'library' | 'settings' | 'studio' | 'video' | 'simulations' | 'model3d';
@@ -678,14 +679,14 @@ export const ChapterDashboard: React.FC = () => {
 
           {/* Right Header Controls */}
           <div className="flex items-center gap-3">
-            <button
+            <IconButton
+              variant="secondary"
               onClick={() => setIsDarkMode(!isDarkMode)}
               aria-label={isDarkMode ? "Switch to Light Theme" : "Switch to Dark Theme"}
-              className="p-2 rounded-lg border border-border bg-surface text-content hover:bg-surface-subtle shadow-subtle transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand"
               title="Toggle Light/Dark Theme"
             >
               {isDarkMode ? <Sun className="w-4 h-4 text-amber-400" /> : <Moon className="w-4 h-4 text-content-muted" />}
-            </button>
+            </IconButton>
 
             <input
               type="file"
@@ -749,13 +750,13 @@ export const ChapterDashboard: React.FC = () => {
               <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800/80 gap-2">
                 {/* Left Attachment Button & Attached Document Badge */}
                 <div className="flex items-center gap-1.5">
-                  <button
+                  <IconButton
                     onClick={() => fileInputRef.current?.click()}
-                    className="p-2 rounded-xl text-slate-400 hover:text-brand hover:bg-orange-50 dark:hover:bg-slate-800 transition-colors"
-                    title="Attach Reference Document (PDF / DOCX)"
+                    aria-label="Attach Reference Document (PDF / DOCX)"
+                    className="hover:text-brand"
                   >
                     <Plus className="w-4 h-4" />
-                  </button>
+                  </IconButton>
 
                   {attachedFile && (
                     <div className="flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-orange-50 dark:bg-orange-950/30 border border-brand/30 text-xs font-medium text-brand">

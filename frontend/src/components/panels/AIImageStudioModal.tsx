@@ -340,7 +340,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
                 disabled={isLoading}
                 className="px-3 py-2 rounded-xl border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs font-semibold flex items-center gap-1.5 transition-colors"
                 title="Remove image from this slide"
-              >
+               aria-label="Remove image from this slide">
                 <Trash2 className="w-3.5 h-3.5" />
                 <span>Remove Visual</span>
               </button>
@@ -351,7 +351,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
               disabled={isLoading}
               className="px-3 py-2 rounded-xl border border-white/10 text-slate-300 hover:text-white hover:bg-white/5 text-xs font-semibold flex items-center gap-1.5 transition-colors"
               title="Search textbook diagrams on Wikimedia Commons"
-            >
+             aria-label="Search textbook diagrams on Wikimedia Commons">
               <BookOpen className="w-3.5 h-3.5 text-blue-400" />
               <span>Wikimedia Search</span>
             </button>

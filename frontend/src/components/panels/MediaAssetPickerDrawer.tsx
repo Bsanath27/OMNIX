@@ -374,7 +374,7 @@ export function MediaAssetPickerDrawer({
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surface-subtle transition-colors"
             title="Close Drawer"
-          >
+           aria-label="Close Drawer">
             <X className="w-4 h-4" />
           </button>
         </div>

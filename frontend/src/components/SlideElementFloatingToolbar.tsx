@@ -314,7 +314,7 @@ export const SlideElementFloatingToolbar: React.FC<SlideElementFloatingToolbarPr
             onClick={onClose}
             className="p-1 text-slate-400 hover:text-white rounded hover:bg-white/10 transition-colors"
             title="Deselect Card (Esc)"
-          >
+           aria-label="Deselect Card (Esc)">
             <X className="w-3 h-3" />
           </button>
         </>

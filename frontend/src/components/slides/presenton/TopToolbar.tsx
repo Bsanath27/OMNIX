@@ -130,7 +130,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
             onClick={onPrevSlide}
             className="p-0.5 text-slate-400 hover:text-white disabled:opacity-30 disabled:hover:text-slate-400 rounded"
             title="Previous slide"
-          >
+           aria-label="Previous slide">
             <ChevronLeft className="w-3.5 h-3.5" />
           </button>
           <span className="font-mono text-slate-300 font-semibold px-1">
@@ -171,7 +171,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
             onClick={onZoomOut}
             className="p-1 hover:text-white hover:bg-slate-800 rounded transition-colors"
             title="Zoom out"
-          >
+           aria-label="Zoom out">
             <ZoomOut className="w-3.5 h-3.5" />
           </button>
           <span className="font-mono text-xs px-1 font-semibold text-slate-400">
@@ -182,7 +182,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
             onClick={onZoomIn}
             className="p-1 hover:text-white hover:bg-slate-800 rounded transition-colors"
             title="Zoom in"
-          >
+           aria-label="Zoom in">
             <ZoomIn className="w-3.5 h-3.5" />
           </button>
           <div className="h-3 w-px bg-slate-800 mx-0.5" />
@@ -191,7 +191,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
             onClick={onZoomFit}
             className="p-1 hover:text-emerald-400 hover:bg-slate-800 rounded transition-colors"
             title="Fit to Screen"
-          >
+           aria-label="Fit to Screen">
             <Maximize2 className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -243,7 +243,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
             onClick={onExportPptx}
             className="flex items-center gap-1 px-2.5 py-1.5 text-xs font-semibold text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-lg border border-slate-700 transition-colors"
             title="Export Presentation Deck"
-          >
+           aria-label="Export Presentation Deck">
             <Download className="w-3.5 h-3.5 text-cyan-400" />
             <span className="hidden md:inline">Export</span>
           </button>

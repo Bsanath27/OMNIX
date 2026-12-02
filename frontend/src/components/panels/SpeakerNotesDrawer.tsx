@@ -139,7 +139,7 @@ export function SpeakerNotesDrawer({
             onClick={onClose}
             className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-surface-subtle transition-colors"
             title="Close Drawer"
-          >
+           aria-label="Close Drawer">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -169,7 +169,7 @@ export function SpeakerNotesDrawer({
               disabled={!currentNotes}
               className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-surface border border-border text-xs text-slate-300 hover:text-white hover:bg-[#242320] disabled:opacity-40 transition-colors"
               title="Copy to Clipboard"
-            >
+             aria-label="Copy to Clipboard">
               {copiedScript ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
               <span className="text-xs font-semibold">{copiedScript ? 'Copied' : 'Copy'}</span>
             </button>
