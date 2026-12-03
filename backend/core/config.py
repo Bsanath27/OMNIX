@@ -64,6 +64,7 @@ class Settings(BaseSettings):
     GPU_TELEMETRY_URL: str = "http://127.0.0.1:9008"
     GPU_FLUX_ENDPOINT_URL: str = "http://127.0.0.1:9005"
     TRELLIS_ENDPOINT_URL: str = "http://127.0.0.1:9006"
+    HUNYUAN3D_ENDPOINT_URL: str = "http://127.0.0.1:9009"
     GPU_QWEN_SLIDES_URL: str = "http://127.0.0.1:9007"
     GPU_MIN_VRAM_FLUX_MB: int = 24000
     GPU_MIN_VRAM_TRELLIS_MB: int = 12000

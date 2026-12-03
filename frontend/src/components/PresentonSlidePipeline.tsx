@@ -644,9 +644,15 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
               <span aria-hidden="true" className="omnix-generating-glow" />
               <div className="relative z-10 space-y-4">
                 <OmnixLoader size="xl" className="mx-auto" />
-                <OmnixProgressBar duration={10} className="max-w-xs mx-auto" />
+                <OmnixProgressBar
+                  floor={8}
+                  ceiling={99}
+                  duration={Math.max(8, slideCount * 1.6)}
+                  showElapsed
+                  className="max-w-xs mx-auto"
+                />
                 <p className="text-sm font-medium text-content dark:text-[#F5F2EB]">
-                  Synthesizing structured presentation outline from chapter passages…
+                  Synthesizing {slideCount}-slide structured outline from chapter passages…
                 </p>
               </div>
             </div>

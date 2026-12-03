@@ -98,6 +98,7 @@ class TextTo3DRequest(BaseModel):
     slat_steps: int = 25
     segment_parts: bool = False
     num_parts: int = 4
+    engine: str = "trellis"
 
 
 class Edit3DRequest(BaseModel):
@@ -241,7 +242,9 @@ async def _dispatch_to_trellis(
     image_tuples: List[tuple],
     form_data: dict,
     model_label: str,
+    engine: str = "trellis",
 ):
+    use_hunyuan = (engine or "trellis").strip().lower() in ("hunyuan", "hunyuan3d", "hunyuan3d-2.1")
     decision = await decide_route("3d", force_refresh=True)
     if decision.target != "gpu":
         async with track_execution("3d", decision.model, "cloud", decision.reason):
@@ -255,12 +258,12 @@ async def _dispatch_to_trellis(
             },
         )
 
-    trellis_url = decision.endpoint.rstrip("/")
+    worker_url = (settings.HUNYUAN3D_ENDPOINT_URL if use_hunyuan else decision.endpoint).rstrip("/")
     async with track_execution("3d", model_label or decision.model, "gpu", decision.reason):
         try:
             async with httpx.AsyncClient(timeout=300) as client:
                 resp = await client.post(
-                    f"{trellis_url}/generate-3d",
+                    f"{worker_url}/generate-3d",
                     files=image_tuples,
                     data=form_data,
                 )
@@ -273,12 +276,14 @@ async def _dispatch_to_trellis(
             data["route"] = decision.to_dict()
             return data
         except httpx.ConnectError:
-            raise HTTPException(
-                503,
-                "TRELLIS GPU worker not reachable. Run ./scripts/gpu_tunnel.sh start and ensure trellis_server.py is running on A40 :9006.",
+            hint = (
+                "Hunyuan3D worker not reachable on A40 :9009."
+                if use_hunyuan
+                else "TRELLIS GPU worker not reachable. Run ./scripts/gpu_tunnel.sh start and ensure trellis_server.py is running on A40 :9006."
             )
+            raise HTTPException(503, hint)
         except httpx.HTTPStatusError as e:
-            raise HTTPException(e.response.status_code, f"TRELLIS worker error: {e.response.text}")
+            raise HTTPException(e.response.status_code, f"3D worker error: {e.response.text}")
 
 
 @router.post("/generate")
@@ -293,6 +298,7 @@ async def generate_3d_model(
     segment_parts: bool = Form(False),
     num_parts: int = Form(4),
     auto_multiview: bool = Form(False),
+    engine: str = Form("trellis"),
 ):
     uploads: List[UploadFile] = []
     if files:
@@ -309,6 +315,12 @@ async def generate_3d_model(
             ("files", (up.filename or f"view_{idx}.png", raw, up.content_type or "image/png"))
         )
 
+    use_hunyuan = (engine or "trellis").strip().lower() in ("hunyuan", "hunyuan3d", "hunyuan3d-2.1")
+    label = (
+        f"Hunyuan3D-2.1 ({len(image_tuples)}v, A40)"
+        if use_hunyuan
+        else f"TRELLIS-image-large ({len(image_tuples)}v, A40)"
+    )
     return await _dispatch_to_trellis(
         image_tuples=image_tuples,
         form_data={
@@ -321,7 +333,8 @@ async def generate_3d_model(
             "num_parts": num_parts,
             "auto_multiview": str(auto_multiview).lower(),
         },
-        model_label=f"TRELLIS-image-large ({len(image_tuples)}v, A40)",
+        model_label=label,
+        engine=engine,
     )
 
 
@@ -360,17 +373,33 @@ async def generate_text_to_3d(req: TextTo3DRequest):
     )
 
 
+async def _fetch_from_3d_workers(path: str, timeout: float = 60.0):
+    endpoints = [
+        (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/"),
+        (settings.HUNYUAN3D_ENDPOINT_URL or "").rstrip("/"),
+    ]
+    last_resp = None
+    async with httpx.AsyncClient(timeout=timeout) as client:
+        for base in [e for e in endpoints if e]:
+            try:
+                resp = await client.get(f"{base}{path}")
+                if resp.status_code == 200:
+                    return resp
+                last_resp = resp
+            except httpx.ConnectError:
+                continue
+    if last_resp is not None and last_resp.status_code == 404:
+        return None
+    if last_resp is not None:
+        last_resp.raise_for_status()
+    raise HTTPException(503, "3D GPU worker not reachable.")
+
+
 @router.get("/download/{model_id}")
 async def download_3d_model(model_id: str):
-    trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
-    try:
-        async with httpx.AsyncClient(timeout=60) as client:
-            resp = await client.get(f"{trellis_url}/download/{model_id}")
-            if resp.status_code == 404:
-                raise HTTPException(404, "Model not found")
-            resp.raise_for_status()
-    except httpx.ConnectError:
-        raise HTTPException(503, "TRELLIS GPU worker not reachable.")
+    resp = await _fetch_from_3d_workers(f"/download/{model_id}", timeout=60.0)
+    if resp is None:
+        raise HTTPException(404, "Model not found")
     return StreamingResponse(
         iter([resp.content]),
         media_type="model/gltf-binary",
@@ -380,15 +409,9 @@ async def download_3d_model(model_id: str):
 
 @router.get("/preview/{model_id}/cutout")
 async def preview_3d_cutout(model_id: str):
-    trellis_url = (settings.TRELLIS_ENDPOINT_URL or "").rstrip("/")
-    try:
-        async with httpx.AsyncClient(timeout=30) as client:
-            resp = await client.get(f"{trellis_url}/preview/{model_id}/cutout")
-            if resp.status_code == 404:
-                raise HTTPException(404, "Cutout not found")
-            resp.raise_for_status()
-    except httpx.ConnectError:
-        raise HTTPException(503, "TRELLIS GPU worker not reachable.")
+    resp = await _fetch_from_3d_workers(f"/preview/{model_id}/cutout", timeout=30.0)
+    if resp is None:
+        raise HTTPException(404, "Cutout not found")
     return StreamingResponse(iter([resp.content]), media_type="image/png")
 
 

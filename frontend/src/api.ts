@@ -1002,6 +1002,7 @@ export interface Generate3DOptions {
   segmentParts?: boolean;
   numParts?: number;
   autoMultiview?: boolean;
+  engine?: 'trellis' | 'hunyuan3d';
 }
 
 export async function fetchGpuStatus(refresh = false): Promise<GpuStatusResponse> {
@@ -1046,6 +1047,7 @@ export async function generate3DModel(
   form.append('segment_parts', String(opts?.segmentParts ?? false));
   form.append('num_parts', String(opts?.numParts ?? 4));
   form.append('auto_multiview', String(opts?.autoMultiview ?? false));
+  if (opts?.engine) form.append('engine', opts.engine);
 
   const res = await fetch('/api/tools/3d/generate', {
     method: 'POST',

@@ -96,8 +96,10 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
   const [textPrompt, setTextPrompt] = useState('');
   const [isDragging, setIsDragging] = useState(false);
   const [quality, setQuality] = useState<QualityPreset>('balanced');
+  const [engine, setEngine] = useState<'trellis' | 'hunyuan3d'>('trellis');
   const [generating, setGenerating] = useState(false);
   const [previewingImg, setPreviewingImg] = useState(false);
+  const [genStage, setGenStage] = useState<'cold_start' | 'sampling' | 'baking' | 'loading_glb'>('sampling');
   const [stagedPreview, setStagedPreview] = useState<Staged3DPreview | null>(null);
   const [fluxStrength, setFluxStrength] = useState<number>(0.88);
   const [autoMultiview, setAutoMultiview] = useState<boolean>(false);
@@ -381,6 +383,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
 
   const handleGenerate = async () => {
     const cfg = QUALITY_CONFIG[quality];
+    setGenStage(gpu?.workers?.trellis_3d?.model_loaded === false ? 'cold_start' : 'sampling');
     setGenerating(true);
     setErrorMsg(null);
     try {
@@ -399,6 +402,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
           segmentParts: false,
         });
         activePromptRef.current = textPrompt.trim();
+        setGenStage('loading_glb');
         loadGlbUrl(res.download_url, `${textPrompt.trim().slice(0, 36)} (${cfg.label})`);
       } else {
         if (uploadedImages.length === 0) {
@@ -414,12 +418,15 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
             ssSteps: cfg.ssSteps,
             slatSteps: cfg.slatSteps,
             segmentParts: false,
+            autoMultiview,
+            engine,
           }
         );
         const label =
           uploadedImages.length > 1
             ? `${uploadedImages[0].file.name} (+${uploadedImages.length - 1} views · ${cfg.label})`
             : `${uploadedImages[0].file.name} (${cfg.label})`;
+        setGenStage('loading_glb');
         loadGlbUrl(res.download_url, label);
       }
       setLastResult(res);
@@ -477,6 +484,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
     }
 
     const cfg = QUALITY_CONFIG[targetQuality];
+    setGenStage(gpu?.workers?.trellis_3d?.model_loaded === false ? 'cold_start' : 'sampling');
     setGenerating(true);
     setErrorMsg(null);
 
@@ -503,6 +511,8 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
               ssSteps: cfg.ssSteps,
               slatSteps: cfg.slatSteps,
               segmentParts: false,
+              autoMultiview,
+              engine,
             }
           );
           loadGlbUrl(res.download_url, `${uploadedImages[0].file.name} (${cfg.label})`);
@@ -562,6 +572,29 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
 
   const primaryGpu = gpu?.gpus?.[0];
   const trellisWorker = gpu?.workers?.trellis_3d;
+  const activeCfg = QUALITY_CONFIG[quality];
+  const trellisColdStart = trellisWorker?.model_loaded === false;
+  const estimated3DSeconds =
+    (quality === 'ultra' ? 52 : quality === 'balanced' ? 32 : 18) +
+    (trellisColdStart ? 18 : 0) +
+    (autoMultiview ? 14 : 0);
+
+  useEffect(() => {
+    if (!generating) return;
+    const coldMs = trellisColdStart ? 15000 : 0;
+    const bakeDelayMs = coldMs + (quality === 'ultra' ? 28000 : quality === 'balanced' ? 18000 : 10000);
+    const tCold = trellisColdStart
+      ? window.setTimeout(() => setGenStage((s) => (s === 'cold_start' ? 'sampling' : s)), coldMs)
+      : undefined;
+    const tBake = window.setTimeout(
+      () => setGenStage((s) => (s === 'cold_start' || s === 'sampling' ? 'baking' : s)),
+      bakeDelayMs
+    );
+    return () => {
+      if (tCold) window.clearTimeout(tCold);
+      window.clearTimeout(tBake);
+    };
+  }, [generating, trellisColdStart, quality]);
 
   return (
     <div
@@ -751,6 +784,34 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 </div>
               )}
 
+              {/* 3D Engine Selector */}
+              <div className="space-y-1.5 pt-1">
+                <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">3D Engine (A40)</span>
+                <div className="grid grid-cols-2 gap-1.5">
+                  {([
+                    { id: 'trellis', label: 'TRELLIS', desc: 'Textured · MIT' },
+                    { id: 'hunyuan3d', label: 'Hunyuan3D 2.1', desc: 'Watertight shape' },
+                  ] as const).map((item) => {
+                    const active = engine === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setEngine(item.id)}
+                        className={`p-2 rounded-xl border text-left transition-colors ${
+                          active
+                            ? 'bg-brand text-white border-brand'
+                            : 'bg-slate-50 dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:border-brand/60'
+                        }`}
+                      >
+                        <p className="text-xs font-bold leading-tight">{item.label}</p>
+                        <p className={`text-xs ${active ? 'text-white/85' : 'text-slate-400'}`}>{item.desc}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Quality Presets */}
               <div className="space-y-1.5 pt-1">
                 <span className="text-xs font-semibold text-slate-600 dark:text-slate-300">Quality Preset</span>
@@ -886,6 +947,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   <button
                     onClick={async () => {
                       const cfg = QUALITY_CONFIG[quality];
+                      setGenStage(gpu?.workers?.trellis_3d?.model_loaded === false ? 'cold_start' : 'sampling');
                       setGenerating(true);
                       setErrorMsg(null);
                       try {
@@ -899,6 +961,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                         });
                         setLastResult(res);
                         setStagedPreview(null);
+                        setGenStage('loading_glb');
                         loadGlbUrl(res.download_url, `${stagedPreview.prompt.slice(0, 32)} (${cfg.label})`);
                         refreshGpu(true);
                         onAssistantReply?.(
@@ -1055,16 +1118,51 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                 show={previewingImg || generating}
                 mode="inline"
                 showProgress
-                duration={generating ? 18 : 6}
+                showElapsed
+                floor={
+                  previewingImg
+                    ? 8
+                    : genStage === 'cold_start'
+                    ? 6
+                    : genStage === 'sampling'
+                    ? trellisColdStart
+                      ? 24
+                      : 10
+                    : genStage === 'baking'
+                    ? 68
+                    : 92
+                }
+                ceiling={
+                  previewingImg
+                    ? 98
+                    : genStage === 'cold_start'
+                    ? 24
+                    : genStage === 'sampling'
+                    ? 68
+                    : genStage === 'baking'
+                    ? 94
+                    : 99
+                }
+                duration={previewingImg ? 12 : estimated3DSeconds}
                 text={
                   previewingImg
                     ? 'Step 1/2: Generating 2D Studio Reference Image…'
-                    : 'Step 2/2: Building 3D Mesh on A40 TRELLIS…'
+                    : genStage === 'cold_start'
+                    ? 'Step 2/2: Loading TRELLIS onto A40 GPU…'
+                    : genStage === 'baking'
+                    ? `Step 2/2: Baking ${activeCfg.textureSize === 2048 ? '2K' : '1K'} PBR Mesh & Textures…`
+                    : genStage === 'loading_glb'
+                    ? 'Finalizing 3D Asset in Viewport…'
+                    : `Step 2/2: Building 3D Mesh (${activeCfg.label})…`
                 }
                 extraInfo={
                   previewingImg
-                    ? 'You will be able to preview & approve the 2D image before 3D builds'
-                    : 'Running 25–30 sampling steps & UV texture baking on A40 GPU 0'
+                    ? 'Synthesizing 2D studio preview before 3D mesh reconstruction'
+                    : genStage === 'cold_start'
+                    ? 'Warming TRELLIS weights in A40 VRAM (first run only)'
+                    : genStage === 'loading_glb'
+                    ? 'Streaming .glb geometry & studio lighting'
+                    : `Running ${activeCfg.ssSteps}+${activeCfg.slatSteps} sampling steps${autoMultiview ? ' + Zero123++ multi-view' : ''} on A40 GPU 0`
                 }
               />
             </div>

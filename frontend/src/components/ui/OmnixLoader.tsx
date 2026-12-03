@@ -105,48 +105,98 @@ export const OmnixActivityDots: React.FC<{ className?: string; tone?: 'brand' | 
 };
 
 export interface OmnixProgressBarProps {
-  /** Controlled progress (0-100). If omitted, auto-advances smoothly to 95% over `duration` seconds. */
+  /** Controlled progress (0-100). If omitted, eases asymptotically from `floor` toward `ceiling`. */
   value?: number;
+  /** Minimum progress floor (0-99) for stage-marker driven flows. */
+  floor?: number;
+  /** Maximum asymptotic cap (default 99) so long tasks never stall at 95%. */
+  ceiling?: number;
+  /** Estimated duration in seconds used to calibrate the asymptotic curve. */
   duration?: number;
+  /** Show live elapsed time next to percentage. */
+  showElapsed?: boolean;
   onComplete?: () => void;
   className?: string;
 }
 
+const formatElapsed = (sec: number): string => {
+  if (sec < 60) return `${sec}s`;
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${m}m ${s.toString().padStart(2, '0')}s`;
+};
+
 /**
  * Presenton animated gradient ProgressBar (`#FF5C00 -> #FF8533 -> #FFA866`).
+ * Supports deterministic controlled `value`, stage-marker `floor`/`ceiling`,
+ * and smooth asymptotic easing up to `ceiling` (default 99%) without stalling at 95%.
  */
 export const OmnixProgressBar: React.FC<OmnixProgressBarProps> = ({
   value,
+  floor = 0,
+  ceiling = 99,
   duration = 12,
+  showElapsed = false,
   onComplete,
   className = '',
 }) => {
-  const [autoProgress, setAutoProgress] = useState(0);
-  const startRef = useRef<number>(Date.now());
+  const safeFloor = Math.max(0, Math.min(99, floor));
+  const safeCeiling = Math.max(safeFloor, Math.min(100, ceiling));
+  const [autoProgress, setAutoProgress] = useState(safeFloor);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const stageStartRef = useRef<number>(Date.now());
+  const mountStartRef = useRef<number>(Date.now());
+  const baseFloorRef = useRef<number>(safeFloor);
+
+  useEffect(() => {
+    mountStartRef.current = Date.now();
+    setElapsedSec(0);
+  }, []);
 
   useEffect(() => {
     if (typeof value === 'number') return;
-    startRef.current = Date.now();
-    setAutoProgress(0);
+    baseFloorRef.current = Math.max(baseFloorRef.current, safeFloor);
+    stageStartRef.current = Date.now();
+    setAutoProgress((prev) => Math.max(prev, baseFloorRef.current));
+
+    const tauMs = Math.max(2500, (duration * 1000) / 2.2);
     const id = setInterval(() => {
-      const elapsed = Date.now() - startRef.current;
-      const pct = (elapsed / (duration * 1000)) * 100;
-      if (pct >= 95) {
-        setAutoProgress(95);
+      const now = Date.now();
+      setElapsedSec(Math.floor((now - mountStartRef.current) / 1000));
+      const stageElapsed = now - stageStartRef.current;
+      const startPct = baseFloorRef.current;
+      const span = safeCeiling - startPct;
+      const eased = startPct + span * (1 - Math.exp(-stageElapsed / tauMs));
+      const next = Math.min(safeCeiling, eased);
+      setAutoProgress((prev) => Math.max(prev, next));
+      if (safeCeiling >= 100 && next >= 99.9) {
         clearInterval(id);
         onComplete?.();
-        return;
       }
-      setAutoProgress((prev) => (pct > 90 ? Math.min(95, prev + 0.15) : Math.min(pct, 90)));
-    }, 60);
+    }, 120);
     return () => clearInterval(id);
-  }, [value, duration, onComplete]);
+  }, [value, safeFloor, safeCeiling, duration, onComplete]);
+
+  useEffect(() => {
+    if (typeof value !== 'number' || !showElapsed) return;
+    const id = setInterval(() => {
+      setElapsedSec(Math.floor((Date.now() - mountStartRef.current) / 1000));
+    }, 500);
+    return () => clearInterval(id);
+  }, [value, showElapsed]);
 
   const pct = Math.max(0, Math.min(100, typeof value === 'number' ? value : autoProgress));
 
   return (
     <div className={`w-full space-y-1.5 ${className}`}>
-      <div className="flex justify-end items-center">
+      <div className="flex justify-between items-center">
+        {showElapsed ? (
+          <span className="text-xs font-mono text-content-muted dark:text-slate-400 tabular-nums">
+            {formatElapsed(elapsedSec)}
+          </span>
+        ) : (
+          <span />
+        )}
         <span className="text-xs font-bold text-brand-glow tabular-nums">
           {Math.round(pct)}%
         </span>
@@ -202,7 +252,10 @@ export interface OmnixOverlayLoaderProps {
   extraInfo?: string;
   showProgress?: boolean;
   progressValue?: number;
+  floor?: number;
+  ceiling?: number;
   duration?: number;
+  showElapsed?: boolean;
   /** 'fixed' covers the full viewport; 'inline' fills its parent stage container (iframes, panels, modals). */
   mode?: 'fixed' | 'inline';
   className?: string;
@@ -218,7 +271,10 @@ export const OmnixOverlayLoader: React.FC<OmnixOverlayLoaderProps> = ({
   extraInfo,
   showProgress = false,
   progressValue,
+  floor,
+  ceiling,
   duration = 12,
+  showElapsed = false,
   mode = 'fixed',
   className = '',
 }) => {
@@ -241,7 +297,13 @@ export const OmnixOverlayLoader: React.FC<OmnixOverlayLoaderProps> = ({
         <span className="omnix-dots-loader w-[50px] h-[50px] relative z-10 shrink-0" aria-hidden="true" />
         {showProgress && (
           <div className="w-full relative z-10 pt-2">
-            <OmnixProgressBar value={progressValue} duration={duration} />
+            <OmnixProgressBar
+              value={progressValue}
+              floor={floor}
+              ceiling={ceiling}
+              duration={duration}
+              showElapsed={showElapsed}
+            />
           </div>
         )}
         <div className="relative z-10 text-center space-y-1">

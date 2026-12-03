@@ -187,6 +187,8 @@ export const ChapterDashboard: React.FC = () => {
   const [selectedCapability, setSelectedCapability] = useState<CapabilityType>('all');
   const [promptText, setPromptText] = useState('');
   const [isGenerating, setIsGenerating] = useState(false);
+  const [genPhase, setGenPhase] = useState<'routing' | 'workspace' | 'ingesting' | 'building'>('routing');
+  const [genTargetLabel, setGenTargetLabel] = useState<string>('');
   const [artifacts, setArtifacts] = useState<Artifact[]>([]);
   // File attached for current creation prompt
   const [attachedFile, setAttachedFile] = useState<File | null>(null);
@@ -504,6 +506,8 @@ export const ChapterDashboard: React.FC = () => {
     }
 
     const inputToRoute = rawPrompt || attachedFile?.name.replace(/\.[^/.]+$/, '') || selectedProject?.name || 'Classroom Presentation';
+    setGenPhase('routing');
+    setGenTargetLabel(selectedCapability === 'all' ? '' : selectedCapability);
     setIsGenerating(true);
 
     try {
@@ -515,14 +519,17 @@ export const ChapterDashboard: React.FC = () => {
       );
 
       const topicToUse = decision.topic || inputToRoute;
+      setGenTargetLabel(decision.capability);
 
       // 2. Auto-provision project workspace if none is currently selected
       let currentProj = selectedProject;
       if (!currentProj) {
+        setGenPhase('workspace');
         currentProj = await handleCreateProject(topicToUse.slice(0, 40));
       }
 
       if (attachedFile && currentProj) {
+        setGenPhase('ingesting');
         await uploadChapterFile(currentProj.project_id, attachedFile);
         const updated = await fetchProject(currentProj.project_id);
         setSelectedProject(updated);
@@ -554,6 +561,7 @@ export const ChapterDashboard: React.FC = () => {
       // Simulations: run tool then open Studio
       if (decision.capability === 'simulations') {
         if (!currentProj) throw new Error('Project workspace could not be initialized.');
+        setGenPhase('building');
         const newArtifact = await runTool('simulations', currentProj.project_id, {
           topic: topicToUse,
           subject: currentProj.outline?.subject || 'General Science',
@@ -572,6 +580,8 @@ export const ChapterDashboard: React.FC = () => {
       if (!currentProj) {
         throw new Error('Project workspace could not be initialized.');
       }
+
+      setGenPhase('building');
 
       let brief: any = {
         topic: topicToUse,
@@ -1971,12 +1981,27 @@ export const ChapterDashboard: React.FC = () => {
       <OmnixOverlayLoader
         show={isGenerating}
         showProgress
-        duration={14}
-        text="Crafting classroom materials…"
+        showElapsed
+        floor={genPhase === 'routing' ? 6 : genPhase === 'workspace' ? 28 : genPhase === 'ingesting' ? 45 : 68}
+        ceiling={genPhase === 'routing' ? 26 : genPhase === 'workspace' ? 44 : genPhase === 'ingesting' ? 66 : 99}
+        duration={genPhase === 'building' ? 18 : 6}
+        text={
+          genPhase === 'routing'
+            ? 'Routing classroom request…'
+            : genPhase === 'workspace'
+            ? 'Preparing chapter workspace…'
+            : genPhase === 'ingesting'
+            ? 'Indexing chapter passages…'
+            : `Crafting ${genTargetLabel || 'classroom'} materials…`
+        }
         extraInfo={
-          selectedCapability === 'all'
-            ? 'Auto-routing to the best pedagogical engine from your chapter'
-            : `Building ${selectedCapability} package from chapter context`
+          genPhase === 'routing'
+            ? 'Analyzing topic & selecting the best pedagogical engine'
+            : genPhase === 'ingesting'
+            ? 'Extracting deterministic passage citations [Pxx-Sxx]'
+            : genTargetLabel
+            ? `Building ${genTargetLabel} package from chapter context`
+            : 'Synthesizing grounded classroom deliverables'
         }
       />
     </div>

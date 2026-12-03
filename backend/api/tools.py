@@ -296,6 +296,28 @@ class PresentonCreateRequest(BaseModel):
     project_id: Optional[str] = None
 
 
+def build_presenton_instructions(topic: str) -> str:
+    """Build Presenton generation instructions with paired-context image prompting."""
+    topic_ctx = " ".join((topic or "Classroom Presentation").split())[:100]
+    return (
+        "Structure this as a classroom lesson, not a business pitch. "
+        "Start with a learning objective slide ('By the end of this, learners will be able to...'). "
+        "Include a concept explanation slide with an analogy or real-world example. "
+        "Add a worked example or step-by-step demonstration slide. "
+        "Include a common misconception or 'Did you know?' slide if relevant. "
+        "End with a summary and 1-2 reflection questions. "
+        "Use concise ASCII English only; keep slide titles under 5 words and card bodies under 22 words so text never truncates. "
+        "Do not use raw markdown asterisks (**), placeholders like [Your Name], or business jargon. "
+        "Use distinct symbols in math formulas (e.g. \\Delta y = \\lambda D / d). "
+        "Use chart layouts only for genuine non-negative quantitative data; prefer image/diagram layouts for qualitative concepts. "
+        f"PAIRED IMAGE CONTEXT: Every __image_prompt__ MUST explicitly combine the deck topic ('{topic_ctx}'), "
+        "the paired slide title or card heading, and the concrete physical apparatus, scene, or phenomenon from its paired body text. "
+        "Never write generic prompts like 'an optical device', 'another setup', or 'graph showing peaks'—name the exact subject and objects "
+        "(e.g., 'optical bench with glass prism, converging lens, and mirror'). "
+        "Every image prompt must specify zero text, zero labels, zero numbers, and a clean light studio background unless a dark scene is explicitly required."
+    )
+
+
 @router.post("/slides/create")
 @router.post("/presenton/create-presentation")
 async def create_presenton_presentation(req: PresentonCreateRequest):
@@ -329,18 +351,7 @@ async def create_presenton_presentation(req: PresentonCreateRequest):
                     "generation_mode": req.generation_mode or "standard",
                     "include_title_slide": True,
                     "include_table_of_contents": False,
-                    "instructions": (
-                        "Structure this as a classroom lesson, not a business pitch. "
-                        "Start with a learning objective slide ('By the end of this, learners will be able to...'). "
-                        "Include a concept explanation slide with an analogy or real-world example. "
-                        "Add a worked example or step-by-step demonstration slide. "
-                        "Include a common misconception or 'Did you know?' slide if relevant. "
-                        "End with a summary and 1-2 reflection questions. "
-                        "Use concise ASCII English only; keep slide titles under 5 words and card bodies under 22 words so text never truncates. "
-                        "Do not use raw markdown asterisks (**), placeholders like [Your Name], or business jargon. "
-                        "Use distinct symbols in math formulas (e.g. \\Delta y = \\lambda D / d). "
-                        "Use chart layouts only for genuine non-negative quantitative data; prefer image/diagram layouts for qualitative concepts."
-                    ),
+                    "instructions": build_presenton_instructions(content),
                 }
             )
             if resp.status_code == 200:

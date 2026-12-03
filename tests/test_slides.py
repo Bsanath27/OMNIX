@@ -387,6 +387,16 @@ def test_presenton_hydration_and_block_schema_persistence():
     assert "replaceable_template_image.png" not in html
 
 
+def test_presenton_instructions_include_paired_image_context():
+    from backend.api.tools import build_presenton_instructions
+
+    instr = build_presenton_instructions("Double-Slit Wave Interference in Physics")
+    assert "Double-Slit Wave Interference in Physics" in instr
+    assert "PAIRED IMAGE CONTEXT" in instr
+    assert "paired slide title or card heading" in instr
+    assert "zero text, zero labels" in instr
+
+
 if __name__ == "__main__":
     test_slide_tool_direct_execution()
     test_slide_tool_api()

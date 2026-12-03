@@ -697,10 +697,10 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
 
         {/* Body */}
         <div className="flex flex-1 min-h-0 overflow-hidden">
-          {/* Card grid (container-query driven so cards scale cleanly alongside preview split) */}
+          {/* Card grid */}
           <div
-            className={`@container flex-1 overflow-y-auto p-4 md:p-5 ${
-              previewSim ? 'hidden md:block md:w-[42%] lg:w-[40%] md:flex-none' : 'w-full'
+            className={`flex-1 overflow-y-auto p-4 md:p-5 ${
+              previewSim ? 'hidden md:block md:w-1/2 md:flex-none' : 'w-full'
             }`}
           >
             {loadState === 'loading' && (
@@ -725,7 +725,7 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
                 <p className="text-xs text-slate-400 mb-3">
                   Showing {filtered.length} simulation{filtered.length !== 1 ? 's' : ''}
                 </p>
-                <div className="grid gap-3.5 grid-cols-1 @xs:grid-cols-2 @lg:grid-cols-3 @2xl:grid-cols-4">
+                <div className={`grid gap-3.5 ${previewSim ? 'grid-cols-2 xl:grid-cols-3' : 'grid-cols-2 md:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5'}`}>
                   {filtered.map((sim) => {
                     const isAttached = attachedIds.has(sim.id);
                     const isPreviewActive = previewSim?.id === sim.id;
@@ -836,9 +836,9 @@ export const SimulationsLibraryModal: React.FC<SimulationsLibraryModalProps> = (
             )}
           </div>
 
-          {/* Inline preview pane (desktop split, wider stage for embedded simulation UI) */}
+          {/* Inline preview pane (desktop split) */}
           {previewSim && (
-            <div className="omnix-sidechat-enter w-full md:w-[58%] lg:w-[60%] border-l border-border dark:border-border flex flex-col bg-surface-subtle dark:bg-surface-canvas">
+            <div className="omnix-sidechat-enter w-full md:w-1/2 border-l border-border dark:border-border flex flex-col bg-surface-subtle dark:bg-surface-canvas">
               {/* Preview header */}
               <div className="shrink-0 flex items-center gap-2 px-4 py-2.5 border-b border-border dark:border-border bg-white dark:bg-surface">
                 <div className="flex-1 min-w-0">
