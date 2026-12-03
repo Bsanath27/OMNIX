@@ -44,6 +44,7 @@ def _copy_selected_simulations(
     sims: List[Dict[str, Any]],
     sims_dir: Path,
     bundle_sims_dir: Path,
+    custom_sims_dir: Optional[Path] = None,
 ) -> List[Dict[str, str]]:
     """Copy only matched simulations and their required shared runtime assets."""
     copied_macedonia_kit = False
@@ -51,14 +52,36 @@ def _copy_selected_simulations(
     copied_learn_math_base = False
     copied_sources_license: Set[str] = set()
     included_links: List[Dict[str, str]] = []
+    custom_root = custom_sims_dir if custom_sims_dir is not None else settings.CUSTOM_SIMS_DIR
 
     for sim in sims:
         source = str(sim.get("source") or "").strip()
         raw_entry = str(sim.get("entry_point") or "").strip()
-        if not source or not raw_entry or ".." in source or ".." in raw_entry:
+        if not source or not raw_entry:
             continue
 
-        src_root = (sims_dir / source).resolve()
+        if raw_entry.startswith(("https://", "http://")):
+            included_links.append(
+                {
+                    "title": str(sim.get("title") or raw_entry),
+                    "subject": str(sim.get("subject") or "stem"),
+                    "source": source,
+                    "href": raw_entry,
+                    "license": str(sim.get("license") or ""),
+                }
+            )
+            continue
+
+        if ".." in source or ".." in raw_entry:
+            continue
+
+        is_custom = bool(sim.get("is_custom"))
+        base_dir = custom_root if is_custom else sims_dir
+        src_root = (base_dir / source).resolve()
+        if not src_root.is_dir() and not is_custom:
+            fallback_root = (custom_root / source).resolve()
+            if fallback_root.is_dir():
+                src_root = fallback_root
         if not src_root.is_dir():
             continue
 
@@ -252,6 +275,7 @@ def build_offline_classroom_bundle(
     project_id: str,
     projects_dir: Optional[Path] = None,
     sims_dir: Optional[Path] = None,
+    custom_sims_dir: Optional[Path] = None,
 ) -> Path:
     """Build a portable offline classroom & Moodle File-resource ZIP for ``project_id``."""
     p_dir = (projects_dir if projects_dir is not None else settings.PROJECTS_DIR) / project_id
@@ -259,6 +283,7 @@ def build_offline_classroom_bundle(
         raise FileNotFoundError(f"Project '{project_id}' not found at {p_dir}")
 
     s_dir = sims_dir if sims_dir is not None else settings.SIMS_DIR
+    cs_dir = custom_sims_dir if custom_sims_dir is not None else settings.CUSTOM_SIMS_DIR
     export_dir = p_dir / "export"
     export_dir.mkdir(parents=True, exist_ok=True)
     zip_path = export_dir / f"{project_id}_offline_bundle.zip"
@@ -312,7 +337,7 @@ def build_offline_classroom_bundle(
                     if isinstance(sd, dict) and isinstance(sd.get("simulations"), list):
                         matched_sims.extend(sd["simulations"])
 
-        sim_links = _copy_selected_simulations(matched_sims, s_dir, stage / "sims")
+        sim_links = _copy_selected_simulations(matched_sims, s_dir, stage / "sims", custom_sims_dir=cs_dir)
 
         (stage / "simulations.html").write_text(
             _render_simulations_html(project_title, sim_links), encoding="utf-8"

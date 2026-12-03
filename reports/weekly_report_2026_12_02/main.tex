@@ -1,0 +1,214 @@
+\documentclass[10pt]{article}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[
+headheight=80pt,
+headsep=10pt,
+top=1.40in,
+bottom=0.55in,
+left=0.60in,
+right=0.60in
+]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{float}
+
+\renewcommand{\headrulewidth}{1pt}
+\setlength{\headheight}{80pt}
+\setlength{\headsep}{10pt}
+
+\fancyhead[L]{%
+\begin{tabularx}{\linewidth}{@{}p{1.8cm}Xp{1.8cm}@{}}
+\parbox[c][1.8cm][c]{1.8cm}{%
+  \centering
+  \includegraphics[width=1.8cm,height=1.6cm,keepaspectratio]{iit-madras-logo.png}%
+}%
+&
+\parbox[c][1.8cm][c]{\linewidth}{%
+  \centering
+  {\Large\bfseries Touchlab: Weekly Research Report}\\[0.06cm]
+  Applied Mechanics \& Biomedical Engineering, IIT Madras\\
+  apm.iitm.ac.in/biomedical/touchlab\\[0.10cm]
+  \textbf{From:} Sanath B S \quad\textbar\quad \textbf{Period:} $26^{\mathrm{th}}$ Nov 2026 -- $2^{\mathrm{nd}}$ Dec 2026%
+}%
+&
+\parbox[c][1.8cm][c]{1.8cm}{%
+  \raggedleft
+  \includegraphics[width=1.8cm,height=1.6cm,keepaspectratio]{tchlabLogo.PNG}%
+}%
+\end{tabularx}%
+}
+
+\pagestyle{fancy}
+
+\begin{document}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% PAGE 1: SIMULATIONS (3 LIBRARIES), A40 GPU & 3D STUDIO OUTPUTS
+% ═════════════════════════════════════════════════════════════════════════════
+
+\subsection*{1. Pluggable Interactive STEM Simulations (169 Labs across 3 Libraries)}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.06em]
+    \item \textbf{Three Integrated Libraries:} \textbf{PhET} (46 HTML5/Scenery physics \& chemistry labs), \textbf{Macedonia Lab} (115 Three.js/WebGL 3D \& interactive labs, MIT), and \textbf{Learn Math} (8 HTML5 Canvas geometry/algebra modules, MIT).
+    \item \textbf{Studio & Offline Export:} Deterministic topic matching, searchable modal preview, full-page iframe workspace, and selective offline classroom / Moodle ZIP export.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=3.6cm,keepaspectratio]{fig_sim_phet.png}
+    \caption{\textbf{PhET:} Forces and Motion: Basics.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=3.6cm,keepaspectratio]{fig_sim_macedonia.png}
+    \caption{\textbf{Macedonia Lab:} Stereochemistry 3D.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=3.6cm,keepaspectratio]{fig_sim_learnmath.png}
+    \caption{\textbf{Learn Math:} Plane Geometry.}
+\end{subfigure}
+\vspace{-0.15cm}
+\caption{\textbf{Integrated Simulation Libraries:} Sample interactive labs from PhET, Macedonia Lab, and Learn Math running in OMNIX.}
+\label{fig:sim_libraries}
+\end{figure}
+
+\vspace{-0.25cm}
+\subsection*{2. Remote A40 GPU Migration \& 3D Studio Pipeline (FLUX + TRELLIS)}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.06em]
+    \item \textbf{Zero Local Mac ML:} Migrated all heavy inference to dual NVIDIA A40s ($46\,\mathrm{GB} \times 2$) via multiplexed SSH tunnel (\texttt{:9005} FLUX.1-schnell, \texttt{:9006} TRELLIS, \texttt{:9007} Qwen2.5-14B-AWQ, \texttt{:9008} live VRAM telemetry) with $300\,\mathrm{s}$ idle auto-unload.
+    \item \textbf{3D Studio Upgrade:} Added 2-step \textit{Preview-Before-3D} editing (\texttt{FLUX img2img} with auto tight-crop), multi-view / Text-to-3D (\texttt{TRELLIS-image-large}), Studio IBL PBR lighting, and spectral 3D part segmentation.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.88\textwidth,height=4.5cm,keepaspectratio]{fig_3d_studio.png}
+\vspace{-0.15cm}
+\caption{\textbf{OMNIX 3D Studio:} Live A40 VRAM telemetry bar, quality presets, Studio IBL PBR viewport, and synced 3D Co-Pilot drawer.}
+\label{fig:3d_studio}
+\end{figure}
+
+\vspace{-0.25cm}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.238\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.4cm,keepaspectratio]{fig_3d_car.png}
+    \caption{Car (\texttt{.glb})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.238\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.4cm,keepaspectratio]{fig_3d_brain.png}
+    \caption{Human Brain (\texttt{.glb})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.238\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.4cm,keepaspectratio]{fig_3d_microscope.png}
+    \caption{Microscope (\texttt{.glb})}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.238\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.4cm,keepaspectratio]{fig_3d_dna.png}
+    \caption{DNA Helix (\texttt{.glb})}
+\end{subfigure}
+\vspace{-0.15cm}
+\caption{\textbf{A40 TRELLIS 3D Outputs:} High-detail PBR meshes rendered in the OMNIX Studio IBL viewport.}
+\label{fig:3d_outputs}
+\end{figure}
+
+\clearpage
+
+% ═════════════════════════════════════════════════════════════════════════════
+% PAGE 2: CO-PILOT, UI REFINEMENT, SLIDE COMPARISON (7B vs 14B) & YET TO DO
+% ═════════════════════════════════════════════════════════════════════════════
+
+\subsection*{3. Unified Co-Pilot Context (Ongoing) \& Home UI Refinement}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.06em]
+    \item \textbf{Cross-Studio Context (\textit{In Progress}):} Shared project chat history (\texttt{chat\_history.json}), View Transitions composer morph, and unified right-edge Tool Rail + Co-Pilot drawer across Slides, 3D, Video, and Simulations.
+    \item \textbf{UI Polish:} Warm Cream semantic token system, WCAG AA contrast, $12\,\mathrm{px}$ type floor, sticky sidebar fix, compact $3\times 2$ template grid, and 4-column visual Asset Library Sneak Peek.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.84\textwidth,height=4.7cm,keepaspectratio]{fig_home_ui.png}
+\vspace{-0.15cm}
+\caption{\textbf{Updated OMNIX Home Dashboard:} Single composer mode selector, compact $3\times 2$ template grid, and ready-to-launch Asset Library.}
+\label{fig:home_ui}
+\end{figure}
+
+\vspace{-0.25cm}
+\subsection*{4. Slide Pipeline Comparison: 7B Model vs. A40 Qwen2.5-14B-AWQ}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.06em]
+    \item \textbf{7B Baseline (Top Row):} Frequent broken image placeholders, overlapping/rotated layout frames, and unaligned text blocks.
+    \item \textbf{A40 14B (\texttt{Qwen2.5-14B-AWQ} + \texttt{llguidance}, Bottom Row):} Consistent theme hierarchy, valid JSON schema adherence, and structured pedagogical layouts.
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+% Row 1: 7B Outputs
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.8cm,keepaspectratio]{slide_7b_1.png}
+    \caption{7B: Broken chart backdrop.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.8cm,keepaspectratio]{slide_7b_2.jpg}
+    \caption{7B: Skewed frame \& spacing.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.8cm,keepaspectratio]{slide_7b_3.jpg}
+    \caption{7B: Missing image \& overlap.}
+\end{subfigure}
+
+\vspace{0.12cm}
+% Row 2: 14B Outputs
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.8cm,keepaspectratio]{slide_14b_1.png}
+    \caption{14B: Clean concept split.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.8cm,keepaspectratio]{slide_14b_2.png}
+    \caption{14B: Structured summary.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.322\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=2.8cm,keepaspectratio]{slide_14b_3.jpg}
+    \caption{14B: Worked example cards.}
+\end{subfigure}
+\vspace{-0.15cm}
+\caption{\textbf{Slide Quality Comparison (7B vs.~A40 14B):} Top row shows 7B layout/image failures; bottom row shows A40 \texttt{Qwen2.5-14B-AWQ} outputs.}
+\label{fig:slides_7b_vs_14b}
+\end{figure}
+
+\vspace{-0.25cm}
+\subsection*{5. Yet to Do / Next Steps}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.06em]
+    \item \textbf{Asymmetric 3D Reconstruction:} Simple and symmetric objects generate cleanly, whereas asymmetric objects still show side/back inconsistencies; actively improving multi-view side conditioning.
+    \item \textbf{Simpler Simulations UI Integration:} Streamline the Simulations UI flow so educators can discover, preview, and launch labs with fewer clicks.
+    \item \textbf{Co-Pilot Context Completion:} Finish end-to-end context carry-over across all studios.
+\end{itemize}
+
+\end{document}

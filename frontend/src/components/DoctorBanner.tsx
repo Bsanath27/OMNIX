@@ -18,6 +18,7 @@ import {
   RefreshCw,
   Trash2,
 } from 'lucide-react';
+import { OmnixActivityDots, OmnixConfigLoader } from './ui/OmnixLoader';
 
 export const DoctorBanner: React.FC = () => {
   const [report, setReport] = useState<DoctorReport | null>(null);
@@ -37,7 +38,13 @@ export const DoctorBanner: React.FC = () => {
     return () => clearInterval(id);
   }, []);
 
-  if (!report && !gpu) return null;
+  if (!report && !gpu) {
+    return (
+      <div className="py-8 flex justify-center">
+        <OmnixConfigLoader label="Checking system diagnostics…" />
+      </div>
+    );
+  }
 
   const activeRun = gpu?.active_runs?.[0];
   const lastRun = gpu?.recent_runs?.[0];
@@ -80,7 +87,8 @@ export const DoctorBanner: React.FC = () => {
 
           {/* Live Active Model / Routing Indicator */}
           {activeRun ? (
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-brand/15 text-brand border border-brand/30 animate-pulse">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full font-semibold bg-brand/15 text-brand border border-brand/30">
+              <OmnixActivityDots />
               <Zap className="w-3 h-3" />
               Running: {activeRun.model} ({activeRun.target === 'gpu' ? 'A40 GPU' : 'Cloud API'}) · {activeRun.elapsed_seconds}s
             </span>

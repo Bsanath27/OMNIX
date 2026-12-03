@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   Sparkles,
   X,
-  Loader2,
   Trash2,
   BookOpen,
   Image as ImageIcon,
@@ -12,6 +11,7 @@ import {
   FlaskConical,
 } from 'lucide-react';
 import { generateAIImage, resolveImage } from '../../api';
+import { OmnixLoader } from '../ui/OmnixLoader';
 
 export type AIStyle = 'scientific' | '3d_concept' | 'vector_art' | 'photorealistic';
 
@@ -284,14 +284,17 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
               }`}
             >
               {isLoading ? (
-                <div className="flex flex-col items-center gap-2 text-center p-4">
-                  <Loader2 className="w-7 h-7 animate-spin text-brand" />
-                  <span className="text-xs font-medium text-slate-200">
+                <div className="relative w-full h-full flex flex-col items-center justify-center gap-2 text-center p-4 overflow-hidden">
+                  <span aria-hidden="true" className="omnix-generating-glow" />
+                  <OmnixLoader size="lg" className="relative z-10" />
+                  <span className="relative z-10 text-xs font-medium text-content dark:text-slate-200">
                     {loadingMode === 'ai'
-                      ? 'Generating visual with AI Diffusion Engine (~4s)...'
-                      : 'Searching Wikimedia Commons public domain archive...'}
+                      ? 'Generating visual with AI Diffusion Engine (~4s)…'
+                      : 'Searching Wikimedia Commons public domain archive…'}
                   </span>
-                  <span className="text-xs text-slate-400">Rendering high-resolution educational asset</span>
+                  <span className="relative z-10 text-xs text-content-muted dark:text-slate-400">
+                    Rendering high-resolution educational asset
+                  </span>
                 </div>
               ) : previewUrl ? (
                 <div className="relative w-full h-full group">
@@ -374,7 +377,7 @@ export const AIImageStudioModal: React.FC<AIImageStudioModalProps> = ({
             >
               {isLoading && loadingMode === 'ai' ? (
                 <>
-                  <Loader2 className="w-4 h-4 animate-spin" />
+                  <OmnixLoader size="md" tone="current" />
                   <span>Synthesizing...</span>
                 </>
               ) : (

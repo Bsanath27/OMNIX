@@ -1,3 +1,5 @@
+import containerQueries from '@tailwindcss/container-queries';
+
 /** @type {import('tailwindcss').Config} */
 export default {
   darkMode: 'class',
@@ -57,7 +59,11 @@ export default {
         card: '0 2px 8px -2px rgba(28, 27, 25, 0.08), 0 1px 3px -1px rgba(28, 27, 25, 0.05)',
         brand: '0 4px 14px -2px rgba(217, 72, 0, 0.25)',
       },
+      transitionTimingFunction: {
+        'out-expo': 'var(--ease-out-expo)',
+        spring: 'var(--ease-spring)',
+      },
     },
   },
-  plugins: [],
+  plugins: [containerQueries],
 }

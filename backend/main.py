@@ -95,47 +95,134 @@ async def get_template_details(template_id: str):
     return data
 
 
+@app.get("/api/templates/catalog/{template_id}/slots")
+async def get_template_image_slots_endpoint(template_id: str, layout_id: str = ""):
+    """Return image placeholder geometry, FLUX target dimensions, and LLM guidance for a template."""
+    from fastapi import HTTPException
+    from backend.tools.slides.slot_geometry import build_llm_slot_guidance, extract_layout_image_slots
+
+    template_file = settings.ROOT_DIR / "backend" / "templates" / "catalog" / template_id / "template.json"
+    if not template_file.exists():
+        raise HTTPException(status_code=404, detail=f"Template '{template_id}' not found")
+    info = extract_layout_image_slots(template_id, layout_id=layout_id or None)
+    if layout_id:
+        info["llm_guidance"] = build_llm_slot_guidance(template_id, layout_id=layout_id)
+    return info
+
+
 @app.get("/api/images/resolve")
-async def resolve_image_endpoint(query: str, title: str = "", role: str = "hero", prompt: str = ""):
-    """Resolve educational diagram or image from cache, neural diffusion, or Wikimedia with role awareness."""
+async def resolve_image_endpoint(
+    query: str,
+    title: str = "",
+    role: str = "hero",
+    prompt: str = "",
+    width: int = 1024,
+    height: int = 768,
+    theme_mode: str = "",
+    fit: str = "cover",
+    template_id: str = "",
+    layout_id: str = "",
+):
+    """Resolve educational diagram or image from cache, A40 FLUX, or cloud fallbacks with slot geometry awareness."""
     from backend.tools.slides.image_service import resolve_image_async
-    return await resolve_image_async(query, title, role=role, prompt=prompt if prompt else None)
+    from backend.tools.slides.slot_geometry import extract_layout_image_slots
+
+    resolved_w, resolved_h, resolved_fit, resolved_theme = width, height, fit, (theme_mode or None)
+    if template_id:
+        slot_info = extract_layout_image_slots(template_id, layout_id=layout_id or None)
+        resolved_theme = resolved_theme or slot_info.get("theme_mode")
+        slots = slot_info.get("slots") or []
+        if slots:
+            resolved_w = slots[0]["flux_width"]
+            resolved_h = slots[0]["flux_height"]
+            resolved_fit = slots[0]["fit"]
+    return await resolve_image_async(
+        query,
+        title,
+        width=resolved_w,
+        height=resolved_h,
+        role=role,
+        prompt=prompt if prompt else None,
+        theme_mode=resolved_theme,
+        fit=resolved_fit,
+    )
 
 
 @app.post("/api/images/generate")
 async def generate_image_endpoint(payload: dict):
-    """Generate style-tailored AI visual (scientific, 3d, vector, photorealistic) with placeholder role."""
+    """Generate style-tailored AI visual (scientific, 3d, vector, photorealistic) with slot geometry awareness."""
     from backend.tools.slides.image_service import generate_ai_image_async
+    from backend.tools.slides.slot_geometry import extract_layout_image_slots
+
     prompt = payload.get("prompt", "")
     style = payload.get("style", "scientific")
     title = payload.get("title", "")
     role = payload.get("role")
-    return await generate_ai_image_async(prompt, style, title, role=role)
+    width = int(payload.get("width") or 1024)
+    height = int(payload.get("height") or 768)
+    theme_mode = payload.get("theme_mode")
+    fit = payload.get("fit") or "cover"
+
+    template_id = payload.get("template_id")
+    layout_id = payload.get("layout_id")
+    if template_id:
+        slot_info = extract_layout_image_slots(str(template_id), layout_id=str(layout_id) if layout_id else None)
+        theme_mode = theme_mode or slot_info.get("theme_mode")
+        slots = slot_info.get("slots") or []
+        if slots and "width" not in payload and "height" not in payload:
+            width = slots[0]["flux_width"]
+            height = slots[0]["flux_height"]
+            fit = slots[0]["fit"]
+
+    return await generate_ai_image_async(
+        prompt,
+        style,
+        title,
+        width=width,
+        height=height,
+        role=role,
+        theme_mode=theme_mode,
+        fit=fit,
+    )
 
 
 @app.post("/v1/images/generations")
 async def openai_compatible_images_endpoint(payload: dict):
-    """OpenAI-compatible image generation route for slide generator and external tools."""
+    """OpenAI-compatible image generation route for Presenton/Qwen slide generators."""
     import time
     import base64
     from pathlib import Path
     from backend.tools.slides.image_service import generate_ai_image_async
+    from backend.tools.slides.slot_geometry import snap_flux_dimensions
 
     prompt = payload.get("prompt", "Educational illustration")
-    size_str = str(payload.get("size", "1024x1024"))
+    size_str = str(payload.get("size", "1024x768"))
     try:
         parts = size_str.lower().split("x")
-        width = int(parts[0]) if len(parts) >= 2 else 1024
-        height = int(parts[1]) if len(parts) >= 2 else 768
+        raw_w = int(parts[0]) if len(parts) >= 2 else 1024
+        raw_h = int(parts[1]) if len(parts) >= 2 else 768
+        width, height = snap_flux_dimensions(raw_w, raw_h)
     except Exception:
         width, height = 1024, 768
 
+    inferred_theme = payload.get("theme_mode")
+    if not inferred_theme:
+        p_low = prompt.lower()
+        inferred_theme = (
+            "dark"
+            if any(k in p_low for k in ("dark background", "black background", "night sky", "outer space", "cosmos"))
+            else "light"
+        )
+
     result = await generate_ai_image_async(
         prompt=prompt,
-        style="scientific",
+        style=payload.get("style", "scientific"),
         title=prompt[:60],
         width=width,
         height=height,
+        role=payload.get("role"),
+        theme_mode=inferred_theme,
+        fit=payload.get("fit", "cover"),
     )
 
     file_path = result.get("file_path")
@@ -174,6 +261,10 @@ dist_sims_dir = frontend_dist / "sims"
 sims_mount_dir = dist_sims_dir if dist_sims_dir.is_dir() else settings.SIMS_DIR
 if sims_mount_dir.is_dir():
     app.mount("/sims", StaticFiles(directory=sims_mount_dir), name="sims")
+
+# Mount user-added custom simulations from persistent DATA_DIR/custom_sims
+settings.CUSTOM_SIMS_DIR.mkdir(parents=True, exist_ok=True)
+app.mount("/custom-sims", StaticFiles(directory=settings.CUSTOM_SIMS_DIR), name="custom_sims")
 
 # Mount frontend distribution if built
 if frontend_dist.exists():

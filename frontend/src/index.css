@@ -14,6 +14,14 @@
   --omnix-brand: 204 66 0;
   --omnix-brand-hover: 181 58 0;
   --omnix-brand-glow: 255 92 0;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --ease-spring: linear(0, 0.009, 0.035 2.1%, 0.141, 0.281 6.7%, 0.723 12.9%, 0.938 16.7%, 1.017, 1.077, 1.102 22.4%, 1.018 31.3%, 0.991 35%, 0.986, 0.988 41.2%, 1.001 51.4%, 1);
+  }
 }
 
 .dark {
@@ -134,26 +142,13 @@ html, body, #root {
   -webkit-text-size-adjust: 100%;
 }
 
-/* Seamless Main Chat -> Side Chat Composer View Transition Morph (Chrome + Safari 18+) */
-::view-transition-group(omnix-chat-box) {
-  animation-duration: 320ms;
-  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
-  z-index: 50;
-}
-
-::view-transition-old(omnix-chat-box),
-::view-transition-new(omnix-chat-box) {
-  height: 100%;
-  object-fit: fill;
-  border-radius: 1rem;
-}
-
+/* Root View Transition Cross-Fade (clean SPA navigation without aspect-ratio distortion) */
 ::view-transition-old(root) {
-  animation: omnix-fade-out 180ms ease-out both;
+  animation: omnix-fade-out 160ms ease-out both;
 }
 
 ::view-transition-new(root) {
-  animation: omnix-fade-in 240ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: omnix-fade-in 220ms var(--ease-out-expo) both;
 }
 
 @keyframes omnix-fade-out {
@@ -166,29 +161,277 @@ html, body, #root {
   to   { opacity: 1; }
 }
 
+/* Right-edge Co-Pilot / Preview drawer enters from the right */
 @keyframes omnix-sidechat-enter {
   from {
     opacity: 0;
-    transform: translateX(-18px) scale(0.98);
+    transform: translateX(18px);
   }
   to {
     opacity: 1;
-    transform: translateX(0) scale(1);
+    transform: translateX(0);
   }
 }
 
 .omnix-sidechat-enter {
-  animation: omnix-sidechat-enter 280ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: omnix-sidechat-enter 240ms var(--ease-out-expo) both;
+}
+
+/* Left-edge Simulation list drawer enters from the left */
+@keyframes omnix-drawer-left-enter {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.omnix-drawer-left-enter {
+  animation: omnix-drawer-left-enter 220ms var(--ease-out-expo) both;
+}
+
+/* Native <dialog> top-layer modal presets & scroll lock */
+dialog.omnix-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.omnix-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0px);
+  transition:
+    background-color 220ms ease-out,
+    backdrop-filter 220ms ease-out,
+    display 220ms,
+    overlay 220ms;
+  transition-behavior: allow-discrete;
+}
+
+dialog.omnix-dialog {
+  opacity: 0;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity 220ms var(--ease-out-expo),
+    transform 220ms var(--ease-out-expo),
+    display 220ms,
+    overlay 220ms;
+  transition-behavior: allow-discrete;
+}
+
+dialog.omnix-dialog[open]:not([data-closing]) {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+dialog.omnix-dialog[open]:not([data-closing])::backdrop {
+  background-color: rgb(0 0 0 / 0.5);
+  backdrop-filter: blur(4px);
+}
+
+@starting-style {
+  dialog.omnix-dialog[open]:not([data-closing]) {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  dialog.omnix-dialog[open]:not([data-closing])::backdrop {
+    background-color: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0px);
+  }
+}
+
+/* ── Presenton-parity OMNIX loading animations (white-labeled to #FF5C00 / #CC4200) ── */
+@keyframes omnix-dots-rotate {
+  to {
+    transform: rotate(0.5turn);
+  }
+}
+
+.omnix-dots-loader {
+  display: inline-block;
+  flex-shrink: 0;
+  aspect-ratio: 1;
+  --_dot-color: rgb(var(--omnix-brand-glow, 255 92 0));
+  --_c: no-repeat radial-gradient(farthest-side, var(--_dot-color) 92%, transparent);
+  background: var(--_c) top, var(--_c) left, var(--_c) right, var(--_c) bottom;
+  background-size: 24% 24%;
+  animation: omnix-dots-rotate 1s infinite;
+}
+
+.omnix-dots-loader--current {
+  --_dot-color: currentColor;
+}
+
+/* Presenton configuration-loader (3 horizontal alternating dots) */
+@keyframes omnix-config-dots {
+  20% {
+    background-position: 0% 0%, 50% 50%, 100% 50%;
+  }
+  40% {
+    background-position: 0% 100%, 50% 0%, 100% 50%;
+  }
+  60% {
+    background-position: 0% 50%, 50% 100%, 100% 0%;
+  }
+  80% {
+    background-position: 0% 50%, 50% 50%, 100% 100%;
+  }
+}
+
+.omnix-config-loader {
+  display: inline-block;
+  width: 60px;
+  aspect-ratio: 2;
+  flex-shrink: 0;
+  --_g-left: no-repeat radial-gradient(circle closest-side, rgb(var(--omnix-brand-glow, 255 92 0) / 0.22) 90%, transparent);
+  --_g-center: no-repeat radial-gradient(circle closest-side, rgb(var(--omnix-brand-glow, 255 92 0) / 0.62) 90%, transparent);
+  --_g-right: no-repeat radial-gradient(circle closest-side, rgb(var(--omnix-brand-glow, 255 92 0)) 90%, transparent);
+  background:
+    var(--_g-left) 0% 50%,
+    var(--_g-center) 50% 50%,
+    var(--_g-right) 100% 50%;
+  background-size: calc(100% / 3) 50%;
+  animation: omnix-config-dots 1s infinite linear;
+}
+
+/* Presenton activity-flow-dots (3 staggered wave dots for AI thinking / live activity) */
+@keyframes omnix-activity-dot-flow {
+  0%,
+  60%,
+  100% {
+    opacity: 0.38;
+    transform: translateY(1px) scale(0.82);
+  }
+  30% {
+    opacity: 0.95;
+    transform: translateY(-2px) scale(1);
+  }
+}
+
+.omnix-activity-dots > span {
+  animation: omnix-activity-dot-flow 0.9s ease-in-out infinite;
+  transform-origin: center;
+  will-change: opacity, transform;
+}
+
+.omnix-activity-dots > span:nth-child(1) {
+  animation-delay: -0.3s;
+}
+
+.omnix-activity-dots > span:nth-child(2) {
+  animation-delay: -0.15s;
+}
+
+.omnix-activity-dots > span:nth-child(3) {
+  animation-delay: 0s;
+}
+
+/* Presenton generating-slides-background (orbiting soft warm glow inside generation cards) */
+@keyframes omnix-generating-orbit {
+  0% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  18% {
+    transform: translate3d(82%, 0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate3d(102%, 48%, 0) rotate(45deg);
+  }
+  32% {
+    transform: translate3d(102%, 96%, 0) rotate(90deg);
+  }
+  43% {
+    transform: translate3d(102%, 152%, 0) rotate(90deg);
+  }
+  50% {
+    transform: translate3d(82%, 186%, 0) rotate(180deg);
+  }
+  68% {
+    transform: translate3d(0, 186%, 0) rotate(180deg);
+  }
+  75% {
+    transform: translate3d(-20%, 152%, 0) rotate(225deg);
+  }
+  82% {
+    transform: translate3d(-20%, 48%, 0) rotate(270deg);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) rotate(360deg);
+  }
+}
+
+.omnix-generating-glow {
+  position: absolute;
+  left: -18%;
+  top: -30%;
+  width: 76%;
+  height: 54%;
+  border-radius: 9999px;
+  background: radial-gradient(circle, rgba(255, 92, 0, 0.18) 0%, rgba(255, 229, 212, 0.55) 60%, transparent 100%);
+  filter: blur(18px);
+  opacity: 0.9;
+  transform-origin: center;
+  animation: omnix-generating-orbit 3s linear infinite;
+  will-change: transform;
+  pointer-events: none;
+}
+
+.dark .omnix-generating-glow {
+  background: radial-gradient(circle, rgba(255, 92, 0, 0.24) 0%, rgba(204, 66, 0, 0.12) 60%, transparent 100%);
+}
+
+/* Presenton splash loader circular wipe */
+@keyframes omnix-splash-surface-grow {
+  0% {
+    transform: translate3d(-50%, -50%, 0) scale(0.001);
+  }
+  100% {
+    transform: translate3d(-50%, -50%, 0) scale(1);
+  }
+}
+
+.omnix-splash-surface {
+  transform-origin: center center;
+  animation: omnix-splash-surface-grow 2200ms var(--ease-out-expo) both;
+}
+
+@keyframes omnix-progress-gradient {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.omnix-progress-gradient {
+  background-size: 200% 100%;
+  animation: omnix-progress-gradient 2s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
-    animation-duration: 0.01ms !important;
+    animation-duration: 100ms !important;
   }
-  .omnix-sidechat-enter {
-    animation: none !important;
+  .omnix-sidechat-enter,
+  .omnix-drawer-left-enter,
+  .placeholder-animate {
+    animation: none;
+  }
+  dialog.omnix-dialog,
+  dialog.omnix-dialog::backdrop {
+    transform: none !important;
+    transition-duration: 100ms;
+  }
+  .omnix-dots-loader,
+  .omnix-config-loader,
+  .omnix-activity-dots > span,
+  .omnix-generating-glow,
+  .omnix-splash-surface,
+  .omnix-progress-gradient {
+    animation: none;
   }
 }
 

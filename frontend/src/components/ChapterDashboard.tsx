@@ -16,6 +16,7 @@ import {
   appendProjectChat,
   clearProjectChat,
   fetchSimulationsCatalog,
+  resolveSimulationThumbnail,
   fetchRecent3DModels,
   exportOfflineBundle,
   SimulationEntry,
@@ -43,7 +44,6 @@ import {
   ExternalLink,
   ArrowRight,
   Sparkles,
-  Loader2,
   Download,
   Paperclip,
   Film,
@@ -56,7 +56,8 @@ import { Model3DStudioView } from './Model3DStudioView';
 import { StudioSideChat, StudioChatMessage } from './StudioSideChat';
 import { MediaThumb } from './ui/MediaThumb';
 import { IconButton } from './ui/IconButton';
-import { FlaskConical, Box, Scissors, RefreshCw, Eye, Library, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
+import { OmnixLoader, OmnixOverlayLoader } from './ui/OmnixLoader';
+import { FlaskConical, Atom, Dna, Calculator, Box, Scissors, RefreshCw, Eye, Library, PanelLeftClose, PanelLeftOpen } from 'lucide-react';
 
 import { NavView, CapabilityType, parseNavFromLocation, navViewToPath } from './dashboard/dashboardRouting';
 import { ToolsCatalogView } from './dashboard/ToolsCatalogView';
@@ -75,7 +76,8 @@ export const ChapterDashboard: React.FC = () => {
     "e.g. 'Mindmap of Organic Chemistry reaction mechanisms'...",
   ];
   const [placeholderIdx, setPlaceholderIdx] = useState(0);
-  const [placeholderKey, setPlaceholderKey] = useState(0);
+  const [isPromptFocused, setIsPromptFocused] = useState(false);
+  const homePromptRef = useRef<HTMLTextAreaElement | null>(null);
 
   const [isDarkMode, setIsDarkMode] = useState(() => {
     if (typeof window !== 'undefined') {
@@ -120,7 +122,7 @@ export const ChapterDashboard: React.FC = () => {
       typeof document !== 'undefined'
         ? (document as any).startViewTransition?.bind(document)
         : null;
-    if (startVT && next !== activeView) {
+    if (startVT && next !== activeView && next !== 'simulations' && activeView !== 'simulations') {
       startVT(() => {
         flushSync(() => {
           setActiveViewRaw(next);
@@ -174,6 +176,7 @@ export const ChapterDashboard: React.FC = () => {
   const [projectSearch, setProjectSearch] = useState('');
   const [libraryFilter, setLibraryFilter] = useState<'all' | 'slides' | 'grounded' | 'quizzes'>('all');
   const [isUploading, setIsUploading] = useState(false);
+  const [isProjectsLoading, setIsProjectsLoading] = useState(true);
 
   // Passages & search states
   const [passages, setPassages] = useState<Record<string, string>>({});
@@ -192,6 +195,7 @@ export const ChapterDashboard: React.FC = () => {
   const [simArtifact, setSimArtifact] = useState<Artifact | undefined>(undefined);
   const [simInitialId, setSimInitialId] = useState<string | undefined>(undefined);
   const [showSimLibrary, setShowSimLibrary] = useState(false);
+  const [simCatalogTotal, setSimCatalogTotal] = useState<number | undefined>(undefined);
 
   // Persistent Conversation Thread carried across ALL studios (Presenton, 3D, Video, Simulations)
   const [chatMessages, setChatMessages] = useState<StudioChatMessage[]>(() => {
@@ -220,6 +224,7 @@ export const ChapterDashboard: React.FC = () => {
   useEffect(() => {
     fetchSimulationsCatalog()
       .then((res) => {
+        setSimCatalogTotal(res.total || res.simulations?.length || undefined);
         const withThumbs = (res.simulations || []).filter((s) => !!s.thumbnail);
         setShowcaseSims(withThumbs.slice(0, 8));
       })
@@ -319,14 +324,21 @@ export const ChapterDashboard: React.FC = () => {
     }
   };
 
-  // Cycle placeholder text every 3.5s when textarea is empty
+  // Cycle placeholder text every 3.5s when empty & unfocused (no textarea remount)
   useEffect(() => {
-    if (promptText.trim()) return;
+    if (promptText.trim() || isPromptFocused) return;
     const timer = setInterval(() => {
-      setPlaceholderIdx(i => (i + 1) % PLACEHOLDERS.length);
-      setPlaceholderKey(k => k + 1);
+      setPlaceholderIdx((i) => (i + 1) % PLACEHOLDERS.length);
     }, 3500);
     return () => clearInterval(timer);
+  }, [promptText, isPromptFocused]);
+
+  // Auto-resize Home prompt textarea without blowing up vertical hero height
+  useEffect(() => {
+    const el = homePromptRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 128)}px`;
   }, [promptText]);
 
   // Tools dynamic metadata
@@ -389,6 +401,7 @@ export const ChapterDashboard: React.FC = () => {
   }, [selectedProject?.project_id]);
 
   const loadProjects = async () => {
+    setIsProjectsLoading(true);
     try {
       const data = await fetchProjects();
       setProjects(data);
@@ -430,6 +443,8 @@ export const ChapterDashboard: React.FC = () => {
       }
     } catch (err) {
       console.error('Failed to load projects', err);
+    } finally {
+      setIsProjectsLoading(false);
     }
   };
 
@@ -665,40 +680,48 @@ export const ChapterDashboard: React.FC = () => {
         </header>
 
         {/* Centered Bolt / Lovable Hero Stage */}
-        <main className="w-full max-w-5xl xl:max-w-6xl mx-auto px-5 sm:px-8 py-5 sm:py-6 text-center space-y-5 z-10 min-w-0">
-          {/* Hero Header (Sub-badge removed, better high-impact title and subtitle per feedback) */}
-          <div className="space-y-2.5">
-            <h1 className="text-3xl sm:text-4xl lg:text-[2.65rem] font-black tracking-tight text-slate-900 dark:text-white leading-[1.12]">
+        <main className="w-full max-w-5xl xl:max-w-6xl mx-auto px-5 sm:px-8 py-4 sm:py-5 text-center space-y-4 z-10 min-w-0">
+          {/* Hero Header */}
+          <div className="space-y-1.5">
+            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-black tracking-tight text-slate-900 dark:text-white leading-[1.12]">
               What would you like to teach{" "}
               <span className="bg-gradient-to-r from-[#FF5C00] via-orange-500 to-amber-500 bg-clip-text text-transparent">
                 today?
               </span>
             </h1>
-            <p className="text-sm max-w-xl mx-auto text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm max-w-xl mx-auto text-slate-600 dark:text-slate-400 leading-relaxed font-normal">
               Type any lesson topic, concept, or test question. OMNIX automatically routes and builds your presentation slides, interactive assessments, or visual explainers.
             </p>
           </div>
 
-          {/* The Iconic Bolt / Lovable Floating Prompt Capsule */}
-          {/* Floating Prompt Capsule (morphs seamlessly into StudioSideChat composer via View Transitions) */}
-          <div
-            style={{ viewTransitionName: 'omnix-chat-box' } as React.CSSProperties}
-            className="relative w-full max-w-2xl xl:max-w-3xl mx-auto group"
-          >
+          {/* Floating Prompt Capsule (compact auto-growing height) */}
+          <div className="relative w-full max-w-2xl xl:max-w-3xl mx-auto group">
             {/* Ambient Backlight Glow behind Capsule */}
             <div className="absolute -inset-1 rounded-xl bg-gradient-to-r from-[#FF5C00]/20 via-amber-500/15 to-orange-600/20 blur-xl opacity-75 group-hover:opacity-100 transition-opacity -z-10" />
 
             <div
-              className={`p-3 sm:p-4 rounded-xl border shadow-2xl transition-colors ${isDarkMode
+              className={`p-2.5 sm:p-3 rounded-xl border shadow-2xl transition-colors ${isDarkMode
                 ? "bg-slate-900/90 border-slate-700/80 backdrop-blur-xl"
                 : "bg-white/95 border-slate-200/90 backdrop-blur-xl shadow-slate-200/50"
                 }`}
             >
-              {/* Text Input Field */}
-              <div className="px-2 pt-1 pb-2">
+              {/* Text Input Field (non-remounting overlay placeholder + auto-growing textarea) */}
+              <div className="relative px-2 pt-0.5 pb-1.5">
+                {!promptText && !isPromptFocused && (
+                  <span
+                    key={placeholderIdx}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-x-2 top-0.5 text-left text-sm sm:text-base text-content-muted leading-relaxed truncate placeholder-animate"
+                  >
+                    {PLACEHOLDERS[placeholderIdx]}
+                  </span>
+                )}
                 <textarea
-                  rows={2}
+                  ref={homePromptRef}
+                  rows={1}
                   value={promptText}
+                  onFocus={() => setIsPromptFocused(true)}
+                  onBlur={() => setIsPromptFocused(false)}
                   onChange={(e) => setPromptText(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !e.shiftKey) {
@@ -706,9 +729,9 @@ export const ChapterDashboard: React.FC = () => {
                       handleSendPrompt();
                     }
                   }}
-                  key={placeholderKey}
-                  placeholder={PLACEHOLDERS[placeholderIdx]}
-                  className="w-full bg-transparent text-sm sm:text-base focus:outline-none placeholder:text-content-muted placeholder:transition-colors placeholder:duration-500 resize-none leading-relaxed placeholder-animate"
+                  aria-label="Lesson topic or prompt"
+                  placeholder={isPromptFocused ? PLACEHOLDERS[placeholderIdx] : ''}
+                  className="w-full min-h-[38px] max-h-32 bg-transparent text-sm sm:text-base focus:outline-none placeholder:text-content-muted resize-none leading-relaxed overflow-y-auto"
                 />
               </div>
 
@@ -796,7 +819,7 @@ export const ChapterDashboard: React.FC = () => {
                     className="px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover active:bg-brand-active text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-brand transition-colors shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand focus-visible:ring-offset-2"
                   >
                     {isGenerating ? (
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                      <OmnixLoader size="sm" tone="current" />
                     ) : (
                       <ArrowRight className="w-3.5 h-3.5" />
                     )}
@@ -808,7 +831,7 @@ export const ChapterDashboard: React.FC = () => {
           </div>
 
           {/* Teacher-Ready Templates (Bento Cards) */}
-          <div className="pt-4 text-left space-y-3 w-full">
+          <div className="pt-2 text-left space-y-2.5 w-full">
             <div className="flex items-center justify-between">
               <div>
                 <h3 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white">
@@ -829,14 +852,14 @@ export const ChapterDashboard: React.FC = () => {
             </div>
 
             {/* Fluid responsive template grid (1/2/3 columns, line-clamp-2 titles) */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-3">
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-2.5">
               {/* SLIDES */}
               <button
                 onClick={() => {
                   setSelectedCapability("slides");
                   setPromptText("Create a 6-slide classroom lecture presentation with clear learning objectives, core concepts, and teacher speaker notes for each slide.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
+                className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-brand/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-brand/50 hover:bg-orange-50/40 shadow-xs"
                   }`}
@@ -847,10 +870,10 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-brand">Slides</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-colors shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" />
                   </div>
-                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Classroom Lecture Deck</h4>
-                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">6 slides with speaker notes & textbook citations.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-1 text-content">Classroom Lecture Deck</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-1 mt-0.5">6 slides with speaker notes & textbook citations.</p>
                 </div>
               </button>
 
@@ -860,7 +883,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("video");
                   setPromptText("Generate a 2D Manim physics animation with synchronized Kokoro TTS voiceover explaining key equations.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
+                className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-blue-500/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-blue-500/50 hover:bg-blue-50/30 shadow-xs"
                   }`}
@@ -871,10 +894,10 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-blue-500">Video</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-colors shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" />
                   </div>
-                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">STEM Animated Explainer</h4>
-                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">2D Manim animations with synchronized voiceover.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-1 text-content">STEM Animated Explainer</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-1 mt-0.5">2D Manim animations with synchronized voiceover.</p>
                 </div>
               </button>
 
@@ -884,7 +907,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("quizzes");
                   setPromptText("Create a 4-question formative assessment with multiple choice, true/false, and flashcard revision cards.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
+                className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-emerald-500/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-emerald-500/50 hover:bg-emerald-50/30 shadow-xs"
                   }`}
@@ -895,10 +918,10 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-emerald-500">Quizzes</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-colors shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-emerald-500 group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" />
                   </div>
-                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Interactive Quiz & Cards</h4>
-                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Offline MCQs, true/false, and revision flashcards.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-1 text-content">Interactive Quiz & Cards</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-1 mt-0.5">Offline MCQs, true/false, and revision flashcards.</p>
                 </div>
               </button>
 
@@ -908,7 +931,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("diagrams");
                   setPromptText("Build a structured concept flowchart organizing the main topics and subordinate definitions.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
+                className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-purple-500/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-purple-500/50 hover:bg-purple-50/30 shadow-xs"
                   }`}
@@ -919,10 +942,10 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-purple-500">Diagrams</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-colors shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-purple-500 group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" />
                   </div>
-                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Concept Mind Map</h4>
-                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Visual flowchart linking key domain concepts.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-1 text-content">Concept Mind Map</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-1 mt-0.5">Visual flowchart linking key domain concepts.</p>
                 </div>
               </button>
 
@@ -932,7 +955,7 @@ export const ChapterDashboard: React.FC = () => {
                   setSelectedCapability("simulations");
                   setPromptText("Find interactive STEM simulations for this chapter so students can explore concepts with adjustable parameters.");
                 }}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
+                className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-brand/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-brand/50 hover:bg-orange-50/40 shadow-xs"
                   }`}
@@ -943,17 +966,17 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-brand">Simulations</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-colors shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-brand group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" />
                   </div>
-                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">Interactive STEM Lab</h4>
-                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Adjustable classroom labs for physics & math.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-1 text-content">Interactive STEM Lab</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-1 mt-0.5">Adjustable classroom labs for physics & math.</p>
                 </div>
               </button>
 
               {/* 3D STUDIO */}
               <button
                 onClick={() => setActiveView("model3d")}
-                className={`flex items-start gap-3 p-3 rounded-xl border text-left group transition-colors ${isDarkMode
+                className={`flex items-start gap-2.5 p-2.5 rounded-xl border text-left group transition-colors ${isDarkMode
                   ? "bg-surface border-slate-800 hover:border-amber-500/50 hover:bg-surface-subtle"
                   : "bg-white border-slate-200/90 hover:border-amber-500/50 hover:bg-amber-50/40 shadow-xs"
                   }`}
@@ -964,10 +987,10 @@ export const ChapterDashboard: React.FC = () => {
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center justify-between gap-1">
                     <span className="text-xs font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">3D Models</span>
-                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-colors shrink-0" />
+                    <ChevronRight className="w-3.5 h-3.5 text-slate-300 group-hover:text-amber-500 group-hover:translate-x-0.5 transition-transform duration-200 shrink-0" />
                   </div>
-                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-2 text-content">3D Studio (FLUX + TRELLIS)</h4>
-                  <p className="text-xs text-content-muted leading-snug line-clamp-2 mt-0.5">Preview images & build interactive 3D models.</p>
+                  <h4 className="text-body-sm font-semibold leading-snug line-clamp-1 text-content">3D Studio (FLUX + TRELLIS)</h4>
+                  <p className="text-xs text-content-muted leading-snug line-clamp-1 mt-0.5">Preview images & build interactive 3D models.</p>
                 </div>
               </button>
             </div>
@@ -992,7 +1015,7 @@ export const ChapterDashboard: React.FC = () => {
               subtitle: `${sim.subject} · Interactive Lab`,
               category: 'simulations',
               badge: 'SIMULATION',
-              imageUrl: sim.thumbnail ? `/sims/${sim.source}/${sim.thumbnail}` : undefined,
+              imageUrl: resolveSimulationThumbnail(sim) ?? undefined,
               accentBg: 'from-blue-600/25 to-emerald-600/25',
               onClick: () => {
                 const syntheticArt: Artifact = {
@@ -1198,7 +1221,7 @@ export const ChapterDashboard: React.FC = () => {
                             card.onClick();
                           }
                         }}
-                        className={`group rounded-xl border overflow-hidden text-left flex flex-col cursor-pointer transition-colors duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
+                        className={`group rounded-xl border overflow-hidden text-left flex flex-col cursor-pointer transition-[transform,box-shadow,border-color] duration-200 hover:-translate-y-0.5 hover:shadow-xl ${
                           isDarkMode
                             ? 'bg-surface border-border hover:border-brand/60'
                             : 'bg-white border-border hover:border-brand/60 shadow-sm'
@@ -1274,8 +1297,9 @@ export const ChapterDashboard: React.FC = () => {
                             </span>
                             <span className="font-medium truncate">{sourceLabel}</span>
                           </div>
-                          <span className="text-xs font-mono text-slate-400 group-hover:text-brand transition-colors shrink-0">
-                            Open →
+                          <span className="inline-flex items-center gap-1 text-xs font-mono text-slate-400 group-hover:text-brand transition-colors shrink-0">
+                            <span>Open</span>
+                            <ArrowRight className="w-3 h-3" />
                           </span>
                         </div>
                       </div>
@@ -1380,9 +1404,10 @@ export const ChapterDashboard: React.FC = () => {
                               setSelectedSlideArtifact(art);
                               setActiveView("studio");
                             }}
-                            className="px-2.5 py-1 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold"
                           >
-                            Studio →
+                            <span>Studio</span>
+                            <ArrowRight className="w-3 h-3" />
                           </button>
                         )}
                         {isSimulation && (
@@ -1392,9 +1417,10 @@ export const ChapterDashboard: React.FC = () => {
                               setSimInitialId(undefined);
                               setActiveView("simulations");
                             }}
-                            className="px-2.5 py-1 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold"
+                            className="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-brand hover:bg-brand-hover text-white text-xs font-bold"
                           >
-                            Studio →
+                            <span>Studio</span>
+                            <ArrowRight className="w-3 h-3" />
                           </button>
                         )}
                         {pptxFile && selectedProject && (
@@ -1448,6 +1474,7 @@ export const ChapterDashboard: React.FC = () => {
       simArtifact={simArtifact}
       setSimArtifact={setSimArtifact}
       setSimInitialId={setSimInitialId}
+      simCatalogTotal={simCatalogTotal}
       selectedProject={selectedProject}
       registeredTools={registeredTools}
     />
@@ -1467,6 +1494,7 @@ export const ChapterDashboard: React.FC = () => {
       libraryFilter={libraryFilter}
       setLibraryFilter={setLibraryFilter}
       isUploading={isUploading}
+      isProjectsLoading={isProjectsLoading}
       passages={passages}
       filteredPassages={filteredPassages}
       passageSearch={passageSearch}
@@ -1518,12 +1546,30 @@ export const ChapterDashboard: React.FC = () => {
   }
 
   // Interactive Simulation Studio + Unified Right Co-Pilot Rail & Drawer
-  if (activeView === 'simulations' && simArtifact) {
+  if (activeView === 'simulations') {
+    const activeSimArtifact: Artifact = simArtifact ?? {
+      id: 'catalog_simulations',
+      tool_name: 'simulations',
+      project_id: selectedProject?.project_id || 'showcase',
+      status: 'approved',
+      files: [],
+      source_data: {
+        title: 'Interactive STEM Simulations',
+        simulations: showcaseSims,
+        match_scores: {},
+        matcher_mode: 'catalog',
+      },
+      grounding_refs: [],
+      cost_estimate_usd: 0,
+      created_at: '',
+      updated_at: '',
+    };
+
     return (
-      <div className={`h-screen w-screen flex overflow-hidden ${isDarkMode ? 'dark' : ''}`}>
+      <div className={`h-dvh w-full flex overflow-hidden ${isDarkMode ? 'dark' : ''}`}>
         <div className="flex-1 min-w-0 h-full overflow-hidden">
           <SimulationStudioView
-            artifact={simArtifact}
+            artifact={activeSimArtifact}
             initialSimId={simInitialId}
             projectId={selectedProject?.project_id}
             isDarkMode={isDarkMode}
@@ -1533,17 +1579,23 @@ export const ChapterDashboard: React.FC = () => {
           />
         </div>
         <StudioSideChat
+          defaultOpen={false}
           messages={chatMessages}
           activeCapabilityLabel="Simulations Co-Pilot"
           placeholder="Ask for another topic or lab (e.g. projectile motion, acid-base titration)..."
           quickActions={[
-            { id: 'sim_phys', label: 'Physics Lab', prompt: 'physics pendulum waves optics', icon: FlaskConical, iconColorClass: 'text-sky-500' },
+            { id: 'sim_phys', label: 'Physics Lab', prompt: 'physics pendulum waves optics', icon: Atom, iconColorClass: 'text-sky-500' },
             { id: 'sim_chem', label: 'Chemistry Lab', prompt: 'chemistry acid base titration molecules', icon: FlaskConical, iconColorClass: 'text-purple-500' },
-            { id: 'sim_bio', label: 'Biology Lab', prompt: 'biology cell genetics evolution', icon: FlaskConical, iconColorClass: 'text-emerald-500' },
-            { id: 'sim_math', label: 'Math Visual', prompt: 'mathematics functions calculus geometry', icon: FlaskConical, iconColorClass: 'text-rose-500' },
+            { id: 'sim_bio', label: 'Biology Lab', prompt: 'biology cell genetics evolution', icon: Dna, iconColorClass: 'text-emerald-500' },
+            { id: 'sim_math', label: 'Math Visual', prompt: 'mathematics functions calculus geometry', icon: Calculator, iconColorClass: 'text-rose-500' },
           ]}
           railTools={[
-            { id: 'sim_lib', label: 'Browse All 123 Simulations', icon: Library, onClick: () => setShowSimLibrary(true) },
+            {
+              id: 'sim_lib',
+              label: simCatalogTotal ? `Browse All ${simCatalogTotal} Simulations` : 'Browse Simulation Library',
+              icon: Library,
+              onClick: () => setShowSimLibrary(true),
+            },
           ]}
           isBusy={sideChatBusy}
           isDarkMode={isDarkMode}
@@ -1557,7 +1609,27 @@ export const ChapterDashboard: React.FC = () => {
           projectId={selectedProject?.project_id}
           isDarkMode={isDarkMode}
           onOpenInStudio={(sim, updated) => {
-            if (updated) setSimArtifact(updated);
+            if (updated) {
+              setSimArtifact(updated);
+            } else if (!simArtifact) {
+              setSimArtifact({
+                id: `browse_${sim.id}`,
+                tool_name: 'simulations',
+                project_id: selectedProject?.project_id || 'showcase',
+                status: 'approved',
+                files: [],
+                source_data: {
+                  title: sim.title,
+                  simulations: showcaseSims.some((s) => s.id === sim.id) ? showcaseSims : [sim],
+                  match_scores: {},
+                  matcher_mode: 'library',
+                },
+                grounding_refs: [],
+                cost_estimate_usd: 0,
+                created_at: new Date().toISOString(),
+                updated_at: new Date().toISOString(),
+              });
+            }
             setSimInitialId(sim.id);
             setShowSimLibrary(false);
           }}
@@ -1624,6 +1696,7 @@ export const ChapterDashboard: React.FC = () => {
               { id: 'studio' as NavView, label: 'Slide Studio', icon: Presentation, desc: 'Interactive 16:9 Stage' },
               { id: 'video' as NavView, label: 'Video Studio', icon: Film, desc: 'Diffusion & Manim Video' },
               { id: 'model3d' as NavView, label: '3D Studio', icon: Box, desc: '3D Asset Generation' },
+              { id: 'simulations' as NavView, label: 'Simulations', icon: FlaskConical, desc: 'Interactive STEM Labs' },
               { id: 'tools' as NavView, label: 'Tools', icon: Wrench, desc: 'Pedagogical Engines' },
               { id: 'library' as NavView, label: 'Library', icon: BookOpen, desc: 'Chapters & Passages' },
               { id: 'settings' as NavView, label: 'Settings', icon: Settings, desc: 'Diagnostics & System' },
@@ -1741,6 +1814,7 @@ export const ChapterDashboard: React.FC = () => {
                     { id: 'studio' as NavView, label: 'Slide Studio', icon: Presentation },
                     { id: 'video' as NavView, label: 'Video Studio', icon: Film },
                     { id: 'model3d' as NavView, label: '3D Studio', icon: Box },
+                    { id: 'simulations' as NavView, label: 'Simulations', icon: FlaskConical },
                     { id: 'tools' as NavView, label: 'Tools', icon: Wrench },
                     { id: 'library' as NavView, label: 'Library', icon: BookOpen },
                     { id: 'settings' as NavView, label: 'Settings', icon: Settings },
@@ -1891,6 +1965,19 @@ export const ChapterDashboard: React.FC = () => {
           setActiveView('simulations');
         }}
         onArtifactUpdated={(updated) => setSimArtifact(updated)}
+      />
+
+      {/* Global Presenton-parity OverlayLoader during generation */}
+      <OmnixOverlayLoader
+        show={isGenerating}
+        showProgress
+        duration={14}
+        text="Crafting classroom materials…"
+        extraInfo={
+          selectedCapability === 'all'
+            ? 'Auto-routing to the best pedagogical engine from your chapter'
+            : `Building ${selectedCapability} package from chapter context`
+        }
       />
     </div>
   );

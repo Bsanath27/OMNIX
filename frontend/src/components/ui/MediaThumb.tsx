@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { ImageOff, RefreshCw, Sparkles } from 'lucide-react';
+import { OmnixLoader } from './OmnixLoader';
 
 export interface MediaThumbProps {
   src?: string | null;
@@ -65,9 +66,9 @@ export const MediaThumb: React.FC<MediaThumbProps> = ({
       {status === 'loading' && (
         <div
           aria-label="Loading preview"
-          className="absolute inset-0 bg-surface-subtle animate-pulse flex items-center justify-center z-10"
+          className="absolute inset-0 bg-surface-subtle flex items-center justify-center z-10 overflow-hidden"
         >
-          <div className="w-8 h-8 rounded-lg bg-border/60" />
+          <OmnixLoader size="sm" />
         </div>
       )}
 

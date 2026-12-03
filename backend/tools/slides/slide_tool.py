@@ -17,6 +17,11 @@ from backend.core.config import settings
 from backend.core.models import Artifact, ArtifactStatus, GroundingRef, ToolBrief
 from backend.core.registry import BaseTool, ExecutionContext, registry
 from backend.tools.ingestion.grounding import verify_grounding
+from backend.tools.slides.slot_geometry import (
+    extract_layout_image_slots,
+    resolve_archetype_slot_size,
+    snap_flux_dimensions,
+)
 
 logger = logging.getLogger(__name__)
 
@@ -680,10 +685,61 @@ def populate_card_text(
             p.alignment = align
 
 
-def resolve_slide_image_file(slide_data: SlideContent) -> Optional[Path]:
+def _palette_theme_mode(palette: Dict[str, Any]) -> str:
+    bg = palette.get("bg")
+    if isinstance(bg, RGBColor):
+        lum = (0.2126 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2]) / 255.0
+        return "light" if lum >= 0.48 else "dark"
+    return "dark"
+
+
+def _fit_picture_for_box(img_path: Path, box_w_in: float, box_h_in: float) -> Path:
+    """Cover-crop an image to exact PPTX box aspect ratio so add_picture never stretches."""
+    try:
+        from PIL import Image, ImageOps
+
+        with Image.open(img_path) as im:
+            src_w, src_h = im.size
+            if src_w <= 0 or src_h <= 0:
+                return img_path
+            src_ar = src_w / src_h
+            box_ar = max(box_w_in, 0.01) / max(box_h_in, 0.01)
+            if max(src_ar / box_ar, box_ar / src_ar) <= 1.03:
+                return img_path
+
+            target_w, target_h = snap_flux_dimensions(box_w_in, box_h_in)
+            cache_dir = settings.ROOT_DIR / "output" / "image_cache"
+            cache_dir.mkdir(parents=True, exist_ok=True)
+            key = hashlib.md5(f"{img_path}_{target_w}_{target_h}".encode("utf-8")).hexdigest()
+            fitted_path = cache_dir / f"fitted_{key}.jpg"
+            if fitted_path.is_file() and fitted_path.stat().st_size > 2000:
+                return fitted_path
+
+            fitted = ImageOps.fit(
+                im.convert("RGB"),
+                (target_w, target_h),
+                method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.5),
+            )
+            fitted.save(fitted_path, format="JPEG", quality=90)
+            return fitted_path
+    except Exception as exc:
+        logger.debug(f"Could not aspect-fit slide image {img_path}: {exc}")
+        return img_path
+
+
+def resolve_slide_image_file(
+    slide_data: SlideContent,
+    width: Optional[int] = None,
+    height: Optional[int] = None,
+    theme_mode: Optional[str] = None,
+) -> Optional[Path]:
     """Resolve, download, or generate an image file for embedding into PowerPoint slide."""
     cache_dir = settings.ROOT_DIR / "output" / "image_cache"
     cache_dir.mkdir(parents=True, exist_ok=True)
+    if width is None or height is None:
+        bw, bh, _ = resolve_archetype_slot_size(slide_data.archetype, slide_data.image_role)
+        width, height = snap_flux_dimensions(bw, bh)
 
     # Candidates from slide fields
     img_candidates = [
@@ -748,7 +804,15 @@ def resolve_slide_image_file(slide_data: SlideContent) -> Optional[Path]:
         try:
             from backend.tools.slides.image_service import resolve_image
             role = slide_data.image_role or ("hero" if slide_data.archetype in ("hero_title", "hero_stat", "hero_visual_split") else "subsection")
-            res = resolve_image(q_str, slide_data.title, role=role, prompt=slide_data.image_prompt)
+            res = resolve_image(
+                q_str,
+                slide_data.title,
+                width=width,
+                height=height,
+                role=role,
+                prompt=slide_data.image_prompt,
+                theme_mode=theme_mode,
+            )
             cand = Path(res["file_path"])
             if cand.exists() and cand.is_file():
                 return cand
@@ -1013,17 +1077,25 @@ def build_presentation_file(slides: List[SlideContent], theme_name: str, output_
                 c_main = cards[0] if cards else SlideCard(title="Core Synthesis", body="Structured explanation with quantitative or photographic grounding.")
                 populate_card_text(left_shape, c_main, palette, title_size=Pt(20), body_size=Pt(13))
 
-                # Resolve local, remote, or generated diagram image
-                img_file = resolve_slide_image_file(slide_data)
+                # Resolve local, remote, or generated diagram image at exact 4.53x4.80in box ratio
+                box_w_in, box_h_in = 4.53, 4.8
+                slot_w, slot_h = snap_flux_dimensions(box_w_in, box_h_in)
+                img_file = resolve_slide_image_file(
+                    slide_data,
+                    width=slot_w,
+                    height=slot_h,
+                    theme_mode=_palette_theme_mode(palette),
+                )
                 picture_added = False
                 if img_file and img_file.exists():
                     try:
+                        fitted_file = _fit_picture_for_box(img_file, box_w_in, box_h_in)
                         slide.shapes.add_picture(
-                            str(img_file),
+                            str(fitted_file),
                             Inches(8.0),
                             Inches(2.0),
-                            width=Inches(4.53),
-                            height=Inches(4.8)
+                            width=Inches(box_w_in),
+                            height=Inches(box_h_in),
                         )
                         picture_added = True
                     except Exception as e:
@@ -1169,11 +1241,25 @@ class SlideTool(BaseTool):
     ) -> List[SlideContent]:
         slides: List[SlideContent] = []
         topic = brief.topic or (outline.get("title") if outline else "Lesson Presentation")
+        theme_mode = _palette_theme_mode(get_theme_palette(brief.theme))
+        tpl_meta = extract_layout_image_slots(brief.theme)
+        if tpl_meta.get("layouts"):
+            theme_mode = tpl_meta.get("theme_mode", theme_mode)
+
+        bg_w, bg_h = snap_flux_dimensions(13.33, 7.5)
+        split_w, split_h = snap_flux_dimensions(4.53, 4.8)
 
         bg_res = None
         try:
             from backend.tools.slides.image_service import resolve_image
-            bg_res = resolve_image(f"{topic} atmospheric background", topic, role="background")
+            bg_res = resolve_image(
+                f"{topic} atmospheric background",
+                topic,
+                width=bg_w,
+                height=bg_h,
+                role="background",
+                theme_mode=theme_mode,
+            )
         except Exception as e:
             logger.debug(f"Background image notice: {e}")
 
@@ -1250,7 +1336,14 @@ class SlideTool(BaseTool):
                     img_query = f"{c_name} scientific diagram"
                     try:
                         from backend.tools.slides.image_service import resolve_image
-                        img_res = resolve_image(img_query, c_name, role=img_role)
+                        img_res = resolve_image(
+                            img_query,
+                            c_name,
+                            width=split_w,
+                            height=split_h,
+                            role=img_role,
+                            theme_mode=theme_mode,
+                        )
                         img_url = img_res.get("url")
                         img_prompt = img_res.get("prompt")
                     except Exception as e:
@@ -1290,7 +1383,13 @@ class SlideTool(BaseTool):
                     img_query = f"{topic} mechanism"
                     try:
                         from backend.tools.slides.image_service import resolve_image
-                        img_res = resolve_image(img_query, topic)
+                        img_res = resolve_image(
+                            img_query,
+                            topic,
+                            width=split_w,
+                            height=split_h,
+                            theme_mode=theme_mode,
+                        )
                         img_url = img_res.get("url")
                     except Exception as e:
                         logger.warning(f"Could not resolve image for slide: {e}")

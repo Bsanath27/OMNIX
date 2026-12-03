@@ -3,6 +3,7 @@ import { useRouter } from '../router';
 import { useProjects } from '../context/ProjectContext';
 import { useTheme } from '../context/ThemeContext';
 import { STRINGS } from '../strings';
+import { OmnixLoader } from '../components/ui/OmnixLoader';
 import {
   Sparkles,
   Plus,
@@ -357,7 +358,7 @@ export const HomePage: React.FC = () => {
                 title="Generate"
               >
                 {isSubmitting ? (
-                  <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                  <OmnixLoader size="sm" tone="current" />
                 ) : (
                   <Send className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 )}

@@ -1,4 +1,5 @@
 import React from 'react';
+import { OmnixLoader } from './OmnixLoader';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'ghost' | 'outline';
@@ -41,7 +42,7 @@ export const Button: React.FC<ButtonProps> = ({
       {...props}
     >
       {isLoading ? (
-        <span className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin" />
+        <OmnixLoader size="md" tone="current" />
       ) : (
         leftIcon && <span className="shrink-0">{leftIcon}</span>
       )}

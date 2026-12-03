@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { MediaThumb } from '../ui/MediaThumb';
+import { OmnixLoader, OmnixProgressBar } from '../ui/OmnixLoader';
 import {
   Sparkles,
   ArrowRight,
@@ -15,7 +16,6 @@ import {
   Edit3,
   Check,
   AlertCircle,
-  Loader2,
   Video as VideoIcon,
   Play,
   Wand2,
@@ -512,7 +512,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
               >
                 {isPlanning ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin" />
+                    <OmnixLoader size="md" tone="current" />
                     Planning Pedagogical Scenes with Gemini...
                   </>
                 ) : (
@@ -707,7 +707,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                       {/* Active Loading Overlay */}
                       {(isRePromptingId === scene.id || isRenderingSingleId === scene.id) && (
                         <div className="absolute inset-0 bg-black/80 backdrop-blur-sm z-30 flex flex-col items-center justify-center gap-2 p-3 text-center">
-                          <Loader2 className="w-7 h-7 animate-spin text-brand" />
+                          <OmnixLoader size="lg" />
                           <span className="text-xs font-mono font-semibold text-white">
                             {isRePromptingId === scene.id ? 'Generating Visual...' : 'Rendering Shot Preview...'}
                           </span>
@@ -785,7 +785,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                             >
                               {isRePromptingId === scene.id ? (
                                 <>
-                                  <Loader2 className="w-3 h-3 animate-spin" /> Generating...
+                                  <OmnixLoader size="xs" tone="current" /> Generating...
                                 </>
                               ) : (
                                 <>
@@ -862,7 +862,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                           } disabled:opacity-50`}
                           title="Regenerate scene beat script"
                         >
-                          <RefreshCw className={`w-3.5 h-3.5 ${isRegenerating ? 'animate-spin text-brand' : ''}`} />
+                          {isRegenerating ? <OmnixLoader size="sm" /> : <RefreshCw className="w-3.5 h-3.5" />}
                         </button>
                       </div>
                     </div>
@@ -879,24 +879,15 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
         {currentStep === 'output' && (
           <div className="max-w-4xl mx-auto space-y-8 py-4">
             {isGenerating ? (
-              <div className={`p-10 rounded-xl border ${cardBg} text-center space-y-6 shadow-xl`}>
-                <div className="w-16 h-16 rounded-full bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mx-auto text-brand">
-                  <Loader2 className="w-8 h-8 animate-spin" />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-xl font-bold">Rendering Educational Animation</h3>
-                  <p className={`text-sm ${mutedText}`}>{jobStatus?.current_step || 'Processing video clips on cloud GPU...'}</p>
-                </div>
-
-                {/* Progress bar */}
-                <div className="max-w-md mx-auto space-y-2">
-                  <div className="w-full bg-slate-800 rounded-full h-2.5 overflow-hidden">
-                    <div
-                      className="bg-gradient-to-r from-[#FF5C00] to-amber-500 h-2.5 rounded-full transition-colors duration-500"
-                      style={{ width: `${jobStatus?.progress || 10}%` }}
-                    />
+              <div className={`relative overflow-hidden p-10 rounded-xl border ${cardBg} text-center space-y-6 shadow-xl`}>
+                <span aria-hidden="true" className="omnix-generating-glow" />
+                <div className="relative z-10 space-y-5">
+                  <OmnixLoader size="xl" className="mx-auto" />
+                  <div className="space-y-2">
+                    <h3 className="text-xl font-bold">Rendering Educational Animation</h3>
+                    <p className={`text-sm ${mutedText}`}>{jobStatus?.current_step || 'Processing video clips on cloud GPU...'}</p>
                   </div>
-                  <span className="text-xs font-mono text-slate-400">{jobStatus?.progress || 10}% completed</span>
+                  <OmnixProgressBar value={jobStatus?.progress || 10} className="max-w-md mx-auto" />
                 </div>
               </div>
             ) : (
@@ -1013,7 +1004,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
             <div className="relative aspect-video rounded-xl bg-black overflow-hidden border border-slate-800 flex items-center justify-center shadow-inner">
               {isRenderingSingleId === inspectingScene.id ? (
                 <div className="text-center p-6 space-y-3">
-                  <Loader2 className="w-8 h-8 animate-spin text-brand mx-auto" />
+                  <OmnixLoader size="lg" className="mx-auto" />
                   <p className="text-sm font-semibold text-white">Rendering Standalone Shot Cut...</p>
                   <p className="text-xs text-slate-400 max-w-sm mx-auto">
                     Synthesizing Edge-TTS voiceover narration, rendering Ken Burns camera motion over the visual, and generating subtitles.
@@ -1092,7 +1083,7 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                   >
                     {isRePromptingId === inspectingScene.id ? (
                       <>
-                        <Loader2 className="w-3 h-3 animate-spin" /> Regenerating...
+                        <OmnixLoader size="xs" /> Regenerating...
                       </>
                     ) : (
                       <>
@@ -1119,11 +1110,11 @@ export const VideoStudioView: React.FC<VideoStudioViewProps> = ({
                   disabled={isRenderingSingleId === inspectingScene.id}
                   className="px-3 py-2 rounded-xl border border-slate-700 hover:bg-slate-800 text-xs font-semibold flex items-center gap-1.5 text-slate-200 transition disabled:opacity-50"
                 >
-                  <RefreshCw
-                    className={`w-3.5 h-3.5 ${
-                      isRenderingSingleId === inspectingScene.id ? 'animate-spin text-brand' : ''
-                    }`}
-                  />
+                  {isRenderingSingleId === inspectingScene.id ? (
+                    <OmnixLoader size="sm" />
+                  ) : (
+                    <RefreshCw className="w-3.5 h-3.5" />
+                  )}
                   Re-render Shot
                 </button>
               </div>

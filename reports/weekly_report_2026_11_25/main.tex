@@ -1,0 +1,141 @@
+\documentclass[10pt]{article}
+\usepackage{graphicx}
+\usepackage{tabularx}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage[
+headheight=80pt,
+headsep=10pt,
+top=1.40in,
+bottom=0.55in,
+left=0.65in,
+right=0.65in
+]{geometry}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}
+\usepackage{amsmath,amssymb}
+\usepackage{xcolor}
+\usepackage{subcaption}
+\usepackage{float}
+
+\renewcommand{\headrulewidth}{1pt}
+\setlength{\headheight}{80pt}
+\setlength{\headsep}{10pt}
+
+\fancyhead[L]{%
+\begin{tabularx}{\linewidth}{@{}p{1.8cm}Xp{1.8cm}@{}}
+\parbox[c][1.8cm][c]{1.8cm}{%
+  \centering
+  \includegraphics[width=1.8cm,height=1.6cm,keepaspectratio]{iit-madras-logo.png}%
+}%
+&
+\parbox[c][1.8cm][c]{\linewidth}{%
+  \centering
+  {\Large\bfseries Touchlab: Weekly Research Report}\\[0.06cm]
+  Applied Mechanics \& Biomedical Engineering, IIT Madras\\
+  apm.iitm.ac.in/biomedical/touchlab\\[0.10cm]
+  \textbf{From:} Sanath B S \quad\textbar\quad \textbf{Period:} $19^{\mathrm{th}}$ Nov 2026 -- $25^{\mathrm{th}}$ Nov 2026%
+}%
+&
+\parbox[c][1.8cm][c]{1.8cm}{%
+  \raggedleft
+  \includegraphics[width=1.8cm,height=1.6cm,keepaspectratio]{tchlabLogo.PNG}%
+}%
+\end{tabularx}%
+}
+
+\pagestyle{fancy}
+
+\begin{document}
+
+% ═════════════════════════════════════════════════════════════════════════════
+% PAGE 1: SLIDE STUDIO, ROUTING, RENDERING & VIDEO SCAFFOLDING
+% ═════════════════════════════════════════════════════════════════════════════
+
+\subsection*{1. Slide Studio Refinement \& Workflow Intent Routing}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.1em]
+    \item \textbf{In-Canvas Manipulation:} Replaced cluttered toolbars with a floating dock and slide-over drawers; enabled direct drag-and-drop card positioning and live text editing directly on the 16:9 canvas.
+    \item \textbf{Decoupled Topic Input:} Removed mandatory textbook chapter uploads; educators can enter standalone curriculum topics directly from the home prompt.
+    \item \textbf{Autonomous Intent Routing:} Prompts requesting structured presentations route to \textbf{Slide Studio}; prompts requesting animated explanations route to \textbf{Video Studio}, preserving grade level and subject context.
+\end{itemize}
+
+\vspace{-0.2cm}
+\subsection*{2. Slide Rendering Challenges \& Multi-Tier Fallback}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.1em]
+    \item \textbf{Upstream Bottlenecks:} Image retrieval endpoints returned HTTP 402 payment gates and dropped requests; dense JSON outputs triggered provider 503 timeouts during peak concurrency.
+    \item \textbf{Multi-Tier Resolution:} Implemented automated fallback: $\text{Educational Wikimedia Diagrams} \rightarrow \text{Flux Diffusion} \rightarrow \text{Procedural SVG Schematics}$, combined with non-strict JSON sanitization to guarantee zero empty containers.
+\end{itemize}
+
+\vspace{-0.2cm}
+\subsection*{3. Video Studio Scaffolding Using Diffusion Models (Flux \& SDXL)}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.1em]
+    \item \textbf{Curriculum to Storyboard:} Decomposes topics into sequential visual beats (5--7 scenes per 60s) with synchronized Edge-TTS voiceovers and calibrated speech durations.
+    \item \textbf{Diffusion Hook Scaffolding:} Configured prompt synthesis and backend connectors for open diffusion models (\textit{Flux} for schematics and \textit{SDXL / LTX-Video} for dynamic scenes).
+    \item \textbf{Current Status:} Storyboard planning, scene timing, audio synthesis, and diffusion API wrappers are operational. Cloud GPU batch generation remains under active calibration (\textbf{still no output for now}).
+\end{itemize}
+
+\vspace{0.1cm}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=4.6cm,keepaspectratio]{fig_video_prompt.jpg}
+    \caption{\textbf{Video Studio Prompt Setup:} Concept ingestion with explanation level (ELI5/Normal/Advanced), style, and target duration controls.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=4.6cm,keepaspectratio]{fig_video_storyboard.jpg}
+    \caption{\textbf{Storyboard Approval Stage:} Scene cards with synchronized narration, diffusion camera prompts, and batch generation trigger.}
+\end{subfigure}
+\vspace{-0.2cm}
+\caption{\textbf{Video Generation Scaffolding Pipeline:} Multi-stage interface spanning educational prompt ingestion to diffusion storyboard review.}
+\label{fig:video_pipeline}
+\end{figure}
+
+\clearpage
+
+% ═════════════════════════════════════════════════════════════════════════════
+% PAGE 2: THIS WEEK'S GENERATED SLIDE OUTPUTS (2x2 PREVIEW MATRICES)
+% ═════════════════════════════════════════════════════════════════════════════
+
+\subsection*{4. This Week's Slide Generation Outputs ($2\times2$ Preview Matrices)}
+Complete instructional decks were generated across Biology and Physics to evaluate archetype diversity, typographic hierarchy, and visual consistency:
+
+\begin{itemize}[leftmargin=1.4em, itemsep=0.15em]
+    \item \textbf{Theme 1 (Botanical / Organic -- Biology):} Emerald colorway, serif typography, 6-step vertical flow timeline, inputs vs.~outputs bar chart, and dual reflection summary cards.
+    \item \textbf{Theme 2 (Modern Academic / Tech -- Physics):} High-contrast blue styling, 4-pillar learning objectives, core concepts comparison table, and entropy everyday analogy split card.
+    \item \textbf{Zero-Placeholder Reliability:} Validated that all generated slides resolve complete visual assets with zero broken image containers or truncated text blocks.
+\end{itemize}
+
+\vspace{0.15cm}
+\begin{figure}[H]
+\centering
+\begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=5.3cm,keepaspectratio]{fig_matrix_botanical.png}
+    \caption{\textbf{Theme 1: Botanical (Biology -- Photosynthesis):} $2\times2$ matrix featuring Title Slide, 6-Step Vertical Flow Timeline, Inputs vs.~Outputs Bar Chart, and Reflection Cards.}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.485\textwidth}
+    \centering
+    \includegraphics[width=\textwidth,height=5.3cm,keepaspectratio]{fig_matrix_modern_blue.png}
+    \caption{\textbf{Theme 2: Modern Academic (Physics -- Thermodynamics):} $2\times2$ matrix featuring Title Slide, 4-Pillar Learning Objectives, Core Concepts Table, and Entropy Analogy Card.}
+\end{subfigure}
+\vspace{-0.2cm}
+\caption{\textbf{This Week's Generated Slide Outputs ($2\times2$ Matrices):} Cross-theme visual validation demonstrating pedagogical layout diversity, scientific typography, and structured diagram integration across Biology and Physics modules.}
+\label{fig:slide_outputs_matrix}
+\end{figure}
+
+\vspace{-0.2cm}
+\subsection*{5. Summary \& Next Steps}
+\begin{itemize}[leftmargin=1.4em, itemsep=0.15em]
+    \item \textbf{Video Diffusion Inference:} Finalize cloud GPU execution for SDXL/Flux video shot synthesis to obtain first complete video outputs.
+    \item \textbf{Procedural Schematics:} Expand offline SVG generator to cover chemical mechanisms and electrical circuits.
+    \item \textbf{User Evaluation:} Conduct classroom pilot tests with educators using generated slide decks and live studio editing.
+\end{itemize}
+
+\end{document}

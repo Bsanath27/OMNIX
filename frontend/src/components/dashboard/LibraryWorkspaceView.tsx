@@ -18,6 +18,7 @@ import {
 } from 'lucide-react';
 import { Artifact, ProjectManifest } from '../../api';
 import { ArtifactCard } from '../ArtifactCard';
+import { OmnixConfigLoader, OmnixLoader } from '../ui/OmnixLoader';
 import { NavView } from './dashboardRouting';
 
 export interface LibraryWorkspaceViewProps {
@@ -33,6 +34,7 @@ export interface LibraryWorkspaceViewProps {
   libraryFilter: 'all' | 'slides' | 'grounded' | 'quizzes';
   setLibraryFilter: (v: 'all' | 'slides' | 'grounded' | 'quizzes') => void;
   isUploading: boolean;
+  isProjectsLoading?: boolean;
   passages: Record<string, string>;
   filteredPassages: Array<[string, string]>;
   passageSearch: string;
@@ -65,6 +67,7 @@ export const LibraryWorkspaceView: React.FC<LibraryWorkspaceViewProps> = ({
   libraryFilter,
   setLibraryFilter,
   isUploading,
+  isProjectsLoading = false,
   passages,
   filteredPassages,
   passageSearch,
@@ -112,10 +115,12 @@ export const LibraryWorkspaceView: React.FC<LibraryWorkspaceViewProps> = ({
 
           <div className="flex items-center gap-3">
             <button
+              type="button"
+              disabled={isUploading}
               onClick={() => libraryFileInputRef.current?.click()}
-              className="text-xs px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover text-white font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-95"
+              className="text-xs px-4 py-2 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-70 text-white font-semibold flex items-center gap-1.5 shadow-sm transition-transform active:scale-95"
             >
-              <Plus className="w-4 h-4" />
+              {isUploading ? <OmnixLoader size="xs" tone="current" /> : <Plus className="w-4 h-4" />}
               <span>{isUploading ? 'Extracting File...' : 'Attach Document'}</span>
             </button>
             <input
@@ -225,7 +230,11 @@ export const LibraryWorkspaceView: React.FC<LibraryWorkspaceViewProps> = ({
 
             {/* Projects List */}
             <div className="space-y-2 max-h-[520px] overflow-y-auto pr-1">
-              {filteredProjects.length === 0 ? (
+              {isProjectsLoading ? (
+                <div className="py-10">
+                  <OmnixConfigLoader label="Loading chapter projects…" />
+                </div>
+              ) : filteredProjects.length === 0 ? (
                 <div className="py-8 text-center text-xs text-slate-400 border border-dashed rounded-xl">
                   No projects match the selected filter.
                 </div>

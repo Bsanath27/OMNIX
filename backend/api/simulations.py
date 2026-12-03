@@ -1,16 +1,38 @@
 import json
-from typing import Optional
+from typing import List, Optional
 
-from fastapi import APIRouter, HTTPException, Query
-from pydantic import ValidationError
+from fastapi import APIRouter, File, Form, HTTPException, Query, UploadFile
+from pydantic import BaseModel, Field, ValidationError
 
+from backend.tools.simulations.custom import (
+    MAX_ZIP_BYTES,
+    delete_custom_simulation,
+    parse_csv_or_list,
+    register_custom_url_simulation,
+    register_custom_zip_simulation,
+)
 from backend.tools.simulations.models import (
     SimulationCatalogResponse,
     SimulationEntry,
+    SubjectType,
     load_simulations_catalog,
 )
 
 router = APIRouter(prefix="/api/simulations", tags=["Simulations"])
+
+
+class CustomUrlSimulationRequest(BaseModel):
+    title: str = Field(..., min_length=1)
+    url: str = Field(..., min_length=8)
+    subject: SubjectType
+    topics: List[str] = Field(default_factory=list)
+    grade_levels: List[str] = Field(default_factory=list)
+    source: str = Field(default="community")
+    slug: Optional[str] = Field(default=None)
+    thumbnail_url: Optional[str] = Field(default=None)
+    tech: str = Field(default="External Web App")
+    license: str = Field(default="Custom")
+    title_es: Optional[str] = Field(default=None)
 
 
 @router.get("/catalog", response_model=SimulationCatalogResponse)
@@ -51,3 +73,77 @@ async def get_simulations_catalog(
         simulations=filtered,
         total=len(filtered),
     )
+
+
+@router.post("/custom/url", response_model=SimulationEntry, status_code=201)
+async def add_custom_url_simulation(req: CustomUrlSimulationRequest):
+    """Register a custom external HTTPS simulation URL."""
+    try:
+        return register_custom_url_simulation(
+            title=req.title,
+            url=req.url,
+            subject=req.subject,
+            topics=req.topics,
+            grade_levels=req.grade_levels,
+            source=req.source,
+            slug=req.slug,
+            thumbnail_url=req.thumbnail_url,
+            tech=req.tech,
+            license_name=req.license,
+            title_es=req.title_es,
+        )
+    except FileExistsError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    except (ValueError, ValidationError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@router.post("/custom/zip", response_model=SimulationEntry, status_code=201)
+async def add_custom_zip_simulation(
+    file: UploadFile = File(...),
+    title: str = Form(..., min_length=1),
+    subject: SubjectType = Form(...),
+    topics: str = Form(default=""),
+    grade_levels: str = Form(default=""),
+    source: str = Form(default="community"),
+    slug: Optional[str] = Form(default=None),
+    entry_point: Optional[str] = Form(default=None),
+    tech: str = Form(default="HTML5 / JS"),
+    license: str = Form(default="MIT"),
+    title_es: Optional[str] = Form(default=None),
+):
+    """Upload a ZIP archive containing an HTML5/JS/WebGL simulation."""
+    if file.filename and not file.filename.lower().endswith(".zip"):
+        raise HTTPException(status_code=400, detail="Uploaded file must have a .zip extension")
+
+    raw_bytes = await file.read(MAX_ZIP_BYTES + 1)
+    if len(raw_bytes) > MAX_ZIP_BYTES:
+        raise HTTPException(status_code=413, detail="Uploaded ZIP exceeds 100 MB limit")
+
+    try:
+        return register_custom_zip_simulation(
+            zip_bytes=raw_bytes,
+            title=title,
+            subject=subject,
+            topics=parse_csv_or_list(topics),
+            grade_levels=parse_csv_or_list(grade_levels),
+            source=source,
+            slug=slug,
+            entry_point=entry_point,
+            tech=tech,
+            license_name=license,
+            title_es=title_es,
+        )
+    except FileExistsError as exc:
+        raise HTTPException(status_code=409, detail=str(exc))
+    except (ValueError, ValidationError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc))
+
+
+@router.delete("/custom/{sim_id:path}", response_model=SimulationEntry)
+async def remove_custom_simulation(sim_id: str):
+    """Delete a user-added custom simulation by ID."""
+    try:
+        return delete_custom_simulation(sim_id)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc))

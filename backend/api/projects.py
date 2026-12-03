@@ -17,6 +17,7 @@ from backend.tools.ingestion.grounding import build_passages, save_passages_to_j
 from backend.tools.outline.outline_tool import extract_chapter_outline
 from backend.tools.slides.slide_tool import SlideContent, SlideCard, build_presentation_file, generate_default_slide_html
 from backend.tools.slides.image_service import resolve_image
+from backend.tools.slides.slot_geometry import extract_layout_image_slots
 from backend.tools.simulations.models import load_simulations_catalog
 from backend.core.llm import call_llm, get_active_llm_provider, clean_topic_string, safe_json_loads
 
@@ -806,7 +807,16 @@ async def update_project_simulations(
         tool_name="simulations",
         project_id=project_id,
         status=existing_art.status if existing_art else ArtifactStatus.NEEDS_REVIEW,
-        files=[f"/sims/{sim.source}/{sim.entry_point}" for sim in resolved_sims],
+        files=[
+            sim.entry_point
+            if sim.entry_point.startswith("https://")
+            else (
+                f"/custom-sims/{sim.source}/{sim.entry_point}"
+                if sim.is_custom
+                else f"/sims/{sim.source}/{sim.entry_point}"
+            )
+            for sim in resolved_sims
+        ],
         source_data=source_data,
         grounding_refs=existing_art.grounding_refs if existing_art else [],
         cost_estimate_usd=0.0,
@@ -1361,13 +1371,24 @@ async def compile_slide_from_outline(project_id: str, req: CompileSlideFromOutli
                     "bullets": b_list
                 })
 
-            layout_choices_text = "\n".join([f"- '{l['id']}': {l['description']}" for l in available_layouts[:16]])
+            def _fmt_layout_choice(lay: Dict[str, Any]) -> str:
+                slots = lay.get("image_slots") or []
+                if not slots:
+                    return f"- '{lay['id']}': {lay['description']} [image_slots: none]"
+                slot_desc = ", ".join(
+                    f"{sl['slot_name']}={sl['orientation']} {sl['flux_width']}x{sl['flux_height']} ({sl['fit']})"
+                    for sl in slots[:4]
+                )
+                return f"- '{lay['id']}': {lay['description']} [image_slots: {slot_desc}]"
+
+            theme_mode_label = (tpl_info or {}).get("theme_mode", "dark")
+            layout_choices_text = "\n".join([_fmt_layout_choice(l) for l in available_layouts[:16]])
 
             compiler_prompt = (
                 f"You are a master presentation designer and curriculum author for {grade} learners.\n"
                 f"Convert the given approved presentation outline into a complete, presentation-ready slide deck.\n"
                 f"You MUST design the slide deck strictly adhering to the '{tpl_name}' ({raw_theme_or_tpl}) design system.\n\n"
-                f"DESIGN SYSTEM PALETTE:\n"
+                f"DESIGN SYSTEM PALETTE ({theme_mode_label.upper()} MODE):\n"
                 f"- Background Canvas: {bg_color}\n"
                 f"- Primary Accent: {accent_color}\n"
                 f"- Card / Surface: {card_color}\n"
@@ -1382,8 +1403,9 @@ async def compile_slide_from_outline(project_id: str, req: CompileSlideFromOutli
                 f"2. 'archetype': Corresponding Presenton smart archetype for fallback cards canvas ('hero_title', 'hero_visual_split', 'staircase_progression', 'sequence_steps', 'editorial_quote', 'card_grid_3', 'bento_4', 'before_after', 'pros_cons').\n"
                 f"3. 'subtitle': A concise academic strand (e.g., '{subject.upper()} · {grade.upper()} · {tpl_name.upper()}').\n"
                 f"4. 'standard': Relevant curriculum competency (e.g., '{subject} Core Standard').\n"
-                f"5. 'has_visual': Boolean. True ONLY for slides whose archetype visually features an image (like 'hero_visual_split' or 'image_hero_full'). For all other archetypes, set to false.\n"
-                f"6. 'image_query': If 'has_visual' is true, provide a concise 2-4 word search query for a scientific illustration, real photograph, or 3D diagram (e.g. 'chloroplast light absorption', 'archimedes principle fluid mechanics'). For non-visual slides, omit or set to null.\n"
+                f"5. 'has_visual': Boolean. True ONLY when the chosen layout has image_slots OR the archetype features a visual (like 'hero_visual_split' or 'image_hero_full'). For text-only layouts, set to false.\n"
+                f"6. 'image_query': If 'has_visual' is true, provide a concise 2-4 word visual subject query (e.g. 'chloroplast light absorption', 'archimedes principle fluid mechanics'). Match the layout's image_slots orientation (portrait/square/landscape) and {theme_mode_label} background, with strictly NO text/labels. For non-visual slides, omit or set to null.\n"
+                f"7. 'image_prompt': Optional detailed diffusion prompt tailored to the chosen layout's image_slots orientation and {theme_mode_label} backdrop (no aspect ratio strings like 16:9 unless wide_landscape; strictly no embedded text).\n"
                 f"7. 'chart_data': (Optional, for comparative/experimental slides): A list of 2-4 points with 'label' and numeric 'value' (e.g. [{{\"label\": \"Blue (450nm)\", \"value\": 92}}, {{\"label\": \"Green (550nm)\", \"value\": 18}}, {{\"label\": \"Red (680nm)\", \"value\": 85}}]).\n"
                 f"8. 'cards': A list of 2 or 3 distinct content cards. Each card must have:\n"
                 f"   - 'badge': Concise 1-2 word tag (e.g. 'Law 01', 'Mechanism', 'Formula', 'Application').\n"
@@ -1440,12 +1462,42 @@ async def compile_slide_from_outline(project_id: str, req: CompileSlideFromOutli
                             b1 = orig_bullets[1] if len(orig_bullets) > 1 else "key observable mechanics"
                             notes = f"Introduce {title} by drawing students' attention to: {b0}. Contrast common student misconceptions against: {b1}."
 
-                        # Only resolve/generate images for archetypes that explicitly feature a visual layout
-                        is_visual = arch in ("hero_visual_split", "image_hero_full") or s.get("has_visual") is True
+                        chosen_layout = s.get("template_layout_id")
+                        slot_info = extract_layout_image_slots(raw_theme_or_tpl, chosen_layout)
+                        layout_slots = slot_info.get("slots") or []
+                        tpl_theme_mode = slot_info.get("theme_mode", "dark")
+
+                        is_visual = bool(layout_slots) or arch in ("hero_visual_split", "image_hero_full") or s.get("has_visual") is True
+                        slot_images: List[str] = []
                         if is_visual:
                             img_query = s.get("image_query") or f"{title} scientific illustration"
-                            img_res = resolve_image(img_query, title)
-                            img_url = img_res["url"]
+                            custom_img_prompt = s.get("image_prompt")
+                            if layout_slots:
+                                for sl_idx, sl in enumerate(layout_slots[:4]):
+                                    sl_q = img_query if sl_idx == 0 else (cards[sl_idx % len(cards)].title if cards else img_query)
+                                    sl_res = resolve_image(
+                                        sl_q,
+                                        title,
+                                        width=sl["flux_width"],
+                                        height=sl["flux_height"],
+                                        role="hero" if sl_idx == 0 else "subsection",
+                                        prompt=custom_img_prompt if sl_idx == 0 else None,
+                                        theme_mode=tpl_theme_mode,
+                                        fit=sl["fit"],
+                                    )
+                                    slot_images.append(sl_res["url"])
+                                img_url = slot_images[0]
+                            else:
+                                img_res = resolve_image(
+                                    img_query,
+                                    title,
+                                    width=960,
+                                    height=1024,
+                                    role="hero",
+                                    prompt=custom_img_prompt,
+                                    theme_mode=tpl_theme_mode,
+                                )
+                                img_url = img_res["url"]
                         else:
                             img_query = None
                             img_url = None
@@ -1457,11 +1509,12 @@ async def compile_slide_from_outline(project_id: str, req: CompileSlideFromOutli
                             "subtitle": s.get("subtitle") or f"{subject} • Level: {grade}",
                             "cards": [c.model_dump() for c in cards],
                             "bullets": orig_bullets,
+                            "image_url": img_url,
+                            "slot_images": slot_images,
                             "slide_number": idx + 1
                         }
 
                         # Render authentic template layout HTML
-                        chosen_layout = s.get("template_layout_id")
                         rendered_html, rendered_layout_id = render_template_layout_html(raw_theme_or_tpl, chosen_layout, slide_dict)
                         html_c = rendered_html or s.get("html_content")
                         if not html_c or len(html_c) < 50:
@@ -1475,12 +1528,15 @@ async def compile_slide_from_outline(project_id: str, req: CompileSlideFromOutli
                             )
 
                         final_layout_id = rendered_layout_id or chosen_layout
+                        pptx_arch = arch
+                        if is_visual and img_url and pptx_arch not in ("hero_visual_split", "chart_data", "diagram_schematic", "worked_example"):
+                            pptx_arch = "hero_visual_split"
 
                         slide_obj = SlideContent(
                             slide_number=idx + 1,
                             title=title,
                             subtitle=slide_dict["subtitle"],
-                            archetype=arch,
+                            archetype=pptx_arch,
                             cards=cards,
                             bullets=orig_bullets,
                             speaker_notes=notes,
@@ -1554,12 +1610,47 @@ async def compile_slide_from_outline(project_id: str, req: CompileSlideFromOutli
             b1 = bullets[1] if len(bullets) > 1 else "governing observable mechanics"
             speaker_notes = f"Introduce {title} by drawing students' attention to {b0}. Contrast common student misconceptions against {b1}."
 
-            # Only resolve/generate images for archetypes that explicitly feature a visual layout
-            is_visual = archetype in ("hero_visual_split", "image_hero_full")
+            # Select layout from template catalog first so images match its exact placeholder sizes
+            layout_id = None
+            if available_layouts:
+                if idx == 0:
+                    layout_id = available_layouts[0]["id"]
+                else:
+                    rem = available_layouts[1:] if len(available_layouts) > 1 else available_layouts
+                    layout_id = rem[(idx - 1) % len(rem)]["id"]
+
+            slot_info = extract_layout_image_slots(raw_theme_or_tpl, layout_id)
+            layout_slots = slot_info.get("slots") or []
+            tpl_theme_mode = slot_info.get("theme_mode", "dark")
+
+            is_visual = bool(layout_slots) or archetype in ("hero_visual_split", "image_hero_full")
+            slot_images: List[str] = []
             if is_visual:
                 img_query = f"{title} scientific illustration"
-                img_res = resolve_image(img_query, title)
-                img_url = img_res["url"]
+                if layout_slots:
+                    for sl_idx, sl in enumerate(layout_slots[:4]):
+                        sl_q = img_query if sl_idx == 0 else (cards[sl_idx % len(cards)].title if cards else img_query)
+                        sl_res = resolve_image(
+                            sl_q,
+                            title,
+                            width=sl["flux_width"],
+                            height=sl["flux_height"],
+                            role="hero" if sl_idx == 0 else "subsection",
+                            theme_mode=tpl_theme_mode,
+                            fit=sl["fit"],
+                        )
+                        slot_images.append(sl_res["url"])
+                    img_url = slot_images[0]
+                else:
+                    img_res = resolve_image(
+                        img_query,
+                        title,
+                        width=960,
+                        height=1024,
+                        role="hero",
+                        theme_mode=tpl_theme_mode,
+                    )
+                    img_url = img_res["url"]
             else:
                 img_query = None
                 img_url = None
@@ -1569,17 +1660,10 @@ async def compile_slide_from_outline(project_id: str, req: CompileSlideFromOutli
                 "subtitle": f"{subject} • Level: {grade}",
                 "cards": [c.model_dump() for c in cards],
                 "bullets": bullets,
+                "image_url": img_url,
+                "slot_images": slot_images,
                 "slide_number": idx + 1
             }
-
-            # Select layout from template catalog
-            layout_id = None
-            if available_layouts:
-                if idx == 0:
-                    layout_id = available_layouts[0]["id"]
-                else:
-                    rem = available_layouts[1:] if len(available_layouts) > 1 else available_layouts
-                    layout_id = rem[(idx - 1) % len(rem)]["id"]
 
             rendered_html, rendered_layout_id = render_template_layout_html(raw_theme_or_tpl, layout_id, slide_dict)
             html_c = rendered_html
@@ -1593,11 +1677,15 @@ async def compile_slide_from_outline(project_id: str, req: CompileSlideFromOutli
                     theme_name=raw_theme_or_tpl
                 )
 
+            pptx_arch = archetype
+            if is_visual and img_url and pptx_arch not in ("hero_visual_split", "chart_data", "diagram_schematic", "worked_example"):
+                pptx_arch = "hero_visual_split"
+
             slide_obj = SlideContent(
                 slide_number=idx + 1,
                 title=title,
                 subtitle=slide_dict["subtitle"],
-                archetype=archetype,
+                archetype=pptx_arch,
                 cards=cards,
                 bullets=bullets,
                 speaker_notes=speaker_notes,

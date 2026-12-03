@@ -112,6 +112,12 @@ async def decide_route(workload: str = "3d", force_refresh: bool = True) -> Rout
         min_vram = int(settings.GPU_MIN_VRAM_TRELLIS_MB)
         cloud_model = "Cloud 3D API"
         worker_key = "trellis_3d"
+    elif workload in ("flux", "flux_2d", "2d", "image"):
+        gpu_model = "FLUX.1-schnell (A40)"
+        gpu_endpoint = settings.GPU_FLUX_ENDPOINT_URL
+        min_vram = int(settings.GPU_MIN_VRAM_FLUX_MB)
+        cloud_model = "Cloud Diffusion API"
+        worker_key = "flux_2d"
     else:
         gpu_model = f"A40-{workload}"
         gpu_endpoint = ""
@@ -163,7 +169,7 @@ async def decide_route(workload: str = "3d", force_refresh: bool = True) -> Rout
             target="cloud",
             model=cloud_model,
             endpoint="cloud",
-            reason=f"A40 tunnel online ({free_mb} MB free), but {worker_key} worker is offline on :9006.",
+            reason=f"A40 tunnel online ({free_mb} MB free), but {worker_key} worker is offline ({gpu_endpoint}).",
             free_vram_mb=free_mb,
             gpu_util_pct=util_pct,
             active_gpu_processes=proc_count,

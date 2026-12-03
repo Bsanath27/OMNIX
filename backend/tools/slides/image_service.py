@@ -18,13 +18,15 @@ from pathlib import Path
 from typing import Any, Dict, Optional
 import certifi
 import httpx
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageOps
 
 from backend.core.config import settings
+from backend.tools.slides.slot_geometry import classify_orientation, snap_flux_dimensions
 
 logger = logging.getLogger(__name__)
 
 _mlx_lock = threading.Lock()
+_a40_flux_lock = threading.Lock()
 
 CACHE_DIR = settings.ROOT_DIR / "output" / "image_cache"
 CACHE_DIR.mkdir(parents=True, exist_ok=True)
@@ -51,37 +53,66 @@ def clean_search_query(prompt: str) -> str:
 
 
 STYLE_PROMPTS = {
-    "scientific": "educational scientific illustration of {query}, clean high contrast, dark slate background, detailed vector schematic, no text, no labels, 16:9 widescreen, 4k",
-    "no_text": "cinematic 3D educational visual of {query}, pure visual illustration, strictly no text, no labels, no letters, no words, no numbers, no annotations, no captions, no watermark, studio lighting, 16:9 widescreen, 8k",
-    "3d_concept": "modern 3D educational concept render of {query}, studio lighting, dark minimalist background, vibrant neon accents, octane render, 16:9 widescreen, 8k",
-    "vector_art": "flat minimalist infographic vector illustration of {query}, geometric shapes, clean lines, dark slate background, 16:9 widescreen",
-    "photorealistic": "authentic high-resolution scientific photograph of {query}, macro photography, laboratory specimen or natural environment, sharp focus, 16:9 widescreen",
+    "scientific": "clean educational scientific diagram of {query}, strictly zero text, zero letters, zero labels, zero numbers, no watermark, {backdrop}, crisp technical illustration, {framing}",
+    "no_text": "cinematic 3D educational visual of {query}, pure visual illustration, strictly no text, no labels, no letters, no words, no numbers, no annotations, no captions, no watermark, studio lighting, {backdrop}, {framing}",
+    "3d_concept": "modern 3D educational concept render of {query}, studio lighting, {backdrop}, crisp physical forms, {framing}",
+    "vector_art": "flat minimalist infographic vector illustration of {query}, geometric shapes, clean lines, {backdrop}, {framing}",
+    "photorealistic": "authentic high-resolution scientific photograph of {query}, macro photography, laboratory specimen or natural environment, sharp focus, {framing}",
 }
 
 ROLE_PROMPTS = {
-    "hero": "masterpiece dramatic focal educational 3D visual of {query}, volumetric studio lighting, high contrast, crisp scientific details, centered composition, cinematic 16:9 widescreen, 8k, octane render",
-    "subsection": "detailed pedagogical cross-section illustration explaining the mechanism and structure of {query}, clear cutaway breakdown, clean dark slate background, annotated components, 16:9 widescreen",
-    "background": "subtle dark atmospheric ambient wallpaper representing {query}, soft glowing scientific bokeh, dark indigo-slate minimalist backdrop, low contrast textured depth for readable text overlay, 16:9 widescreen",
-    "tertiary": "isolated compact 3D scientific diagram of {query}, high contrast, laboratory precision, clean dark background, detailed concept model",
-    "filler": "abstract scientific and technological geometric motif representing {query}, sleek vector curves, particle nodes, elegant minimalist aesthetic, dark background",
-    "diagram_schematic": "precise labeled technical schematic and educational blueprint of {query}, clean annotations, isometric vector styling, high contrast, dark slate background, 16:9 widescreen",
-    "comparison_split": "side-by-side comparative split scientific illustration contrasting {query}, clear dual visual states, labeled differences, high clarity, clean lighting, 16:9 widescreen",
-    "worked_example": "authentic real-world educational photograph and experimental laboratory demonstration of {query}, sharp macro focus, natural classroom context, 16:9 widescreen",
-    "timeline_milestone": "panoramic historical scientific illustration depicting the discovery and evolution of {query}, cinematic lighting, chronological milestone scene, 16:9 widescreen",
-    "infographic_stat": "bold minimalist infographic visualization featuring {query}, data-driven geometric aesthetics, vibrant neon accents, clean dark background",
-    "portrait_quote": "distinguished academic portrait bust representing the foundational pioneer of {query}, studio rim lighting, classical scholar aesthetic, isolated dark background",
+    "hero": "focal educational 3D visual of {query}, volumetric studio lighting, high contrast, crisp scientific details, {backdrop}, {framing}, strictly no text",
+    "subsection": "detailed pedagogical cross-section illustration explaining the mechanism and structure of {query}, clear cutaway breakdown, {backdrop}, {framing}, strictly no text",
+    "background": "subtle atmospheric ambient backdrop representing {query}, soft scientific bokeh, low contrast textured depth for readable text overlay, {backdrop}, {framing}, strictly no text",
+    "tertiary": "isolated compact 3D scientific diagram of {query}, high contrast, laboratory precision, {backdrop}, {framing}, strictly no text",
+    "filler": "abstract scientific geometric motif representing {query}, sleek vector curves, particle nodes, minimalist aesthetic, {backdrop}, {framing}, strictly no text",
+    "diagram_schematic": "precise technical schematic illustration of {query}, clean isometric vector styling, high contrast, {backdrop}, {framing}, strictly no text or letters",
+    "comparison_split": "side-by-side comparative scientific illustration contrasting {query}, clear dual visual states, high clarity, clean lighting, {backdrop}, {framing}, strictly no text",
+    "worked_example": "authentic real-world educational photograph and experimental laboratory demonstration of {query}, sharp focus, natural classroom context, {framing}",
+    "timeline_milestone": "historical scientific illustration depicting the discovery and evolution of {query}, editorial lighting, {backdrop}, {framing}, strictly no text",
+    "infographic_stat": "bold minimalist geometric visual motif representing {query}, clean modern composition, {backdrop}, {framing}, strictly no text",
+    "portrait_quote": "distinguished academic portrait bust representing the foundational pioneer of {query}, studio rim lighting, classical scholar aesthetic, {backdrop}, {framing}, strictly no text",
 }
 
 
-def get_role_prompt(query: str, role: str) -> str:
-    """Return tailored diffusion prompt for standard or arbitrary open-ended placeholder roles."""
+def orientation_framing_cue(width: int, height: int) -> str:
+    """Return composition framing instructions matching the target placeholder aspect ratio."""
+    orient = classify_orientation(width, height)
+    if orient == "portrait":
+        return "vertical portrait composition, centered subject with generous outer margin safe for cover crop"
+    if orient == "square":
+        return "balanced 1:1 square composition, centered focal subject with clean breathing room"
+    if orient == "wide_landscape":
+        return "wide panoramic horizontal composition, balanced left-to-right visual flow"
+    return "4:3 horizontal composition, centered focal subject"
+
+
+def theme_backdrop_cue(theme_mode: Optional[str]) -> str:
+    """Return backdrop tone matching light or dark slide themes."""
+    if (theme_mode or "").strip().lower() == "light":
+        return "clean soft off-white light studio background"
+    return "clean dark slate background"
+
+
+def get_role_prompt(
+    query: str,
+    role: str,
+    width: int = 1024,
+    height: int = 768,
+    theme_mode: Optional[str] = None,
+) -> str:
+    """Return tailored diffusion prompt for standard or arbitrary placeholder roles & slot dimensions."""
     clean_q = clean_search_query(query)
     role_key = (role or "hero").lower().strip()
+    framing = orientation_framing_cue(width, height)
+    backdrop = theme_backdrop_cue(theme_mode)
     if role_key in ROLE_PROMPTS:
-        return ROLE_PROMPTS[role_key].format(query=clean_q)
-    # Dynamic synthesis for arbitrary/custom roles (extensible to any new role)
+        return ROLE_PROMPTS[role_key].format(query=clean_q, framing=framing, backdrop=backdrop)
     friendly_role = role_key.replace("_", " ").title()
-    return f"high-definition educational {friendly_role} visual of {clean_q}, dark slate minimalist background, crisp scientific clarity, professional lighting, 16:9 widescreen, 8k"
+    return (
+        f"high-definition educational {friendly_role} visual of {clean_q}, "
+        f"{backdrop}, crisp scientific clarity, professional lighting, {framing}, strictly no text"
+    )
 
 
 def fetch_from_wikimedia(query: str, width: int = 1024) -> Optional[bytes]:
@@ -157,41 +188,43 @@ def fetch_from_ddg(query: str) -> Optional[bytes]:
 
 
 def fetch_from_a40_flux(prompt: str, width: int = 1024, height: int = 768) -> Optional[bytes]:
-    """Try remote A40 FLUX.1-schnell (:9005) first when VRAM is available."""
+    """Try remote A40 FLUX.1-schnell (:9005) first when VRAM is available (serialized safely)."""
     policy = (settings.GPU_OFFLOAD_POLICY or "auto").strip().lower()
     flux_url = (settings.GPU_FLUX_ENDPOINT_URL or "").rstrip("/")
     if policy == "cloud_only" or not flux_url:
         return None
+    flux_w, flux_h = snap_flux_dimensions(width, height)
     min_vram = int(settings.GPU_MIN_VRAM_FLUX_MB)
-    try:
-        with httpx.Client(timeout=2.0) as probe:
-            hr = probe.get(f"{flux_url}/health")
-            if hr.status_code != 200:
-                return None
-            hdata = hr.json()
-            if not hdata.get("model_loaded") and int(hdata.get("gpu_free_mb", 0)) < min_vram:
-                logger.info(
-                    f"[A40 FLUX] Insufficient free VRAM ({hdata.get('gpu_free_mb')} MB < {min_vram} MB); falling back."
-                )
-                return None
+    with _a40_flux_lock:
+        try:
+            with httpx.Client(timeout=3.0) as probe:
+                hr = probe.get(f"{flux_url}/health")
+                if hr.status_code != 200:
+                    return None
+                hdata = hr.json()
+                if not hdata.get("model_loaded") and int(hdata.get("gpu_free_mb", 0)) < min_vram:
+                    logger.info(
+                        f"[A40 FLUX] Insufficient free VRAM ({hdata.get('gpu_free_mb')} MB < {min_vram} MB); falling back."
+                    )
+                    return None
 
-        with httpx.Client(timeout=60.0) as client:
-            resp = client.post(
-                f"{flux_url}/txt2img",
-                data={
-                    "prompt": prompt,
-                    "width": str(width),
-                    "height": str(height),
-                    "steps": "4",
-                    "seed": str(int(time.time()) % 100000),
-                },
-            )
-            if resp.status_code == 200 and len(resp.content) > 5000:
-                logger.info(f"[A40 FLUX] Generated slide visual ({len(resp.content)} bytes)")
-                return resp.content
-            logger.warning(f"[A40 FLUX] HTTP {resp.status_code}; falling back.")
-    except Exception as e:
-        logger.debug(f"[A40 FLUX] Unavailable ({e}); falling back.")
+            with httpx.Client(timeout=120.0) as client:
+                resp = client.post(
+                    f"{flux_url}/txt2img",
+                    data={
+                        "prompt": prompt,
+                        "width": str(flux_w),
+                        "height": str(flux_h),
+                        "steps": "4",
+                        "seed": str(int(time.time()) % 100000),
+                    },
+                )
+                if resp.status_code == 200 and len(resp.content) > 5000:
+                    logger.info(f"[A40 FLUX] Generated slide visual ({len(resp.content)} bytes, {flux_w}x{flux_h})")
+                    return resp.content
+                logger.warning(f"[A40 FLUX] HTTP {resp.status_code}; falling back.")
+        except Exception as e:
+            logger.debug(f"[A40 FLUX] Unavailable ({e}); falling back.")
     return None
 
 
@@ -244,9 +277,16 @@ def fetch_from_ai_diffusion(prompt: str, width: int = 1024, height: int = 768) -
     if fal_key:
         try:
             logger.info(f"[Cloud Diffusion] Calling Fal.ai Cloud API (FLUX.1-schnell) for: {clean_p[:50]}...")
+            orient = classify_orientation(width, height)
+            fal_size = (
+                "portrait_4_3" if orient == "portrait"
+                else "square_hd" if orient == "square"
+                else "landscape_16_9" if orient == "wide_landscape"
+                else "landscape_4_3"
+            )
             req_data = json.dumps({
                 "prompt": clean_p,
-                "image_size": "landscape_16_9",
+                "image_size": fal_size,
                 "num_inference_steps": 4,
             }).encode("utf-8")
             req = urllib.request.Request(
@@ -293,44 +333,7 @@ def fetch_from_ai_diffusion(prompt: str, width: int = 1024, height: int = 768) -
             except Exception as e:
                 logger.warning(f"[Cloud Diffusion] Hugging Face ({model_id}) notice: {e}")
 
-    # Priority 4: Free Remote Cloud Neural Diffusion via Pollinations (NVidia Sana, 0% local GPU)
-    try:
-        encoded_prompt = urllib.parse.quote(clean_p)
-        url = f"https://image.pollinations.ai/prompt/{encoded_prompt}?model=sana&width={width}&height={height}&nologo=true"
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
-        }
-        logger.info(f"[Cloud Diffusion] Generating with remote cloud Sana model: {clean_p[:60]}...")
-        req = urllib.request.Request(url, headers=headers)
-        with urllib.request.urlopen(req, context=ctx, timeout=14) as resp:
-            if resp.status == 200:
-                raw_bytes = resp.read()
-                if len(raw_bytes) > 5000:
-                    logger.info(f"[Cloud Diffusion] Synthesized visual via remote Sana ({len(raw_bytes)} bytes)")
-                    return raw_bytes
-    except Exception as e:
-        logger.warning(f"[Cloud Diffusion] Remote Sana notice: {e}")
-
-    # Priority 4: Gradio SDXL-Lightning Space (if quota unblocked)
-    try:
-        from gradio_client import Client
-        logger.info(f"[Cloud Diffusion] Trying SDXL-Lightning: {clean_p[:60]}...")
-        client = Client("AP123/SDXL-Lightning")
-        res = client.predict(
-            clean_p,
-            "4-Step",
-            api_name="/generate_image"
-        )
-        if res and Path(res).exists():
-            with open(res, "rb") as f:
-                raw_bytes = f.read()
-                if len(raw_bytes) > 4000:
-                    logger.info(f"[Cloud Diffusion] Generated image via SDXL-Lightning ({len(raw_bytes)} bytes)")
-                    return raw_bytes
-    except Exception as e:
-        logger.warning(f"[Cloud Diffusion] SDXL-Lightning notice: {e}")
-
-    # Priority 5: Wikimedia Commons High-Resolution Educational Diagrams
+    # Priority 4: Wikimedia Commons High-Resolution Educational Diagrams (before watermarked/rate-limited free endpoints)
     try:
         q_term = clean_search_query(clean_p)
         wiki_bytes = fetch_from_wikimedia(q_term, width=width)
@@ -409,12 +412,24 @@ def create_procedural_schematic(title: str, query: str, width: int = 1024, heigh
     return out.getvalue()
 
 
-def normalize_to_jpeg(image_bytes: bytes, target_width: int = 1024, target_height: int = 768) -> bytes:
-    """Resize and convert to standard JPEG."""
+def normalize_to_jpeg(
+    image_bytes: bytes,
+    target_width: int = 1024,
+    target_height: int = 768,
+    fit: str = "cover",
+) -> bytes:
+    """Resize/crop to exact target aspect ratio and convert to standard JPEG."""
     try:
-        im = Image.open(BytesIO(image_bytes))
-        im = im.convert("RGB")
-        im.thumbnail((target_width, target_height), Image.Resampling.LANCZOS)
+        im = Image.open(BytesIO(image_bytes)).convert("RGB")
+        if (fit or "cover").lower() == "contain":
+            im.thumbnail((target_width, target_height), Image.Resampling.LANCZOS)
+        else:
+            im = ImageOps.fit(
+                im,
+                (target_width, target_height),
+                method=Image.Resampling.LANCZOS,
+                centering=(0.5, 0.5),
+            )
         out = BytesIO()
         im.save(out, format="JPEG", quality=88)
         return out.getvalue()
@@ -430,19 +445,25 @@ def resolve_image(
     height: int = 768,
     role: str = "hero",
     prompt: Optional[str] = None,
+    theme_mode: Optional[str] = None,
+    fit: str = "cover",
 ) -> Dict[str, Any]:
-    """Resolve an educational diagram/image via multi-tier caching resolver with placeholder role awareness."""
+    """Resolve an educational diagram/image via multi-tier caching resolver with slot-size & role awareness."""
     clean_q = clean_search_query(query)
     role_key = (role or "hero").lower().strip()
-    
-    # Compute full tailored diffusion prompt based on placeholder role
+    t_mode = (theme_mode or "dark").strip().lower()
+    fit_mode = (fit or "cover").strip().lower()
+    flux_w, flux_h = snap_flux_dimensions(width, height)
+
     if prompt and len(prompt.strip()) > 10:
         ai_prompt = prompt.strip()
     else:
-        ai_prompt = get_role_prompt(clean_q, role_key)
+        ai_prompt = get_role_prompt(clean_q, role_key, width=flux_w, height=flux_h, theme_mode=t_mode)
 
-    # Cache key includes role and query
-    cache_key = hashlib.md5(f"{role_key}_{clean_q}_{width}_{height}".encode("utf-8")).hexdigest()
+    prompt_sig = hashlib.md5(ai_prompt.encode("utf-8")).hexdigest()[:8]
+    cache_key = hashlib.md5(
+        f"{role_key}_{t_mode}_{fit_mode}_{clean_q}_{flux_w}_{flux_h}_{prompt_sig}".encode("utf-8")
+    ).hexdigest()
     cache_file = CACHE_DIR / f"{cache_key}.jpg"
 
     if cache_file.exists() and cache_file.stat().st_size > 3000:
@@ -453,23 +474,24 @@ def resolve_image(
             "cache_key": cache_key,
             "query": query,
             "role": role_key,
+            "width": flux_w,
+            "height": flux_h,
+            "theme_mode": t_mode,
             "prompt": ai_prompt,
         }
 
     raw: Optional[bytes] = None
     source = "ai_diffusion"
 
-    # Priority 1: Neural Diffusion Model (Sana / SDXL)
-    raw = fetch_from_ai_diffusion(ai_prompt, width=width, height=height)
+    raw = fetch_from_ai_diffusion(ai_prompt, width=flux_w, height=flux_h)
     if raw:
         source = "ai_diffusion"
 
-    # Priority 2: Offline High-Contrast Procedural Schematic (Guaranteed zero-failure, NO web scraping)
     if not raw:
-        raw = create_procedural_schematic(title or clean_q, clean_q, width, height)
+        raw = create_procedural_schematic(title or clean_q, clean_q, flux_w, flux_h)
         source = "procedural"
 
-    jpeg_bytes = normalize_to_jpeg(raw, width, height)
+    jpeg_bytes = normalize_to_jpeg(raw, flux_w, flux_h, fit=fit_mode)
     with open(cache_file, "wb") as f:
         f.write(jpeg_bytes)
 
@@ -480,6 +502,9 @@ def resolve_image(
         "cache_key": cache_key,
         "query": query,
         "role": role_key,
+        "width": flux_w,
+        "height": flux_h,
+        "theme_mode": t_mode,
         "prompt": ai_prompt,
     }
 
@@ -491,30 +516,39 @@ def generate_ai_image(
     width: int = 1024,
     height: int = 768,
     role: Optional[str] = None,
+    theme_mode: Optional[str] = None,
+    fit: str = "cover",
 ) -> Dict[str, Any]:
-    """Generate a custom, targeted AI visual based on user-chosen style or role using diffusion model."""
+    """Generate a custom, targeted AI visual based on user-chosen style/role and placeholder dimensions."""
     clean_p = prompt.strip()
-    
+    t_mode = (theme_mode or "dark").strip().lower()
+    fit_mode = (fit or "cover").strip().lower()
+    flux_w, flux_h = snap_flux_dimensions(width, height)
+
     if role:
-        full_prompt = get_role_prompt(clean_p, role)
+        full_prompt = get_role_prompt(clean_p, role, width=flux_w, height=flux_h, theme_mode=t_mode)
     else:
         template = STYLE_PROMPTS.get(style, STYLE_PROMPTS["scientific"])
-        full_prompt = template.format(query=clean_p)
+        full_prompt = template.format(
+            query=clean_p,
+            framing=orientation_framing_cue(flux_w, flux_h),
+            backdrop=theme_backdrop_cue(t_mode),
+        )
 
-    # Create distinct cache key per style + prompt
-    cache_key = hashlib.md5(f"ai_{style}_{role}_{clean_p}_{width}_{height}".encode("utf-8")).hexdigest()
+    prompt_sig = hashlib.md5(full_prompt.encode("utf-8")).hexdigest()[:8]
+    cache_key = hashlib.md5(
+        f"ai_{style}_{role}_{t_mode}_{fit_mode}_{clean_p}_{flux_w}_{flux_h}_{prompt_sig}".encode("utf-8")
+    ).hexdigest()
     cache_file = CACHE_DIR / f"{cache_key}.jpg"
 
-    # Priority 1: Fast AI Diffusion Model
-    raw = fetch_from_ai_diffusion(full_prompt, width=width, height=height)
+    raw = fetch_from_ai_diffusion(full_prompt, width=flux_w, height=flux_h)
     source = "ai_diffusion"
 
-    # Priority 2: Offline Procedural Schematic (Zero-failure, NO web scraping)
     if not raw:
-        raw = create_procedural_schematic(title or clean_p, clean_p, width, height)
+        raw = create_procedural_schematic(title or clean_p, clean_p, flux_w, flux_h)
         source = "procedural"
 
-    jpeg_bytes = normalize_to_jpeg(raw, width, height)
+    jpeg_bytes = normalize_to_jpeg(raw, flux_w, flux_h, fit=fit_mode)
     with open(cache_file, "wb") as f:
         f.write(jpeg_bytes)
 
@@ -526,6 +560,9 @@ def generate_ai_image(
         "prompt": full_prompt,
         "style": style,
         "role": role or "hero",
+        "width": flux_w,
+        "height": flux_h,
+        "theme_mode": t_mode,
     }
 
 
@@ -536,10 +573,14 @@ async def resolve_image_async(
     height: int = 768,
     role: str = "hero",
     prompt: Optional[str] = None,
+    theme_mode: Optional[str] = None,
+    fit: str = "cover",
 ) -> Dict[str, Any]:
     """Asynchronous wrapper for resolve_image."""
     loop = asyncio.get_event_loop()
-    return await loop.run_in_executor(None, resolve_image, query, title, width, height, role, prompt)
+    return await loop.run_in_executor(
+        None, resolve_image, query, title, width, height, role, prompt, theme_mode, fit
+    )
 
 
 async def generate_ai_image_async(
@@ -549,7 +590,11 @@ async def generate_ai_image_async(
     width: int = 1024,
     height: int = 768,
     role: Optional[str] = None,
+    theme_mode: Optional[str] = None,
+    fit: str = "cover",
 ) -> Dict[str, Any]:
     """Asynchronous wrapper for generate_ai_image."""
     loop = asyncio.get_event_loop()
-    return await loop.run_in_executor(None, generate_ai_image, prompt, style, title, width, height, role)
+    return await loop.run_in_executor(
+        None, generate_ai_image, prompt, style, title, width, height, role, theme_mode, fit
+    )

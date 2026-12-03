@@ -483,7 +483,11 @@ class SimulationTool(BaseTool):
             files=[
                 sim.entry_point
                 if sim.entry_point.startswith("https://")
-                else f"/sims/{sim.source}/{sim.entry_point}"
+                else (
+                    f"/custom-sims/{sim.source}/{sim.entry_point}"
+                    if sim.is_custom
+                    else f"/sims/{sim.source}/{sim.entry_point}"
+                )
                 for sim in result.simulations
             ],
             source_data={

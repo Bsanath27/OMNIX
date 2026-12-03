@@ -17,10 +17,10 @@ import {
   Scissors,
   MessageSquare,
   HelpCircle,
-  Loader2,
   Mic,
   Compass,
 } from 'lucide-react';
+import { OmnixLoader } from './ui/OmnixLoader';
 import { ActiveRightPanel } from './RightEditPanel';
 import { TEMPLATE_LIBRARY, TEMPLATE_CATEGORIES } from './SlideTemplateLibraryModal';
 import { ChartStudioPanel, MediaAssetPickerDrawer, SpeakerNotesDrawer } from './panels';
@@ -333,7 +333,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
                   >
                     {isSuggesting ? (
                       <>
-                        <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                        <OmnixLoader size="sm" tone="current" />
                         <span>Thinking...</span>
                       </>
                     ) : (
@@ -947,7 +947,7 @@ export const RightPanelRenderer: React.FC<RightPanelRendererProps> = ({
               >
                 {isGeneratingScript ? (
                   <>
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                    <OmnixLoader size="sm" tone="current" />
                     <span>Synthesizing Classroom Script...</span>
                   </>
                 ) : (

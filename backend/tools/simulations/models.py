@@ -29,6 +29,7 @@ class SimulationEntry(BaseModel):
     languages: List[str] = Field(default_factory=lambda: ["en"])
     tech: str = Field(..., min_length=1)
     license: str = Field(..., min_length=1)
+    is_custom: bool = Field(default=False, description="True for user-added custom simulations")
 
     @field_validator("source")
     @classmethod
@@ -156,13 +157,70 @@ class SimulationCatalogResponse(BaseModel):
     total: int
 
 
+def load_custom_simulations_catalog(
+    custom_catalog_path: Optional[Path] = None,
+) -> SimulationCatalog:
+    """Load the user-added custom simulations catalog (returns empty catalog if absent)."""
+    target = (
+        custom_catalog_path
+        if custom_catalog_path is not None
+        else settings.CUSTOM_SIMS_CATALOG_PATH
+    )
+    if not target.is_file():
+        return SimulationCatalog(version="1.0.0", simulations=[])
+    raw = json.loads(target.read_text(encoding="utf-8"))
+    catalog = SimulationCatalog(**raw)
+    for entry in catalog.simulations:
+        entry.is_custom = True
+    return catalog
+
+
+def save_custom_simulations_catalog(
+    catalog: SimulationCatalog,
+    custom_catalog_path: Optional[Path] = None,
+) -> None:
+    """Atomically write the custom simulations catalog to disk."""
+    target = (
+        custom_catalog_path
+        if custom_catalog_path is not None
+        else settings.CUSTOM_SIMS_CATALOG_PATH
+    )
+    target.parent.mkdir(parents=True, exist_ok=True)
+    tmp_path = target.with_suffix(".json.tmp")
+    payload = json.dumps(catalog.model_dump(mode="json"), indent=2, ensure_ascii=False) + "\n"
+    tmp_path.write_text(payload, encoding="utf-8")
+    tmp_path.replace(target)
+
+
+_DEFAULT_SIMS_CATALOG_PATH = (
+    settings.ROOT_DIR / "backend" / "tools" / "simulations" / "simulations_catalog.json"
+).resolve()
+
+
 def load_simulations_catalog(catalog_path: Optional[Path] = None) -> SimulationCatalog:
-    """Dynamically load and validate the simulations catalog from disk."""
+    """Dynamically load and validate the simulations catalog (merging custom sims when default)."""
     target = catalog_path if catalog_path is not None else settings.SIMS_CATALOG_PATH
     if not target.is_file():
         raise FileNotFoundError(f"Simulations catalog not found at {target}")
     raw = json.loads(target.read_text(encoding="utf-8"))
-    return SimulationCatalog(**raw)
+    base_catalog = SimulationCatalog(**raw)
+
+    if (
+        catalog_path is None
+        and target.resolve() == _DEFAULT_SIMS_CATALOG_PATH
+        and settings.CUSTOM_SIMS_CATALOG_PATH.is_file()
+    ):
+        custom_catalog = load_custom_simulations_catalog()
+        if custom_catalog.simulations:
+            seen_ids = {entry.id for entry in base_catalog.simulations}
+            merged = list(base_catalog.simulations)
+            for custom_entry in custom_catalog.simulations:
+                if custom_entry.id not in seen_ids:
+                    merged.append(custom_entry)
+                    seen_ids.add(custom_entry.id)
+            return SimulationCatalog(version=base_catalog.version, simulations=merged)
+
+    return base_catalog
 
 
 def validate_catalog_assets(

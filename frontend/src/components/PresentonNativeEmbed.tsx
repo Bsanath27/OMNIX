@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import {
-  Loader2,
   ArrowLeft,
   RotateCcw,
   Presentation,
   RefreshCw,
 } from 'lucide-react';
 import { ProjectManifest } from '../api';
+import { OmnixActivityDots, OmnixOverlayLoader } from './ui/OmnixLoader';
 
 export interface PresentonNativeEmbedProps {
   project?: ProjectManifest | null;
@@ -223,34 +223,34 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
   }
 
   return (
-    <div className="relative h-full w-full flex flex-col bg-slate-950 text-slate-100 overflow-hidden font-sans select-none">
+    <div className="relative h-full w-full flex flex-col bg-surface-canvas text-content overflow-hidden font-sans select-none">
       {/* Top Header Bar */}
-      <header className="h-12 px-4 border-b border-slate-800 bg-surface-canvas flex items-center justify-between shrink-0 z-30">
+      <header className="h-12 px-4 border-b border-border bg-surface flex items-center justify-between shrink-0 z-30">
         <div className="flex items-center gap-3">
           <button
             onClick={onBack}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-slate-850 hover:bg-slate-800 border border-slate-700 text-xs font-semibold text-slate-200 transition-colors"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-surface-subtle hover:bg-surface-canvas border border-border text-xs font-semibold text-content transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5 text-brand" />
             <span>Back to OMNIX</span>
           </button>
-          <div className="h-4 w-px bg-slate-800" />
+          <div className="h-4 w-px bg-border" />
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-brand" />
-            <h2 className="text-xs font-bold text-white truncate max-w-md">
+            <h2 className="text-xs font-bold text-content truncate max-w-md">
               {topicTitle}
             </h2>
           </div>
         </div>
 
         <div className="flex items-center gap-3 text-xs">
-          <span className="hidden sm:flex items-center gap-1.5 text-xs font-mono text-emerald-400 bg-emerald-950/60 border border-emerald-800/40 px-2.5 py-0.5 rounded-full">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-            Slide Engine Active (Port 5001)
+          <span className="hidden sm:flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-emerald-300 bg-emerald-500/10 border border-emerald-500/25 px-2.5 py-0.5 rounded-full">
+            <OmnixActivityDots tone="emerald" />
+            Slide Engine Active
           </span>
           <button
             onClick={handleReload}
-            className="p-1.5 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition-colors"
+            className="p-1.5 text-content-muted hover:text-content rounded-lg hover:bg-surface-subtle transition-colors"
             title="Reload Studio Frame"
            aria-label="Reload Studio Frame">
             <RotateCcw className="w-3.5 h-3.5" />
@@ -259,16 +259,13 @@ export const PresentonNativeEmbed: React.FC<PresentonNativeEmbedProps> = ({
       </header>
 
       {/* Main Full-App Embed Frame (100% Height & Width) */}
-      <div className="relative flex-1 w-full h-full bg-slate-950 overflow-hidden">
-        {isLoading && (
-          <div className="absolute inset-0 bg-slate-950 flex flex-col items-center justify-center z-10 gap-3">
-            <Loader2 className="w-8 h-8 text-brand animate-spin" />
-            <p className="text-xs text-slate-300 font-semibold">
-              Loading OMNIX Slide Studio with prompt: &ldquo;{topicTitle}&rdquo;
-            </p>
-            <p className="text-xs text-slate-400">Opening Theme Selection...</p>
-          </div>
-        )}
+      <div className="relative flex-1 w-full h-full bg-surface-canvas overflow-hidden">
+        <OmnixOverlayLoader
+          show={isLoading}
+          mode="inline"
+          text="Loading..."
+          extraInfo={topicTitle}
+        />
 
         <iframe
           ref={iframeRef}

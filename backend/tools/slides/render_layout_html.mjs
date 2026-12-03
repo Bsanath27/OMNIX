@@ -93,6 +93,7 @@ export function hydrateTemplateLayout(layout, slide) {
   let titleAssigned = false;
   let cardIdx = 0;
   let detailIdx = 0;
+  let contentImageIdx = 0;
   
   function walk(node) {
     if (!node) return;
@@ -172,8 +173,10 @@ export function hydrateTemplateLayout(layout, slide) {
         (!isDecorative && currentData && !currentData.endsWith('.svg'));
 
       if (isContentImage && !isDecorative) {
-        const cardImg = slide?.cards?.[cardIdx % (slide?.cards?.length || 1)]?.image_url;
-        const targetUrl = slide?.image_url || cardImg;
+        const slotImg = Array.isArray(slide?.slot_images) ? slide.slot_images[contentImageIdx] : null;
+        const cardImg = slide?.cards?.[contentImageIdx % (slide?.cards?.length || 1)]?.image_url;
+        const targetUrl = slotImg || slide?.image_url || cardImg;
+        contentImageIdx++;
         if (targetUrl) {
           if (typeof node.data === 'object' && node.data !== null) {
             node.data.source = targetUrl;

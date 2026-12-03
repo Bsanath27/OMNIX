@@ -9,13 +9,13 @@ import {
   ChevronRight,
   Save,
   Check,
-  Loader2,
   Download,
   Palette,
   FileCode,
   Layers,
 } from 'lucide-react';
 import { themes } from '../../../lib/presentonThemes';
+import { OmnixLoader } from '../../ui/OmnixLoader';
 
 interface TopToolbarProps {
   title: string;
@@ -211,7 +211,7 @@ export const TopToolbar: React.FC<TopToolbarProps> = ({
         >
           {isSaving ? (
             <>
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <OmnixLoader size="sm" />
               <span>Saving...</span>
             </>
           ) : saveSuccess ? (

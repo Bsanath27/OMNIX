@@ -11,6 +11,8 @@ try:
 except ImportError:
     from core.config import settings
 
+from backend.tools.slides.slot_geometry import extract_layout_image_slots
+
 logger = logging.getLogger(__name__)
 
 CATALOG_DIR = settings.ROOT_DIR / "backend" / "templates" / "catalog"
@@ -32,13 +34,15 @@ def get_template_catalog_info(template_id: str) -> Optional[Dict[str, Any]]:
         colors = theme_data.get("colors", {}) or {}
         fonts = theme_data.get("fonts", {}) or {}
 
-        layouts_summary: List[Dict[str, str]] = []
+        layouts_summary: List[Dict[str, Any]] = []
         for l in data.get("layouts", []):
             l_id = l.get("id", "")
             desc = l.get("description") or l_id.replace("_", " ").title()
+            slot_meta = extract_layout_image_slots(clean_id, layout_id=l_id, catalog_dir=CATALOG_DIR)
             layouts_summary.append({
                 "id": l_id,
-                "description": desc
+                "description": desc,
+                "image_slots": slot_meta.get("slots", []),
             })
 
         return {
@@ -47,6 +51,7 @@ def get_template_catalog_info(template_id: str) -> Optional[Dict[str, Any]]:
             "description": data.get("description", ""),
             "colors": colors,
             "fonts": fonts,
+            "theme_mode": extract_layout_image_slots(clean_id, catalog_dir=CATALOG_DIR).get("theme_mode", "dark"),
             "layouts": layouts_summary,
             "layout_count": len(layouts_summary)
         }

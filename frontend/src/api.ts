@@ -707,6 +707,7 @@ export interface SimulationEntry {
   languages: string[];
   tech: string;
   license: string;
+  is_custom?: boolean;
 }
 
 export interface SimulationCatalogResponse {
@@ -722,21 +723,31 @@ export interface SimulationArtifactData {
   matcher_mode: string;
 }
 
-/** Resolve either a local `/sims/...` asset path or a remote `https://` simulation URL. */
-export function resolveSimulationUrl(sim: SimulationEntry): string {
+/** Resolve either a local `/sims/...` or `/custom-sims/...` asset path or a remote `https://` simulation URL. */
+export function resolveSimulationUrl(
+  sim: SimulationEntry,
+  options: { embed?: boolean } = { embed: true }
+): string {
   if (/^https?:\/\//i.test(sim.entry_point)) {
     return sim.entry_point;
   }
-  return `/sims/${sim.source}/${sim.entry_point}`;
+  const base = sim.is_custom ? '/custom-sims' : '/sims';
+  const rawUrl = `${base}/${sim.source}/${sim.entry_point}`;
+  if (options.embed !== false && sim.source === 'macedonia' && !sim.is_custom) {
+    const sep = rawUrl.includes('?') ? '&' : '?';
+    return `${rawUrl}${sep}embed=1`;
+  }
+  return rawUrl;
 }
 
-/** Resolve either a local `/sims/...` thumbnail path or a remote `https://` thumbnail URL. */
+/** Resolve either a local `/sims/...` or `/custom-sims/...` thumbnail path or a remote `https://` thumbnail URL. */
 export function resolveSimulationThumbnail(sim: SimulationEntry): string | null {
   if (!sim.thumbnail) return null;
   if (/^https?:\/\//i.test(sim.thumbnail)) {
     return sim.thumbnail;
   }
-  return `/sims/${sim.source}/${sim.thumbnail}`;
+  const base = sim.is_custom ? '/custom-sims' : '/sims';
+  return `${base}/${sim.source}/${sim.thumbnail}`;
 }
 
 export async function fetchSimulationsCatalog(params?: {
@@ -820,6 +831,77 @@ export async function updateProjectSimulations(
   if (!res.ok) {
     const err = await res.json().catch(() => ({ detail: 'Failed to update project simulations' }));
     throw new Error(err.detail || 'Failed to update project simulations');
+  }
+  return res.json();
+}
+
+export async function addCustomSimulationUrl(payload: {
+  title: string;
+  url: string;
+  subject: SimulationSubject;
+  topics?: string[];
+  grade_levels?: string[];
+  source?: string;
+  slug?: string;
+  thumbnail_url?: string;
+  tech?: string;
+  license?: string;
+}): Promise<SimulationEntry> {
+  const res = await fetch('/api/simulations/custom/url', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to add custom simulation URL' }));
+    throw new Error(err.detail || 'Failed to add custom simulation URL');
+  }
+  return res.json();
+}
+
+export async function uploadCustomSimulationZip(payload: {
+  file: File;
+  title: string;
+  subject: SimulationSubject;
+  topics?: string;
+  grade_levels?: string;
+  source?: string;
+  slug?: string;
+  entry_point?: string;
+  tech?: string;
+  license?: string;
+}): Promise<SimulationEntry> {
+  const form = new FormData();
+  form.append('file', payload.file);
+  form.append('title', payload.title);
+  form.append('subject', payload.subject);
+  if (payload.topics) form.append('topics', payload.topics);
+  if (payload.grade_levels) form.append('grade_levels', payload.grade_levels);
+  if (payload.source) form.append('source', payload.source);
+  if (payload.slug) form.append('slug', payload.slug);
+  if (payload.entry_point) form.append('entry_point', payload.entry_point);
+  if (payload.tech) form.append('tech', payload.tech);
+  if (payload.license) form.append('license', payload.license);
+
+  const res = await fetch('/api/simulations/custom/zip', {
+    method: 'POST',
+    body: form,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to upload custom simulation ZIP' }));
+    throw new Error(err.detail || 'Failed to upload custom simulation ZIP');
+  }
+  return res.json();
+}
+
+export async function deleteCustomSimulation(simId: string): Promise<SimulationEntry> {
+  const encoded = simId.split('/').map(encodeURIComponent).join('/');
+  const res = await fetch(`/api/simulations/custom/${encoded}`, {
+    method: 'DELETE',
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'Failed to delete custom simulation' }));
+    throw new Error(err.detail || 'Failed to delete custom simulation');
   }
   return res.json();
 }

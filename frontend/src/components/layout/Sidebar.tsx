@@ -3,6 +3,7 @@ import { useRouter } from '../../router';
 import { useTheme, ThemeChoice } from '../../context/ThemeContext';
 import { useProjects } from '../../context/ProjectContext';
 import { STRINGS } from '../../strings';
+import { OmnixConfigLoader } from '../ui/OmnixLoader';
 import {
   Home,
   BookOpen,
@@ -124,8 +125,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ onNewChapter }) => {
 
             <div className="max-h-48 overflow-y-auto space-y-0.5">
               {isLoading ? (
-                <div className="p-3 text-center text-content-light-subtle dark:text-content-dark-subtle">
-                  Loading chapters...
+                <div className="p-4 flex justify-center">
+                  <OmnixConfigLoader label="Loading chapters…" />
                 </div>
               ) : filteredProjects.length === 0 ? (
                 <div className="p-3 text-center text-content-light-subtle dark:text-content-dark-subtle">

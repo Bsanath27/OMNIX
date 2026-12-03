@@ -336,8 +336,10 @@ async def create_presenton_presentation(req: PresentonCreateRequest):
                         "Add a worked example or step-by-step demonstration slide. "
                         "Include a common misconception or 'Did you know?' slide if relevant. "
                         "End with a summary and 1-2 reflection questions. "
-                        "Use plain, direct academic language. Avoid business jargon (ROI, stakeholders, leverage, pipeline). "
-                        "Do not include presenter bios, company overviews, or sales calls-to-action."
+                        "Use concise ASCII English only; keep slide titles under 5 words and card bodies under 22 words so text never truncates. "
+                        "Do not use raw markdown asterisks (**), placeholders like [Your Name], or business jargon. "
+                        "Use distinct symbols in math formulas (e.g. \\Delta y = \\lambda D / d). "
+                        "Use chart layouts only for genuine non-negative quantitative data; prefer image/diagram layouts for qualitative concepts."
                     ),
                 }
             )

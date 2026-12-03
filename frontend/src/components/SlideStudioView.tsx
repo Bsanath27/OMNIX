@@ -15,6 +15,7 @@ import {
 import { templateV2UiToHtml, templateV2UiToHtmlFragment } from '../lib/presenton_renderer.mjs';
 import { hydrateTemplateLayout } from '../lib/templateHydration';
 import { loadTemplateFonts, useThemeFonts } from '../lib/fontLoader';
+import { OmnixActivityDots, OmnixLoader } from './ui/OmnixLoader';
 import {
   Maximize2,
   Download,
@@ -27,7 +28,6 @@ import {
   MessageSquare,
   ShieldCheck,
   Check,
-  Loader2,
   RotateCcw,
   RotateCw,
   Save,
@@ -903,7 +903,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             title="Save and compile changes to presentation"
            aria-label="Save and compile changes to presentation">
             {isSaving ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin text-brand" />
+              <OmnixLoader size="sm" />
             ) : saveSuccess ? (
               <Check className="w-3.5 h-3.5 text-emerald-400" />
             ) : (
@@ -947,7 +947,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
             title="Compile and download high-fidelity 16:9 PowerPoint presentation"
            aria-label="Compile and download high-fidelity 16:9 PowerPoint presentation">
             {isExporting ? (
-              <Loader2 className="w-3.5 h-3.5 animate-spin" />
+              <OmnixLoader size="sm" />
             ) : (
               <Download className="w-3.5 h-3.5" />
             )}
@@ -1173,7 +1173,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
           {/* Canvas Subheader Strip */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-2 mb-2 text-xs border-b border-black/5 dark:border-white/10">
             <div className="flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-brand animate-pulse" />
+              <OmnixActivityDots />
               <span className="text-xs font-bold uppercase tracking-wider text-brand">
                 CURRICULUM MODE: ACTIVE
               </span>
@@ -1347,7 +1347,11 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 className="flex items-center gap-1 px-2 py-1 rounded-lg bg-black/5 dark:bg-white/5 hover:bg-brand/15 text-slate-700 dark:text-slate-300 hover:text-brand text-xs font-semibold border border-black/5 dark:border-white/5 transition-colors"
                 title="Regenerate full slide with Dual-Engine (Direct HTML + Structured Cards)"
                aria-label="Regenerate full slide with Dual-Engine (Direct HTML + Structured Cards)">
-                <RefreshCw className={`w-3.5 h-3.5 ${isRegeneratingSlide ? 'animate-spin text-brand' : ''}`} />
+                {isRegeneratingSlide ? (
+                  <OmnixLoader size="sm" />
+                ) : (
+                  <RefreshCw className="w-3.5 h-3.5" />
+                )}
                 <span>{isRegeneratingSlide ? 'Regen...' : 'Regen'}</span>
               </button>
 
@@ -1561,7 +1565,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                  aria-label="Use LLM to generate an authentic classroom teacher lecture script">
                   {isGeneratingScript ? (
                     <>
-                      <Loader2 className="w-3 h-3 animate-spin text-brand" />
+                      <OmnixLoader size="xs" />
                       <span>Synthesizing...</span>
                     </>
                   ) : (
@@ -1897,7 +1901,7 @@ export const SlideStudioView: React.FC<SlideStudioViewProps> = ({
                 >
                   {isRegeneratingImage ? (
                     <>
-                      <Loader2 className="w-3.5 h-3.5 animate-spin" /> Synthesizing...
+                      <OmnixLoader size="sm" tone="current" /> Synthesizing...
                     </>
                   ) : (
                     <>

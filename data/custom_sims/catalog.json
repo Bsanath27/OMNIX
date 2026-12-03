@@ -1,0 +1,34 @@
+{
+  "version": "1.0.0",
+  "simulations": [
+    {
+      "id": "community:wave-interference-lab",
+      "source": "community",
+      "title": "wave interference lab",
+      "title_es": null,
+      "subject": "physics",
+      "topics": [
+        "wave",
+        "interference",
+        "lab"
+      ],
+      "grade_levels": [
+        "Grade 9",
+        "Grade 10",
+        "Grade 11",
+        "Grade 12"
+      ],
+      "entry_point": "wave-interference-lab/index.html",
+      "thumbnail": "wave-interference-lab/thumbnail.png",
+      "has_teacher_guide": false,
+      "has_quiz": false,
+      "languages": [
+        "en"
+      ],
+      "tech": "HTML5 / JS",
+      "license": "MIT",
+      "is_custom": true
+    }
+  ],
+  "total": 1
+}

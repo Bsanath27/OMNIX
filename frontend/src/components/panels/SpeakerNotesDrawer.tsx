@@ -8,12 +8,12 @@ import {
   AlertTriangle,
   Copy,
   Check,
-  Loader2,
   Mic,
   Volume2,
   PenTool,
 } from 'lucide-react';
 import { generateSlideScript, GenerateSlideScriptResponse } from '../../api';
+import { OmnixLoader } from '../ui/OmnixLoader';
 
 export interface SpeakerNotesDrawerProps {
   isOpen: boolean;
@@ -182,7 +182,7 @@ export function SpeakerNotesDrawer({
             >
               {isGenerating ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  <OmnixLoader size="sm" tone="current" />
                   <span>Synthesizing...</span>
                 </>
               ) : (

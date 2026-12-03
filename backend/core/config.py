@@ -26,6 +26,8 @@ class Settings(BaseSettings):
     GOLDEN_CHAPTERS_DIR: Path = DATA_DIR / "golden_chapters"
     SIMS_DIR: Path = ROOT_DIR / "frontend" / "public" / "sims"
     SIMS_CATALOG_PATH: Path = ROOT_DIR / "backend" / "tools" / "simulations" / "simulations_catalog.json"
+    CUSTOM_SIMS_DIR: Path = DATA_DIR / "custom_sims"
+    CUSTOM_SIMS_CATALOG_PATH: Path = DATA_DIR / "custom_sims" / "catalog.json"
 
     # LLM Providers
     LLM: str = "google"

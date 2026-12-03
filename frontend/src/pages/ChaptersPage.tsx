@@ -3,6 +3,7 @@ import { useRouter } from '../router';
 import { useProjects } from '../context/ProjectContext';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
+import { OmnixConfigLoader } from '../components/ui/OmnixLoader';
 import {
   BookOpen,
   Plus,
@@ -135,8 +136,8 @@ export const ChaptersPage: React.FC = () => {
 
         {/* Projects Grid */}
         {isLoading ? (
-          <div className="py-20 text-center text-content-light-muted dark:text-content-dark-muted text-body">
-            Loading chapter projects from backend...
+          <div className="py-20">
+            <OmnixConfigLoader label="Loading chapter projects from backend…" />
           </div>
         ) : filteredProjects.length === 0 ? (
           <Card className="p-12 text-center max-w-lg mx-auto space-y-4">

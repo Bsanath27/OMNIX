@@ -26,6 +26,7 @@ export interface ToolsCatalogViewProps {
   simArtifact: Artifact | undefined;
   setSimArtifact: (art: Artifact | undefined) => void;
   setSimInitialId: (id: string | undefined) => void;
+  simCatalogTotal?: number;
   selectedProject: ProjectManifest | null;
   registeredTools: any[];
 }
@@ -40,10 +41,11 @@ export const ToolsCatalogView: React.FC<ToolsCatalogViewProps> = ({
   simArtifact,
   setSimArtifact,
   setSimInitialId,
+  simCatalogTotal,
   selectedProject,
   registeredTools,
 }) => {
-  void Sparkles; void Library; void ShieldCheck; void Cpu; void setPromptText;
+  void Sparkles; void ShieldCheck; void Cpu; void setPromptText;
     const coreTools = [
       {
         id: 'slides',
@@ -188,14 +190,19 @@ export const ToolsCatalogView: React.FC<ToolsCatalogViewProps> = ({
             </div>
             <div>
               <p className="text-sm font-bold">Interactive STEM Simulations</p>
-              <p className="text-xs text-slate-500">115+ science simulations · 8 math courses · MIT licensed</p>
+              <p className="text-xs text-slate-500">
+                {simCatalogTotal
+                  ? `${simCatalogTotal} interactive science & math simulations · MIT licensed`
+                  : 'Interactive science & math simulations · MIT licensed'}
+              </p>
             </div>
           </div>
           <button
+            type="button"
             onClick={() => setShowSimLibrary(true)}
             className="text-xs px-4 py-2 rounded-lg bg-brand hover:bg-brand-hover text-white font-semibold flex items-center gap-1.5 transition-colors"
           >
-            <FlaskConical className="w-3.5 h-3.5" />
+            <Library className="w-3.5 h-3.5" />
             Browse Library
           </button>
         </div>

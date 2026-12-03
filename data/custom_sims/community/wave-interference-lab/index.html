@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Double-Slit Wave Interference Lab</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div class="brand">
+        <span class="dot"></span>
+        <div>
+          <h1>Double-Slit Wave Interference Lab</h1>
+          <p class="subtitle">Explore Young's experiment: wavelength, slit separation, phase &amp; fringe spacing</p>
+        </div>
+      </div>
+      <div class="presets">
+        <button type="button" class="chip active" data-preset="red">Red 650 nm</button>
+        <button type="button" class="chip" data-preset="green">Green 532 nm</button>
+        <button type="button" class="chip" data-preset="violet">Violet 420 nm</button>
+        <button type="button" class="chip" data-preset="wide">Wide Slits</button>
+      </div>
+    </header>
+
+    <div class="workspace">
+      <section class="stage-card">
+        <div class="canvas-wrap">
+          <canvas id="waveCanvas" width="760" height="460" aria-label="2D wave interference simulation"></canvas>
+          <div class="hud-readout" id="probeReadout">Hover detector screen to measure path difference Δr</div>
+        </div>
+        <div class="metrics-bar">
+          <div class="metric">
+            <span class="m-label">Wavelength (λ)</span>
+            <span class="m-val" id="mLambda">532 nm</span>
+          </div>
+          <div class="metric">
+            <span class="m-label">Slit Separation (d)</span>
+            <span class="m-val" id="mSlitD">3.0 μm</span>
+          </div>
+          <div class="metric">
+            <span class="m-label">Fringe Spacing (Δy)</span>
+            <span class="m-val" id="mDeltaY">1.77 mm</span>
+          </div>
+          <div class="metric">
+            <span class="m-label">1st Order Angle (θ₁)</span>
+            <span class="m-val" id="mTheta1">10.2°</span>
+          </div>
+        </div>
+      </section>
+
+      <aside class="controls-card">
+        <div class="control-group">
+          <div class="control-head">
+            <label for="wavelength">Wavelength (λ)</label>
+            <span id="valWavelength">532 nm</span>
+          </div>
+          <input id="wavelength" type="range" min="380" max="750" step="2" value="532" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="slitSep">Slit Separation (d)</label>
+            <span id="valSlitSep">3.0 μm</span>
+          </div>
+          <input id="slitSep" type="range" min="1.2" max="7.5" step="0.1" value="3.0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="phaseDiff">Phase Offset (Δφ)</label>
+            <span id="valPhase">0°</span>
+          </div>
+          <input id="phaseDiff" type="range" min="-180" max="180" step="5" value="0" />
+        </div>
+
+        <div class="control-group">
+          <div class="control-head">
+            <label for="speed">Wave Speed</label>
+            <span id="valSpeed">1.0×</span>
+          </div>
+          <input id="speed" type="range" min="0.2" max="2.5" step="0.1" value="1.0" />
+        </div>
+
+        <div class="control-group">
+          <span class="control-label">Source Mode</span>
+          <div class="seg-row">
+            <button type="button" class="seg active" data-mode="double">Double Slit</button>
+            <button type="button" class="seg" data-mode="single">Single Source</button>
+          </div>
+        </div>
+
+        <div class="control-group">
+          <label class="toggle-row">
+            <input id="showGraph" type="checkbox" checked />
+            <span>Show Intensity Curve I(y)</span>
+          </label>
+        </div>
+
+        <div class="actions">
+          <button type="button" id="btnPlayPause" class="btn-primary">Pause</button>
+          <button type="button" id="btnReset" class="btn-secondary">Reset</button>
+        </div>
+
+        <div class="formula-box">
+          <strong>Constructive interference:</strong>
+          <code>d · sin(θ) = m · λ</code>
+          <span class="note">Bright fringes appear where path difference equals an integer number of wavelengths.</span>
+        </div>
+      </aside>
+    </div>
+  </div>
+  <script src="./sim.js"></script>
+</body>
+</html>

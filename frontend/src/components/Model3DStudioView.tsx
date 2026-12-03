@@ -12,7 +12,6 @@ import {
   Scissors,
   Eye,
   RotateCcw,
-  Loader2,
   AlertCircle,
   Cpu,
   Cloud,
@@ -23,6 +22,7 @@ import {
   Image as ImageIcon,
   RefreshCw,
 } from 'lucide-react';
+import { OmnixLoader, OmnixOverlayLoader } from './ui/OmnixLoader';
 import {
   fetchGpuStatus,
   generate3DModel,
@@ -845,7 +845,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                     disabled={previewingImg || generating}
                     className="flex-1 py-2.5 rounded-xl border border-brand text-brand hover:bg-brand/10 disabled:opacity-50 text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                   >
-                    {previewingImg ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Eye className="w-3.5 h-3.5" />}
+                    {previewingImg ? <OmnixLoader size="sm" /> : <Eye className="w-3.5 h-3.5" />}
                     {previewingImg ? 'Rendering 2D…' : 'Preview 2D First'}
                   </button>
                 )}
@@ -854,7 +854,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                   disabled={generating || previewingImg}
                   className="flex-1 py-2.5 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-2 transition-colors"
                 >
-                  {generating ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                  {generating ? <OmnixLoader size="md" tone="current" /> : <Sparkles className="w-4 h-4" />}
                   {generating ? 'Running on A40 GPU…' : 'Generate 3D'}
                 </button>
               </div>
@@ -913,7 +913,7 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
                     disabled={generating}
                     className="w-full py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 disabled:opacity-50 text-white text-xs font-bold flex items-center justify-center gap-1.5 transition-colors"
                   >
-                    {generating ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Sparkles className="w-3.5 h-3.5" />}
+                    {generating ? <OmnixLoader size="sm" tone="current" /> : <Sparkles className="w-3.5 h-3.5" />}
                     {generating ? 'Building 3D on A40…' : '✓ Approve & Build 3D'}
                   </button>
                 </div>
@@ -1051,25 +1051,22 @@ export const Model3DStudioView: React.FC<Model3DStudioViewProps> = ({
 
             <div className="relative flex-1 w-full min-h-[480px]">
               <div ref={mountRef} className="w-full h-full min-h-[480px] cursor-grab active:cursor-grabbing" />
-              {(previewingImg || generating) && (
-                <div className="absolute inset-0 bg-black/35 backdrop-blur-[2px] flex flex-col items-center justify-center gap-3 z-20 text-white">
-                  <div className="bg-[#18181B]/90 border border-brand/50 rounded-xl px-5 py-4 flex items-center gap-3 shadow-2xl">
-                    <Loader2 className="w-5 h-5 text-brand animate-spin shrink-0" />
-                    <div className="text-left">
-                      <p className="text-xs font-bold">
-                        {previewingImg
-                          ? 'Step 1/2: Generating 2D Studio Reference Image…'
-                          : 'Step 2/2: Building 3D Mesh on A40 TRELLIS…'}
-                      </p>
-                      <p className="text-xs text-slate-300">
-                        {previewingImg
-                          ? 'You will be able to preview & approve the 2D image before 3D builds'
-                          : 'Running 25–30 sampling steps & UV texture baking on A40 GPU 0'}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-              )}
+              <OmnixOverlayLoader
+                show={previewingImg || generating}
+                mode="inline"
+                showProgress
+                duration={generating ? 18 : 6}
+                text={
+                  previewingImg
+                    ? 'Step 1/2: Generating 2D Studio Reference Image…'
+                    : 'Step 2/2: Building 3D Mesh on A40 TRELLIS…'
+                }
+                extraInfo={
+                  previewingImg
+                    ? 'You will be able to preview & approve the 2D image before 3D builds'
+                    : 'Running 25–30 sampling steps & UV texture baking on A40 GPU 0'
+                }
+              />
             </div>
           </section>
         </div>

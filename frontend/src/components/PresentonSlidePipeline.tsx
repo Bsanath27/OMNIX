@@ -12,6 +12,7 @@ import { PresentonSlideStudio } from './PresentonSlideStudio';
 import { MiniSlidePreview } from './MiniSlidePreview';
 import { themes, ThemeProperties } from '../lib/presentonThemes';
 import { loadGoogleFont } from '../lib/fontLoader';
+import { OmnixActivityDots, OmnixLoader, OmnixProgressBar } from './ui/OmnixLoader';
 import {
   ArrowLeft,
   ChevronRight,
@@ -20,7 +21,6 @@ import {
   Plus,
   Trash2,
   RotateCcw,
-  Loader2,
   X,
   Check,
   Sparkles,
@@ -354,10 +354,9 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Presenton Studio Badge */}
-            <div className="flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-800/40 text-xs font-mono text-emerald-400">
-              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              <span>Presenton Engine</span>
+            <div className="flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-emerald-950/60 border border-emerald-800/40 text-xs font-mono text-emerald-400">
+              <OmnixActivityDots tone="emerald" />
+              <span>Slide Studio Engine</span>
             </div>
 
             <button
@@ -629,7 +628,11 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
                 className="px-3 py-1.5 rounded-xl bg-[#23211F] hover:bg-[#2F2C28] border border-border text-xs font-semibold text-slate-300 hover:text-white flex items-center gap-1.5 transition-colors"
                 title="Regenerate outline with current prompt"
                aria-label="Regenerate outline with current prompt">
-                <RotateCcw className={`w-3.5 h-3.5 ${isGeneratingOutline ? 'animate-spin text-brand' : ''}`} />
+                {isGeneratingOutline ? (
+                  <OmnixLoader size="sm" />
+                ) : (
+                  <RotateCcw className="w-3.5 h-3.5" />
+                )}
                 <span>{isGeneratingOutline ? 'Regenerating...' : 'Regenerate'}</span>
               </button>
             </div>
@@ -637,11 +640,15 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
 
           {/* Outline Cards Stream */}
           {isGeneratingOutline && outlines.length === 0 ? (
-            <div className="py-20 text-center space-y-4">
-              <Loader2 className="w-8 h-8 text-brand animate-spin mx-auto" />
-              <p className="text-sm font-medium text-slate-400">
-                Synthesizing structured presentation outline from chapter passages...
-              </p>
+            <div className="relative overflow-hidden rounded-xl border border-border bg-white dark:bg-surface py-16 px-6 text-center space-y-5 shadow-lg max-w-lg mx-auto my-8">
+              <span aria-hidden="true" className="omnix-generating-glow" />
+              <div className="relative z-10 space-y-4">
+                <OmnixLoader size="xl" className="mx-auto" />
+                <OmnixProgressBar duration={10} className="max-w-xs mx-auto" />
+                <p className="text-sm font-medium text-content dark:text-[#F5F2EB]">
+                  Synthesizing structured presentation outline from chapter passages…
+                </p>
+              </div>
             </div>
           ) : (
             <div className="space-y-4">
@@ -1042,7 +1049,7 @@ export const PresentonSlidePipeline: React.FC<PresentonSlidePipelineProps> = ({
               >
                 {isCompiling ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <OmnixLoader size="md" tone="current" />
                     <span>Compiling 16:9 Presentation...</span>
                   </>
                 ) : (

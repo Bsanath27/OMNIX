@@ -2,12 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import {
   Sparkles,
   Trash2,
-  Loader2,
   X,
   Check,
   Mic,
   MessageSquare,
 } from 'lucide-react';
+import { OmnixActivityDots, OmnixLoader } from './ui/OmnixLoader';
 
 export interface StudioChatMessage {
   id: string;
@@ -38,6 +38,7 @@ export interface StudioSideChatProps {
   placeholder?: string;
   quickActions?: StudioQuickAction[];
   railTools?: StudioRailTool[];
+  defaultOpen?: boolean;
   isBusy?: boolean;
   busyLabel?: string;
   isDarkMode?: boolean;
@@ -57,18 +58,31 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
   placeholder = 'Ask Co-Pilot to adjust or refine this output...',
   quickActions = [],
   railTools = [],
+  defaultOpen = true,
   isBusy = false,
   busyLabel = 'Refining with full context…',
   isDarkMode = false,
   onSendMessage,
   onClearHistory,
 }) => {
-  const [isOpen, setIsOpen] = useState(true);
+  const [isOpen, setIsOpen] = useState(defaultOpen);
   const [draft, setDraft] = useState('');
   const [strictMatch, setStrictMatch] = useState(true);
   const [isListening, setIsListening] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const endRef = useRef<HTMLDivElement>(null);
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+
+  useEffect(() => {
+    setIsOpen(defaultOpen);
+  }, [defaultOpen]);
+
+  useEffect(() => {
+    const el = textareaRef.current;
+    if (!el) return;
+    el.style.height = 'auto';
+    el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
+  }, [draft, isOpen]);
 
   useEffect(() => {
     endRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -145,10 +159,12 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
             <div className="flex items-center gap-1">
               {onClearHistory && messages.length > 0 && (
                 <button
+                  type="button"
                   onClick={() => {
                     onClearHistory();
                     triggerToast('Cleared chat history');
                   }}
+                  aria-label="Clear chat history"
                   title="Clear history"
                   className="p-1 text-slate-400 hover:text-rose-500 rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
                 >
@@ -156,8 +172,10 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                 </button>
               )}
               <button
+                type="button"
                 onClick={() => setIsOpen(false)}
                 className="p-1 text-slate-400 hover:text-slate-700 dark:hover:text-white rounded-lg hover:bg-black/5 dark:hover:bg-white/5 transition-colors"
+                aria-label="Close Co-Pilot Drawer"
                 title="Close Co-Pilot Drawer"
               >
                 <X className="w-4 h-4" />
@@ -245,8 +263,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
               )}
 
               {isBusy && (
-                <div className="flex items-center gap-2 text-xs font-semibold text-brand bg-brand/10 border border-brand/30 rounded-xl px-2.5 py-2 animate-pulse">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0" />
+                <div className="flex items-center gap-2 text-xs font-semibold text-brand bg-brand/10 border border-brand/30 rounded-xl px-2.5 py-2">
+                  <OmnixActivityDots />
                   <span>{busyLabel}</span>
                 </div>
               )}
@@ -254,18 +272,16 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
             </div>
           </div>
 
-          {/* Custom AI Refinement Prompt (exact SlideEditPanels footer + View Transition morph target) */}
+          {/* Custom AI Refinement Prompt (compact auto-growing composer) */}
           <div
-            className={`p-3.5 border-t space-y-2 shrink-0 ${
+            className={`p-3 border-t space-y-2 shrink-0 ${
               isDarkMode ? 'border-border bg-[#161513]' : 'border-border bg-surface-canvas/60'
             }`}
           >
-            <div
-              style={{ viewTransitionName: 'omnix-chat-box' } as React.CSSProperties}
-              className="relative"
-            >
+            <div className="relative">
               <textarea
-                rows={2}
+                ref={textareaRef}
+                rows={1}
                 value={draft}
                 onChange={(e) => setDraft(e.target.value)}
                 onKeyDown={(e) => {
@@ -275,43 +291,47 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                   }
                 }}
                 placeholder={placeholder}
-                className={`w-full rounded-xl p-2.5 pr-8 text-xs focus:outline-none focus:border-brand resize-none border ${
+                aria-label="Refinement prompt"
+                className={`w-full min-h-[38px] max-h-24 rounded-xl py-2 pl-2.5 pr-8 text-xs leading-relaxed focus:outline-none focus:border-brand resize-none border overflow-y-auto ${
                   isDarkMode
                     ? 'bg-surface-subtle border-border text-slate-100 placeholder-slate-500'
                     : 'bg-white border-border text-content placeholder-content-muted'
                 }`}
               />
               <button
+                type="button"
                 onClick={handleToggleVoice}
-                className={`absolute right-2 bottom-2.5 p-1 rounded-lg transition-colors ${
+                className={`absolute right-2 bottom-2 p-1 rounded-lg transition-colors ${
                   isListening
-                    ? 'bg-red-500/20 text-red-500 animate-pulse'
+                    ? 'bg-red-500/20 text-red-500'
                     : 'text-slate-400 hover:text-brand'
                 }`}
+                aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
                 title={isListening ? 'Listening...' : 'Voice input'}
               >
                 <Mic className="w-3.5 h-3.5" />
               </button>
             </div>
 
-            <div className="flex items-center justify-between">
-              <label className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 cursor-pointer">
+            <div className="flex items-center justify-between gap-2">
+              <label className="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 cursor-pointer truncate">
                 <input
                   type="checkbox"
                   checked={strictMatch}
                   onChange={(e) => setStrictMatch(e.target.checked)}
-                  className="rounded border-slate-400 accent-[#FF5C00]"
+                  className="rounded border-slate-400 accent-[#CC4200]"
                 />
-                <span>Strict Textbook Match</span>
+                <span className="truncate">Strict match</span>
               </label>
               <button
+                type="button"
                 disabled={isBusy || !draft.trim()}
                 onClick={() => handleSubmit()}
-                className="px-3 py-1.5 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-40 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-colors"
+                className="px-3 py-1.5 rounded-xl bg-brand hover:bg-brand-hover disabled:opacity-40 text-white font-semibold text-xs flex items-center gap-1.5 shadow-sm transition-colors shrink-0"
               >
                 {isBusy ? (
                   <>
-                    <Loader2 className="w-3 h-3 animate-spin" />
+                    <OmnixLoader size="xs" tone="current" />
                     <span>Refining...</span>
                   </>
                 ) : (
@@ -337,6 +357,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
         <div className="flex flex-col items-center gap-2">
           {/* Primary Co-Pilot AI Button with orange badge */}
           <button
+            type="button"
             onClick={() => setIsOpen((v) => !v)}
             className={`relative p-2.5 rounded-xl border transition-colors ${
               isOpen
@@ -345,6 +366,8 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                   ? 'bg-surface border-border text-slate-400 hover:text-white hover:border-slate-500'
                   : 'bg-white border-border text-slate-500 hover:text-brand hover:border-brand/50'
             }`}
+            aria-label={isOpen ? `Hide ${activeCapabilityLabel}` : `Open ${activeCapabilityLabel}`}
+            aria-expanded={isOpen}
             title={`${activeCapabilityLabel} (AI)`}
           >
             <Sparkles className="w-4 h-4" />
@@ -361,6 +384,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
             return (
               <button
                 key={tool.id}
+                type="button"
                 onClick={() => {
                   tool.onClick();
                   triggerToast(tool.label);
@@ -370,6 +394,7 @@ export const StudioSideChat: React.FC<StudioSideChatProps> = ({
                     ? 'bg-surface border-border text-slate-400 hover:text-white hover:border-slate-500 hover:bg-surface-subtle'
                     : 'bg-white border-border text-slate-500 hover:text-brand hover:border-brand/50'
                 }`}
+                aria-label={tool.label}
                 title={tool.label}
               >
                 <Icon className="w-4 h-4" />

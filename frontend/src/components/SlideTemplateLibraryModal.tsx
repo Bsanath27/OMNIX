@@ -9,10 +9,10 @@ import {
   Plus,
   Check,
   ArrowLeft,
-  Loader2,
   Layers,
 } from 'lucide-react';
 import { fetchPresentonCatalog, fetchTemplateDetails, PresentonCatalogTemplate } from '../api';
+import { OmnixConfigLoader } from './ui/OmnixLoader';
 
 export interface TemplateItem {
   id: string;
@@ -674,9 +674,8 @@ export const SlideTemplateLibraryModal: React.FC<SlideTemplateLibraryModalProps>
                 </div>
 
                 {isLoadingPack ? (
-                  <div className="py-20 flex flex-col items-center justify-center gap-3 text-slate-400">
-                    <Loader2 className="w-8 h-8 animate-spin text-brand" />
-                    <span className="text-xs">Loading {selectedPack.name} layout geometries...</span>
+                  <div className="py-20">
+                    <OmnixConfigLoader label={`Loading ${selectedPack.name} layout geometries…`} />
                   </div>
                 ) : (
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

@@ -5,7 +5,7 @@
       "id": "macedonia:quimica-organica/estereoquimica-rs",
       "source": "macedonia",
       "title": "R/S stereochemistry (CIP) 3D",
-      "title_es": "Estereoquímica R/S (CIP) 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -45,17 +45,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/conformaciones",
       "source": "macedonia",
       "title": "Conformations: ethane, butane and cyclohexane 3D",
-      "title_es": "Conformaciones: etano, butano y ciclohexano 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -93,17 +93,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/carbohidratos-fischer-haworth",
       "source": "macedonia",
       "title": "Carbohydrates: Fischer → Haworth → chair",
-      "title_es": "Carbohidratos: Fischer → Haworth → silla",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -149,17 +149,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/grupos-funcionales",
       "source": "macedonia",
       "title": "Functional groups 3D",
-      "title_es": "Grupos funcionales 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -193,17 +193,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/nomenclatura-iupac",
       "source": "macedonia",
       "title": "IUPAC Organic Nomenclature",
-      "title_es": "Nomenclatura IUPAC orgánica",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -242,17 +242,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/aromaticidad-huckel",
       "source": "macedonia",
       "title": "Aromaticity and Hückel's rule",
-      "title_es": "Aromaticidad y regla de Hückel",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -288,17 +288,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/mecanismos-sn-e",
       "source": "macedonia",
       "title": "SN1 · SN2 · E1 · E2 mechanisms",
-      "title_es": "Mecanismos SN1 · SN2 · E1 · E2",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -335,17 +335,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/adicion-electrofila-sear",
       "source": "macedonia",
       "title": "Electrophilic addition and SEAr 3D",
-      "title_es": "Adición electrofílica y SEAr 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -378,17 +378,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/carbonilo",
       "source": "macedonia",
       "title": "Nucleophilic addition to the carbonyl 3D",
-      "title_es": "Adición nucleófila al carbonilo 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -422,17 +422,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/acidez-pka",
       "source": "macedonia",
       "title": "Organic Acidity and pKa",
-      "title_es": "Acidez orgánica y pKa",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -470,17 +470,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/radicales-halogenacion",
       "source": "macedonia",
       "title": "Radicals and chain halogenation",
-      "title_es": "Radicales y halogenación en cadena",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -523,17 +523,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/enolatos-aldolica",
       "source": "macedonia",
       "title": "Enolates and Aldol Condensation",
-      "title_es": "Enolatos y condensación aldólica",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -566,17 +566,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/derivados-acido",
       "source": "macedonia",
       "title": "Carboxylic Acids and Derivatives",
-      "title_es": "Ácidos carboxílicos y derivados",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -610,17 +610,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/diels-alder",
       "source": "macedonia",
       "title": "Diels–Alder reaction",
-      "title_es": "Reacción de Diels–Alder",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -654,17 +654,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/pericliclicas",
       "source": "macedonia",
       "title": "Electrocyclic and Sigmatropic Reactions",
-      "title_es": "Reacciones electrocíclicas y sigmatrópicas",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -704,17 +704,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/oxidacion-reduccion",
       "source": "macedonia",
       "title": "Oxidation and reduction in organic chemistry",
-      "title_es": "Oxidación y reducción en química orgánica",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -762,17 +762,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/alcoholes-eteres-aminas",
       "source": "macedonia",
       "title": "Alcohols, Ethers and Amines",
-      "title_es": "Alcoholes, éteres y aminas",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -812,17 +812,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/alquinos",
       "source": "macedonia",
       "title": "Alkynes: structure and reactions",
-      "title_es": "Alquinos: estructura y reacciones",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -867,17 +867,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/heterociclos",
       "source": "macedonia",
       "title": "Aromatic Heterocycles",
-      "title_es": "Heterociclos aromáticos",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -920,17 +920,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/lipidos-jabon",
       "source": "macedonia",
       "title": "Lipids, saponification and soaps",
-      "title_es": "Lípidos, saponificación y jabones",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -984,17 +984,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/polimeros",
       "source": "macedonia",
       "title": "Polymers: addition and condensation",
-      "title_es": "Polímeros: adición y condensación",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1043,17 +1043,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/terpenos-esteroides",
       "source": "macedonia",
       "title": "Terpenes and Steroids",
-      "title_es": "Terpenos y esteroides",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1099,17 +1099,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/grignard-organometalicos",
       "source": "macedonia",
       "title": "Grignard and organometallic reagents",
-      "title_es": "Reactivos de Grignard y organometálicos",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1146,17 +1146,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/retrosintesis",
       "source": "macedonia",
       "title": "Retrosynthesis and Multistep Synthesis",
-      "title_es": "Retrosíntesis y síntesis multipaso",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1197,17 +1197,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/espectroscopia",
       "source": "macedonia",
       "title": "IR and ¹H NMR spectroscopy 3D",
-      "title_es": "Espectroscopía IR y RMN ¹H 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1247,17 +1247,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/espectrometria-ms-rmn13c",
       "source": "macedonia",
       "title": "Mass spectrometry and ¹³C NMR",
-      "title_es": "Espectrometría de masas y RMN de 13C",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1299,17 +1299,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/uv-vis-conjugacion",
       "source": "macedonia",
       "title": "UV-Vis spectroscopy and conjugation",
-      "title_es": "Espectroscopía UV-Vis y conjugación",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1360,17 +1360,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/atomlab",
       "source": "macedonia",
       "title": "AtomLab: atomic models",
-      "title_es": "AtomLab: modelos atómicos",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "atomic structure",
@@ -1419,17 +1419,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/configuracion-electronica",
       "source": "macedonia",
       "title": "Electron Configuration",
-      "title_es": "Configuración electrónica",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "atomic structure",
@@ -1467,17 +1467,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "HTML5 Canvas / SVG",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/propiedades-periodicas",
       "source": "macedonia",
       "title": "Periodic Properties",
-      "title_es": "Propiedades periódicas",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "periodic table",
@@ -1514,17 +1514,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "HTML5 Canvas / SVG",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/lewislab",
       "source": "macedonia",
       "title": "LewisLab: Lewis structures",
-      "title_es": "LewisLab: estructuras de Lewis",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "bond",
@@ -1568,17 +1568,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "HTML5 Canvas / SVG",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/geomol",
       "source": "macedonia",
       "title": "GeoMol: molecular geometry",
-      "title_es": "GeoMol: geometría molecular",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1616,17 +1616,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/sigma-pi",
       "source": "macedonia",
       "title": "Sigma and pi bonds",
-      "title_es": "Enlaces sigma y pi",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1654,17 +1654,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/enlace-quimico",
       "source": "macedonia",
       "title": "Chemical bonding 3D",
-      "title_es": "Enlace químico 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1719,17 +1719,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/orbitales-moleculares",
       "source": "macedonia",
       "title": "Molecular Orbitals in Diatomics",
-      "title_es": "Orbitales moleculares en diatómicas",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1774,17 +1774,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/radiacion-em",
       "source": "macedonia",
       "title": "Electromagnetic radiation 3D",
-      "title_es": "Radiación electromagnética 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1837,17 +1837,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/transiciones-electronicas",
       "source": "macedonia",
       "title": "Electronic transitions and the Bohr atom 3D",
-      "title_es": "Transiciones electrónicas y átomo de Bohr 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1895,17 +1895,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/radiactividad",
       "source": "macedonia",
       "title": "Radioactivity and Nuclear Chemistry",
-      "title_es": "Radiactividad y química nuclear",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -1960,17 +1960,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/gases",
       "source": "macedonia",
       "title": "Ideal and real gases 3D",
-      "title_es": "Gases ideales y reales 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2019,17 +2019,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/diagramas-de-fase",
       "source": "macedonia",
       "title": "Phase diagrams 3D",
-      "title_es": "Diagramas de fase 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2070,17 +2070,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/interacciones-intermoleculares",
       "source": "macedonia",
       "title": "Intermolecular interactions 3D",
-      "title_es": "Interacciones intermoleculares 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2119,17 +2119,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/solidos-cristalinos",
       "source": "macedonia",
       "title": "Crystalline solids and unit cells",
-      "title_es": "Sólidos cristalinos y celdas unitarias",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2183,17 +2183,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/semiconductores-bandas",
       "source": "macedonia",
       "title": "Semiconductors and Band Theory",
-      "title_es": "Semiconductores y teoría de bandas",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2249,17 +2249,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/mol-masa-molar",
       "source": "macedonia",
       "title": "The mole and molar mass",
-      "title_es": "El mol y la masa molar",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2302,17 +2302,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/estequiometria",
       "source": "macedonia",
       "title": "Stoichiometry and limiting reactant 3D",
-      "title_es": "Estequiometría y reactivo limitante 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2349,17 +2349,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/balanceo-redox",
       "source": "macedonia",
       "title": "Redox balancing: the ion-electron method",
-      "title_es": "Balanceo redox: método ion-electrón",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2409,17 +2409,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/nomenclatura-inorganica",
       "source": "macedonia",
       "title": "Inorganic Nomenclature",
-      "title_es": "Nomenclatura inorgánica",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2456,17 +2456,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/quimica-ambiental-verde",
       "source": "macedonia",
       "title": "Environmental chemistry and green chemistry",
-      "title_es": "Química ambiental y química verde",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2530,17 +2530,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/coligativas",
       "source": "macedonia",
       "title": "Solutions and colligative properties 3D",
-      "title_es": "Disoluciones y propiedades coligativas 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2581,17 +2581,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/equilibrio-quimico",
       "source": "macedonia",
       "title": "Chemical equilibrium and Le Châtelier 3D",
-      "title_es": "Equilibrio químico y Le Châtelier 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2640,17 +2640,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/acido-base-titulacion",
       "source": "macedonia",
       "title": "Acid–base, pH and titration 3D",
-      "title_es": "Ácido–base, pH y titulación 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2702,17 +2702,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/solubilidad-kps",
       "source": "macedonia",
       "title": "Solubility and solubility product (Ksp)",
-      "title_es": "Solubilidad y producto de solubilidad (Kps)",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2762,17 +2762,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/termoquimica",
       "source": "macedonia",
       "title": "Thermochemistry and calorimetry 3D",
-      "title_es": "Termoquímica y calorimetría 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2814,17 +2814,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/entropia-gibbs",
       "source": "macedonia",
       "title": "Entropy and Gibbs Free Energy",
-      "title_es": "Entropía y energía libre de Gibbs",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2859,17 +2859,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/colisiones-estado-transicion",
       "source": "macedonia",
       "title": "Collisions and transition state 3D",
-      "title_es": "Colisiones y estado de transición 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2914,17 +2914,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/cinetica-ordenes",
       "source": "macedonia",
       "title": "Kinetics: reaction orders 3D",
-      "title_es": "Cinética: órdenes de reacción 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -2966,17 +2966,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/electrolisis-agua",
       "source": "macedonia",
       "title": "Water electrolysis 3D",
-      "title_es": "Electrólisis del agua 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3027,17 +3027,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/pilas-galvanicas",
       "source": "macedonia",
       "title": "Galvanic cells and the Nernst equation 3D",
-      "title_es": "Pilas galvánicas y ecuación de Nernst 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3079,17 +3079,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/corrosion-pilas",
       "source": "macedonia",
       "title": "Corrosion and protection of iron",
-      "title_es": "Corrosión y protección del hierro",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3142,17 +3142,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/oxidacion-reduccion",
       "source": "macedonia",
       "title": "Oxidation and reduction: electron transfer",
-      "title_es": "Oxidación y reducción: transferencia de electrones",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3206,17 +3206,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/quimica-descriptiva-grupos",
       "source": "macedonia",
       "title": "Descriptive Chemistry of the Groups",
-      "title_es": "Química descriptiva de los grupos",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3264,17 +3264,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/hsab-acidos-bases-duros-blandos",
       "source": "macedonia",
       "title": "Hard and soft acids and bases (HSAB)",
-      "title_es": "Ácidos y bases duros y blandos (HSAB)",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3323,17 +3323,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/simetria-grupos-puntuales",
       "source": "macedonia",
       "title": "Molecular symmetry and point groups",
-      "title_es": "Simetría molecular y grupos puntuales",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3380,17 +3380,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/isomeria-complejos",
       "source": "macedonia",
       "title": "Isomerism · 3D Lab",
-      "title_es": "Isomería · Laboratorio 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3428,17 +3428,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/quiralidad-delta-lambda",
       "source": "macedonia",
       "title": "Δ / Λ chirality in complexes",
-      "title_es": "Quiralidad Δ / Λ en complejos",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3465,17 +3465,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/campo-cristalino",
       "source": "macedonia",
       "title": "Crystal field theory 3D",
-      "title_es": "Teoría del campo cristalino 3D",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3518,17 +3518,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/nomenclatura-complejos",
       "source": "macedonia",
       "title": "Nomenclature and formulas of complexes",
-      "title_es": "Nomenclatura y fórmulas de complejos",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3571,17 +3571,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/om-complejos",
       "source": "macedonia",
       "title": "Molecular orbitals in octahedral complexes",
-      "title_es": "Orbitales moleculares en complejos octaédricos",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3620,17 +3620,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/organometalica-18e",
       "source": "macedonia",
       "title": "Organometallics: the 18-electron rule",
-      "title_es": "Organometálica: regla de 18 electrones",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3672,17 +3672,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-inorganica/bioinorganica",
       "source": "macedonia",
       "title": "Bioinorganic chemistry: metals in life",
-      "title_es": "Química bioinorgánica: metales en la vida",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -3738,17 +3738,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/aminoacidos-proteinas",
       "source": "macedonia",
       "title": "Amino acids and protein structure 3D",
-      "title_es": "Aminoácidos y estructura de proteínas 3D",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -3796,17 +3796,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/adn",
       "source": "macedonia",
       "title": "DNA: structure, replication and transcription 3D",
-      "title_es": "ADN: estructura, replicación y transcripción 3D",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -3846,17 +3846,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/lipidos-membrana",
       "source": "macedonia",
       "title": "Lipids and the cell membrane 3D",
-      "title_es": "Lípidos y membrana celular 3D",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -3903,17 +3903,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/nucleotidos-coenzimas",
       "source": "macedonia",
       "title": "Nucleotides and Coenzymes",
-      "title_es": "Nucleótidos y coenzimas",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -3960,17 +3960,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/celula-animal",
       "source": "macedonia",
       "title": "Animal cell 3D",
-      "title_es": "Célula animal 3D",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4016,17 +4016,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/celula-vegetal",
       "source": "macedonia",
       "title": "Plant cell 3D",
-      "title_es": "Célula vegetal 3D",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4068,17 +4068,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/mitosis-meiosis",
       "source": "macedonia",
       "title": "Mitosis and Meiosis",
-      "title_es": "Mitosis y meiosis",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4119,17 +4119,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/enzimas-cinetica",
       "source": "macedonia",
       "title": "Enzymes and enzyme kinetics 3D",
-      "title_es": "Enzimas y cinética enzimática 3D",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4175,17 +4175,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/metabolismo",
       "source": "macedonia",
       "title": "Energy metabolism 3D",
-      "title_es": "Metabolismo energético 3D",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4233,17 +4233,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/fotosintesis",
       "source": "macedonia",
       "title": "Photosynthesis: light reactions and the Calvin cycle",
-      "title_es": "Fotosíntesis: reacciones luminosas y ciclo de Calvin",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4295,17 +4295,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/metabolismo-lipidos-aminoacidos",
       "source": "macedonia",
       "title": "Lipid and Amino Acid Metabolism",
-      "title_es": "Metabolismo de lípidos y aminoácidos",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4357,17 +4357,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/genetica-mendel",
       "source": "macedonia",
       "title": "Mendelian genetics and Hardy–Weinberg",
-      "title_es": "Genética mendeliana y Hardy–Weinberg",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4409,17 +4409,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/operon-lac",
       "source": "macedonia",
       "title": "The lac operon and gene regulation",
-      "title_es": "Operón lac y regulación génica",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4461,17 +4461,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/potencial-accion",
       "source": "macedonia",
       "title": "Membrane potential and action potential",
-      "title_es": "Potencial de membrana y potencial de acción",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4527,17 +4527,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/senalizacion-celular",
       "source": "macedonia",
       "title": "Cell signaling: receptor → second messenger",
-      "title_es": "Señalización celular: receptor → segundo mensajero",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4596,17 +4596,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/farmacos-receptores",
       "source": "macedonia",
       "title": "Drugs and Receptors",
-      "title_es": "Fármacos y receptores",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4664,17 +4664,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/poblaciones-ecosistemas",
       "source": "macedonia",
       "title": "Populations and ecosystems",
-      "title_es": "Poblaciones y ecosistemas",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4722,17 +4722,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/epidemias-vacunas",
       "source": "macedonia",
       "title": "Epidemics, the immune system and vaccines",
-      "title_es": "Epidemias, sistema inmune y vacunas",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4777,17 +4777,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/microorganismos",
       "source": "macedonia",
       "title": "Microorganisms and biotechnology",
-      "title_es": "Microorganismos y biotecnología",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -4830,17 +4830,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/destilacion",
       "source": "macedonia",
       "title": "Simple and Fractional Distillation",
-      "title_es": "Destilación simple y fraccionada",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -4876,17 +4876,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/extraccion-liquido-liquido",
       "source": "macedonia",
       "title": "Liquid–liquid extraction",
-      "title_es": "Extracción líquido–líquido",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -4925,17 +4925,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/recristalizacion",
       "source": "macedonia",
       "title": "Recrystallization",
-      "title_es": "Recristalización",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -4973,17 +4973,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/cromatografia",
       "source": "macedonia",
       "title": "Thin-layer and column chromatography",
-      "title_es": "Cromatografía en capa fina y en columna",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -5022,17 +5022,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/punto-fusion",
       "source": "macedonia",
       "title": "Melting Point and Purity",
-      "title_es": "Punto de fusión y pureza",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -5069,17 +5069,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/disoluciones-diluciones",
       "source": "macedonia",
       "title": "Solutions and dilutions",
-      "title_es": "Disoluciones y diluciones",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -5116,17 +5116,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-organica/sintesis-aspirina",
       "source": "macedonia",
       "title": "Synthesis of aspirin",
-      "title_es": "Síntesis de la aspirina",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -5178,17 +5178,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/gravimetria",
       "source": "macedonia",
       "title": "Gravimetric analysis",
-      "title_es": "Análisis gravimétrico",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -5230,17 +5230,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/espectrofotometria",
       "source": "macedonia",
       "title": "Spectrophotometry and the Beer–Lambert law",
-      "title_es": "Espectrofotometría y ley de Beer–Lambert",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -5292,17 +5292,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/cifras-incertidumbre",
       "source": "macedonia",
       "title": "Significant Figures and Uncertainty",
-      "title_es": "Cifras significativas e incertidumbre",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -5349,17 +5349,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:quimica-general/ensayo-a-la-llama",
       "source": "macedonia",
       "title": "Flame test and quantum transitions",
-      "title_es": "Ensayo a la llama y transiciones cuánticas",
+      "title_es": null,
       "subject": "chemistry",
       "topics": [
         "3d",
@@ -5399,17 +5399,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:biologia/pcr-electroforesis",
       "source": "macedonia",
       "title": "PCR and gel electrophoresis",
-      "title_es": "PCR y electroforesis en gel",
+      "title_es": null,
       "subject": "biology",
       "topics": [
         "3d",
@@ -5451,17 +5451,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:ciencias-tierra/tectonica-sismos",
       "source": "macedonia",
       "title": "Plate tectonics and earthquakes",
-      "title_es": "Tectónica de placas y sismos",
+      "title_es": null,
       "subject": "earth",
       "topics": [
         "3d",
@@ -5508,17 +5508,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:ciencias-tierra/volcanes",
       "source": "macedonia",
       "title": "Volcanoes and eruptions",
-      "title_es": "Volcanes y erupciones",
+      "title_es": null,
       "subject": "earth",
       "topics": [
         "3d",
@@ -5560,17 +5560,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:ciencias-tierra/rocas-fosiles",
       "source": "macedonia",
       "title": "Rocks, strata and fossils",
-      "title_es": "Rocas, estratos y fósiles",
+      "title_es": null,
       "subject": "earth",
       "topics": [
         "3d",
@@ -5607,17 +5607,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:ciencias-tierra/clima",
       "source": "macedonia",
       "title": "Climate and climate change",
-      "title_es": "Clima y cambio climático",
+      "title_es": null,
       "subject": "earth",
       "topics": [
         "3d",
@@ -5664,17 +5664,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/sistema-solar",
       "source": "macedonia",
       "title": "Solar System 3D",
-      "title_es": "Sistema Solar 3D",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -5729,17 +5729,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/cinematica",
       "source": "macedonia",
       "title": "Kinematics: uniform and accelerated motion",
-      "title_es": "Cinemática: MRU y MRUA",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -5767,17 +5767,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/fuerzas-newton",
       "source": "macedonia",
       "title": "Forces and Newton’s laws",
-      "title_es": "Fuerzas y leyes de Newton",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -5816,17 +5816,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/energia-mecanica",
       "source": "macedonia",
       "title": "Mechanical energy, work and power",
-      "title_es": "Energía mecánica, trabajo y potencia",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -5855,17 +5855,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/momentum-choques",
       "source": "macedonia",
       "title": "Momentum and collisions",
-      "title_es": "Cantidad de movimiento y choques",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -5894,17 +5894,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/electrostatica",
       "source": "macedonia",
       "title": "Electrostatics: charging and electric force",
-      "title_es": "Electrostática: electrización y fuerza eléctrica",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -5936,17 +5936,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/circuitos",
       "source": "macedonia",
       "title": "Series and parallel electric circuits",
-      "title_es": "Circuitos eléctricos en serie y en paralelo",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -5979,17 +5979,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/ondas-sonido",
       "source": "macedonia",
       "title": "Waves and sound",
-      "title_es": "Ondas y sonido",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -6028,17 +6028,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/optica-ojo",
       "source": "macedonia",
       "title": "Lenses and the human eye",
-      "title_es": "Lentes y el ojo humano",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -6074,17 +6074,17 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "macedonia:fisica/universo-expansion",
       "source": "macedonia",
       "title": "The expanding universe",
-      "title_es": "El universo en expansión",
+      "title_es": null,
       "subject": "physics",
       "topics": [
         "3d",
@@ -6123,11 +6123,11 @@
       "has_teacher_guide": true,
       "has_quiz": true,
       "languages": [
-        "en",
-        "es"
+        "en"
       ],
       "tech": "Three.js / WebGL",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "learn-math:plane-geometry",
@@ -6218,7 +6218,8 @@
         "en"
       ],
       "tech": "HTML5 Canvas",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "learn-math:circles-transformations",
@@ -6312,7 +6313,8 @@
         "en"
       ],
       "tech": "HTML5 Canvas",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "learn-math:coordinate-geometry",
@@ -6402,7 +6404,8 @@
         "en"
       ],
       "tech": "HTML5 Canvas",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "learn-math:algebra",
@@ -6505,7 +6508,8 @@
         "en"
       ],
       "tech": "HTML5 Canvas",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "learn-math:trigonometry",
@@ -6608,7 +6612,8 @@
         "en"
       ],
       "tech": "HTML5 Canvas",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "learn-math:calculus",
@@ -6707,7 +6712,8 @@
         "en"
       ],
       "tech": "HTML5 Canvas",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "learn-math:linear-algebra",
@@ -6815,7 +6821,8 @@
         "en"
       ],
       "tech": "HTML5 Canvas",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "learn-math:probability-statistics",
@@ -6921,7 +6928,8 @@
         "en"
       ],
       "tech": "HTML5 Canvas",
-      "license": "MIT"
+      "license": "MIT",
+      "is_custom": false
     },
     {
       "id": "phet:forces-and-motion-basics",
@@ -6954,7 +6962,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:projectile-motion",
@@ -6986,7 +6995,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:pendulum-lab",
@@ -7017,7 +7027,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:energy-skate-park",
@@ -7048,7 +7059,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:gravity-and-orbits",
@@ -7080,7 +7092,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:hookes-law",
@@ -7111,7 +7124,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:wave-on-a-string",
@@ -7143,7 +7157,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:wave-interference",
@@ -7173,7 +7188,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:bending-light",
@@ -7205,7 +7221,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:geometric-optics",
@@ -7237,7 +7254,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:circuit-construction-kit-dc",
@@ -7272,7 +7290,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:faradays-law",
@@ -7302,7 +7321,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:ohms-law",
@@ -7332,7 +7352,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:charges-and-fields",
@@ -7361,7 +7382,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:gas-properties",
@@ -7392,7 +7414,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:states-of-matter",
@@ -7424,7 +7447,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:blackbody-spectrum",
@@ -7453,7 +7477,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:photoelectric-effect",
@@ -7481,7 +7506,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:sound-waves",
@@ -7512,7 +7538,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:buoyancy",
@@ -7544,7 +7571,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:friction",
@@ -7574,7 +7602,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:coulombs-law",
@@ -7602,7 +7631,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:keplers-laws",
@@ -7631,7 +7661,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:build-an-atom",
@@ -7665,7 +7696,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:balancing-chemical-equations",
@@ -7695,7 +7727,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:acid-base-solutions",
@@ -7727,7 +7760,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:ph-scale",
@@ -7758,7 +7792,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:molarity",
@@ -7789,7 +7824,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:reactants-products-and-leftovers",
@@ -7817,7 +7853,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:molecule-shapes",
@@ -7847,7 +7884,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:isotopes-and-atomic-mass",
@@ -7877,7 +7915,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:diffusion",
@@ -7907,7 +7946,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:graphing-lines",
@@ -7937,7 +7977,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:graphing-quadratics",
@@ -7967,7 +8008,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:calculus-grapher",
@@ -7995,7 +8037,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:vector-addition",
@@ -8026,7 +8069,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:function-builder",
@@ -8056,7 +8100,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:area-model-algebra",
@@ -8086,7 +8131,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:equality-explorer",
@@ -8116,7 +8162,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:plinko-probability",
@@ -8147,7 +8194,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:trig-tour",
@@ -8177,7 +8225,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:curve-fitting",
@@ -8206,7 +8255,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:greenhouse-effect",
@@ -8238,7 +8288,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:natural-selection",
@@ -8270,7 +8321,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:gene-expression-essentials",
@@ -8301,7 +8353,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     },
     {
       "id": "phet:neuron",
@@ -8331,7 +8384,8 @@
         "en"
       ],
       "tech": "HTML5 / Scenery",
-      "license": "CC-BY 4.0"
+      "license": "CC-BY 4.0",
+      "is_custom": false
     }
   ],
   "total": 169

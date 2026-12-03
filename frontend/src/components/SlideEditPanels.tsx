@@ -27,9 +27,9 @@ import {
   Lightbulb,
   MessageSquare,
   Check,
-  Loader2,
   Mic,
 } from 'lucide-react';
+import { OmnixLoader } from './ui/OmnixLoader';
 
 export type ActiveToolPanel = 'text' | 'elements' | 'charts' | 'diagrams' | 'theme' | 'copilot' | null;
 
@@ -789,7 +789,7 @@ export function RightToolDrawer({
                 >
                   {isSuggesting ? (
                     <>
-                      <Loader2 className="w-3 h-3 animate-spin" />
+                      <OmnixLoader size="xs" tone="current" />
                       <span>Refining...</span>
                     </>
                   ) : (
